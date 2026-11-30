@@ -1,0 +1,25 @@
+{
+    "project": {
+        "name": "Novo Projeto",
+        "description": "Projeto vazio."
+    },
+
+    "settings": {
+        "theme": "dark",
+        "language": "pt-BR",
+        "autosave": true
+    },
+
+    "library": {
+        "name": "Biblioteca",
+        "description": "Biblioteca inicial."
+    },
+
+    "profiles": [],
+
+    "presets": [],
+
+    "events": [],
+
+    "resources": {}
+}

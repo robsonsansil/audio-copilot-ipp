@@ -1,23 +1,64 @@
-# Preset — Guitarra
+# Perfil de Canal — Guitarra
 
-Categoria: Instrumentos
-Mesa: Soundcraft Ui24R
-Versão: 3.0
+> **Canal:** CH xx (conforme patch)
+>
+> **Mesa:** Soundcraft Ui24R
+>
+> **Aplicação:** Guitarra base, riffs, solos e ambiências
+>
+> **Instrumento:** Guitarra elétrica ligada por pedaleira (saída Line)
+>
+> **Sistema de Sonorização:**
+>
+> - Mesa Digital **Soundcraft Ui24R**
+> - **2x PA Dommer Active 12A**
+> - **2x Subwoofers LL Audio**
+> - **2x Monitores Dommer Stage 12A**
+>
+> **Versão:** 4.0
+>
+> **Status:** ✅ Revisado para o sistema da Igreja Presbiteriana de Piracicaba
 
 ---
 
-# Entrada
+# Objetivo
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Phantom Power | OFF |
-| Hi-Z | OFF |
-| Polaridade | Normal |
-| Delay | 0 ms |
-| Gain (Pré) | Ajustar para picos entre **-12 dB** e **-6 dB** (referência inicial: +2 dB) |
-| Fader | 0 dB (Unidade) |
+Produzir uma guitarra:
 
-> A maioria das pedaleiras modernas fornece sinal de linha. Evite excesso de ganho na Ui24R.
+- Natural;
+- Definida;
+- Presente na mix;
+- Sem excesso de graves;
+- Sem excesso de brilho digital;
+- Com excelente definição de riffs e solos;
+- Sem competir com os vocais;
+- Fácil de operar por qualquer técnico.
+
+Como a guitarra já chega praticamente pronta através da pedaleira, este preset realiza apenas pequenas correções para adaptação ao sistema de PA da igreja.
+
+---
+
+# MIX
+
+## Gain
+
+Ajustar individualmente.
+
+Objetivo:
+
+**Picos entre -12 dBFS e -6 dBFS.**
+
+Nunca utilizar o ganho para compensar volume.
+
+---
+
+## Fader
+
+Ponto inicial:
+
+**0 dB (Unity)**
+
+O volume deve ser ajustado exclusivamente pelo fader.
 
 ---
 
@@ -25,239 +66,222 @@ Versão: 3.0
 
 Recomendações:
 
-- Simulação de gabinete: **ON**
-- Simulação de amplificador: **ON**
-- Saída: **Line**
+- Simulação de Amplificador: **Ligada**
+- Simulação de Gabinete (Cab Sim): **Ligada**
 - IR (Impulse Response): **Ligado**
+- Saída: **Line**
 - Noise Gate da pedaleira: **Ligado**
 
-A mesa deve apenas complementar o timbre.
+A pedaleira deve fornecer o timbre principal.
+
+A Ui24R será utilizada apenas para pequenos ajustes.
 
 ---
 
-# Filtros
-
-| Filtro | Valor |
-|--------|------:|
-| 🔵 HPF | 90 Hz / 12 dB/Oct |
-| 🟠 LPF | 7 kHz / 12 dB/Oct |
-
-Objetivos:
-
-- eliminar graves desnecessários;
-- remover excesso de brilho digital;
-- aproximar o timbre de um amplificador real.
-
----
-
-# Equalizador (EQ)
+# Equalizador
 
 ## 🔵 HPF
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **90 Hz** |
-| Inclinação | **12 dB/Oct** |
+**90 Hz**
 
-Objetivo:
+Slope:
 
-Eliminar graves que pertencem ao baixo e ao cajón.
+**12 dB/Oct**
 
----
-
-## 🟢 Banda 1 — Graves
-
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **180 Hz** |
-| Ganho | **-2 dB** |
-| Q | **1,0** |
-
-Objetivo:
-
-Evitar que a guitarra fique "gorda".
+Remove graves que pertencem ao baixo e ao subwoofer, deixando a guitarra mais definida.
 
 ---
 
-## 🔴 Banda 2 — Médio-Graves
+## 🟢 Banda 1
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **450 Hz** |
-| Ganho | **-2 dB** |
-| Q | **1,2** |
+**180 Hz**
 
-Objetivo:
+**-2 dB**
 
-Reduzir o som "abafado".
+Q ≈ **1,0**
+
+Reduz excesso de corpo sem deixar o instrumento magro.
 
 ---
 
-## 🟣 Banda 3 — Presença
+## 🔴 Banda 2
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **2,8 kHz** |
-| Ganho | **+2 dB** |
-| Q | **1,0** |
+**450 Hz**
 
-Objetivo:
+**-2 dB**
 
-Melhorar definição dos riffs e solos.
+Q ≈ **1,2**
+
+Reduz o som abafado e melhora a abertura do timbre.
 
 ---
 
-## 🟡 Banda 4 — Brilho
+## 🟣 Banda 3
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **4,8 kHz** |
-| Ganho | **+1 dB** |
-| Q | **0,8** |
+**2,8 kHz**
 
-Objetivo:
+**+2 dB**
 
-Adicionar brilho sem deixar o timbre estridente.
+Q ≈ **1,0**
+
+Melhora a definição dos riffs, bases e solos.
+
+---
+
+## 🟡 Banda 4
+
+**4,8 kHz**
+
+**+1 dB**
+
+Q ≈ **0,8**
+
+Adiciona brilho moderado sem deixar a guitarra agressiva.
 
 ---
 
 ## 🟠 LPF
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **7 kHz** |
-| Inclinação | **12 dB/Oct** |
+**7 kHz**
 
-Objetivo:
+Slope:
 
-Eliminar o excesso de agudos produzido pela pedaleira.
+**12 dB/Oct**
+
+Reduz o excesso de brilho digital produzido por algumas pedaleiras, aproximando o timbre de um amplificador real.
 
 ---
 
-# 🟤 Gate (dbx)
+# Gate
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | OFF |
-| Attack | — |
-| Hold | — |
-| Release | — |
-| Depth | — |
+**Desligado (OFF)**
 
 ### Objetivo
 
 Não utilizar o Gate da Ui24R.
 
-A maioria das pedaleiras modernas já possui Noise Gate mais eficiente.
+### Justificativa
+
+As pedaleiras modernas normalmente já possuem um Noise Gate muito mais eficiente.
+
+Utilizar os dois simultaneamente pode provocar cortes no sustain e prejudicar notas longas e ambiências.
 
 ---
 
-# 🟠 Compressor (dbx)
+# Compressor
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | OFF |
-| Ratio | — |
-| Attack | — |
-| Release | — |
-| Makeup Gain | — |
-| Knee | — |
+**Desligado (OFF)**
 
 ### Objetivo
 
-Normalmente não utilizar compressor na Ui24R.
+Não utilizar o compressor da Ui24R.
 
-A compressão já deve ser realizada na pedaleira.
+### Justificativa
 
-Somente habilitar se o guitarrista utilizar presets totalmente limpos.
+Na maioria das pedaleiras modernas, a compressão já faz parte do preset.
 
----
+Uma segunda compressão na mesa pode reduzir a dinâmica e alterar o timbre planejado pelo guitarrista.
 
-# 🎚️ AUX Sends
+Caso o guitarrista utilize um som totalmente limpo e sem compressor na pedaleira, recomenda-se:
 
-## PA
-
-Enviar normalmente para o LR.
-
----
-
-## Monitor
-
-| Fonte | Nível |
-|--------|------:|
-| Guitarra | **0 dB** |
-| Voz Principal | **-4 dB** |
-| Violão | **-6 dB** |
-| Teclado | **-8 dB** |
-| Baixo | **-10 dB** |
-| Cajón | **-10 dB** |
+- Threshold: **-20 dB**
+- Ratio: **2:1**
+- Attack: **20 ms**
+- Release: **150 ms**
+- Make-up Gain: **0 dB**
+- Soft Knee: **Ligado**
 
 ---
 
-# ✨ FX
+# Auxiliares (Monitores)
+
+Enviar apenas a quantidade necessária.
+
+Prioridade recomendada:
+
+- Própria guitarra;
+- Voz principal;
+- Violão;
+- Teclado;
+- Baixo;
+- Cajón.
+
+Evitar excesso de volume nos monitores para reduzir riscos de microfonia.
+
+---
+
+# FX
 
 ## Reverb
 
-OFF
+**Desligado**
 
 ## Delay
 
-OFF
+**Desligado**
 
-A pedaleira deve fornecer todos os efeitos.
+Todos os efeitos devem ser gerados pela pedaleira.
 
-Não duplicar efeitos na Ui24R.
-
----
-
-# Característica Sonora
-
-Este preset busca uma guitarra:
-
-- limpa;
-- definida;
-- presente;
-- sem excesso de graves;
-- sem competir com os vocais;
-- excelente para solos;
-- excelente para riffs;
-- excelente para ambiências.
+Evitar duplicar efeitos na mesa.
 
 ---
 
-# Ajustes Finais
+# Característica Sonora Esperada
 
-Durante a passagem de som:
+✔ Timbre natural
 
-- Ajustar o Gain para picos entre **-12 dB** e **-6 dB**.
-- Manter o Fader em **0 dB**.
-- Balancear o volume utilizando apenas o fader.
-- Evitar equalizações exageradas na mesa.
-- Caso o timbre esteja muito fechado, aumentar levemente a **🟣 Banda 3 (2,8 kHz)**.
-- Caso fique muito brilhante, reduzir primeiro a **🟡 Banda 4 (4,8 kHz)**.
+✔ Excelente definição
+
+✔ Boa presença na mix
+
+✔ Graves controlados
+
+✔ Brilho equilibrado
+
+✔ Solos bem definidos
+
+✔ Bases limpas
+
+✔ Excelente integração com vocais
+
+✔ Baixa fadiga auditiva
 
 ---
 
-# Observações
+# Observações Operacionais
 
-Este preset foi desenvolvido para a:
+- Ajustar o ganho sempre pelo medidor de entrada.
+- Não utilizar o ganho para aumentar volume.
+- Ajustar o volume apenas pelo fader.
+- Caso a guitarra esteja muito fechada, aumentar levemente a **🟣 Banda 3 (2,8 kHz)**.
+- Caso esteja excessivamente brilhante, reduzir primeiro a **🟡 Banda 4 (4,8 kHz)**.
+- Se houver excesso de graves, reduzir a **🟢 Banda 1 (180 Hz)** antes de diminuir o volume do canal.
+- Evitar equalizações extremas na Ui24R. A construção do timbre deve ser feita prioritariamente na pedaleira.
 
-**Igreja Presbiteriana de Piracicaba**
+---
 
-Considerando:
+# Filosofia deste Perfil
 
-- Soundcraft Ui24R;
-- PA Dommer;
-- 2 Subwoofers LL Audio;
-- 2 Monitores de palco;
-- Guitarra ligada por pedaleira;
-- Louvor congregacional.
+Este preset foi desenvolvido especificamente para o sistema da Igreja Presbiteriana de Piracicaba, considerando a interação entre a **Soundcraft Ui24R**, os **PAs Dommer Active 12A**, os **Subwoofers LL Audio** e os **Monitores Dommer Stage 12A**.
 
-Foi otimizado para trabalhar em conjunto com:
+A filosofia adotada é preservar o timbre criado pelo guitarrista na pedaleira, utilizando a mesa apenas para pequenas correções que melhorem a integração da guitarra com o restante da banda.
 
-- Vocal Masculino;
-- Vocal Feminino;
-- Violão Martin;
-- Baixo CL-200 Ativo;
-- Teclado;
-- Cajón.
+Com isso obtém-se uma guitarra definida, confortável de ouvir e com excelente encaixe na mix, sem competir com os vocais.
+
+---
+
+# Histórico de Revisões
+
+## Versão 4.0
+
+- Documentação padronizada com os demais presets.
+- Inclusão completa do sistema de sonorização utilizado.
+- Gate removido.
+- Compressor desativado por padrão.
+- Equalização refinada para melhor integração com os PAs Dommer.
+- Filosofia do preset revisada para priorizar o timbre da pedaleira.
+
+## Versão 3.0
+
+- Revisão geral do preset.
+- Otimização para uso com pedaleiras digitais.

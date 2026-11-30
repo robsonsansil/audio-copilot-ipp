@@ -1,162 +1,213 @@
-# Preset — Violão Yamaha
+# Perfil de Canal — Violão Yamaha APX-6A
 
-Categoria: Instrumentos
-
-Mesa: Soundcraft Ui24R
-
-Versão: 1.0
-
----
-
-# Aplicação
-
-Preset desenvolvido especificamente para o violão **Yamaha APX-6A** utilizado no louvor da Igreja Presbiteriana de Piracicaba.
-
-O APX-6A possui corpo fino (Thinline), excelente definição e projeção para palco, porém produz menos graves naturais que um violão tradicional. Este preset busca compensar essas características sem perder a clareza.
-
-Objetivos:
-
-- timbre natural;
-- excelente definição;
-- graves equilibrados;
-- redução do som metálico do captador piezo;
-- ótima presença na mix.
-
----
-
-# Entrada
-
-| Parâmetro | Valor |
-|-----------|------:|
-| Phantom Power | OFF |
-| Polaridade | Normal |
-| Hi-Z | OFF |
-| Delay | 0 ms |
-| Gain (Pré) | Ajustar para picos entre **-12 dB** e **-6 dB** |
-| Fader | 0 dB |
+> **Canal:** CH 5 (ou conforme patch)
+>
+> **Mesa:** Soundcraft Ui24R
+>
+> **Sistema de PA:**
+>
+> • 2 × Dommer Active 12A (PA Principal)
+>
+> • 2 × LL Audio Slim Line 208A (Subwoofers)
+>
+> • 2 × Monitores de Palco Leacs M15 Passivo
+>
+> **Aplicação:** Violão base e dedilhados para louvor congregacional
+>
+> **Instrumento:** Yamaha APX-6A Eletroacústico (Thinline)
+>
+> **Ligação:** Direct Box → Ui24R
+>
+> **Uso predominante:** Base harmônica do louvor
+>
+> **Versão:** 2.0
+>
+> **Status:** ✅ Validado em campo
 
 ---
 
-# Filtros
+# Objetivo
 
-## 🔵 HPF
+Produzir um violão com:
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **80 Hz** |
-| Inclinação | **12 dB/Oct** |
+- Timbre natural;
+- Excelente definição;
+- Graves equilibrados;
+- Médios limpos;
+- Brilho suave;
+- Redução da característica metálica do captador piezo;
+- Excelente integração com os vocais;
+- Baixo risco de microfonia.
+
+O Yamaha APX-6A possui corpo fino (Thinline), característica que naturalmente produz menos graves e maior destaque nos médios e agudos. Este preset foi desenvolvido para compensar essas características, mantendo um som encorpado, natural e confortável para a congregação.
+
+---
+
+# MIX
+
+## Gain
+
+Ajustar individualmente.
 
 Objetivo:
 
-Eliminar graves desnecessários preservando o corpo do instrumento.
+**Picos entre -12 dBFS e -6 dBFS.**
+
+Nunca utilizar o ganho para compensar volume.
 
 ---
 
-## 🟠 LPF
+## Fader
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **11 kHz** |
-| Inclinação | **12 dB/Oct** |
+Ponto inicial:
 
-Objetivo:
+**0 dB (Unity)**
 
-Reduzir o excesso de brilho característico do captador piezo Yamaha.
+O volume deve ser ajustado exclusivamente pelo fader.
+
+---
+
+# Configuração do Violão
+
+Antes de ajustar a mesa, recomenda-se configurar o pré-amplificador do violão da seguinte forma:
+
+| Controle | Ajuste |
+|-----------|--------|
+| Volume | **100%** |
+| Bass | Centro |
+| Middle | Centro |
+| Treble | Centro |
+| Presence | Centro (quando disponível) |
+| Notch Filter | OFF |
+| Phase | Normal |
+
+A equalização principal deve ser realizada na Ui24R.
 
 ---
 
 # Equalizador
 
-## 🟢 Banda 1 — Corpo
+## 🔵 HPF
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **140 Hz** |
-| Ganho | **+2 dB** |
-| Q | **0,8** |
+**80 Hz**
 
-Objetivo:
+Slope:
 
-Recuperar parte dos graves perdidos pelo corpo fino do APX.
+**12 dB/Oct**
+
+Remove graves desnecessários preservando o corpo do instrumento.
 
 ---
 
-## 🔴 Banda 2 — Médio-Graves
+## 🟢 Banda 1
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **350 Hz** |
-| Ganho | **-2 dB** |
-| Q | **1,2** |
+**140 Hz**
 
-Objetivo:
+**+2 dB**
 
-Eliminar o som "caixa".
+Q ≈ **0,8**
+
+Compensa a menor resposta de graves do corpo fino do APX-6A, proporcionando maior sustentação harmônica.
 
 ---
 
-## 🟣 Banda 3 — Presença
+## 🔴 Banda 2
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **2,8 kHz** |
-| Ganho | **+2 dB** |
-| Q | **1,0** |
+**350 Hz**
 
-Objetivo:
+**-2 dB**
 
-Destacar palhetadas e dedilhados.
+Q ≈ **1,2**
+
+Reduz a ressonância característica da caixa e melhora a clareza da mix.
 
 ---
 
-## 🟡 Banda 4 — Brilho
+## 🟣 Banda 3
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **6 kHz** |
-| Ganho | **-1 dB** |
-| Q | **0,8** |
+**2,8 kHz**
 
-Objetivo:
+**+2 dB**
 
-Suavizar o brilho excessivo típico do captador piezo.
+Q ≈ **1,0**
+
+Realça a definição das batidas e dedilhados, mantendo excelente inteligibilidade.
 
 ---
 
-# 🟤 Gate (dbx)
+## 🟡 Banda 4
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | **-55 dB** |
-| Attack | **5 ms** |
-| Hold | **120 ms** |
-| Release | **220 ms** |
-| Depth | **-15 dB** |
+**6 kHz**
 
-Objetivo:
+**-1 dB**
 
-Eliminar ruídos quando o instrumento estiver sem execução.
+Q ≈ **0,8**
+
+Suaviza o brilho excessivo típico do captador piezo Yamaha, deixando o timbre mais natural.
 
 ---
 
-# 🟠 Compressor (dbx)
+## 🟠 LPF
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | **-22 dB** |
-| Ratio | **3:1** |
-| Attack | **20 ms** |
-| Release | **180 ms** |
-| Makeup Gain | **+2 dB** |
-| Knee | **Soft Knee** |
+**11 kHz**
 
-Objetivo:
+Slope:
 
-Controlar a dinâmica mantendo a expressividade do músico.
+**12 dB/Oct**
+
+Reduz frequências muito altas responsáveis pelo som metálico do captador piezo.
 
 ---
 
-# 🎚️ AUX Sends
+# Gate
+
+**Desligado (OFF)**
+
+### Objetivo
+
+Não utilizar Gate neste canal.
+
+### Justificativa
+
+Durante os testes verificou-se que o Gate pode cortar o sustain natural dos acordes e prejudicar dedilhados suaves.
+
+Como o violão possui ampla dinâmica, optou-se por manter o canal permanentemente aberto.
+
+---
+
+# Compressor
+
+**Threshold:**
+
+**-22 dB**
+
+**Ratio:**
+
+**2,5:1**
+
+**Attack:**
+
+20 ms
+
+**Release:**
+
+180 ms
+
+**Make-up Gain:**
+
+0 dB
+
+**Soft Knee:**
+
+Ligado
+
+### Objetivo
+
+Controlar diferenças entre batidas e dedilhados, mantendo a expressividade e a dinâmica natural do músico.
+
+---
+
+# Auxiliares (Monitores)
 
 ## PA
 
@@ -166,92 +217,113 @@ Enviar normalmente para o LR.
 
 ## Monitor
 
-| Fonte | Nível |
-|--------|------:|
-| Violão Yamaha APX-6A | **0 dB** |
+Enviar apenas a quantidade necessária.
 
-Ajustar conforme necessidade do músico.
+Prioridade recomendada:
+
+- Próprio violão;
+- Voz principal;
+- Teclado;
+- Baixo;
+- Cajón.
+
+Ajustar conforme a necessidade do músico durante o ensaio.
 
 ---
 
-# ✨ FX
+# FX
 
 ## Reverb
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Tipo | Hall |
-| Tempo | **1,8 s** |
-| Pre Delay | **20 ms** |
-| Send | **-24 dB** |
+Tipo:
 
-Objetivo:
+**Hall**
 
-Adicionar profundidade sem comprometer a definição.
+Tempo:
+
+**1,6 s**
+
+Pré Delay:
+
+**15 ms**
+
+Send:
+
+**-22 dB**
+
+### Objetivo
+
+Adicionar uma leve ambiência preservando a definição das notas e acordes.
 
 ---
 
 ## Delay
 
-OFF
+**Desligado**
 
 ---
 
-# Característica Sonora
+# Característica Sonora Esperada
 
-Este preset busca proporcionar:
+✔ Violão natural
 
-- timbre natural;
-- médios equilibrados;
-- graves mais encorpados;
-- redução do brilho metálico do piezo;
-- excelente definição para bases e dedilhados.
+✔ Graves equilibrados
 
----
+✔ Médios limpos
 
-# Ajustes Durante a Passagem de Som
+✔ Excelente definição
 
-- Ajustar o Gain para picos entre **-12 dB** e **-6 dB**.
-- Manter o Fader em **0 dB**.
-- Ajustar o volume utilizando apenas o fader.
-- Caso o violão fique muito metálico, reduzir a 🟣 Banda 3 em 1 dB.
-- Caso fique muito brilhante, reduzir a 🟡 Banda 4 em até 2 dB.
-- Caso falte corpo, aumentar a 🟢 Banda 1 em até +1 dB.
+✔ Brilho suave
 
----
+✔ Redução do efeito metálico do piezo
 
-# Procedimento em Caso de Microfonia
+✔ Excelente integração com os vocais
 
-1. Verificar o volume dos monitores.
-2. Confirmar a posição do músico em relação aos PA.
-3. Reduzir primeiro a 🟣 Banda 3 (2,8 kHz).
-4. Persistindo a microfonia, reduzir a 🟡 Banda 4 (6 kHz).
+✔ Boa presença na mix
+
+✔ Timbre confortável para a congregação
 
 ---
 
-# Observações
+# Observações Operacionais
 
-Este preset foi desenvolvido especificamente para a:
+- Utilizar preferencialmente Direct Box de boa qualidade.
+- Ajustar sempre o ganho pelo medidor da Ui24R.
+- Manter o pré do violão em posição neutra.
+- Caso o timbre fique metálico, reduzir primeiro a **🟡 Banda 4 (6 kHz)**.
+- Caso falte corpo, aumentar discretamente a **🟢 Banda 1 (140 Hz)**.
+- Se faltar definição, aumentar levemente a **🟣 Banda 3 (2,8 kHz)**.
+- Evitar equalizações exageradas no pré do instrumento.
 
-**Igreja Presbiteriana de Piracicaba**
+---
 
-Considerando:
+# Filosofia deste Perfil
 
-- Soundcraft Ui24R;
-- 2 PA Dommer;
-- 2 Subwoofers LL Audio;
-- 2 Monitores de palco;
-- Violão Yamaha APX-6A;
-- Louvor congregacional.
+Este preset foi desenvolvido especificamente para a estrutura da **Igreja Presbiteriana de Piracicaba**, considerando:
 
-Foi otimizado para trabalhar em conjunto com os presets de:
+- Mesa **Soundcraft Ui24R**;
+- **2× Dommer Active 12A** (PA Principal);
+- **2× LL Audio Slim Line 208A** (Subwoofers);
+- **2× Monitores Leacs M15 Passivo**;
+- Violão **Yamaha APX-6A Thinline** ligado por Direct Box.
 
-- Vocal Masculino;
-- Vocal Feminino;
-- Púlpito;
-- Microfone Sem Fio;
-- Violão Martin;
-- Guitarra;
-- Baixo CL-200 Ativo;
-- Teclado;
-- Cajón.
+A filosofia adotada é compensar as características naturais do APX-6A — corpo fino, menor resposta de graves e maior presença nos médios/agudos — preservando seu excelente ataque e definição, mas aproximando seu timbre do comportamento de um violão acústico tradicional.
+
+---
+
+# Histórico de Revisões
+
+## Versão 2.0
+
+- Documentação padronizada.
+- Inclusão da descrição completa do sistema de sonorização.
+- Gate removido.
+- Equalização refinada para compensar o corpo Thinline do APX-6A.
+- Compressor suavizado.
+- Reverb refinado.
+- Filosofia do preset revisada para maior naturalidade.
+
+## Versão 1.0
+
+- Criação do preset específico para o Yamaha APX-6A.
+- Otimização para louvor congregacional.

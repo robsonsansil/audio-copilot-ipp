@@ -1,31 +1,80 @@
-# Preset — Violão Martin
+# Perfil de Canal — Violão Martin
 
-Categoria: Instrumentos
-Mesa: Soundcraft Ui24R
-Versão: 3.0
+> **Canal:** CH 5 (ou conforme patch)
+>
+> **Mesa:** Soundcraft Ui24R
+>
+> **Sistema de PA:**
+>
+> • 2 × Dommer Active 12A (PA Principal)
+>
+> • 2 × LL Audio Slim Line 208A (Subwoofers)
+>
+> • 2 × Monitores de Palco Leacs M15 Passivo
+>
+> **Aplicação:** Violão base e dedilhados para louvor congregacional
+>
+> **Instrumento:** Martin Special Grand Performance Cutaway Road Series (Eletroacústico)
+>
+> **Ligação:** Direct Box → Ui24R
+>
+> **Uso predominante:** Base harmônica do louvor
+>
+> **Versão:** 4.0
+>
+> **Status:** ✅ Validado em campo
 
 ---
 
-# Entrada
+# Objetivo
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Phantom Power | OFF |
-| Hi-Z | OFF (utilizando Direct Box) |
-| Polaridade | Normal |
-| Delay | 0 ms |
-| Gain (Pré) | Ajustar para picos entre **-12 dB** e **-6 dB** (referência inicial: +8 dB) |
-| Fader | 0 dB (Unidade) |
+Produzir um violão com:
 
-> Ajustar o ganho durante a passagem de som conforme a intensidade da execução.
+- Timbre natural;
+- Excelente definição;
+- Graves controlados;
+- Médios limpos;
+- Boa presença na mix;
+- Brilho suave;
+- Excelente inteligibilidade dos acordes;
+- Fácil integração com vozes, teclado, baixo e cajón;
+- Baixo risco de microfonia.
+
+O objetivo deste preset é fazer com que o violão seja percebido pela congregação como um instrumento de sustentação harmônica, presente sem competir com as vozes.
+
+---
+
+# MIX
+
+## Gain
+
+Ajustar individualmente.
+
+Objetivo:
+
+**Picos entre -12 dBFS e -6 dBFS.**
+
+Nunca utilizar o ganho para compensar volume.
+
+---
+
+## Fader
+
+Ponto inicial:
+
+**0 dB (Unity)**
+
+O volume deve ser ajustado exclusivamente pelo fader.
 
 ---
 
 # Configuração do Violão
 
-| Controle | Valor |
-|-----------|------:|
-| Volume | 100% |
+Antes de ajustar a mesa, recomenda-se configurar o pré-amplificador do violão da seguinte forma:
+
+| Controle | Ajuste |
+|-----------|--------|
+| Volume | **100%** |
 | Bass | Centro |
 | Middle | Centro |
 | Treble | Centro |
@@ -33,143 +82,133 @@ Versão: 3.0
 | Notch Filter | OFF |
 | Phase | Normal |
 
-A equalização principal será realizada na Ui24R.
+A equalização principal deve ser realizada na Ui24R.
 
 ---
 
-# Filtros
-
-| Filtro | Valor |
-|--------|------:|
-| 🔵 HPF | 80 Hz / 12 dB/Oct |
-| 🟠 LPF | 12 kHz / 12 dB/Oct |
-
-Objetivos:
-
-- remover graves que pertencem ao baixo;
-- eliminar ruídos do captador;
-- preservar somente as frequências úteis do instrumento.
-
----
-
-# Equalizador (EQ)
+# Equalizador
 
 ## 🔵 HPF
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **80 Hz** |
-| Inclinação | **12 dB/Oct** |
+**80 Hz**
+
+Slope:
+
+**12 dB/Oct**
+
+Remove graves que pertencem ao baixo e aos subwoofers, preservando toda a musicalidade do instrumento.
 
 ---
 
-## 🟢 Banda 1 — Graves
+## 🟢 Banda 1
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **120 Hz** |
-| Ganho | **-2 dB** |
-| Q | **0,8** |
+**120 Hz**
 
-Objetivo:
+**-2 dB**
 
-Evitar conflito com o baixo e o cajón.
+Q ≈ **0,8**
+
+Reduz excesso de graves sem retirar o corpo natural do violão.
 
 ---
 
-## 🔴 Banda 2 — Médio-Graves
+## 🔴 Banda 2
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **300 Hz** |
-| Ganho | **-3 dB** |
-| Q | **1,2** |
+**300 Hz**
 
-Objetivo:
+**-3 dB**
 
-Eliminar o som "caixa de madeira".
+Q ≈ **1,2**
+
+Remove a característica de "caixa de madeira", proporcionando maior definição.
 
 ---
 
-## 🟣 Banda 3 — Presença
+## 🟣 Banda 3
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **2,8 kHz** |
-| Ganho | **+2 dB** |
-| Q | **1,0** |
+**2,8 kHz**
 
-Objetivo:
+**+2 dB**
 
-Melhorar definição das palhetadas e dedilhados.
+Q ≈ **1,0**
+
+Melhora a definição das batidas e dos dedilhados, permitindo que o violão apareça na mix sem aumento excessivo de volume.
 
 ---
 
-## 🟡 Banda 4 — Brilho
+## 🟡 Banda 4
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **6 kHz** |
-| Ganho | **+1,5 dB** |
-| Q | **0,8** |
+**6 kHz**
 
-Objetivo:
+**+1 dB**
 
-Adicionar brilho natural sem deixar o timbre metálico.
+Q ≈ **0,8**
+
+Adiciona brilho natural e articulação, sem deixar o captador piezo agressivo.
 
 ---
 
 ## 🟠 LPF
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **12 kHz** |
-| Inclinação | **12 dB/Oct** |
+**12 kHz**
 
-Objetivo:
+Slope:
 
-Eliminar ruídos muito agudos do captador piezo.
+**12 dB/Oct**
+
+Remove frequências extremamente altas e ruídos característicos do captador piezo, tornando o timbre mais próximo de um violão microfonado.
 
 ---
 
-# 🟤 Gate (dbx)
+# Gate
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | -55 dB |
-| Attack | 8 ms |
-| Hold | 80 ms |
-| Release | 180 ms |
-| Depth | -12 dB |
+**Desligado (OFF)**
 
 ### Objetivo
 
-- reduzir ruídos quando o músico não está tocando;
-- preservar o sustain dos acordes;
-- evitar abertura e fechamento perceptíveis.
+Não utilizar Gate neste canal.
+
+### Justificativa
+
+Durante os testes realizados verificou-se que o Gate pode cortar o sustain natural dos acordes e gerar uma sensação artificial durante dedilhados e passagens mais suaves.
+
+Como o violão é um instrumento de dinâmica ampla, optou-se por manter o canal permanentemente aberto.
 
 ---
 
-# 🟠 Compressor (dbx)
+# Compressor
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | -20 dB |
-| Ratio | 2,5:1 |
-| Attack | 20 ms |
-| Release | 180 ms |
-| Makeup Gain | +1 dB |
-| Knee | Soft Knee |
+**Threshold:**
+
+**-20 dB**
+
+**Ratio:**
+
+**2,5:1**
+
+**Attack:**
+
+20 ms
+
+**Release:**
+
+180 ms
+
+**Make-up Gain:**
+
+0 dB
+
+**Soft Knee:**
+
+Ligado
 
 ### Objetivo
 
-- controlar diferenças entre dedilhado e batidas;
-- manter o violão consistente na mix;
-- preservar a dinâmica natural.
+Controlar diferenças entre dedilhados e batidas, mantendo a dinâmica natural e proporcionando estabilidade ao instrumento durante todo o louvor.
 
 ---
 
-# 🎚️ AUX Sends
+# Auxiliares (Monitores)
 
 ## PA
 
@@ -179,86 +218,115 @@ Enviar normalmente para o LR.
 
 ## Monitor
 
-| Fonte | Nível |
-|--------|------:|
-| Violão | **0 dB** |
-| Voz Principal | **-4 dB** |
-| Demais Vozes | **-8 dB** |
-| Teclado | **-10 dB** |
-| Baixo | **-10 dB** |
-| Cajón | **-12 dB** |
+Enviar apenas a quantidade necessária.
+
+Prioridade recomendada:
+
+- Próprio violão;
+- Voz principal;
+- Teclado;
+- Baixo;
+- Cajón.
+
+Ajustar conforme a necessidade do músico durante o ensaio.
 
 ---
 
-# ✨ FX
+# FX
 
 ## Reverb
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Tipo | Hall |
-| Tempo | 1,6 s |
-| Pre Delay | 15 ms |
-| Send | -20 dB |
+Tipo:
 
-Objetivo:
+**Hall**
 
-Adicionar ambiência mantendo definição dos acordes.
+Tempo:
+
+**1,6 s**
+
+Pré Delay:
+
+**15 ms**
+
+Send:
+
+**-20 dB**
+
+### Objetivo
+
+Adicionar uma leve ambiência sem comprometer a definição dos acordes e dedilhados.
 
 ---
 
 ## Delay
 
-OFF
+**Desligado**
 
 ---
 
-# Característica Sonora
+# Característica Sonora Esperada
 
-Este preset busca:
+✔ Violão natural
 
-- violão natural;
-- médios limpos;
-- excelente definição;
-- brilho equilibrado;
-- ótima integração com o baixo;
-- sem competir com os vocais;
-- excelente para dedilhados e batidas.
+✔ Excelente definição
 
----
+✔ Graves controlados
 
-# Ajustes Finais
+✔ Médios limpos
 
-Durante a passagem de som:
+✔ Brilho suave
 
-- Regular o Gain para picos entre **-12 dB** e **-6 dB**.
-- Manter o Fader em **0 dB**.
-- Ajustar o volume da mix utilizando apenas o fader.
-- Se faltar definição, aumentar levemente a **🟣 Banda 3 (2,8 kHz)**.
-- Se o violão estiver "duro" ou metálico, reduzir primeiro a **🟡 Banda 4 (6 kHz)**.
-- Se houver excesso de grave, reduzir a **🟢 Banda 1 (120 Hz)** antes de diminuir o volume geral.
+✔ Boa presença na mix
+
+✔ Excelente inteligibilidade
+
+✔ Integração com vozes
+
+✔ Excelente para batidas e dedilhados
+
+✔ Timbre confortável para a congregação
 
 ---
 
-# Observações
+# Observações Operacionais
 
-Este preset foi desenvolvido especificamente para a:
+- Utilizar preferencialmente Direct Box de boa qualidade.
+- Ajustar sempre o ganho pelo medidor da Ui24R.
+- Manter o pré do violão em posição neutra e realizar a equalização na mesa.
+- Se faltar definição, aumentar discretamente a **🟣 Banda 3 (2,8 kHz)**.
+- Caso o timbre fique metálico, reduzir primeiro a **🟡 Banda 4 (6 kHz)**.
+- Se houver excesso de graves, reduzir a **🟢 Banda 1 (120 Hz)** antes de diminuir o volume geral.
 
-**Igreja Presbiteriana de Piracicaba**
+---
 
-Considerando:
+# Filosofia deste Perfil
 
-- Soundcraft Ui24R;
-- PA Dommer;
-- 2 Subwoofers LL Audio;
-- 2 Monitores de palco;
-- Louvor congregacional.
+Este preset foi desenvolvido especificamente para a estrutura da **Igreja Presbiteriana de Piracicaba**, considerando:
 
-Foi otimizado para trabalhar em conjunto com os presets de:
+- Mesa **Soundcraft Ui24R**;
+- **2× Dommer Active 12A** (PA Principal);
+- **2× LL Audio Slim Line 208A** (Subwoofers);
+- **2× Monitores Leacs M15 Passivo**;
+- Violão **Martin Special Grand Performance Cutaway Road Series** ligado por Direct Box.
 
-- Vocal Masculino;
-- Vocal Feminino;
-- Púlpito;
-- Baixo CL-200 Ativo;
-- Teclado;
-- Cajón.
+A filosofia adotada é preservar o timbre característico do Martin, realizando apenas pequenas correções para melhorar sua integração com os demais instrumentos e vozes, evitando equalizações exageradas e processamento desnecessário.
+
+---
+
+# Histórico de Revisões
+
+## Versão 4.0
+
+- Documentação padronizada.
+- Inclusão da descrição completa do sistema de sonorização.
+- Inclusão do modelo exato do violão.
+- Gate removido.
+- Equalização refinada para preservar o timbre natural do Martin.
+- Compressor suavizado.
+- Filosofia do preset revisada para máxima naturalidade.
+
+## Versão 3.0
+
+- Revisão completa do preset.
+- Otimização para louvor congregacional.
+```

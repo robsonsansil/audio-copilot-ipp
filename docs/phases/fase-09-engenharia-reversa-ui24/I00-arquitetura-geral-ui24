@@ -1,0 +1,250 @@
+# Sprint I00 — Arquitetura Geral da Comunicação da Ui24R
+
+**Fase:** 9 — Engenharia Reversa da Ui24 e Especificação da API de Integração
+
+**Status:** Planejada
+
+---
+
+# Objetivo
+
+Documentar a arquitetura geral de comunicação da Soundcraft Ui24, identificando como ocorre a interação entre a mesa de som, a interface web e os clientes conectados.
+
+Esta Sprint estabelece a base técnica que servirá de referência para todas as demais Sprints da Fase 9, permitindo compreender o funcionamento do sistema antes da análise individual de cada recurso (Fader, EQ, Compressor, Gate, FX, etc.).
+
+Ao final desta Sprint deverá estar claramente definido como um navegador estabelece conexão com a Ui24, como ocorre a troca de mensagens e como essas informações serão utilizadas pelo módulo de integração do Audio Copilot IPP.
+
+---
+
+# Objetivos Específicos
+
+- compreender a arquitetura cliente-servidor da Ui24;
+- identificar os protocolos utilizados;
+- documentar o processo de inicialização da interface web;
+- identificar o fluxo completo de comunicação;
+- compreender a sincronização entre múltiplos navegadores;
+- documentar o comportamento geral do protocolo;
+- estabelecer os padrões que serão utilizados nas próximas Sprints.
+
+---
+
+# Escopo
+
+Esta Sprint contempla apenas a arquitetura geral.
+
+Não serão analisados parâmetros específicos como:
+
+- Gain
+- Fader
+- Pan
+- EQ
+- Compressor
+- Gate
+- Aux
+- FX
+
+Esses recursos serão documentados individualmente nas Sprints seguintes.
+
+---
+
+# Ambiente de Testes
+
+## Hardware
+
+- Soundcraft Ui24
+- computador Windows
+- rede Ethernet local
+
+## Software
+
+- Google Chrome
+- Wireshark
+- Audio Copilot IPP (ambiente de desenvolvimento)
+
+---
+
+# Arquitetura Geral
+
+Identificar e documentar:
+
+- topologia da rede;
+- servidor HTTP embarcado;
+- servidor WebSocket;
+- carregamento da interface web;
+- comunicação em tempo real;
+- sincronização entre clientes.
+
+Representar a arquitetura em diagramas quando necessário.
+
+---
+
+# Inicialização da Interface
+
+Documentar:
+
+- sequência de carregamento;
+- arquivos HTML;
+- arquivos JavaScript;
+- arquivos CSS;
+- recursos estáticos;
+- ordem de carregamento.
+
+---
+
+# Descoberta da Mesa
+
+Identificar:
+
+- endereço IP;
+- porta utilizada;
+- protocolo de descoberta;
+- comportamento da interface ao localizar a mesa.
+
+---
+
+# Processo de Conexão
+
+Documentar:
+
+- requisição inicial;
+- handshake;
+- autenticação (quando existir);
+- criação da sessão;
+- estabelecimento do canal permanente.
+
+---
+
+# Comunicação em Tempo Real
+
+Identificar:
+
+- protocolo utilizado;
+- mensagens de atualização;
+- frequência das mensagens;
+- sincronização entre clientes;
+- comportamento da mesa ao receber comandos.
+
+---
+
+# Estrutura Geral das Mensagens
+
+Documentar:
+
+- formato das mensagens;
+- codificação;
+- separadores;
+- nomenclatura dos parâmetros;
+- estrutura dos caminhos (paths);
+- representação de valores.
+
+Esta documentação servirá como padrão para todas as demais Sprints.
+
+---
+
+# Fluxo de Comunicação
+
+Mapear:
+
+Cliente
+
+↓
+
+Interface Web
+
+↓
+
+Servidor embarcado da Ui24
+
+↓
+
+Processamento interno
+
+↓
+
+Atualização do DSP
+
+↓
+
+Broadcast para clientes conectados
+
+---
+
+# Sincronização
+
+Verificar:
+
+- atualização simultânea entre navegadores;
+- propagação das alterações;
+- tratamento de conflitos;
+- consistência dos estados.
+
+---
+
+# Desempenho
+
+Registrar:
+
+- tempo de conexão;
+- tempo médio de resposta;
+- frequência das mensagens;
+- comportamento em redes locais;
+- impacto da latência.
+
+---
+
+# Segurança
+
+Documentar:
+
+- autenticação;
+- permissões;
+- gerenciamento de sessões;
+- proteção contra conexões simultâneas.
+
+---
+
+# Informações Técnicas Esperadas
+
+Ao término desta Sprint deverão estar documentados, sempre que possível:
+
+- protocolos utilizados;
+- portas de comunicação;
+- tipos de conexão;
+- sequência de inicialização;
+- formato geral dos pacotes;
+- estrutura dos parâmetros;
+- comportamento do servidor;
+- sincronização entre clientes;
+- estratégia de atualização em tempo real;
+- mecanismo de broadcast;
+- heartbeat;
+- reconexão automática.
+
+---
+
+# Artefatos Produzidos
+
+Esta Sprint deverá gerar:
+
+- documentação técnica da arquitetura;
+- diagramas de comunicação;
+- fluxogramas;
+- sequência de inicialização;
+- especificação do fluxo de mensagens;
+- documentação base para todas as Sprints da Fase 9.
+
+---
+
+# Dependências
+
+Nenhuma.
+
+Esta é a Sprint inicial da Fase 9.
+
+---
+
+# Resultado Esperado
+
+Ao término desta Sprint deverá existir uma compreensão completa da arquitetura de comunicação da Ui24, permitindo que as próximas Sprints sejam dedicadas exclusivamente ao estudo de cada funcionalidade da mesa.
+
+Esta Sprint passa a ser a referência arquitetural oficial da integração entre a Soundcraft Ui24 e o Audio Copilot IPP.

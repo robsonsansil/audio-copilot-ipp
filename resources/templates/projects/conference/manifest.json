@@ -1,0 +1,23 @@
+{
+    "id": "conference",
+    "name": "Conferência",
+    "description": "Template oficial para criação de projetos de conferências, congressos e grandes eventos.",
+    "category": "project",
+    "version": "1.0.0",
+    "author": "Audio Copilot",
+    "company": "Audio Copilot IPP",
+    "system": true,
+    "favorite": false,
+    "tags": [
+        "conference",
+        "congresso",
+        "evento",
+        "igreja",
+        "worship"
+    ],
+    "thumbnail": "thumbnail.png",
+    "readme": "README.md",
+    "created_at": "2026-11-28T00:00:00",
+    "updated_at": "2026-11-28T00:00:00",
+    "min_app_version": "1.0.0"
+}

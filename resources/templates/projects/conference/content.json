@@ -1,0 +1,47 @@
+{
+    "project": {
+        "name": "Conferência",
+        "description": "Projeto padrão para conferências e congressos.",
+        "version": "1.0.0"
+    },
+
+    "settings": {
+        "theme": "dark",
+        "language": "pt-BR",
+        "autosave": true,
+        "show_tips": true
+    },
+
+    "library": {
+        "name": "Biblioteca da Conferência",
+        "description": "Biblioteca inicial do projeto."
+    },
+
+    "profiles": [],
+
+    "presets": [],
+
+    "events": [
+        {
+            "name": "Abertura",
+            "description": "Sessão de abertura da conferência."
+        },
+        {
+            "name": "Palestra",
+            "description": "Sessão principal de ministração."
+        },
+        {
+            "name": "Louvor",
+            "description": "Momento de música e adoração."
+        },
+        {
+            "name": "Encerramento",
+            "description": "Sessão de encerramento."
+        }
+    ],
+
+    "resources": {
+        "background": "background_03.png",
+        "logo": "logo_horizontal.png"
+    }
+}

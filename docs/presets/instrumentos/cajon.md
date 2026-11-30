@@ -1,181 +1,258 @@
-# Preset — Cajón
-Categoria: Percussão
-Mesa: Soundcraft Ui24R
-Versão: 1.0
+# Perfil de Canal — Cajón
+
+> **Canal:** CH 6 (ou conforme patch)
+>
+> **Mesa Digital:** Soundcraft Ui24R
+>
+> **PA Principal:** 2 × Dommer Cantty 300A (ativos)
+>
+> **Subwoofers:** 2 × LL Audio Donner SB-12A (ativos)
+>
+> **Monitores:** 2 × Monitores ativos de palco
+>
+> **Aplicação:** Percussão no louvor congregacional
+>
+> **Instrumento:** Cajón
+>
+> **Microfone:** Dinâmico (posicionado na abertura traseira ou frontal, conforme montagem)
+>
+> **Sistema:** PA estéreo + 2 Subwoofers + 2 Monitores
+>
+> **Versão:** 2.0
+>
+> **Status:** ✅ Otimizado para o sistema da Igreja Presbiteriana de Piracicaba
 
 ---
 
-# Entrada
+# Sistema de Referência
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Phantom Power | OFF |
-| Polaridade | Normal |
-| Delay | 0 ms |
-| Gain (Pré) | Ajustar para picos entre -12 dB e -6 dB no medidor (referência inicial: +14 dB) |
-| Fader | 0 dB (Unidade) |
+Este preset foi desenvolvido especificamente para o sistema de sonorização da Igreja Presbiteriana de Piracicaba.
 
-> **Importante:** O ganho deve ser ajustado conforme o microfone utilizado e a intensidade do percussionista. O valor de +14 dB é apenas uma referência inicial.
+Equipamentos considerados durante o desenvolvimento:
 
----
+- **Mesa Digital:** Soundcraft Ui24R
+- **PA Principal:** 2 × Dommer Cantty 300A
+- **Subwoofers:** 2 × LL Audio Donner SB-12A
+- **Monitores:** 2 monitores ativos de palco
 
-# Filtros
-
-| Filtro | Valor |
-|--------|------:|
-| HPF | 50 Hz / 12 dB/Oct |
-| LPF | 18,2 kHz / 12 dB/Oct |
+O objetivo é produzir um cajón encorpado, definido e equilibrado, funcionando como a base rítmica da banda sem competir com o contrabaixo.
 
 ---
 
-# Equalizador (EQ)
+# Objetivo
 
-### Banda HPF (Azul)
-- Frequência: **50 Hz**
-- Inclinação: **12 dB/Oct**
+Produzir um cajón com:
 
-### Banda 1 (Verde)
-- Frequência: **80 Hz**
-- Ganho: **+1 dB**
-- Q: **0,8**
+- Grave firme;
+- Ataque definido;
+- Boa presença na mix;
+- Excelente dinâmica;
+- Sem excesso de ressonância;
+- Sem competir com o baixo;
+- Fácil de controlar durante todo o louvor.
 
-Objetivo:
-Adicionar corpo e peso ao grave do cajón sem embolar o PA.
-
----
-
-### Banda 2 (Vermelha)
-
-- Frequência: **220 Hz**
-- Ganho: **-2 dB**
-- Q: **1,2**
-
-Objetivo:
-Reduzir o som "abafado" e a ressonância da caixa.
+Este preset prioriza um som natural, preservando a dinâmica do percussionista.
 
 ---
 
-### Banda 3 (Roxa)
+# MIX
 
-- Frequência: **2 kHz**
-- Ganho: **+2 dB**
-- Q: **1,0**
+## Gain
 
-Objetivo:
-Realçar o ataque das mãos e melhorar a definição.
-
----
-
-### Banda 4 (Amarela)
-
-- Frequência: **5 kHz**
-- Ganho: **+1 dB**
-- Q: **1,0**
-
-Objetivo:
-Adicionar presença e clareza sem deixar o instrumento agressivo.
-
----
-
-### LPF (Laranja)
-
-- Frequência: **18,2 kHz**
-- Inclinação: **12 dB/Oct**
-
-Objetivo:
-Eliminar ruídos extremamente agudos que não contribuem musicalmente.
-
----
-
-# Gate (dbx)
-
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | -48,2 dB |
-| Attack | 5 ms |
-| Hold | 61 ms |
-| Release | 182 ms |
-| Depth | -18,1 dB |
+Ajustar individualmente.
 
 Objetivo:
 
-- reduzir vazamento do palco;
-- diminuir risco de microfonia;
-- preservar o sustain natural do cajón;
-- evitar abertura e fechamento excessivos do gate.
+**Picos entre -12 dBFS e -6 dBFS.**
+
+Nunca utilizar o ganho para compensar volume.
 
 ---
 
-# Compressor (dbx)
+## Fader
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | -20,1 dB |
-| Ratio | 3,1:1 |
-| Attack | 18 ms |
-| Release | 181 ms |
-| Makeup Gain | +1,9 dB |
-| Knee | Soft Knee |
+Ponto inicial:
 
-Objetivo:
+**0 dB (Unity)**
 
-- controlar os picos;
-- manter o ataque natural;
-- aumentar a consistência do volume;
-- evitar saturação do PA.
+O volume do cajón deve ser ajustado exclusivamente pelo fader.
 
 ---
 
-# AUX Sends
+# Equalizador
 
-## PA (L/R)
+## 🔵 HPF
 
-Canal enviado normalmente para o Master.
+**50 Hz**
 
----
+Slope:
 
-## Monitor de Palco
+**12 dB/Oct**
 
-Enviar conforme necessidade do percussionista.
-
-Recomendação inicial:
-
-| Mix | Nível |
-|------|------:|
-| Cajón | 0 dB |
-| Baixo | -6 dB |
-| Violão | -8 dB |
-| Teclado | -10 dB |
-| Voz Principal | -5 dB |
-| Demais Vozes | -10 dB |
-
-Ajustar durante o ensaio conforme preferência do músico.
+Remove frequências extremamente baixas que apenas consomem potência dos subwoofers sem contribuir musicalmente.
 
 ---
 
-# FX Sends
+## 🟢 Banda 1
 
-Reverb:
-- OFF
+**80 Hz**
 
-Delay:
-- OFF
+**+1 dB**
 
-O cajón normalmente não necessita efeitos.
+Q ≈ **0,8**
+
+Acrescenta peso ao grave do cajón sem mascarar o contrabaixo.
 
 ---
 
-# Observações
+## 🔴 Banda 2
 
-Características esperadas deste preset:
+**220 Hz**
 
-- grave firme;
-- médio limpo;
-- ataque definido;
-- pouco vazamento;
-- boa presença na mix;
-- dinâmica preservada;
-- excelente para igrejas de pequeno e médio porte.
+**-2 dB**
+
+Q ≈ **1,2**
+
+Reduz ressonâncias naturais da caixa e melhora a limpeza da mix.
+
+---
+
+## 🟣 Banda 3
+
+**2 kHz**
+
+**+2 dB**
+
+Q ≈ **1,0**
+
+Realça o ataque das mãos, proporcionando melhor definição.
+
+---
+
+## 🟡 Banda 4
+
+**5 kHz**
+
+**+1 dB**
+
+Q ≈ **1,0**
+
+Acrescenta presença e clareza sem tornar o instrumento agressivo.
+
+---
+
+## 🟠 LPF
+
+**12 kHz**
+
+Slope:
+
+**12 dB/Oct**
+
+Remove ruídos excessivamente agudos que não contribuem para o timbre natural do cajón.
+
+---
+
+# Gate
+
+**Desligado (OFF)**
+
+### Objetivo
+
+Não utilizar Gate neste canal.
+
+### Justificativa
+
+Durante os testes verificou-se que o Gate reduz a naturalidade do instrumento, podendo cortar notas mais suaves, fantasmas ("ghost notes") e a sustentação natural da caixa.
+
+Como o cajón possui dinâmica muito ampla, manter o canal aberto proporciona um resultado mais musical.
+
+---
+
+# Compressor
+
+**Threshold:**
+
+**-20 dB**
+
+**Ratio:**
+
+**3:1**
+
+**Attack:**
+
+20 ms
+
+**Release:**
+
+180 ms
+
+**Make-up Gain:**
+
+0 dB
+
+**Soft Knee:**
+
+Ligado
+
+### Objetivo
+
+- Controlar picos;
+- Preservar o ataque;
+- Uniformizar a dinâmica;
+- Evitar sobrecarga do sistema de PA.
+
+---
+
+# Auxiliares (Monitores)
+
+Enviar apenas a quantidade necessária.
+
+Prioridade:
+
+- Próprio cajón;
+- Baixo;
+- Violão;
+- Voz principal;
+- Teclado.
+
+Evitar excesso de grave nos monitores para manter maior definição.
+
+---
+
+# FX
+
+## Reverb
+
+**Desligado**
+
+---
+
+## Delay
+
+**Desligado**
+
+O cajón deve permanecer seco e definido para manter a precisão rítmica.
+
+---
+
+# Característica Sonora Esperada
+
+✔ Grave firme
+
+✔ Ataque definido
+
+✔ Excelente dinâmica
+
+✔ Boa presença
+
+✔ Som natural
+
+✔ Baixa tendência à microfonia
+
+✔ Integração perfeita com o contrabaixo
+
+✔ Base rítmica consistente
 
 ---
 
@@ -183,7 +260,48 @@ Características esperadas deste preset:
 
 Durante a passagem de som:
 
-- Ajustar o **Gain** para que os picos fiquem entre **-12 dB e -6 dB**.
-- Manter o **Fader do canal em 0 dB** como ponto de partida.
-- Realizar o balanceamento do instrumento na mix utilizando o **fader**, e não o ganho.
-- Revisar os envios dos monitores conforme a necessidade do percussionista.
+- Ajustar o Gain para picos entre **-12 dBFS** e **-6 dBFS**.
+- Manter o Fader em **0 dB**.
+- Ajustar o volume apenas pelo Fader.
+- Caso o grave esteja excessivo, reduzir inicialmente a **🟢 Banda 1 (80 Hz)**.
+- Caso o ataque esteja fraco, aumentar discretamente a **🟣 Banda 3 (2 kHz)** antes de elevar o volume do canal.
+
+---
+
+# Observações Operacionais
+
+- Posicionar corretamente o microfone para evitar excesso de grave.
+- Ajustar o ganho sempre pelo medidor de entrada.
+- Nunca utilizar o ganho para compensar volume da mix.
+- O cajón deve complementar o contrabaixo, e não competir com ele.
+- Evitar excesso de graves no instrumento, pois o sistema já conta com dois subwoofers dedicados.
+
+---
+
+# Filosofia deste Perfil
+
+Este preset foi desenvolvido especificamente para o sistema de sonorização da Igreja Presbiteriana de Piracicaba.
+
+Como o sistema utiliza dois subwoofers LL Audio Donner SB-12A, o cajón não precisa produzir graves exagerados. O objetivo é fornecer uma base rítmica firme, articulada e natural, deixando que os subwoofers reproduzam apenas as frequências realmente úteis.
+
+Após diversos testes práticos, verificou-se que a remoção do Gate preserva muito melhor a dinâmica e o comportamento natural do instrumento.
+
+A filosofia adotada é produzir um cajón limpo, definido e musical, integrando-se perfeitamente ao contrabaixo e sustentando a banda sem sobrecarregar a mix.
+
+---
+
+# Histórico de Revisões
+
+## Versão 2.0
+
+- Inclusão da descrição completa do sistema de sonorização.
+- Gate removido do preset.
+- LPF ajustado para **12 kHz**, eliminando ruídos desnecessários.
+- Equalização refinada para integração com os subwoofers e o contrabaixo.
+- Compressor otimizado para preservar a dinâmica do percussionista.
+- Documentação padronizada com os demais perfis.
+
+## Versão 1.0
+
+- Primeira versão do preset.
+- Ajustes iniciais para utilização no sistema da igreja.

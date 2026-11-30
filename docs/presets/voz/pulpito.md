@@ -2,21 +2,37 @@
 
 > **Canal:** CH 7 (Púlpito)
 >
-> **Mesa:** Soundcraft Ui24R
+> **Mesa Digital:** Soundcraft Ui24R
+>
+> **PA Principal:** 2 × Donner Clarity 300A
+>
+> **Subwoofers:** 2 × LL Audio / Donner SB-12A (ativos 12")
+>
+> **Monitores:** 2 × Monitores ativos de palco
 >
 > **Aplicação:** Pregação, leitura bíblica, avisos e estudos
 >
-> **Microfone:** Gooseneck (pescoço de ganso) condensador ligado diretamente à mesa
+> **Microfone:** Gooseneck (pescoço de ganso) condensador
 >
-> **Sistema:** PA estéreo + Subwoofer + 2 monitores
+> **Sistema:** PA estéreo + 2 Subwoofers + 2 Monitores
 >
-> **Uso predominante:** Voz masculina
->
-> **Uso feminino:** Eventual
->
-> **Versão:** 2.1
+> **Versão:** 3.0
 >
 > **Status:** ✅ Validado em campo
+
+---
+
+# Sistema de Referência
+
+Este preset foi desenvolvido especificamente para o sistema de sonorização da Igreja Presbiteriana de Piracicaba.
+
+Características consideradas durante a regulagem:
+
+- PA principal com resposta aproximada de **150 Hz a 16 kHz**
+- Graves reproduzidos predominantemente pelos subwoofers
+- Pregadores com diferentes características vocais
+- Operação realizada por voluntários
+- Prioridade máxima para inteligibilidade da Palavra
 
 ---
 
@@ -24,15 +40,14 @@
 
 Produzir uma voz:
 
-- Muito natural
 - Extremamente inteligível
-- Confortável para ouvir por longos períodos
-- Sem graves excessivos
-- Com plosivas ("P" e "B") controladas
-- Sem sibilância
-- Com baixo risco de microfonia
+- Natural
+- Muito confortável
+- Livre de plosivas ("P" e "B")
+- Com mínima tendência à microfonia
+- Fácil de operar por qualquer integrante da equipe
 
-Como normalmente apenas o pregador está falando, o objetivo não é fazer a voz "cortar" a banda, mas soar clara, equilibrada e agradável durante toda a mensagem.
+Neste preset, a prioridade é eliminar os impactos das plosivas, mesmo que isso reduza ligeiramente o corpo da voz.
 
 ---
 
@@ -44,9 +59,9 @@ Ajustar individualmente.
 
 Objetivo:
 
-**Picos entre -12 dBFS e -6 dBFS.**
+**Picos entre -12 dBFS e -6 dBFS**
 
-Nunca compensar volume pelo ganho.
+Nunca utilizar o ganho para aumentar o volume.
 
 ---
 
@@ -56,7 +71,7 @@ Ponto inicial:
 
 **0 dB (Unity)**
 
-O volume da pregação deve ser ajustado apenas pelo fader.
+Realizar os ajustes de volume apenas pelo fader.
 
 ---
 
@@ -64,25 +79,34 @@ O volume da pregação deve ser ajustado apenas pelo fader.
 
 ## 🔵 HPF
 
-**130 Hz**
+**200 Hz**
 
 Slope:
 
 **12 dB/Oct**
 
-Remove vibrações do púlpito, ruídos de piso e graves desnecessários, preservando a naturalidade da voz masculina.
+### Objetivo
+
+Eliminar praticamente toda a energia de baixa frequência responsável por:
+
+- plosivas;
+- vibração do púlpito;
+- ruídos de piso;
+- impacto excessivo nos subwoofers.
 
 ---
 
 ## 🟢 Banda 1
 
-**140 Hz**
+**220 Hz**
 
-**-1,5 dB**
+**-3 dB**
 
-Q ≈ 1,2
+Q ≈ **1,2**
 
-Controla o excesso de graves da voz, preservando sua naturalidade e reduzindo a energia das plosivas.
+### Objetivo
+
+Reduzir o excesso de corpo da voz, diminuindo ainda mais os impactos das letras "P" e "B".
 
 ---
 
@@ -90,131 +114,133 @@ Controla o excesso de graves da voz, preservando sua naturalidade e reduzindo a 
 
 **140 Hz**
 
-**-3 dB**
+**-4 dB**
 
-Q ≈ 3,5
+Q ≈ **2,0**
 
-Atenua a região mais crítica das plosivas ("P" e "B"), reduzindo seu impacto sem comprometer a naturalidade da voz.
+### Objetivo
+
+Atenuar especificamente a região crítica das plosivas.
+
+Este é um dos principais ajustes deste preset.
 
 ---
 
 ## 🟣 Banda 3
 
-**1,8 kHz**
+**2,4 kHz**
 
-**+1 dB**
+**+1,5 dB**
 
-Q ≈ 1,0
+Q ≈ **1,0**
 
-Melhora a articulação das palavras e aumenta a inteligibilidade da fala.
+### Objetivo
+
+Melhorar a articulação das palavras.
+
+Compensa naturalmente a redução dos graves.
 
 ---
 
 ## 🟡 Banda 4
 
-**3,5 kHz**
+**4,5 kHz**
 
-**+2 dB**
+**+1 dB**
 
-Q ≈ 1,0
+Q ≈ **0,9**
 
-Acrescenta definição e clareza sem deixar a voz agressiva.
+### Objetivo
+
+Adicionar definição sem tornar a voz agressiva.
 
 ---
 
 ## 🟠 LPF
 
-**18 kHz**
+**16 kHz**
 
 Slope:
 
 **12 dB/Oct**
 
-Remove ruídos muito altos sem alterar o timbre da voz.
+### Objetivo
+
+Eliminar ruídos muito agudos desnecessários.
 
 ---
 
 # De-Esser
 
-**Frequência:**
+**Frequência**
 
-6,5 kHz
+6,2 kHz
 
-**Threshold:**
+**Threshold**
 
 Ajustar conforme necessidade.
 
-Objetivo:
+### Objetivo
 
 Controlar:
 
 - S
-- CH
 - X
+- CH
 
-Sem retirar a naturalidade da fala.
+Preservando a naturalidade da voz.
 
 ---
 
 # Gate
 
-**Threshold:**
-
-**-50 dB**
-
-**Attack:**
-
-5 ms
-
-**Hold:**
-
-80 ms
-
-**Release:**
-
-220 ms
-
-**Depth:**
-
-18 dB
+**Desligado**
 
 ### Objetivo
 
-Fechar o canal quando o púlpito estiver sem uso, reduzindo o ruído ambiente, mas sem cortar o início das palavras.
+Não utilizar Gate neste canal.
+
+Durante os testes em campo verificou-se que o Gate ocasionava:
+
+- corte do início das palavras;
+- fechamento durante falas mais suaves;
+- sensação de falhas no áudio.
+
+Como normalmente apenas uma pessoa fala por vez, o benefício do Gate não compensa seus efeitos colaterais.
 
 ---
 
 # Compressor
 
-**Threshold:**
+**Threshold**
 
-**-20 dB**
+-18 dB
 
-**Ratio:**
+**Ratio**
 
-**3:1**
+2,5:1
 
-**Attack:**
+**Attack**
 
 25 ms
 
-**Release:**
+**Release**
 
-150 ms
+180 ms
 
-**Make-up Gain:**
+**Make-up Gain**
 
 0 dB
 
-**Soft Knee:**
+**Soft Knee**
 
 Ligado
 
 ### Objetivo
 
-Nivelar as diferenças entre fala baixa e alta, mantendo a voz natural, confortável e consistente.
+Uniformizar pequenas diferenças de intensidade mantendo a voz natural.
 
-O ataque de **25 ms** preserva a articulação natural da fala e ajuda a suavizar as plosivas sem produzir uma sensação de voz excessivamente comprimida.
+A compressão foi propositalmente mantida leve.
 
 ---
 
@@ -224,84 +250,79 @@ Normalmente:
 
 **Não enviar retorno ao púlpito.**
 
-Caso seja necessário para um pregador específico:
+Caso seja necessário:
 
 Enviar apenas uma pequena quantidade da própria voz.
 
-Evitar níveis elevados de retorno para reduzir o risco de microfonia.
+Sempre reduzir o retorno antes de alterar a equalização.
 
 ---
 
 # FX
 
-**Reverb:**
+**Reverb**
 
-**Desligado**
+Desligado
 
-**Delay:**
+**Delay**
 
-**Desligado**
+Desligado
 
-A Palavra deve permanecer totalmente inteligível.
+A Palavra deve permanecer completamente inteligível.
 
 ---
 
 # Característica Sonora Esperada
 
-✔ Voz natural
-
-✔ Clara
-
-✔ Confortável
+✔ Voz extremamente clara
 
 ✔ Excelente inteligibilidade
 
-✔ Pouca fadiga auditiva
+✔ Plosivas praticamente eliminadas
 
-✔ Graves controlados
+✔ Baixa fadiga auditiva
 
-✔ Plosivas reduzidas
+✔ Pouquíssima energia nos subwoofers
 
-✔ Sem excesso de brilho
+✔ Baixo risco de microfonia
 
-✔ Baixíssimo risco de microfonia
+✔ Operação simples
 
-✔ Boa compreensão mesmo no fundo do templo
+✔ Som consistente para diferentes pregadores
 
 ---
 
 # Observações Operacionais
 
-- Este canal normalmente é utilizado sozinho, sem a banda tocando.
-- Foi otimizado para voz masculina, que representa a maior parte do uso do púlpito.
-- Para vozes femininas, normalmente não é necessário alterar a equalização; apenas ajustar o ganho, se necessário.
-- Se houver plosivas ("P" e "B"), antes de alterar o EQ, verifique o posicionamento do microfone. O ideal é que ele fique cerca de **8 a 12 cm abaixo da boca**, apontado levemente para o queixo, evitando que o fluxo de ar atinja diretamente a cápsula.
-- Caso persistam plosivas ("P" e "B"), priorizar o reposicionamento do microfone antes de realizar novos cortes no equalizador. Pequenos ajustes de altura, distância e inclinação costumam produzir resultados superiores a equalizações mais agressivas.
-- Em caso de início de microfonia, reduzir primeiro o envio aos monitores e somente depois realizar pequenos ajustes no equalizador.
+- Este preset prioriza a clareza da Palavra acima do corpo da voz.
+- Pequena perda de graves é considerada aceitável para eliminar plosivas.
+- Antes de alterar qualquer equalização, verificar sempre o posicionamento do microfone.
+- O ideal é que a cápsula permaneça entre **8 e 12 cm abaixo da boca**, apontada levemente para o queixo.
+- Evitar que o fluxo de ar atinja diretamente a cápsula.
+- Em caso de microfonia, reduzir primeiro o envio aos monitores antes de alterar o EQ.
 
 ---
 
 # Filosofia deste Perfil
 
-Este perfil foi desenvolvido e refinado em testes práticos durante cultos na Igreja Presbiteriana de Piracicaba.
+Este preset foi desenvolvido especificamente para o sistema da Igreja Presbiteriana de Piracicaba.
 
-A filosofia deste preset é priorizar uma **fala natural, confortável e altamente inteligível**, evitando equalizações e compressões exageradas.
+A prioridade absoluta é garantir que a Palavra seja compreendida por toda a congregação sem distrações causadas por plosivas, excesso de graves ou oscilações provocadas pelo Gate.
 
-O objetivo é que o pregador soe como sua própria voz, apenas mais clara, estável e agradável para toda a congregação, preservando a naturalidade e reduzindo a fadiga auditiva.
+A filosofia adotada é simples:
+
+**É preferível uma voz ligeiramente mais leve do que uma voz com impactos de "P" e "B" que desviem a atenção da mensagem.**
 
 ---
 
 # Histórico de Revisões
 
-## Versão 2.1
+## Versão 3.0
 
-- HPF ajustado para **130 Hz**.
-- Equalização refinada para redução das plosivas ("P" e "B").
-- Compressor ajustado para **Ratio 3:1**, **Attack 25 ms** e **Release 150 ms**.
-- Preset validado em testes práticos durante cultos.
-
-## Versão 2.0
-
-- Revisão completa do preset para voz de púlpito.
-- Otimização para voz masculina em microfone gooseneck.
-- Foco em inteligibilidade, conforto auditivo e baixo risco de microfonia.
+- Revisão completa do preset.
+- Sistema de referência documentado.
+- Gate removido.
+- HPF elevado para **200 Hz**.
+- Equalização otimizada para máxima redução das plosivas.
+- LPF ajustado para **16 kHz**, compatível com o PA.
+- Compressor refinado para maior naturalidade.

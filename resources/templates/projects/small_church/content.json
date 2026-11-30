@@ -1,0 +1,62 @@
+{
+    "project": {
+        "name": "Pequena Igreja",
+        "description": "Projeto padrão para igrejas de pequeno porte."
+    },
+
+    "settings": {
+        "theme": "dark",
+        "language": "pt-BR",
+        "autosave": true
+    },
+
+    "library": {
+        "name": "Biblioteca Pequena Igreja",
+        "description": "Biblioteca inicial para igrejas de pequeno porte."
+    },
+
+    "profiles": [
+        {
+            "name": "Pastor",
+            "category": "preacher"
+        },
+        {
+            "name": "Vocal Masculino",
+            "category": "vocalist"
+        },
+        {
+            "name": "Vocal Feminino",
+            "category": "vocalist"
+        },
+        {
+            "name": "Violão",
+            "category": "instrumentalist"
+        },
+        {
+            "name": "Baixo",
+            "category": "instrumentalist"
+        },
+        {
+            "name": "Teclado",
+            "category": "instrumentalist"
+        }
+    ],
+
+    "presets": [],
+
+    "events": [
+        {
+            "name": "Culto Domingo",
+            "description": "Culto principal."
+        },
+        {
+            "name": "Ensaio",
+            "description": "Ensaio da equipe de louvor."
+        }
+    ],
+
+    "resources": {
+        "background": "background_01.png",
+        "logo": "logo_horizontal.png"
+    }
+}

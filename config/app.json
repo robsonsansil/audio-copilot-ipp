@@ -1,0 +1,13 @@
+{
+    "application": {
+        "name": "Audio Copilot IPP",
+        "version": "0.0.1",
+        "environment": "development",
+        "language": "pt-BR"
+    },
+
+    "ui24r": {
+        "host": "192.168.0.100",
+        "port": 80
+    }
+}

@@ -1,157 +1,191 @@
-# Preset — Teclado
+# Perfil de Canal — Teclado
 
-Categoria: Instrumentos
-Mesa: Soundcraft Ui24R
-Versão: 2.0
-
----
-
-# Entrada
-
-| Parâmetro | Valor |
-|-----------|------:|
-| Phantom Power | OFF |
-| Hi-Z | OFF |
-| Polaridade | Normal |
-| Delay | 0 ms |
-| Gain (Pré) | Ajustar para picos entre -12 dB e -6 dB (referência inicial: +2 dB) |
-| Fader | 0 dB (Unidade) |
-
-> Recomenda-se utilizar Direct Box estéreo (L/R). Caso utilize apenas uma saída, preferir a saída Left/Mono.
-
----
-
-# Filtros
-
-| Filtro | Valor |
-|--------|------:|
-| 🔵 HPF | 70 Hz / 12 dB/Oct |
-| 🟠 LPF | 16 kHz / 12 dB/Oct |
+> **Canal:** CH 6 (ou conforme patch)
+>
+> **Mesa:** Soundcraft Ui24R
+>
+> **Sistema de PA:**
+>
+> • 2 × Dommer Active 12A (PA Principal)
+>
+> • 2 × LL Audio Slim Line 208A (Subwoofers)
+>
+> • 2 × Monitores de Palco Leacs M15 Passivo
+>
+> **Aplicação:** Piano, Strings, Pads, Leads, Órgãos e demais timbres de teclado
+>
+> **Ligação:** Direct Box Estéreo (L/R) → Ui24R
+>
+> **Uso predominante:** Louvor congregacional
+>
+> **Versão:** 3.0
+>
+> **Status:** ✅ Validado em campo
 
 ---
 
-# Equalizador (EQ)
+# Objetivo
+
+Produzir um teclado com:
+
+- Timbre natural;
+- Excelente definição;
+- Graves controlados;
+- Médios limpos;
+- Boa abertura estéreo;
+- Sem competir com as vozes;
+- Excelente integração com violão, baixo e cajón;
+- Fácil operação para qualquer técnico.
+
+Este preset foi desenvolvido para preservar o timbre original do instrumento, realizando apenas pequenas correções para adequação ao sistema de sonorização da igreja.
+
+---
+
+# MIX
+
+## Gain
+
+Ajustar individualmente.
+
+Objetivo:
+
+**Picos entre -12 dBFS e -6 dBFS.**
+
+Nunca utilizar o ganho para compensar volume.
+
+---
+
+## Fader
+
+Ponto inicial:
+
+**0 dB (Unity)**
+
+O volume deve ser ajustado exclusivamente pelo fader.
+
+---
+
+# Equalizador
 
 ## 🔵 HPF
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **70 Hz** |
-| Inclinação | **12 dB/Oct** |
+**70 Hz**
 
-Objetivo:
+Slope:
 
-Eliminar graves que pertencem ao baixo e ao subwoofer.
+**12 dB/Oct**
 
----
-
-## 🟢 Banda 1 — Graves
-
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **120 Hz** |
-| Ganho | **-2 dB** |
-| Q | **0,8** |
-
-Objetivo:
-
-Evitar excesso de graves.
+Remove frequências muito baixas que pertencem aos subwoofers, preservando o corpo natural dos pianos e pads.
 
 ---
 
-## 🔴 Banda 2 — Médio-Graves
+## 🟢 Banda 1
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **350 Hz** |
-| Ganho | **-2 dB** |
-| Q | **1,2** |
+**120 Hz**
 
-Objetivo:
+**-2 dB**
 
-Reduzir o som "embolado".
+Q ≈ **0,8**
+
+Reduz excesso de graves, evitando competição com o baixo e os subwoofers.
 
 ---
 
-## 🟣 Banda 3 — Presença
+## 🔴 Banda 2
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **2,5 kHz** |
-| Ganho | **+1,5 dB** |
-| Q | **1,0** |
+**350 Hz**
 
-Objetivo:
+**-2 dB**
 
-Melhorar definição sem competir com as vozes.
+Q ≈ **1,2**
+
+Remove excesso de médio-grave, proporcionando maior transparência à mix.
 
 ---
 
-## 🟡 Banda 4 — Brilho
+## 🟣 Banda 3
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **6 kHz** |
-| Ganho | **+1 dB** |
-| Q | **0,8** |
+**2,5 kHz**
 
-Objetivo:
+**+1 dB**
 
-Adicionar clareza.
+Q ≈ **1,0**
+
+Melhora a definição dos ataques e das notas sem competir com os vocais.
+
+---
+
+## 🟡 Banda 4
+
+**6 kHz**
+
+**+1 dB**
+
+Q ≈ **0,8**
+
+Acrescenta clareza e brilho natural, preservando a suavidade dos timbres.
 
 ---
 
 ## 🟠 LPF
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **16 kHz** |
-| Inclinação | **12 dB/Oct** |
+**16 kHz**
 
-Objetivo:
+Slope:
 
-Eliminar ruídos extremamente agudos.
+**12 dB/Oct**
+
+Remove frequências extremamente altas sem alterar o timbre do instrumento.
 
 ---
 
-# 🟤 Gate (dbx)
+# Gate
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | OFF |
-| Attack | — |
-| Hold | — |
-| Release | — |
-| Depth | — |
+**Desligado (OFF)**
 
 ### Objetivo
 
-Não utilizar Gate.
+Não utilizar Gate neste canal.
 
-O teclado possui saída de linha e praticamente não apresenta vazamentos ou ruídos que justifiquem sua utilização.
+### Justificativa
+
+O teclado fornece sinal de linha com excelente relação sinal/ruído, não havendo benefício prático na utilização do Gate.
 
 ---
 
-# 🟠 Compressor (dbx)
+# Compressor
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | -15 dB |
-| Ratio | 2:1 |
-| Attack | 20 ms |
-| Release | 150 ms |
-| Makeup Gain | 0 dB |
-| Knee | Soft Knee |
+**Threshold:**
+
+**-15 dB**
+
+**Ratio:**
+
+**2:1**
+
+**Attack:**
+
+20 ms
+
+**Release:**
+
+150 ms
+
+**Make-up Gain:**
+
+0 dB
+
+**Soft Knee:**
+
+Ligado
 
 ### Objetivo
 
-- suavizar picos;
-- manter dinâmica natural;
-- evitar compressão excessiva.
+Controlar pequenos picos mantendo toda a dinâmica natural do instrumento.
 
 ---
 
-# 🎚️ AUX Sends
+# Auxiliares (Monitores)
 
 ## PA
 
@@ -161,66 +195,92 @@ Enviar normalmente para o LR.
 
 ## Monitor
 
-| Fonte | Nível |
-|--------|------:|
-| Teclado | 0 dB |
-| Voz Principal | -4 dB |
-| Demais Vozes | -8 dB |
-| Violão | -8 dB |
-| Baixo | -10 dB |
-| Cajón | -12 dB |
+Enviar apenas a quantidade necessária.
+
+Prioridade recomendada:
+
+- Próprio teclado;
+- Voz principal;
+- Violão;
+- Baixo;
+- Cajón.
+
+Ajustar conforme a necessidade do músico durante o ensaio.
 
 ---
 
-# ✨ FX
+# FX
 
-Reverb:
-OFF
+## Reverb
 
-Delay:
-OFF
+**Desligado**
 
-O próprio teclado normalmente já possui efeitos internos.
+## Delay
 
----
+**Desligado**
 
-# Característica Sonora
-
-Este preset busca:
-
-- piano definido;
-- pads suaves;
-- strings sem embolar;
-- boa inteligibilidade;
-- sem competir com as vozes;
-- excelente integração com o baixo e o cajón.
+Os timbres do teclado normalmente já possuem ambiência própria. Evitar duplicar efeitos na mesa.
 
 ---
 
-# Ajustes Finais
+# Característica Sonora Esperada
 
-- Regular o Gain para picos entre **-12 dB e -6 dB**.
-- Manter o Fader em **0 dB**.
-- Balancear a mix apenas pelo fader.
-- Se o teclado estiver excessivamente grave, reduzir primeiro a **🟢 Banda 1 (120 Hz)**.
-- Se estiver escondido na mix, aumentar levemente a **🟣 Banda 3 (2,5 kHz)** antes de aumentar o volume.
+✔ Piano definido
+
+✔ Pads suaves
+
+✔ Strings equilibradas
+
+✔ Excelente definição
+
+✔ Graves controlados
+
+✔ Médios limpos
+
+✔ Brilho natural
+
+✔ Excelente integração com a banda
+
+✔ Mix limpa
 
 ---
 
-# Observações
+# Observações Operacionais
 
-Este preset foi desenvolvido considerando:
+- Utilizar preferencialmente Direct Box estéreo.
+- Caso utilize apenas um cabo, conectar na saída **Left/Mono**.
+- Ajustar sempre o ganho pelo medidor da Ui24R.
+- Evitar utilizar equalizadores exagerados na mesa.
+- Caso o teclado esteja muito grave, reduzir primeiro a **🟢 Banda 1 (120 Hz)**.
+- Caso esteja escondido na mix, aumentar discretamente a **🟣 Banda 3 (2,5 kHz)** antes de elevar o fader.
 
-- Soundcraft Ui24R;
-- PA Dommer;
-- Subwoofer LL Audio;
-- Louvor congregacional da Igreja Presbiteriana de Piracicaba.
+---
 
-Foi ajustado para trabalhar em conjunto com:
+# Filosofia deste Perfil
 
-- Baixo CL-200 (Ativo);
-- Violão Martin;
-- Cajón;
-- Vozes principais;
+Este preset foi desenvolvido especificamente para a estrutura da **Igreja Presbiteriana de Piracicaba**, considerando:
 
-mantendo uma mixagem equilibrada e natural.
+- Mesa **Soundcraft Ui24R**;
+- **2× Dommer Active 12A** (PA Principal);
+- **2× LL Audio Slim Line 208A** (Subwoofers);
+- **2× Monitores Leacs M15 Passivo**.
+
+A filosofia adotada é preservar ao máximo o timbre original do teclado, realizando apenas pequenas correções para melhorar a definição e a integração com os demais instrumentos, evitando processamento excessivo.
+
+---
+
+# Histórico de Revisões
+
+## Versão 3.0
+
+- Documentação padronizada.
+- Inclusão da descrição completa do sistema de sonorização.
+- Gate removido.
+- Equalização refinada para maior transparência.
+- Compressor suavizado.
+- Filosofia do preset revisada para preservar o timbre original.
+
+## Versão 2.0
+
+- Revisão completa do preset.
+- Otimização para louvor congregacional.

@@ -2,17 +2,40 @@
 
 > **Canal:** Stereo Playback (L/R)
 >
-> **Mesa:** Soundcraft Ui24R
+> **Mesa Digital:** Soundcraft Ui24R
 >
-> **Aplicação:** Reprodução de hinos, playbacks, trilhas e músicas especiais
+> **PA Principal:** 2 × Dommer Cantty 300A (ativos)
+>
+> **Subwoofers:** 2 × LL Audio Donner SB-12A (ativos)
+>
+> **Monitores:** 2 × Monitores ativos de palco
+>
+> **Aplicação:** Reprodução de hinos, playbacks, trilhas, músicas especiais e vídeos
 >
 > **Fonte:** Notebook, Celular, Tablet ou Interface USB
 >
 > **Ligação:** DI Box Estéreo → Ui24R
 >
-> **Sistema:** PA estéreo + Subwoofer + 2 Monitores
+> **Sistema:** PA estéreo + 2 Subwoofers + 2 Monitores
 >
-> **Versão:** 2.0
+> **Versão:** 3.0
+>
+> **Status:** ✅ Otimizado para o sistema da Igreja Presbiteriana de Piracicaba
+
+---
+
+# Sistema de Referência
+
+Este preset foi desenvolvido especificamente para o sistema de sonorização da Igreja Presbiteriana de Piracicaba.
+
+Equipamentos considerados durante o desenvolvimento:
+
+- **Mesa Digital:** Soundcraft Ui24R
+- **PA Principal:** 2 × Dommer Cantty 300A
+- **Subwoofers:** 2 × LL Audio Donner SB-12A
+- **Monitores:** 2 monitores ativos de palco
+
+Como o sistema possui subwoofers dedicados, foi realizada apenas uma leve correção nas baixíssimas frequências para preservar a fidelidade da gravação e evitar energia desnecessária abaixo da faixa útil.
 
 ---
 
@@ -20,27 +43,27 @@
 
 Produzir uma reprodução:
 
-- Fiel ao arquivo original
-- Com excelente definição
-- Graves firmes e controlados
-- Boa presença vocal
-- Sem distorção
-- Sem clipagem
-- Compatível com hinos congregacionais e playbacks
+- Fiel ao arquivo original;
+- Extremamente definida;
+- Graves firmes e controlados;
+- Excelente inteligibilidade das vozes;
+- Sem distorção;
+- Sem clipagem;
+- Compatível com hinos congregacionais, playbacks e trilhas.
+
+Este preset realiza apenas pequenas correções para adaptar a reprodução ao sistema da igreja, preservando ao máximo a masterização original.
 
 ---
 
 # MIX
 
-## 🟢 Gain
+## Gain
 
 Regular individualmente cada canal.
 
 Objetivo:
 
-Picos entre
-
-**-18 dBFS e -12 dBFS**
+**Picos entre -18 dBFS e -12 dBFS.**
 
 Evitar clipagem.
 
@@ -48,13 +71,13 @@ Nunca utilizar o Gain para compensar arquivos gravados com volume muito baixo.
 
 ---
 
-## ⚫ Fader
+## Fader
 
 Ponto inicial:
 
 **0 dB (Unity)**
 
-Ajustar o volume da reprodução preferencialmente pelo Fader.
+O volume da reprodução deve ser ajustado preferencialmente pelo Fader.
 
 ---
 
@@ -68,19 +91,19 @@ Slope:
 
 **12 dB/Oct**
 
-Remove frequências extremamente baixas sem alterar a musicalidade.
+Remove frequências extremamente baixas que apenas consomem potência dos subwoofers sem contribuir musicalmente.
 
 ---
 
 ## 🟢 Banda 1
 
-**60 Hz**
+**70 Hz**
 
-**-2 dB**
+**-1 dB**
 
-Q ≈ 0,8
+Q ≈ **0,8**
 
-Controla o excesso de subgraves.
+Controla discretamente o excesso de subgrave em algumas gravações modernas.
 
 ---
 
@@ -88,11 +111,11 @@ Controla o excesso de subgraves.
 
 **250 Hz**
 
-**-2 dB**
+**-1,5 dB**
 
-Q ≈ 1,0
+Q ≈ **1,0**
 
-Reduz acúmulo de graves e deixa a mix mais limpa.
+Reduz leve acúmulo de graves e melhora a definição geral da mix.
 
 ---
 
@@ -102,7 +125,7 @@ Reduz acúmulo de graves e deixa a mix mais limpa.
 
 **+1 dB**
 
-Q ≈ 1,0
+Q ≈ **1,0**
 
 Melhora a definição das vozes e instrumentos principais.
 
@@ -112,11 +135,11 @@ Melhora a definição das vozes e instrumentos principais.
 
 **10 kHz**
 
-**+2 dB**
+**+1 dB**
 
-Q ≈ 0,8
+Q ≈ **0,8**
 
-Acrescenta brilho e sensação de abertura.
+Acrescenta sensação de abertura sem alterar significativamente a masterização original.
 
 ---
 
@@ -126,57 +149,67 @@ Acrescenta brilho e sensação de abertura.
 
 Slope:
 
-12 dB/Oct
+**12 dB/Oct**
 
-Mantém toda a faixa audível sem alterar o conteúdo musical.
+Mantém toda a faixa audível sem modificar o conteúdo musical.
 
 ---
 
 # De-Esser
 
-**Desativado**
+**Desligado**
 
-Não aplicável para reprodução de áudio masterizado.
+### Objetivo
+
+Não utilizar De-Esser.
+
+Arquivos masterizados já possuem tratamento de sibilância durante a produção.
 
 ---
 
 # Gate
 
-**Desativado**
+**Desligado (OFF)**
 
-Playback deve permanecer contínuo, sem cortes.
+### Objetivo
+
+Nunca utilizar Gate em reprodução de áudio.
+
+### Justificativa
+
+Qualquer atuação do Gate poderá provocar cortes, respiração da música ou alterações indesejadas na dinâmica do arquivo.
 
 ---
 
 # Compressor
 
-Threshold:
+**Threshold:**
 
-**-12 dB**
+**-10 dB**
 
-Ratio:
+**Ratio:**
 
-**2:1**
+**1,5:1**
 
-Attack:
+**Attack:**
 
-20 ms
+30 ms
 
-Release:
+**Release:**
 
-120 ms
+200 ms
 
-Make-up Gain:
+**Make-up Gain:**
 
 0 dB
 
-Soft Knee:
+**Soft Knee:**
 
 Ligado
 
-Objetivo:
+### Objetivo
 
-Apenas controlar eventuais picos sem alterar a dinâmica natural da gravação.
+Atuar apenas como proteção contra eventuais picos inesperados, preservando praticamente toda a dinâmica original da gravação.
 
 ---
 
@@ -189,60 +222,79 @@ Normalmente:
 - Playback presente nos dois monitores.
 - Ajustar individualmente conforme a necessidade da equipe de louvor.
 
+Evitar volumes excessivos para não mascarar os instrumentos executados ao vivo.
+
 ---
 
 # FX
 
-Reverb:
+## Reverb
 
 **Desligado**
 
-Delay:
+---
+
+## Delay
 
 **Desligado**
 
-O arquivo já possui sua própria ambiência e masterização.
+O arquivo reproduzido já possui sua própria ambiência e masterização.
 
 ---
 
 # Panorama (PAN)
 
-Caso utilize dois canais:
+Caso utilize dois canais independentes:
 
-| Canal | Pan |
+| Canal | PAN |
 |--------|----:|
 | Playback L | 100% Left |
 | Playback R | 100% Right |
+
+Nunca deixar ambos centralizados, pois isso elimina a imagem estéreo da gravação.
 
 ---
 
 # Característica Sonora Esperada
 
-✔ Reprodução fiel ao arquivo original
+✔ Reprodução extremamente fiel
 
 ✔ Graves controlados
 
 ✔ Excelente definição
 
-✔ Boa presença vocal
+✔ Alta inteligibilidade
+
+✔ Boa separação estéreo
 
 ✔ Sem distorção
 
+✔ Sem processamento perceptível
+
 ✔ Excelente equilíbrio tonal
 
-✔ Alta inteligibilidade
+---
+
+# Ajustes Finais
+
+Durante a passagem de som:
+
+- Ajustar o Gain para picos entre **-18 dBFS** e **-12 dBFS**.
+- Manter o Fader em **0 dB**.
+- Ajustar o volume apenas pelo Fader.
+- Manter o volume do notebook, celular ou tablet próximo de **80%**.
+- Caso haja distorção, reduzir primeiro o volume da fonte antes de alterar o Gain.
+- Conferir se os canais L e R possuem exatamente o mesmo Gain e Fader.
 
 ---
 
 # Observações Operacionais
 
-- Ajustar o volume do notebook, celular ou tablet para aproximadamente **80%** antes de regular o Gain.
-- Preferir arquivos em **320 kbps**, WAV ou FLAC.
+- Preferir arquivos em **WAV**, **FLAC** ou **MP3 320 kbps**.
 - Evitar equalizadores do sistema operacional, Spotify ou do próprio dispositivo.
-- Caso haja distorção, reduzir primeiro o volume da fonte antes de diminuir o Gain da Ui24R.
-- Verificar se os canais L e R possuem exatamente o mesmo Gain e Fader.
 - Nunca utilizar o Gain para compensar diferenças de volume entre músicas.
-- Se houver grande diferença entre faixas, ajustar apenas o Fader durante a reprodução.
+- Caso uma faixa esteja muito mais alta ou mais baixa que outra, corrigir apenas utilizando o Fader.
+- Sempre utilizar DI Box estéreo quando a fonte possuir saída analógica.
 
 ---
 
@@ -260,8 +312,33 @@ Caso utilize dois canais:
 
 ✅ Trilhas para eventos
 
+✅ Vídeos
+
 ---
 
 # Filosofia deste Perfil
 
-Este perfil prioriza a **fidelidade ao áudio original**, realizando apenas pequenas correções para melhor adaptação ao sistema de sonorização da Igreja Presbiteriana de Piracicaba. A intenção é que o público ouça a gravação da forma mais natural possível, com equilíbrio tonal, boa definição e sem processamento excessivo.
+Este preset foi desenvolvido especificamente para o sistema de sonorização da Igreja Presbiteriana de Piracicaba.
+
+A filosofia adotada é interferir o mínimo possível no material reproduzido.
+
+Todo o processamento foi reduzido ao essencial, realizando apenas pequenas correções para adaptar a reprodução ao conjunto formado pela Soundcraft Ui24R, pelos PA Dommer Cantty 300A e pelos subwoofers LL Audio Donner SB-12A.
+
+O objetivo é que a congregação ouça a gravação praticamente como ela foi produzida em estúdio, com excelente definição, equilíbrio tonal e total preservação da dinâmica musical.
+
+---
+
+# Histórico de Revisões
+
+## Versão 3.0
+
+- Inclusão da descrição completa do sistema de sonorização.
+- Equalização refinada para o conjunto PA + Subwoofers.
+- Compressor suavizado para preservar a dinâmica original.
+- Gate e De-Esser mantidos desligados.
+- Documentação padronizada com os demais presets.
+
+## Versão 2.0
+
+- Revisão completa do preset.
+- Otimização para reprodução de hinos e playbacks.

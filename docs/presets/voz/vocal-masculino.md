@@ -1,238 +1,308 @@
-# Preset — Vocal Masculino
+# Perfil de Canal — Vocal Masculino
 
-Categoria: Vozes
-Mesa: Soundcraft Ui24R
-Versão: 3.0
-
----
-
-# Entrada
-
-| Parâmetro | Valor |
-|-----------|------:|
-| Phantom Power | OFF |
-| Polaridade | Normal |
-| Delay | 0 ms |
-| Gain (Pré) | Ajustar para picos entre **-12 dB** e **-6 dB** (referência inicial: +10 dB) |
-| Fader | 0 dB (Unidade) |
-
-> Ajustar o ganho sempre durante a passagem de som.
-
----
-
-# Filtros
-
-| Filtro | Valor |
-|--------|------:|
-| 🔵 HPF | 100 Hz / 12 dB/Oct |
-| 🟠 LPF | 18 kHz / 12 dB/Oct |
-
-Objetivos:
-
-- eliminar graves do palco;
-- reduzir vibrações do pedestal;
-- preservar somente as frequências úteis da voz.
+> **Canal:** CH 3 (ou conforme patch)
+>
+> **Mesa Digital:** Soundcraft Ui24R
+>
+> **PA Principal:** 2 × Dommer Cantty 300A (ativos)
+>
+> **Subwoofers:** 2 × LL Audio Donner SB-12A (ativos)
+>
+> **Monitores:** 2 × Monitores ativos de palco
+>
+> **Aplicação:** Louvor congregacional
+>
+> **Microfone:** Dinâmico com espuma (windscreen)
+>
+> **Sistema:** PA estéreo + 2 Subwoofers + 2 Monitores
+>
+> **Versão:** 4.0
+>
+> **Status:** ✅ Otimizado para o sistema da Igreja Presbiteriana de Piracicaba
 
 ---
 
-# Equalizador (EQ)
+# Sistema de Referência
+
+Este preset foi desenvolvido especificamente para o sistema de sonorização da Igreja Presbiteriana de Piracicaba.
+
+Equipamentos considerados durante o desenvolvimento:
+
+- **Mesa Digital:** Soundcraft Ui24R
+- **PA Principal:** 2 × Dommer Cantty 300A
+- **Subwoofers:** 2 × LL Audio Donner SB-12A
+- **Monitores:** 2 monitores ativos de palco
+
+Todo o processamento foi desenvolvido considerando que as frequências graves são reproduzidas predominantemente pelos subwoofers, permitindo utilizar filtros HPF mais altos para aumentar a inteligibilidade e reduzir a tendência à microfonia.
+
+---
+
+# Objetivo
+
+Produzir uma voz masculina:
+
+- Natural;
+- Clara;
+- Presente na mix;
+- Extremamente inteligível;
+- Sem excesso de graves;
+- Com plosivas reduzidas;
+- Com baixa tendência à microfonia;
+- Fácil de operar por qualquer técnico.
+
+Este preset prioriza a compreensão da letra, a estabilidade da mix e a integração com o restante da banda.
+
+---
+
+# MIX
+
+## Gain
+
+Ajustar individualmente.
+
+Objetivo:
+
+**Picos entre -12 dBFS e -6 dBFS.**
+
+Nunca utilizar o ganho para compensar volume.
+
+---
+
+## Fader
+
+Ponto inicial:
+
+**0 dB (Unity)**
+
+O volume deve ser ajustado exclusivamente pelo fader.
+
+---
+
+# Equalizador
 
 ## 🔵 HPF
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **100 Hz** |
-| Inclinação | **12 dB/Oct** |
+**150 Hz**
 
-Objetivo:
+Slope:
 
-Eliminar ruídos de baixa frequência sem retirar o corpo da voz.
+**12 dB/Oct**
 
----
+Remove:
 
-## 🟢 Banda 1 — Corpo
+- ruídos de manuseio;
+- vibrações;
+- efeito de proximidade;
+- excesso de graves;
+- parte das plosivas.
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **160 Hz** |
-| Ganho | **-2 dB** |
-| Q | **1,0** |
-
-Objetivo:
-
-Reduzir excesso de graves mantendo a voz encorpada.
+Como o sistema possui subwoofers dedicados, esse corte melhora a definição sem retirar o corpo natural da voz masculina.
 
 ---
 
-## 🔴 Banda 2 — Médio-Graves
+## 🟢 Banda 1
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **320 Hz** |
-| Ganho | **-3 dB** |
-| Q | **1,2** |
+**180 Hz**
 
-Objetivo:
+**-2 dB**
 
-Eliminar o efeito "abafado" e abrir espaço para a mix.
+Q ≈ **1,0**
+
+Controla o excesso de graves mantendo uma voz encorpada e agradável.
 
 ---
 
-## 🟣 Banda 3 — Presença
+## 🔴 Banda 2
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **2,8 kHz** |
-| Ganho | **+2,5 dB** |
-| Q | **1,0** |
+**320 Hz**
 
-Objetivo:
+**-2 dB**
 
-Melhorar a inteligibilidade das palavras.
+Q ≈ **1,2**
 
-A espuma do microfone reduz levemente esta região, por isso foi aplicado um ganho um pouco maior.
+Reduz abafamento e abre espaço para teclado, violão e vocais femininos.
 
 ---
 
-## 🟡 Banda 4 — Brilho
+## 🟣 Banda 3
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **6 kHz** |
-| Ganho | **+2 dB** |
-| Q | **0,8** |
+**2,8 kHz**
 
-Objetivo:
+**+2 dB**
 
-Recuperar parte do brilho naturalmente atenuado pela espuma do microfone.
+Q ≈ **1,0**
+
+Principal região de presença.
+
+Permite que a voz apareça na mix sem necessidade de elevar excessivamente o volume.
+
+---
+
+## 🟡 Banda 4
+
+**6,2 kHz**
+
+**+1 dB**
+
+Q ≈ **0,8**
+
+Acrescenta definição e articulação, compensando parcialmente a espuma do microfone.
 
 ---
 
 ## 🟠 LPF
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **18 kHz** |
-| Inclinação | **12 dB/Oct** |
+**18 kHz**
 
-Objetivo:
+Slope:
 
-Eliminar ruídos extremamente agudos.
+**12 dB/Oct**
+
+Remove frequências extremamente altas sem alterar a naturalidade da voz.
 
 ---
 
 # De-Esser
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Frequência | **6,5 kHz** |
-| Threshold | **-28 dB** |
-| Ratio | **2:1** |
+## 🟢 Controle de Sibilância
 
-Objetivo:
+**Frequência:**
 
-Controlar sibilâncias sem retirar a naturalidade da voz.
+**6,5 kHz**
 
-Como os microfones utilizam espuma, o De-Esser atua apenas quando necessário.
+**Threshold:**
 
----
-
-# 🟤 Gate (dbx)
-
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | **-48 dB** |
-| Attack | **5 ms** |
-| Hold | **80 ms** |
-| Release | **180 ms** |
-| Depth | **-18 dB** |
+Ajustar conforme necessidade.
 
 ### Objetivo
 
-- reduzir vazamentos;
-- diminuir riscos de microfonia;
-- preservar o final das frases;
-- evitar abertura e fechamento excessivos.
+Controlar:
+
+- S
+- X
+- CH
+
+Sem retirar a clareza da voz.
 
 ---
 
-# 🟠 Compressor (dbx)
+# Gate
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Threshold | **-18 dB** |
-| Ratio | **3:1** |
-| Attack | **18 ms** |
-| Release | **140 ms** |
-| Makeup Gain | **+2 dB** |
-| Knee | **Soft Knee** |
+**Desligado (OFF)**
 
 ### Objetivo
 
-- controlar a dinâmica;
-- manter a voz presente na mix;
-- preservar a interpretação do cantor;
-- evitar picos de volume.
+Não utilizar Gate neste canal.
+
+### Justificativa
+
+Os testes realizados demonstraram que o Gate provocava:
+
+- cortes no início das palavras;
+- perda do final das frases;
+- sensação de volume "respirando";
+- comportamento inconsistente entre diferentes cantores.
+
+Como o louvor depende da perfeita compreensão da letra, optou-se por manter este canal permanentemente aberto.
 
 ---
 
-# 🎚️ AUX Sends
+# Compressor
 
-## PA
+**Threshold:**
 
-Enviar normalmente para o LR.
+**-20 dB**
+
+**Ratio:**
+
+**2,5:1**
+
+**Attack:**
+
+20 ms
+
+**Release:**
+
+160 ms
+
+**Make-up Gain:**
+
+0 dB
+
+**Soft Knee:**
+
+Ligado
+
+### Objetivo
+
+Controlar a dinâmica da voz mantendo naturalidade e estabilidade na mix.
 
 ---
 
-## Monitor
+# Auxiliares (Monitores)
 
-| Fonte | Nível |
-|--------|------:|
-| Própria Voz | **0 dB** |
-| Demais Vozes | **-6 dB** |
-| Violão | **-8 dB** |
-| Teclado | **-10 dB** |
-| Baixo | **-12 dB** |
-| Cajón | **-12 dB** |
+Enviar apenas a quantidade necessária.
 
-Ajustar conforme preferência do vocalista durante o ensaio.
+Prioridade:
+
+- Própria voz;
+- Demais vocais;
+- Violão;
+- Teclado;
+- Pouco baixo;
+- Pouco cajón.
+
+Evitar excesso de retorno para reduzir riscos de microfonia.
 
 ---
 
-# ✨ FX
+# FX
 
 ## Reverb
 
-| Parâmetro | Valor |
-|-----------|------:|
-| Tipo | Plate |
-| Tempo | **1,8 s** |
-| Pre Delay | **20 ms** |
-| Send | **-18 dB** |
+Tipo:
 
-Objetivo:
+**Hall Pequeno**
 
-Adicionar ambiência preservando a inteligibilidade.
+Tempo:
+
+**1,2 s**
+
+Send:
+
+**-26 dB**
+
+### Objetivo
+
+Adicionar apenas uma leve ambiência sem prejudicar a inteligibilidade da letra.
 
 ---
 
 ## Delay
 
-OFF
+**Desligado**
 
 ---
 
-# Característica Sonora
+# Característica Sonora Esperada
 
-Este preset busca:
+✔ Voz natural
 
-- voz natural;
-- excelente inteligibilidade;
-- médios limpos;
-- brilho equilibrado;
-- baixa tendência à microfonia;
-- ótima integração com o restante da banda;
-- conforto auditivo para a congregação.
+✔ Excelente inteligibilidade
+
+✔ Boa presença na banda
+
+✔ Graves controlados
+
+✔ Médios limpos
+
+✔ Brilho equilibrado
+
+✔ Baixa tendência à microfonia
+
+✔ Fácil encaixe na mix
+
+✔ Excelente compreensão da letra
 
 ---
 
@@ -240,36 +310,54 @@ Este preset busca:
 
 Durante a passagem de som:
 
-- Regular o Gain para picos entre **-12 dB** e **-6 dB**.
+- Ajustar o Gain para picos entre **-12 dBFS** e **-6 dBFS**.
 - Manter o Fader em **0 dB**.
-- Ajustar o volume da mix utilizando o fader.
-- Caso falte presença, aumentar levemente a **🟣 Banda 3**.
-- Caso a voz fique brilhante em excesso, reduzir primeiro a **🟡 Banda 4** antes de diminuir o ganho do canal.
-- Em caso de microfonia, verificar primeiro o posicionamento do cantor em relação aos monitores antes de alterar o EQ.
+- Ajustar o volume apenas pelo fader.
+- Caso falte presença, aumentar levemente a **🟣 Banda 3 (2,8 kHz)**.
+- Caso a voz fique excessivamente brilhante, reduzir primeiro a **🟡 Banda 4 (6,2 kHz)** antes de alterar outras bandas.
+- Em caso de microfonia, verificar primeiro o posicionamento do cantor em relação aos monitores antes de alterar o equalizador.
 
 ---
 
-# Observações
+# Observações Operacionais
 
-Este preset foi desenvolvido especificamente para a:
+- Configuração validada em campo.
+- Indicada para a maioria dos cantores da equipe de louvor.
+- Ajustar sempre o ganho pelo medidor de entrada.
+- Nunca utilizar o ganho para compensar volume da mix.
+- Manter o microfone aproximadamente entre **5 e 10 cm** da boca para obter melhor relação sinal/ruído.
 
-**Igreja Presbiteriana de Piracicaba**
+---
 
-Considerando:
+# Filosofia deste Perfil
 
-- Soundcraft Ui24R;
-- PA Dommer;
-- 2 Subwoofers LL Audio;
-- 2 Monitores de palco;
-- Microfones com espuma (windscreen);
-- Louvor congregacional.
+Este preset foi desenvolvido especificamente para o sistema de sonorização da Igreja Presbiteriana de Piracicaba.
 
-Foi otimizado para trabalhar em conjunto com os presets de:
+A prioridade é produzir uma voz masculina clara, natural e consistente, permitindo que a congregação compreenda facilmente a letra dos cânticos.
 
-- Vocal Feminino;
-- Púlpito;
-- Microfone sem Fio;
-- Violão Martin;
-- Baixo CL-200 Ativo;
-- Teclado;
-- Cajón.
+Após diversos testes práticos, verificou-se que a remoção do Gate tornou a operação muito mais previsível, eliminando cortes perceptíveis nas palavras e oscilações de volume.
+
+Também foi adotada uma equalização mais conservadora na região grave, reduzindo vibrações, efeito de proximidade e energia desnecessária enviada aos subwoofers.
+
+O objetivo é facilitar o trabalho dos operadores e manter uma sonoridade equilibrada durante todo o louvor.
+
+---
+
+# Histórico de Revisões
+
+## Versão 4.0
+
+- Inclusão da descrição completa do sistema de sonorização.
+- HPF ajustado para **150 Hz**.
+- Equalização refinada considerando o conjunto PA + Subwoofers.
+- Banda de presença mantida em **2,8 kHz**.
+- Reverb reduzido para maior inteligibilidade.
+- Gate removido definitivamente do preset.
+- Documentação padronizada com os demais perfis.
+
+## Versão 3.0
+
+- Revisão completa do preset.
+- Equalização otimizada para integração com a banda.
+- Compressor refinado.
+- Operação simplificada para uso por diferentes voluntários.

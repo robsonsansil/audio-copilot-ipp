@@ -917,7 +917,7 @@ Resultado:
 
 ---
 
-# I-087 — Diagnóstico de Compressão
+# I-087 — Diagnóstico de Compressão ✅ (Concluído)
 
 Análise automática dos compressores.
 

@@ -1,0 +1,48 @@
+{
+  "id": "cajon",
+  "title": "Cajón",
+  "category": "instrument",
+  "tags": [
+    "cajon",
+    "percussão",
+    "bateria",
+    "kick",
+    "snare",
+    "louvor"
+  ],
+  "summary": "Instrumento de percussão responsável pela base rítmica em formações acústicas ou de louvor, substituindo parcialmente uma bateria convencional.",
+  "content": [
+    "O cajón concentra sua energia principalmente nos graves (kick) e nos médios-agudos (esteira/snare).",
+    "Em igrejas, normalmente trabalha em conjunto com o contrabaixo, exigindo boa separação de frequências.",
+    "O grave costuma ocupar aproximadamente a região entre 60 Hz e 120 Hz.",
+    "O ataque da esteira geralmente está entre 2 kHz e 5 kHz.",
+    "Excesso de médio-grave entre 200 Hz e 400 Hz pode deixar a mix abafada.",
+    "O posicionamento correto do microfone influencia mais no resultado do que grandes correções por equalização.",
+    "Em ambientes pequenos, o cajón normalmente necessita de pouca compressão.",
+    "A dinâmica natural do músico deve ser preservada sempre que possível."
+  ],
+  "recommendations": [
+    "Ajustar o ganho para picos entre -12 dBFS e -6 dBFS.",
+    "Utilizar HPF entre 50 Hz e 70 Hz, conforme o sistema de sonorização.",
+    "Aplicar pequenos cortes entre 200 Hz e 350 Hz quando houver excesso de médio-grave.",
+    "Realçar levemente entre 2 kHz e 4 kHz para aumentar a definição da esteira.",
+    "Evitar reforços excessivos abaixo de 80 Hz quando houver subwoofers.",
+    "Utilizar compressor apenas para controlar picos, preservando a dinâmica.",
+    "Normalmente não utilizar Gate, exceto em ambientes muito ruidosos.",
+    "Posicionar o microfone corretamente antes de realizar grandes ajustes de equalização."
+  ],
+  "related_topics": [
+    "gain",
+    "equalization",
+    "compressor",
+    "gate",
+    "bass",
+    "subwoofer",
+    "microphones"
+  ],
+  "references": [
+    "Soundcraft Ui24R User Guide",
+    "Yamaha Sound Reinforcement Handbook",
+    "Audio Copilot IPP Preset — Cajón"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "dynamic_microphone",
+  "title": "Microfone Dinâmico",
+  "category": "microphones",
+  "tags": [
+    "microfone",
+    "dinâmico",
+    "dynamic",
+    "voz",
+    "instrumento",
+    "palco",
+    "capsula"
+  ],
+  "keywords": [
+    "microfone dinâmico",
+    "dynamic microphone",
+    "sm58",
+    "e835",
+    "beta58",
+    "vocal",
+    "instrumento"
+  ],
+  "summary": "Microfone que utiliza uma cápsula eletromagnética para converter vibrações sonoras em sinal elétrico. Possui alta resistência, suporta elevados níveis de pressão sonora e normalmente não necessita de alimentação Phantom Power.",
+  "content": [
+    {
+      "title": "Definição",
+      "text": "O microfone dinâmico converte a energia acústica em sinal elétrico por meio do movimento de uma bobina conectada ao diafragma dentro de um campo magnético permanente."
+    },
+    {
+      "title": "Principais características",
+      "items": [
+        "Alta resistência mecânica.",
+        "Excelente desempenho em aplicações ao vivo.",
+        "Baixa sensibilidade a ruídos do ambiente.",
+        "Suporta altos níveis de pressão sonora (SPL).",
+        "Normalmente dispensa Phantom Power."
+      ]
+    },
+    {
+      "title": "Vantagens",
+      "items": [
+        "Robusto e confiável.",
+        "Menor risco de microfonia em comparação com condensadores.",
+        "Ideal para ambientes com alto volume.",
+        "Grande durabilidade."
+      ]
+    },
+    {
+      "title": "Limitações",
+      "items": [
+        "Resposta de frequência geralmente menos detalhada.",
+        "Menor sensibilidade para captar sons suaves.",
+        "Menor riqueza de harmônicos em comparação aos condensadores."
+      ]
+    },
+    {
+      "title": "Aplicações recomendadas",
+      "items": [
+        "Vocal principal.",
+        "Backing vocals.",
+        "Amplificadores de guitarra.",
+        "Caixas de bateria.",
+        "Percussão.",
+        "Instrumentos de alto volume."
+      ]
+    },
+    {
+      "title": "Aplicações não recomendadas",
+      "items": [
+        "Gravações que exigem máximo nível de detalhe.",
+        "Instrumentos acústicos muito delicados.",
+        "Captação de ambientes."
+      ]
+    },
+    {
+      "title": "Configuração na Soundcraft Ui24R",
+      "items": [
+        "Phantom Power: OFF.",
+        "Gain ajustado conforme o nível do cantor ou instrumento.",
+        "HPF conforme a aplicação.",
+        "Compressão moderada quando necessário.",
+        "Equalização conforme o instrumento ou voz."
+      ]
+    },
+    {
+      "title": "Exemplos",
+      "items": [
+        "Shure SM58",
+        "Shure Beta 58A",
+        "Sennheiser e835"
+      ]
+    }
+  ],
+  "related": [
+    "condenser_microphone",
+    "phantom_power",
+    "cardioid",
+    "supercardioid",
+    "sm58",
+    "beta58",
+    "e835"
+  ],
+  "references": [
+    "Shure - Microphone Basics",
+    "Soundcraft Ui24R User Guide",
+    "Audio Copilot IPP Documentation"
+  ],
+  "version": "1.0"
+}

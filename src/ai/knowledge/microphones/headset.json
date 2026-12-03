@@ -1,0 +1,102 @@
+{
+  "id": "headset",
+  "title": "Microfone Headset",
+  "category": "microphones",
+  "summary": "Microfone utilizado preso à cabeça do operador ou apresentador, mantendo distância constante da boca. Proporciona excelente inteligibilidade, liberdade de movimento e volume consistente, sendo muito utilizado por pregadores, palestrantes, professores, teatros e musicais.",
+  "keywords": [
+    "headset",
+    "microfone headset",
+    "microfone de cabeça",
+    "hands free",
+    "pregador",
+    "pastor",
+    "palestrante",
+    "teatro",
+    "apresentador",
+    "microfone sem fio"
+  ],
+  "content": [
+    {
+      "type": "definition",
+      "text": "O headset é um microfone montado em uma estrutura que permanece fixada na cabeça do usuário, mantendo a cápsula sempre na mesma posição em relação à boca. Essa característica proporciona nível de sinal constante mesmo durante movimentos."
+    },
+    {
+      "type": "characteristics",
+      "items": [
+        "Distância constante entre boca e cápsula.",
+        "Excelente inteligibilidade da fala.",
+        "Grande liberdade de movimento.",
+        "Baixa variação de volume durante a apresentação.",
+        "Normalmente utilizado com sistemas sem fio.",
+        "A maioria dos modelos utiliza cápsulas condensadoras."
+      ]
+    },
+    {
+      "type": "advantages",
+      "items": [
+        "Mãos livres durante toda a apresentação.",
+        "Volume consistente.",
+        "Excelente clareza da voz.",
+        "Menor necessidade de correções constantes de ganho.",
+        "Ideal para quem se movimenta bastante."
+      ]
+    },
+    {
+      "type": "disadvantages",
+      "items": [
+        "Maior sensibilidade à microfonia quando mal posicionado.",
+        "Capta facilmente respiração quando instalado muito próximo da boca.",
+        "Exige posicionamento correto da cápsula.",
+        "Normalmente possui custo mais elevado."
+      ]
+    },
+    {
+      "type": "applications",
+      "items": [
+        "Pregações.",
+        "Palestras.",
+        "Apresentações.",
+        "Teatros.",
+        "Musicais.",
+        "Professores.",
+        "Treinamentos.",
+        "Eventos corporativos."
+      ]
+    },
+    {
+      "type": "positioning",
+      "text": "A cápsula deve ficar aproximadamente entre 2 e 4 centímetros do canto da boca, levemente deslocada para a lateral, evitando o fluxo direto de ar produzido pelas consoantes explosivas (P, B e T)."
+    },
+    {
+      "type": "live_sound",
+      "text": "Durante sonorização ao vivo, o headset oferece excelente inteligibilidade e estabilidade de volume, porém exige atenção ao posicionamento dos monitores e do sistema de PA para minimizar riscos de microfonia."
+    },
+    {
+      "type": "phantom_power",
+      "text": "Quando conectado a transmissores sem fio, a alimentação da cápsula normalmente é fornecida pelo próprio bodypack. Em aplicações cabeadas, verificar a necessidade de Phantom Power conforme o fabricante."
+    },
+    {
+      "type": "best_practices",
+      "items": [
+        "Posicionar corretamente a cápsula ao lado da boca.",
+        "Evitar que a cápsula fique diretamente em frente aos lábios.",
+        "Regular o ganho durante a passagem de som.",
+        "Aplicar HPF para reduzir ruídos de manuseio e respiração.",
+        "Utilizar equalização suave priorizando inteligibilidade.",
+        "Evitar níveis excessivos nos monitores."
+      ]
+    },
+    {
+      "type": "related_topics",
+      "items": [
+        "dynamic",
+        "condenser",
+        "gain",
+        "feedback",
+        "phantom_power",
+        "cardioid",
+        "supercardioid"
+      ]
+    }
+  ]
+}

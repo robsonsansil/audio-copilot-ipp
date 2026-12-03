@@ -1,0 +1,50 @@
+{
+  "id": "electric_guitar",
+  "title": "Guitarra Elétrica",
+  "category": "instrument",
+  "tags": [
+    "guitarra",
+    "electric_guitar",
+    "pedaleira",
+    "amp_sim",
+    "cab_sim",
+    "ir",
+    "louvor"
+  ],
+  "summary": "Instrumento responsável pelas bases, riffs, ambiências e solos da banda, devendo ocupar principalmente a região de médios sem competir com os vocais.",
+  "content": [
+    "Em sistemas modernos de sonorização, a guitarra normalmente é ligada diretamente à mesa através de uma pedaleira com simulação de amplificador e gabinete.",
+    "A simulação de gabinete (Cab Sim) ou Impulse Response (IR) deve permanecer ativada para reproduzir um timbre natural no PA.",
+    "A maior parte da identidade sonora da guitarra encontra-se entre 150 Hz e 5 kHz.",
+    "As frequências abaixo de aproximadamente 80 Hz pertencem principalmente ao contrabaixo e ao cajón.",
+    "Frequências acima de 6 kHz geralmente representam apenas ruídos do captador, palheta e processamento digital.",
+    "A equalização da mesa deve apenas complementar o timbre criado na pedaleira, evitando alterações excessivas.",
+    "O guitarrista deve construir seu timbre na pedaleira e não depender da equalização da mesa.",
+    "A guitarra deve permanecer presente na mix sem mascarar os vocais ou outros instrumentos harmônicos."
+  ],
+  "recommendations": [
+    "Ajustar o ganho para picos entre -12 dBFS e -6 dBFS.",
+    "Utilizar HPF entre 80 Hz e 100 Hz.",
+    "Utilizar LPF entre 6 kHz e 8 kHz para aproximar o timbre de um amplificador real.",
+    "Reduzir discretamente entre 300 Hz e 500 Hz caso o timbre esteja abafado.",
+    "Realçar entre 2 kHz e 3 kHz quando faltar definição para riffs e solos.",
+    "Evitar utilizar compressor na mesa quando a pedaleira já realiza essa função.",
+    "Normalmente não utilizar Gate na mesa; preferir o Noise Gate da própria pedaleira.",
+    "Manter Cab Sim, Amp Sim e IR ativados sempre que a guitarra estiver ligada diretamente ao PA."
+  ],
+  "related_topics": [
+    "gain",
+    "equalization",
+    "compressor",
+    "gate",
+    "acoustic_guitar",
+    "bass",
+    "keyboard",
+    "vocals"
+  ],
+  "references": [
+    "Soundcraft Ui24R User Guide",
+    "Yamaha Sound Reinforcement Handbook",
+    "Audio Copilot IPP Preset — Guitarra"
+  ]
+}

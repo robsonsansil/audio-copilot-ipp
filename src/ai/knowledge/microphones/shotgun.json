@@ -1,0 +1,49 @@
+{
+  "id": "shotgun",
+  "title": "Microfone Shotgun",
+  "category": "microphone",
+  "tags": [
+    "shotgun",
+    "direcional",
+    "supercardioide",
+    "lobar",
+    "boom",
+    "vídeo",
+    "broadcast",
+    "captação"
+  ],
+  "summary": "Microfone altamente direcional projetado para captar sons à distância com grande rejeição lateral, sendo amplamente utilizado em cinema, televisão, transmissões e produção de conteúdo.",
+  "content": [
+    "O microfone shotgun utiliza um tubo de interferência (interference tube) para aumentar sua diretividade.",
+    "Seu padrão polar é normalmente lobar ou supercardioide, oferecendo excelente rejeição aos sons provenientes das laterais.",
+    "Foi desenvolvido para captar a voz ou uma fonte sonora localizada a alguns metros do microfone.",
+    "É muito utilizado em produções de vídeo, cinema, televisão, jornalismo e gravações externas.",
+    "Apesar de sua alta diretividade, não 'aproxima' o som. Quanto maior a distância da fonte, menor será a qualidade da captação.",
+    "Em ambientes fechados e muito reverberantes, o desempenho pode ser inferior ao de microfones cardioides convencionais devido às reflexões sonoras.",
+    "Normalmente requer alimentação Phantom Power (+48 V), principalmente nos modelos condensadores.",
+    "Sua utilização em palcos e igrejas é pouco comum, sendo mais indicado para gravações e transmissões de vídeo."
+  ],
+  "recommendations": [
+    "Posicionar o microfone apontado diretamente para a fonte sonora.",
+    "Manter a menor distância possível entre o microfone e a fonte de áudio.",
+    "Utilizar Phantom Power quando exigido pelo fabricante.",
+    "Evitar seu uso em ambientes muito reverberantes quando houver opções mais adequadas.",
+    "Utilizar suspensão antichoque (shock mount) para reduzir ruídos mecânicos.",
+    "Utilizar proteção contra vento (windscreen ou deadcat) em gravações externas.",
+    "Não utilizar como substituto de um microfone de mão em apresentações ao vivo.",
+    "Verificar constantemente o alinhamento do boom durante gravações em movimento."
+  ],
+  "related_topics": [
+    "condenser",
+    "dynamic",
+    "cardioid",
+    "supercardioid",
+    "phantom_power",
+    "gain"
+  ],
+  "references": [
+    "Soundcraft Ui24R User Guide",
+    "Shure Microphone Techniques Guide",
+    "Audio-Technica Broadcast Microphone Guide"
+  ]
+}

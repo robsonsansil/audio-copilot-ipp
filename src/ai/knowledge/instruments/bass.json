@@ -1,0 +1,49 @@
+{
+  "id": "bass",
+  "title": "Contrabaixo Elétrico",
+  "category": "instrument",
+  "tags": [
+    "baixo",
+    "bass",
+    "contrabaixo",
+    "ativo",
+    "passivo",
+    "instrumento"
+  ],
+  "summary": "Instrumento responsável pela sustentação harmônica e rítmica da banda, ocupando principalmente a faixa de graves e médio-graves.",
+  "content": [
+    "O contrabaixo estabelece a base harmônica e rítmica juntamente com a bateria ou cajón.",
+    "Na mixagem, deve permanecer firme e definido, sem mascarar outros instrumentos.",
+    "Excesso de energia entre 200 Hz e 350 Hz costuma deixar a mix embolada.",
+    "O ataque das notas normalmente é percebido entre 700 Hz e 2,5 kHz.",
+    "Em sistemas com subwoofers, não é necessário exagerar nos graves utilizando o equalizador.",
+    "Instrumentos ativos normalmente possuem maior nível de saída e menor ruído que instrumentos passivos.",
+    "O uso de Direct Box balanceado melhora a imunidade a ruídos e permite longos cabos de sinal.",
+    "Compressão moderada ajuda a uniformizar a dinâmica sem eliminar o ataque natural."
+  ],
+  "recommendations": [
+    "Ajustar o ganho para picos entre -12 dBFS e -6 dBFS.",
+    "Utilizar HPF entre 40 Hz e 50 Hz quando houver subwoofers.",
+    "Evitar reforços excessivos abaixo de 80 Hz.",
+    "Reduzir a região de 200 Hz a 350 Hz caso o baixo esteja embolando a mix.",
+    "Realçar discretamente entre 800 Hz e 1,2 kHz para aumentar a definição das notas.",
+    "Adicionar pequena presença entre 2 kHz e 3 kHz somente quando faltar ataque.",
+    "Evitar utilizar Gate, pois normalmente reduz o sustain natural do instrumento.",
+    "Utilizar compressor com taxa moderada entre 2:1 e 4:1."
+  ],
+  "related_topics": [
+    "gain",
+    "equalization",
+    "compressor",
+    "gate",
+    "direct_box",
+    "subwoofer",
+    "cajon",
+    "keyboard"
+  ],
+  "references": [
+    "Soundcraft Ui24R User Guide",
+    "Yamaha Sound Reinforcement Handbook",
+    "Audio Copilot IPP Preset — Baixo CL-200 Ativo"
+  ]
+}

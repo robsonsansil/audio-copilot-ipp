@@ -2,7 +2,7 @@
 
 ---
 
-# FASE 1 — Fundação ✅
+# FASE 1 — Fundação  ✅ (Concluído)
 
 ## I-001 até I-059
 
@@ -30,9 +30,9 @@ Arquitetura base do sistema.
 
 ---
 
-# FASE 2 — Modelagem do Sistema
+# FASE 2 — Modelagem do Sistema ✅ (Concluído)
 
-## I-060 até I-079
+## I-060 até I-079 ✅ (Concluído)
 
 Nesta fase são implementadas as entidades principais do Audio Copilot IPP.
 
@@ -40,7 +40,7 @@ A infraestrutura criada na Fase 1 passa a ser reutilizada por todos os módulos.
 
 ---
 
-# I-060 — Perfis
+# I-060 — Perfis ✅ (Concluído)
 
 Implementação completa do gerenciamento de perfis.
 
@@ -58,7 +58,7 @@ Implementação completa do gerenciamento de perfis.
 
 ---
 
-# I-061 — Canais
+# I-061 — Canais ✅ (Concluído)
 
 Implementação dos canais de áudio.
 
@@ -74,7 +74,7 @@ Implementação dos canais de áudio.
 
 ---
 
-# I-062 — Projetos
+# I-062 — Projetos ✅ (Concluído)
 
 Representam modelos permanentes de configuração.
 
@@ -88,7 +88,7 @@ Representam modelos permanentes de configuração.
 
 ---
 
-# I-063 — Eventos
+# I-063 — Eventos ✅ (Concluído)
 
 Cada execução de um projeto.
 
@@ -117,7 +117,7 @@ Cada evento armazenará:
 
 ---
 
-# I-064 — Equipamentos
+# I-064 — Equipamentos ✅ (Concluído)
 
 Cadastro de todos os equipamentos utilizados pelo sistema.
 
@@ -138,7 +138,7 @@ Cadastro de todos os equipamentos utilizados pelo sistema.
 
 ---
 
-# I-065 — Biblioteca Avançada
+# I-065 — Biblioteca Avançada ✅ (Concluído)
 
 Expansão da Biblioteca de Presets.
 
@@ -153,7 +153,7 @@ Expansão da Biblioteca de Presets.
 
 ---
 
-# I-066 — Categorias
+# I-066 — Categorias ✅ (Concluído)
 
 Centralização das categorias utilizadas pelo sistema.
 
@@ -169,7 +169,7 @@ Centralização das categorias utilizadas pelo sistema.
 
 ---
 
-# I-067 — Biblioteca de Recursos Visuais
+# I-067 — Biblioteca de Recursos Visuais ✅ (Concluído)
 
 ## Objetivo
 
@@ -375,7 +375,7 @@ Ao final desta sprint, o Audio Copilot IPP possuirá uma infraestrutura visual p
 - Imagens catalogadas.
 - Biblioteca pronta para utilização pelos componentes da interface.   
 
-# I-068 — Templates
+# I-068 — Templates ✅ (Concluído)
 
 Modelos reutilizáveis.
 
@@ -388,7 +388,7 @@ Exemplos
 
 ---
 
-# I-069 — Estrutura de Arquivos
+# I-069 — Estrutura de Arquivos ✅ (Concluído)
 
 Organização do armazenamento do projeto.
 
@@ -402,7 +402,7 @@ Organização do armazenamento do projeto.
 
 ---
 
-# I-070 — Consolidação da Modelagem
+# I-070 — Consolidação da Modelagem ✅ (Concluído)
 
 Revisão completa da arquitetura da Fase 2.
 
@@ -435,7 +435,7 @@ Objetivos:
 
 ---
 
-# FASE 3 — Inteligência
+# FASE 3 — Inteligência ✅ (Concluído)
 
 ## I-080 até I-099
 
@@ -449,7 +449,7 @@ A IA conversacional será construída posteriormente utilizando esta base de con
 
 ---
 
-# I-081 — Base de Conhecimento
+# I-081 — Base de Conhecimento ✅ (Concluído)
 
 Implementação da Base Oficial de Conhecimento do Audio Copilot IPP.
 
@@ -530,163 +530,797 @@ Ao final desta etapa, o Audio Copilot possuirá uma Base de Conhecimento estrutu
 
 ---
 
-# I-082 — Validador
+# I-082 — Validador ✅ (Concluído)
 
-Implementação do mecanismo responsável por validar configurações.
+## Objetivo
 
-Exemplos de validação:
+Implementar o mecanismo responsável por validar configurações da mesa de som e gerar diagnósticos técnicos.
 
-- Phantom ligado em canal inadequado
-- Canal clipando
-- Ganho excessivo
-- Compressor inadequado
-- Gate mal configurado
-- Aux saturado
-- FX desbalanceado
-- Canal sem roteamento
-
-O resultado deverá indicar:
-
-- Problema
-- Severidade
-- Explicação
-- Sugestão
+O validador deverá analisar o estado atual da Soundcraft Ui24R (ou um snapshot da configuração), identificar inconsistências, classificá-las por severidade e produzir recomendações baseadas na Base de Conhecimento.
 
 ---
 
-# I-083 — Checklist Inteligente
+# Exemplos de validação ✅ (Concluído)
 
-Checklist automático executado antes do início do evento.
+## Entrada
 
-Exemplos:
+- Phantom ligado em canal inadequado;
+- Canal clipando;
+- Ganho excessivo;
+- Ganho insuficiente;
+- Polaridade invertida;
+- Hi-Z configurado incorretamente.
+
+---
+
+## Equalização
+
+- HPF desligado para voz;
+- LPF inadequado;
+- Graves excessivos;
+- Médios excessivos;
+- Agudos exagerados.
+
+---
+
+## Gate
+
+- Threshold muito alto;
+- Attack inadequado;
+- Release muito curto;
+- Hold inadequado;
+- Gate utilizado onde não deveria.
+
+---
+
+## Compressor
+
+- Ratio excessivo;
+- Attack inadequado;
+- Release inadequado;
+- Threshold incompatível;
+- Makeup Gain exagerado.
+
+---
+
+## Roteamento
+
+- Canal sem LR;
+- Auxiliar sem envio;
+- Monitor sem retorno;
+- FX sem retorno;
+- Canal sem saída.
+
+---
+
+## Mixagem
+
+- Auxiliar clipando;
+- Master clipando;
+- FX desbalanceado;
+- Panorama incoerente.
+
+---
+
+# Resultado da Validação
+
+Cada problema identificado deverá gerar um objeto `DiagnosticResult`.
+
+Exemplo:
+
+```text
+Problema:
+    Phantom Power ligado em microfone dinâmico.
+
+Categoria:
+    Phantom Power
+
+Severidade:
+    WARNING
+
+Explicação:
+    Microfones dinâmicos normalmente não necessitam
+    Phantom Power.
+
+Sugestão:
+    Desligar o Phantom Power deste canal,
+    salvo quando houver Direct Box ativo
+    ou equipamento que necessite alimentação.
+
+Conhecimento relacionado:
+    dynamic_microphone
+    phantom_power
+```
+
+---
+
+# Arquitetura
+
+```text
+                 Snapshot da Ui24R
+                        │
+                        ▼
+              Diagnostic Engine
+                        │
+                        ▼
+                 Validation Engine
+                        │
+          ┌─────────────┴─────────────┐
+          ▼                           ▼
+ Phantom Validator            Gain Validator
+          ▼                           ▼
+ Compressor Validator          EQ Validator
+          ▼                           ▼
+ Routing Validator            Gate Validator
+          │
+          ▼
+             Knowledge Service
+                    │
+                    ▼
+             DiagnosticResult
+```
+
+Cada validador será responsável por apenas um conjunto de regras.
+
+Essa abordagem evita uma classe gigantesca contendo centenas de condicionais e facilita a manutenção e a evolução do projeto.
+
+---
+
+# Estrutura prevista
+
+```text
+src/
+└── ai/
+    ├── validators/
+    │   ├── base_validator.py
+    │   ├── phantom_validator.py
+    │   ├── gain_validator.py
+    │   ├── gate_validator.py
+    │   ├── compressor_validator.py
+    │   ├── eq_validator.py
+    │   ├── routing_validator.py
+    │   └── mix_validator.py
+    │
+    ├── models/
+    │   ├── validation_rule.py
+    │   └── validation_result.py
+    │
+    └── engine/
+        └── validation_engine.py
+```
+
+---
+
+# Fluxo de funcionamento
+
+```text
+Snapshot da Mesa
+        │
+        ▼
+Validation Engine
+        │
+        ├────────► Phantom Validator
+        ├────────► Gain Validator
+        ├────────► EQ Validator
+        ├────────► Gate Validator
+        ├────────► Compressor Validator
+        ├────────► Routing Validator
+        └────────► Mix Validator
+                    │
+                    ▼
+          Lista de DiagnosticResult
+                    │
+                    ▼
+          Knowledge Service
+                    │
+                    ▼
+      Explicações e Recomendações
+```
+
+---
+
+# Benefícios
+
+- Arquitetura modular;
+- Alta escalabilidade;
+- Baixo acoplamento;
+- Fácil manutenção;
+- Fácil criação de novos validadores;
+- Reaproveitamento da Base de Conhecimento (I-081);
+- Compatível com futuras versões da IA do Audio Copilot IPP.
+
+---
+
+# Entregas do I-082
+
+- Implementação do `ValidationEngine`;
+- Implementação do `BaseValidator`;
+- Implementação dos validadores especializados;
+- Modelos `ValidationRule` e `ValidationResult`;
+- Integração com `KnowledgeService`;
+- Testes unitários completos;
+- Testes de integração do mecanismo de validação.
+
+---
+
+# Critério de Conclusão
+
+O I-082 será considerado concluído quando:
+
+- todos os validadores estiverem implementados;
+- o mecanismo produzir objetos `DiagnosticResult`;
+- as recomendações utilizarem a Base de Conhecimento do I-081;
+- todos os testes unitários estiverem aprovados;
+- o mecanismo puder ser expandido sem alteração das classes existentes, apenas adicionando novos validadores.
+
+# Roadmap — Audio Copilot IPP
+## Fase 3 — Inteligência Operacional
+
+---
+
+# I-083 — Checklist Inteligente ✅ (Concluído)
+
+Checklist automático executado antes do início de cada evento.
+
+O objetivo é validar se a mesa está pronta para operação, reduzindo falhas antes do início do culto, ensaio ou evento.
+
+O Checklist é totalmente baseado em regras independentes e produz uma lista organizada de pendências.
+
+## Validações
+
+### Canais
 
 - Todos os canais nomeados
-- Ganhos revisados
-- Phantom revisado
-- Monitores configurados
-- Auxiliares revisados
-- FX revisados
-- Presets carregados
-- Cena correta selecionada
+- Todos os canais classificados
+- Ganho
+- HPF
+- LPF
+- Equalização
+- Compressor
+- Gate
+- Phantom Power
+- Polaridade
 
-O Checklist deverá produzir uma lista de pendências antes da operação.
+### Configuração Geral
+
+- Cena carregada
+- Presets carregados
+- FX configurados
+- Entradas habilitadas
+- Saídas configuradas
+
+## Resultado
+
+- Problemas encontrados
+- Severidade
+- Recomendações
+- Resumo geral do Checklist
+
+> Nesta Sprint o sistema AUX permanece temporariamente fora do Checklist. O roteamento será tratado em uma etapa específica da arquitetura.
 
 ---
 
-# I-084 — Motor de Recomendações
+# I-084 — Motor de Recomendações ✅ (Concluído)
 
-Sistema responsável por sugerir melhorias na configuração.
+Sistema responsável por definir como cada tipo de canal deve estar configurado.
 
-Exemplos:
+Cada tipo de canal possui um **RecommendationProfile**.
 
-- Reduzir HPF
-- Ajustar Compressor
-- Alterar Gate
-- Rever ganho
-- Ajustar Auxiliar
-- Melhorar Equalização
-- Revisar roteamento
+Exemplos de recomendações:
 
-Cada recomendação deverá conter:
+- HPF
+- Equalizador (habilitado/desabilitado)
+- Compressor
+- Gate
+- Phantom Power
+- Polaridade
 
+> O LPF permanece disponível no modelo de domínio, porém sua validação será implementada na Sprint I-088, juntamente com a comparação detalhada das bandas do Equalizador.
+
+Cada recomendação deverá apresentar:
+
+- Configuração atual
+- Configuração recomendada
 - Motivo
-- Explicação
 - Impacto esperado
 
+Todo o Checklist utiliza esses perfis como referência.
+
+
+
 ---
 
-# I-085 — Assistente Técnico
+# I-085 — Assistente Técnico ✅ (Concluído)
 
-Primeira interface de consulta ao conhecimento do Audio Copilot.
+Implementação da primeira interface conversacional do Audio Copilot.
 
-O Assistente responderá perguntas utilizando a Base de Conhecimento e a Engine de Diagnóstico.
+Nesta Sprint será criado o Assistente Técnico responsável por
+responder perguntas utilizando o conhecimento interno do sistema,
+sem depender de modelos de IA externos.
 
-Exemplos:
+O Assistente utilizará:
+
+- Recommendation Registry
+- Recommendation Profiles
+- Recommendation Engine
+- Base de Conhecimento
+
+Nesta Sprint o Assistente responderá perguntas sobre:
+
+- configuração recomendada;
+- finalidade de cada processamento;
+- motivos das recomendações;
+- impactos das alterações;
+- boas práticas de operação.
+
+Exemplos
 
 Pergunta
 
-"Meu pastor está com excesso de graves."
+> Meu pastor está com excesso de graves.
 
 Resposta
 
-"Reduza aproximadamente 3 dB em 250 Hz utilizando Q=1.2."
+> Reduza aproximadamente 3 dB em 250 Hz utilizando um filtro
+> com Q=1,2.
+
+Pergunta
+
+> Por que o HPF do vocal deve ficar em 100 Hz?
+
+Resposta
+
+> O filtro remove frequências que normalmente não pertencem à voz,
+> reduzindo ruídos de palco e efeito de proximidade sem alterar a
+> inteligibilidade.
+
+Pergunta
+
+> Por que recebi uma recomendação para habilitar o compressor?
+
+Resposta
+
+> O perfil recomendado para este tipo de canal utiliza compressor
+> para controlar a dinâmica, melhorar a inteligibilidade e manter
+> um nível de volume mais consistente.
+
+Resultado esperado
+
+- responder perguntas técnicas;
+- explicar recomendações geradas pelo sistema;
+- reutilizar Recommendation Profiles e Recommendation Engine;
+- servir como base para o Copilot Inteligente das próximas Sprints.
 
 ---
 
-# I-086 — Diagnóstico de Microfonia
+# I-086 — Diagnóstico de Microfonia ✅ (Concluído)
 
-Implementação das regras específicas para detecção de microfonia.
+Primeira Engine especializada em detecção de microfonia.
 
-Exemplos:
+Nesta Sprint a IA ainda atua como sistema de diagnóstico.
 
-- Frequências críticas
-- Posicionamento
-- Ganho excessivo
-- Monitores
-- PA
-- Microfones
+Itens analisados:
+
+- ganho
+- frequência crítica
+- proximidade do limite de feedback
+- HPF
+- EQ
+- posicionamento do microfone
+
+Resultado:
+
+- frequência provável
+- risco
+- severidade
+- recomendações
 
 ---
 
 # I-087 — Diagnóstico de Compressão
 
-Análise automática das configurações de compressor.
+Análise automática dos compressores.
 
-Exemplos:
+Itens avaliados:
 
 - Threshold
 - Ratio
 - Attack
 - Release
 - Makeup Gain
+- Bypass
+- Configuração recomendada
 
 ---
 
 # I-088 — Diagnóstico de Equalização
 
-Análise automática da equalização dos canais.
+Análise automática da resposta em frequência do canal.
 
-Exemplos:
+Nesta Sprint será implementada a comparação detalhada entre a
+configuração atual da mesa e o perfil recomendado, abrangendo
+todos os elementos relacionados à resposta em frequência.
+
+Itens avaliados:
 
 - HPF
 - LPF
-- Graves
-- Médios
-- Agudos
-- Presença
+- Equalizador habilitado/desabilitado
+- Banda Low
+- Banda Low Mid
+- Banda High Mid
+- Banda High
+- Frequência de cada banda
+- Ganho de cada banda
+- Fator Q de cada banda
+- Curva recomendada por tipo de canal
+
+Resultado esperado:
+
+- Identificar diferenças entre a configuração atual e o perfil recomendado.
+- Gerar recomendações detalhadas para cada banda do equalizador.
+- Avaliar a resposta em frequência completa do canal.
 
 ---
 
 # I-089 — Diagnóstico Geral
 
-Consolidação de todos os diagnósticos produzidos pela Engine.
+Consolidação de todos os diagnósticos.
 
-O resultado deverá apresentar:
+Resultado:
 
 - Resumo geral
 - Problemas encontrados
-- Classificação por severidade
-- Recomendações
+- Severidade
 - Prioridades
-- Situação geral da mixagem
+- Recomendações
 
 ---
 
-# I-090 até I-099 — Plataforma de Inteligência
+# I-090 — Sistema de Monitoramento (AUX)
 
-Expansão da plataforma de inteligência do Audio Copilot.
+Implementação completa do modelo de monitoramento.
 
-Esta etapa poderá incluir:
+Esta Sprint trata exclusivamente dos barramentos AUX.
 
-- Novas regras
-- Novos diagnósticos
-- Novas bases de conhecimento
-- Otimizações
-- Aprimoramento das recomendações
-- Expansão do Assistente
-- Integração com IA conversacional
-- Aprendizado baseado em conhecimento
-- Recursos avançados de diagnóstico
+Inclui:
+
+- modelo de barramentos
+- tipos de barramento
+- nomes
+- grupos
+- envios
+- Pre/Post
+- mute
+- níveis
+
+Tipos suportados:
+
+- Monitor de chão
+- In-ear
+- Side Fill
+- Broadcast
+- Streaming
+- Gravação
+- Envio externo
+
+Nesta Sprint a IA ainda não interfere automaticamente.
+
+---
+
+# I-091 — Sistema de Monitores
+
+Especialização dos barramentos AUX.
+
+Cada monitor possuirá seu próprio perfil.
+
+Exemplos:
+
+- Monitor Pastor
+- Monitor Vocal
+- Monitor Banda
+- In-ear Individual
+- In-ear Compartilhado
+
+Cada barramento possuirá:
+
+- RecommendationProfile
+- Nome
+- Tipo
+- Prioridade
+
+---
+
+# I-092 — Sistema de FX
+
+Validação dos processadores internos.
+
+Inclui:
+
+- Reverb
+- Delay
+- Chorus
+- FX Sends
+- FX Returns
+- Bypass
+
+---
+
+# I-093 — Sistema de Roteamento
+
+Primeira representação completa do fluxo do áudio.
+
+O sistema conhecerá:
+
+- Main LR
+- AUX
+- FX
+- Matrix
+- USB
+- Broadcast
+- Gravação
+
+A partir desta Sprint o Audio Copilot deixa de enxergar apenas canais e passa a enxergar caminhos do áudio.
+
+---
+
+# I-094 — Signal Path Engine
+
+Nova Engine responsável por modelar toda a topologia do sistema.
+
+Ela conhecerá:
+
+- canais
+- barramentos
+- processadores
+- saídas
+- caixas
+- monitores
+- subwoofers
+- in-ear
+- broadcast
+
+Exemplo
+
+```
+Microfone
+
+↓
+
+Pré
+
+↓
+
+HPF
+
+↓
+
+EQ
+
+↓
+
+Compressor
+
+↓
+
+Main LR
+
+↓
+
+PA
+```
+
+Outro exemplo
+
+```
+Microfone
+
+↓
+
+Pré
+
+↓
+
+HPF
+
+↓
+
+EQ
+
+↓
+
+Compressor
+
+↓
+
+Aux 8
+
+↓
+
+Monitor
+```
+
+A IA deixa de analisar apenas canais.
+
+Agora ela analisa rotas.
+
+---
+
+# I-095 — Diagnóstico de Rotas
+
+Cada rota passa a possuir diagnóstico próprio.
+
+Exemplos
+
+```
+Mic Pastor
+↓
+
+Main LR
+↓
+
+PA
+```
+
+```
+Mic Pastor
+↓
+
+Aux 8
+↓
+
+Monitor
+```
+
+```
+Violão
+↓
+
+Main LR
+↓
+
+Sub
+```
+
+O diagnóstico passa a considerar:
+
+- origem
+- destino
+- processamento
+- ambiente
+
+---
+
+# I-096 — Motor de Monitoramento Contínuo
+
+A partir desta Sprint o Audio Copilot passa a funcionar continuamente.
+
+Não existe mais apenas o Checklist.
+
+Existe um monitor permanente.
+
+Fluxo
+
+```
+Leitura
+
+↓
+
+Análise
+
+↓
+
+Decisão
+
+↓
+
+Nova leitura
+```
+
+O sistema monitora continuamente:
+
+- níveis
+- medidores
+- clipping
+- feedback
+- saturação
+- compressão
+- dinâmica
+- barramentos
+- saídas
+
+Objetivo:
+
+Antecipar problemas antes que eles sejam percebidos pelo operador.
+
+---
+
+# I-097 — Sistema de Ações Inteligentes
+
+Grande diferencial do Audio Copilot.
+
+A IA deixa de apenas recomendar.
+
+Ela passa a agir.
+
+Exemplos:
+
+- reduzir envio do AUX correto
+- reduzir Main LR
+- reduzir envio para Sub
+- aplicar notch automático
+- reduzir ganho
+- mutar temporariamente
+- alterar compressor
+- alterar EQ
+
+Toda ação deverá:
+
+- ser registrada
+- poder ser desfeita
+- gerar notificação ao operador
+
+---
+
+# I-098 — Recuperação Inteligente
+
+Após agir automaticamente, a IA continua monitorando.
+
+Quando o problema desaparecer:
+
+- restaura os volumes
+- remove notch
+- restaura EQ
+- restaura compressor
+- restaura ganho
+
+Tudo automaticamente.
+
+---
+
+# I-099 — IA Supervisora
+
+Consolidação da inteligência operacional.
+
+A IA passa a trabalhar continuamente.
+
+Fluxo permanente
+
+```
+Monitorar
+
+↓
+
+Prever
+
+↓
+
+Diagnosticar
+
+↓
+
+Decidir
+
+↓
+
+Executar
+
+↓
+
+Validar
+
+↓
+
+Aprender
+```
+
+Ela deverá decidir:
+
+- apenas alertar
+- sugerir
+- agir automaticamente
+
+Sempre escolhendo a menor intervenção possível.
 
 ---
 
@@ -694,101 +1328,50 @@ Esta etapa poderá incluir:
 
 ## I-100 até I-114
 
----
-
-## I-100 — Ui24R Simulator
-
----
-
-## I-101 — Simulação de Canais
-
----
-
-## I-102 — Simulação de EQ
-
----
-
-## I-103 — Simulação de Compressor
-
----
-
-## I-104 — Simulação de Gate
-
----
-
-## I-105 — Simulação de AUX
-
----
-
-## I-106 — Simulação de FX
-
----
-
-## I-107 — Snapshots
-
----
-
-## I-108 — Cenas
-
----
-
-## I-109 — Eventos Simulados
-
----
-
-## I-110 — Operação Completa
+- Ui24R Simulator
+- Simulação de canais
+- Simulação de EQ
+- Simulação de Compressor
+- Simulação de Gate
+- Simulação de AUX
+- Simulação de FX
+- Snapshots
+- Cenas
+- Eventos simulados
+- Operação completa
 
 Será possível operar uma Ui24R virtual sem possuir o equipamento físico.
 
 ---
 
-# FASE 5 — Audio Copilot
+# FASE 5 — Audio Copilot Inteligente
 
 ## I-115 até I-139
 
----
+A IA passa a aprender continuamente.
 
-## I-115 — Sugestões Automáticas
+Inclui:
 
----
-
-## I-116 — Correções Automáticas
-
----
-
-## I-117 — Análise da Configuração
-
----
-
-## I-118 — Detecção de Problemas
-
----
-
-## I-119 — Explicação das Recomendações
-
----
-
-## I-120 — IA Conversacional
+- Aprendizado operacional
+- Perfil da igreja
+- Perfil dos operadores
+- Perfil dos músicos
+- Perfil dos pastores
+- Histórico de problemas
+- Recomendações preventivas
+- Ajustes preditivos
+- IA Conversacional
+- Otimização automática
 
 Exemplo
 
-Pergunta
+O sistema aprende que:
 
-```text
-Meu pastor está com excesso de grave.
-```
+- determinado pastor gera feedback em 630 Hz quando utiliza determinado microfone;
+- um monitor específico costuma gerar microfonia em determinada posição;
+- determinado músico sempre solicita mais retorno.
 
-Resposta
-
-```text
-Reduza aproximadamente 3 dB em 250 Hz utilizando Q=1.2.
-```
-
----
-
-## I-121 até I-139
-
-Expansão da inteligência artificial.
+Antes mesmo do culto começar, a IA poderá sugerir ou preparar automaticamente a configuração ideal.
 
 ---
 
@@ -796,53 +1379,20 @@ Expansão da inteligência artificial.
 
 ## I-140 até I-159
 
-Nesta fase inicia-se a comunicação com equipamentos reais.
+Integração com equipamentos reais.
 
----
+Inclui:
 
-## I-140 — Cliente Ui24R
-
----
-
-## I-141 — Leitura
-
----
-
-## I-142 — Escrita
-
----
-
-## I-143 — Sincronização
-
----
-
-## I-144 — Upload
-
----
-
-## I-145 — Download
-
----
-
-## I-146 — Snapshots Reais
-
----
-
-## I-147 — Projetos Reais
-
----
-
-## I-148 — Eventos Reais
-
----
-
-## I-149 — Monitoramento
-
----
-
-## I-150 até I-159
-
-Polimento geral da integração.
+- Cliente Ui24R
+- Leitura
+- Escrita
+- Sincronização
+- Upload
+- Download
+- Snapshots Reais
+- Projetos
+- Eventos
+- Monitoramento em Tempo Real
 
 ---
 
@@ -863,28 +1413,26 @@ Polimento geral da integração.
 
 ---
 
-# Visão Arquitetural
+# Filosofia da Plataforma
 
-```text
-                   Audio Copilot IPP
-                          │
-          ┌───────────────┼────────────────┐
-          │               │                │
-     Inteligência     Simulador      Equipamentos
-          │               │                │
-          │               │        ┌───────┴────────┐
-          │               │        │                │
-          ▼               ▼        ▼                ▼
-   Diagnóstico      Ui24R Sim    Ui24R      Outros Adaptadores
-                                           (X32, M32, Yamaha,
-                                           Allen & Heath...)
-```
+O Audio Copilot deixa de ser apenas um software de configuração de mesas digitais.
 
-## Benefícios
+Ele passa a atuar como um **Copiloto Inteligente de Áudio em Tempo Real**.
 
-- IA independente da mesa de som.
-- Simulador funcionando sem equipamento físico.
-- Regras reutilizáveis.
-- Diagnósticos independentes do hardware.
-- Arquitetura preparada para múltiplos fabricantes.
-- Desenvolvimento desacoplado da Ui24R durante praticamente todo o projeto.
+Sua arquitetura é baseada em seis pilares:
+
+1. **Checklist** — valida a configuração antes do evento.
+2. **Recommendation Engine** — define a configuração ideal para cada canal.
+3. **Signal Path Engine** — compreende todo o caminho percorrido pelo áudio.
+4. **Real-Time Monitoring Engine** — monitora continuamente todos os sinais e barramentos.
+5. **Intelligent Action Engine** — executa intervenções automáticas com a menor alteração possível.
+6. **Operational Learning Engine** — aprende continuamente com a operação específica de cada igreja, operador e ambiente.
+
+## Princípios Fundamentais
+
+- A IA deve agir em milissegundos.
+- A IA deve intervir apenas no componente responsável pelo problema.
+- A IA deve preservar ao máximo a mixagem original.
+- Toda intervenção deve ser registrada e reversível.
+- A IA deve validar continuamente o resultado das ações executadas.
+- A IA deve aprender com o histórico operacional para antecipar problemas futuros.

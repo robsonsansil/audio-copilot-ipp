@@ -1,0 +1,148 @@
+{
+    "UNKNOWN": [],
+
+    "VOCAL": [
+        "VOCAL",
+        "VOZ",
+        "MIC",
+        "MICROFONE",
+
+        "MIC LEAD",
+        "MIC BACK",
+        "MIC PRINCIPAL",
+        "MIC VOCAL",
+
+        "VOCAL LEAD",
+        "VOCAL BACK",
+
+        "LEAD VOCAL",
+        "BACK VOCAL",
+
+        "MIC AZUL",
+        "MIC VERDE",
+        "MIC VERMELHO",
+        "MIC AMARELO",
+        "MIC BRANCO",
+        "MIC PRETO",
+        "MIC CINZA",
+        "MIC ROXO",
+        "MIC LARANJA",
+
+        "AZUL",
+        "VERDE",
+        "VERMELHO",
+        "AMARELO",
+        "BRANCO",
+        "PRETO",
+        "CINZA",
+        "ROXO",
+        "LARANJA",
+
+        "SEM FIO",
+        "WIRELESS",
+
+        "LEAD",
+        "BACK",
+        "BACKING",
+        "TENOR",
+        "CONTRALTO",
+        "SOPRANO",
+        "BARITONO"
+    ],
+
+    "PULPIT": [
+        "PULPITO",
+        "PÚLPITO",
+        "PASTOR",
+        "PREGAÇÃO",
+        "PREGACAO",
+        "PALAVRA",
+        "SERMÃO",
+        "SERMAO",
+        "MENSAGEM",
+        "PREGADOR"
+    ],
+
+    "ACOUSTIC_GUITAR": [
+        "VIOLAO",
+        "VIOLÃO",
+        "ACOUSTIC",
+        "ACUSTICO",
+        "ACÚSTICO"
+    ],
+
+    "ELECTRIC_GUITAR": [
+        "GUITARRA",
+        "GUITAR",
+        "GTR"
+    ],
+
+    "BASS": [
+        "BAIXO",
+        "BASS",
+        "CONTRA BAIXO",
+        "CONTRABAIXO"
+    ],
+
+    "KEYBOARD": [
+        "TECLADO",
+        "KEYBOARD",
+        "KEY",
+        "PIANO",
+        "SYNTH",
+        "SINTETIZADOR"
+    ],
+
+    "CAJON": [
+        "CAJON",
+        "CAJÓN"
+    ],
+
+    "DRUM": [
+        "BATERIA",
+        "DRUM",
+        "BUMBO",
+        "CAIXA",
+        "SURDO",
+        "TOM",
+        "FLOOR",
+        "HI HAT",
+        "HI-HAT",
+        "CHIMBAL",
+        "RIDE",
+        "CRASH",
+        "OVERHEAD"
+    ],
+
+    "PLAYBACK": [
+        "PLAYBACK",
+        "CLICK",
+        "CLIQUE",
+        "METRONOMO",
+        "METRONOMO",
+        "LOOP",
+        "TRACK",
+        "BT"
+    ],
+
+    "MEDIA": [
+        "MULTIMIDIA",
+        "MULTIMÍDIA",
+        "MIDIA",
+        "MÍDIA",
+        "MEDIA",
+        "PC",
+        "NOTEBOOK",
+        "COMPUTADOR"
+    ],
+
+    "AMBIENT": [
+        "AMBIENTE",
+        "AMBIENT",
+        "ROOM",
+        "PLATEIA",
+        "AUDIENCIA",
+        "AUDIÊNCIA",
+        "AUDIENCE"
+    ]
+}

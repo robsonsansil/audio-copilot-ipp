@@ -1,0 +1,49 @@
+{
+  "id": "keyboard",
+  "title": "Teclado",
+  "category": "instrument",
+  "tags": [
+    "teclado",
+    "keyboard",
+    "piano",
+    "pads",
+    "strings",
+    "sintetizador",
+    "louvor"
+  ],
+  "summary": "Instrumento harmônico responsável por preencher a mix com pianos, pads, strings e timbres de apoio, devendo complementar a banda sem competir com os vocais.",
+  "content": [
+    "O teclado pode reproduzir uma ampla faixa de frequências, desde graves até agudos, exigindo cuidado na equalização.",
+    "Em músicas congregacionais, os timbres mais utilizados são piano, piano elétrico, pads, strings e órgãos.",
+    "Os graves do teclado normalmente não devem competir com o contrabaixo ou com os subwoofers.",
+    "Pads e strings devem preencher o ambiente sem mascarar a inteligibilidade das vozes.",
+    "Pianos necessitam boa definição na região dos médios para permanecerem presentes na mix.",
+    "A maioria dos teclados modernos possui efeitos internos de alta qualidade, reduzindo a necessidade de processamento adicional na mesa.",
+    "A saída do teclado é de nível de linha e normalmente apresenta excelente relação sinal-ruído.",
+    "Sempre que possível, utilizar conexão estéreo (L/R) através de Direct Box para preservar a imagem sonora dos timbres."
+  ],
+  "recommendations": [
+    "Ajustar o ganho para picos entre -12 dBFS e -6 dBFS.",
+    "Utilizar HPF entre 60 Hz e 80 Hz para liberar espaço para o contrabaixo e os subwoofers.",
+    "Aplicar pequenos cortes entre 250 Hz e 400 Hz caso o som esteja embolado.",
+    "Realçar discretamente entre 2 kHz e 3 kHz quando o piano precisar de maior definição.",
+    "Adicionar brilho apenas se necessário, normalmente entre 5 kHz e 8 kHz.",
+    "Utilizar compressor de forma bastante moderada, apenas para controlar pequenos picos.",
+    "Normalmente não utilizar Gate, pois o teclado possui saída de linha com baixo nível de ruído.",
+    "Evitar excesso de volume dos pads para não mascarar os vocais durante o louvor."
+  ],
+  "related_topics": [
+    "gain",
+    "equalization",
+    "compressor",
+    "gate",
+    "bass",
+    "vocals",
+    "direct_box"
+  ],
+  "references": [
+    "Soundcraft Ui24R User Guide",
+    "Yamaha Sound Reinforcement Handbook",
+    "Audio Copilot IPP Preset — Teclado"
+  ]
+}

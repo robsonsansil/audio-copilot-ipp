@@ -1,0 +1,95 @@
+{
+  "id": "condenser",
+  "title": "Microfone Condensador",
+  "category": "microphones",
+  "summary": "Microfones condensadores possuem alta sensibilidade, ampla resposta de frequência e excelente riqueza de detalhes. São indicados para aplicações que exigem maior fidelidade sonora e normalmente necessitam de alimentação Phantom Power (+48 V).",
+  "keywords": [
+    "condenser",
+    "condensador",
+    "phantom",
+    "48v",
+    "microfone condensador",
+    "alta sensibilidade",
+    "estúdio",
+    "instrumentos",
+    "overhead",
+    "voz"
+  ],
+  "content": [
+    {
+      "type": "definition",
+      "text": "O microfone condensador utiliza um diafragma extremamente leve formando um capacitor. Essa construção proporciona elevada sensibilidade, ampla resposta de frequência e excelente reprodução dos detalhes do áudio."
+    },
+    {
+      "type": "characteristics",
+      "items": [
+        "Alta sensibilidade.",
+        "Grande riqueza de detalhes.",
+        "Resposta de frequência ampla.",
+        "Excelente resposta aos transientes.",
+        "Baixo nível de distorção.",
+        "Necessita alimentação Phantom Power (+48 V), na maioria dos modelos."
+      ]
+    },
+    {
+      "type": "advantages",
+      "items": [
+        "Som mais natural.",
+        "Maior definição.",
+        "Excelente para gravações.",
+        "Captação precisa de instrumentos acústicos.",
+        "Boa reprodução de ambiência."
+      ]
+    },
+    {
+      "type": "disadvantages",
+      "items": [
+        "Mais sensível à microfonia.",
+        "Capta facilmente ruídos do ambiente.",
+        "Mais suscetível ao vazamento de outros instrumentos.",
+        "Requer maior cuidado no posicionamento."
+      ]
+    },
+    {
+      "type": "applications",
+      "items": [
+        "Vocal em estúdio.",
+        "Violão acústico.",
+        "Piano.",
+        "Corais.",
+        "Overheads de bateria.",
+        "Instrumentos acústicos.",
+        "Captação ambiente."
+      ]
+    },
+    {
+      "type": "live_sound",
+      "text": "Em sonorização ao vivo, deve ser utilizado quando o ambiente possui boa acústica e o sistema apresenta controle adequado de ganho e retorno. Em palcos muito ruidosos, normalmente microfones dinâmicos oferecem melhor desempenho."
+    },
+    {
+      "type": "phantom_power",
+      "text": "A maioria dos microfones condensadores necessita de alimentação Phantom Power (+48 V). Antes de ativá-la, confirme que o equipamento conectado é compatível."
+    },
+    {
+      "type": "best_practices",
+      "items": [
+        "Ativar o Phantom Power apenas quando necessário.",
+        "Evitar apontar diretamente para caixas de retorno.",
+        "Manter distância adequada da fonte sonora.",
+        "Regular o ganho cuidadosamente devido à alta sensibilidade.",
+        "Aplicar HPF quando necessário para reduzir ruídos de baixa frequência."
+      ]
+    },
+    {
+      "type": "related_topics",
+      "items": [
+        "dynamic",
+        "phantom_power",
+        "gain",
+        "feedback",
+        "polar_patterns",
+        "cardioid"
+      ]
+    }
+  ]
+}

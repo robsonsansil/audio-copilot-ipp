@@ -5,3 +5,4 @@ Programa principal.
 """
 
 print("Audio Copilot IPP iniciado.")
+

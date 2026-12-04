@@ -20,30 +20,9 @@ from equalization_diagnostic.severity import (
 
 class EqualizationAnalyzer:
     """
-    Responsável por analisar a configuração
-    de equalização de um canal.
+    Analisa a configuração de equalização
+    de um canal.
     """
-
-    def _add_warning(
-        self,
-        result: EqualizationResult,
-        *,
-        title: str,
-        description: str,
-        recommendation: EqualizationRecommendation,
-    ) -> None:
-        """
-        Adiciona uma advertência ao resultado.
-        """
-
-        result.add_issue(
-            EqualizationIssue(
-                title=title,
-                description=description,
-                severity=EqualizationSeverity.WARNING,
-                recommendation=recommendation,
-            )
-        )
 
     def analyze(
         self,
@@ -55,55 +34,53 @@ class EqualizationAnalyzer:
 
         result = EqualizationResult()
 
-        #
-        # Equalizador
-        #
-
         equalizer = getattr(
             channel,
             "equalizer",
             None,
         )
 
+        #
+        # Equalizador inexistente
+        #
         if equalizer is None:
-            self._add_warning(
-                result,
-                title="Equalizador inexistente",
-                description=(
-                    "O canal não possui configuração "
-                    "de equalização."
-                ),
-                recommendation=(
-                    EqualizationRecommendation
-                    .ENABLE_EQUALIZER
-                ),
+            result.add_issue(
+                EqualizationIssue(
+                    title="Equalizador inexistente",
+                    description=(
+                        "O canal não possui "
+                        "configuração de equalização."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.ENABLE_EQUALIZER
+                    ),
+                )
             )
-
             return result
 
-        if not getattr(
-            equalizer,
-            "enabled",
-            False,
-        ):
-            self._add_warning(
-                result,
-                title="Equalizador desabilitado",
-                description=(
-                    "O equalizador está desabilitado."
-                ),
-                recommendation=(
-                    EqualizationRecommendation
-                    .ENABLE_EQUALIZER
-                ),
+        #
+        # Equalizador desabilitado
+        #
+        if not equalizer.enabled:
+            result.add_issue(
+                EqualizationIssue(
+                    title="Equalizador desabilitado",
+                    description=(
+                        "O equalizador está "
+                        "desabilitado."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.ENABLE_EQUALIZER
+                    ),
+                )
             )
-
             return result
 
         #
         # HPF
         #
-
         hpf = getattr(
             equalizer,
             "hpf",
@@ -111,43 +88,40 @@ class EqualizationAnalyzer:
         )
 
         if hpf is None:
-            self._add_warning(
-                result,
-                title="HPF inexistente",
-                description=(
-                    "O equalizador não possui "
-                    "configuração de HPF."
-                ),
-                recommendation=(
-                    EqualizationRecommendation
-                    .ENABLE_HPF
-                ),
+            result.add_issue(
+                EqualizationIssue(
+                    title="HPF inexistente",
+                    description=(
+                        "O filtro passa-altas "
+                        "não foi encontrado."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.ENABLE_HPF
+                    ),
+                )
             )
-
             return result
 
-        if not getattr(
-            hpf,
-            "enabled",
-            False,
-        ):
-            self._add_warning(
-                result,
-                title="HPF desabilitado",
-                description=(
-                    "O filtro passa-altas está "
-                    "desabilitado."
-                ),
-                recommendation=(
-                    EqualizationRecommendation
-                    .ENABLE_HPF
-                ),
+        if not hpf.enabled:
+            result.add_issue(
+                EqualizationIssue(
+                    title="HPF desabilitado",
+                    description=(
+                        "O filtro passa-altas "
+                        "está desabilitado."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.ENABLE_HPF
+                    ),
+                )
             )
+            return result
 
         #
         # LPF
         #
-
         lpf = getattr(
             equalizer,
             "lpf",
@@ -155,37 +129,199 @@ class EqualizationAnalyzer:
         )
 
         if lpf is None:
-            self._add_warning(
-                result,
-                title="LPF inexistente",
-                description=(
-                    "O equalizador não possui "
-                    "configuração de LPF."
-                ),
-                recommendation=(
-                    EqualizationRecommendation
-                    .ENABLE_LPF
-                ),
+            result.add_issue(
+                EqualizationIssue(
+                    title="LPF inexistente",
+                    description=(
+                        "O filtro passa-baixas "
+                        "não foi encontrado."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.ENABLE_LPF
+                    ),
+                )
             )
-
             return result
 
-        if not getattr(
-            lpf,
-            "enabled",
-            False,
-        ):
-            self._add_warning(
-                result,
-                title="LPF desabilitado",
-                description=(
-                    "O filtro passa-baixas está "
-                    "desabilitado."
-                ),
-                recommendation=(
-                    EqualizationRecommendation
-                    .ENABLE_LPF
-                ),
+        if not lpf.enabled:
+            result.add_issue(
+                EqualizationIssue(
+                    title="LPF desabilitado",
+                    description=(
+                        "O filtro passa-baixas "
+                        "está desabilitado."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.ENABLE_LPF
+                    ),
+                )
             )
+            return result
+
+        #
+        # Banda Low
+        #
+        low = getattr(
+            equalizer,
+            "low",
+            None,
+        )
+
+        if low is None:
+            result.add_issue(
+                EqualizationIssue(
+                    title="Banda Low inexistente",
+                    description=(
+                        "A banda Low "
+                        "não foi encontrada."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.REVIEW_EQUALIZATION
+                    ),
+                )
+            )
+            return result
+
+        if not low.enabled:
+            result.add_issue(
+                EqualizationIssue(
+                    title="Banda Low desabilitada",
+                    description=(
+                        "A banda Low "
+                        "está desabilitada."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.REVIEW_EQUALIZATION
+                    ),
+                )
+            )
+            return result
+
+        #
+        # Banda Low Mid
+        #
+        low_mid = getattr(
+            equalizer,
+            "low_mid",
+            None,
+        )
+
+        if low_mid is None:
+            result.add_issue(
+                EqualizationIssue(
+                    title="Banda Low Mid inexistente",
+                    description=(
+                        "A banda Low Mid "
+                        "não foi encontrada."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.REVIEW_EQUALIZATION
+                    ),
+                )
+            )
+            return result
+
+        if not low_mid.enabled:
+            result.add_issue(
+                EqualizationIssue(
+                    title="Banda Low Mid desabilitada",
+                    description=(
+                        "A banda Low Mid "
+                        "está desabilitada."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.REVIEW_EQUALIZATION
+                    ),
+                )
+            )
+            return result
+
+        #
+        # Banda High Mid
+        #
+        high_mid = getattr(
+            equalizer,
+            "high_mid",
+            None,
+        )
+
+        if high_mid is None:
+            result.add_issue(
+                EqualizationIssue(
+                    title="Banda High Mid inexistente",
+                    description=(
+                        "A banda High Mid "
+                        "não foi encontrada."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.REVIEW_EQUALIZATION
+                    ),
+                )
+            )
+            return result
+
+        if not high_mid.enabled:
+            result.add_issue(
+                EqualizationIssue(
+                    title="Banda High Mid desabilitada",
+                    description=(
+                        "A banda High Mid "
+                        "está desabilitada."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.REVIEW_EQUALIZATION
+                    ),
+                )
+            )
+            return result
+
+        #
+        # Banda High
+        #
+        high = getattr(
+            equalizer,
+            "high",
+            None,
+        )
+
+        if high is None:
+            result.add_issue(
+                EqualizationIssue(
+                    title="Banda High inexistente",
+                    description=(
+                        "A banda High "
+                        "não foi encontrada."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.REVIEW_EQUALIZATION
+                    ),
+                )
+            )
+            return result
+
+        if not high.enabled:
+            result.add_issue(
+                EqualizationIssue(
+                    title="Banda High desabilitada",
+                    description=(
+                        "A banda High "
+                        "está desabilitada."
+                    ),
+                    severity=EqualizationSeverity.WARNING,
+                    recommendation=(
+                        EqualizationRecommendation.REVIEW_EQUALIZATION
+                    ),
+                )
+            )
+            return result
 
         return result

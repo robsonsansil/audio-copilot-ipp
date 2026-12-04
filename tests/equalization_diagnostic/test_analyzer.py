@@ -33,6 +33,24 @@ class DummyHPF:
         self.enabled = enabled
 
 
+class DummyBand:
+    """
+    Banda fictícia do equalizador.
+    """
+
+    def __init__(
+        self,
+        enabled: bool = True,
+        gain: float = 0.0,
+        frequency: float = 100.0,
+        q: float = 1.0,
+    ) -> None:
+        self.enabled = enabled
+        self.gain = gain
+        self.frequency = frequency
+        self.q = q
+
+
 class DummyEqualizer:
     """
     Equalizador fictício.
@@ -43,10 +61,18 @@ class DummyEqualizer:
         enabled: bool = True,
         hpf=None,
         lpf=None,
+        low=None,
+        low_mid=None,
+        high_mid=None,
+        high=None,
     ) -> None:
         self.enabled = enabled
         self.hpf = hpf
         self.lpf = lpf
+        self.low = low
+        self.low_mid = low_mid
+        self.high_mid = high_mid
+        self.high = high
 
 
 class DummyChannelWithEqualizer:
@@ -56,14 +82,22 @@ class DummyChannelWithEqualizer:
 
     def __init__(
         self,
-        enabled: bool = True,
+        enabled=True,
         hpf=None,
         lpf=None,
-    ) -> None:
+        low=None,
+        low_mid=None,
+        high_mid=None,
+        high=None,
+    ):
         self.equalizer = DummyEqualizer(
             enabled=enabled,
             hpf=hpf,
             lpf=lpf,
+            low=low,
+            low_mid=low_mid,
+            high_mid=high_mid,
+            high=high,
         )
 
 
@@ -107,6 +141,10 @@ def test_channel_with_equalizer():
         DummyChannelWithEqualizer(
             hpf=DummyHPF(),
             lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
         )
     )
 
@@ -115,11 +153,6 @@ def test_channel_with_equalizer():
 
 
 def test_equalizer_disabled():
-    """
-    Deve gerar uma inconsistência quando o
-    equalizador estiver desabilitado.
-    """
-
     analyzer = EqualizationAnalyzer()
 
     result = analyzer.analyze(
@@ -127,6 +160,10 @@ def test_equalizer_disabled():
             enabled=False,
             hpf=DummyHPF(),
             lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
         )
     )
 
@@ -134,10 +171,7 @@ def test_equalizer_disabled():
 
     issue = result.issues[0]
 
-    assert (
-        issue.title
-        == "Equalizador desabilitado"
-    )
+    assert issue.title == "Equalizador desabilitado"
 
     assert (
         issue.severity
@@ -151,11 +185,6 @@ def test_equalizer_disabled():
 
 
 def test_equalizer_enabled():
-    """
-    Não deve gerar inconsistências quando o
-    equalizador estiver habilitado.
-    """
-
     analyzer = EqualizationAnalyzer()
 
     result = analyzer.analyze(
@@ -163,6 +192,10 @@ def test_equalizer_enabled():
             enabled=True,
             hpf=DummyHPF(),
             lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
         )
     )
 
@@ -171,11 +204,6 @@ def test_equalizer_enabled():
 
 
 def test_hpf_not_found():
-    """
-    Deve gerar uma inconsistência quando
-    o HPF não existir.
-    """
-
     analyzer = EqualizationAnalyzer()
 
     result = analyzer.analyze(
@@ -183,6 +211,10 @@ def test_hpf_not_found():
             enabled=True,
             hpf=None,
             lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
         )
     )
 
@@ -204,11 +236,6 @@ def test_hpf_not_found():
 
 
 def test_hpf_disabled():
-    """
-    Deve gerar uma inconsistência quando
-    o HPF estiver desabilitado.
-    """
-
     analyzer = EqualizationAnalyzer()
 
     result = analyzer.analyze(
@@ -218,6 +245,10 @@ def test_hpf_disabled():
                 enabled=False,
             ),
             lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
         )
     )
 
@@ -239,20 +270,17 @@ def test_hpf_disabled():
 
 
 def test_hpf_enabled():
-    """
-    Não deve gerar inconsistências quando
-    o HPF estiver habilitado.
-    """
-
     analyzer = EqualizationAnalyzer()
 
     result = analyzer.analyze(
         DummyChannelWithEqualizer(
             enabled=True,
-            hpf=DummyHPF(
-                enabled=True,
-            ),
+            hpf=DummyHPF(),
             lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
         )
     )
 
@@ -261,11 +289,6 @@ def test_hpf_enabled():
 
 
 def test_lpf_not_found():
-    """
-    Deve gerar uma inconsistência quando
-    o LPF não existir.
-    """
-
     analyzer = EqualizationAnalyzer()
 
     result = analyzer.analyze(
@@ -273,6 +296,10 @@ def test_lpf_not_found():
             enabled=True,
             hpf=DummyHPF(),
             lpf=None,
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
         )
     )
 
@@ -294,11 +321,6 @@ def test_lpf_not_found():
 
 
 def test_lpf_disabled():
-    """
-    Deve gerar uma inconsistência quando
-    o LPF estiver desabilitado.
-    """
-
     analyzer = EqualizationAnalyzer()
 
     result = analyzer.analyze(
@@ -308,6 +330,10 @@ def test_lpf_disabled():
             lpf=DummyHPF(
                 enabled=False,
             ),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
         )
     )
 
@@ -329,20 +355,363 @@ def test_lpf_disabled():
 
 
 def test_lpf_enabled():
-    """
-    Não deve gerar inconsistências quando
-    o LPF estiver habilitado.
-    """
-
     analyzer = EqualizationAnalyzer()
 
     result = analyzer.analyze(
         DummyChannelWithEqualizer(
             enabled=True,
             hpf=DummyHPF(),
-            lpf=DummyHPF(
-                enabled=True,
+            lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
+        )
+    )
+
+    assert result.issue_count == 0
+    assert result.has_issues is False
+
+
+def test_low_band_not_found():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=None,
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
+        )
+    )
+
+    assert result.issue_count == 1
+
+    issue = result.issues[0]
+
+    assert (
+        issue.title
+        == "Banda Low inexistente"
+    )
+
+    assert (
+        issue.severity
+        == EqualizationSeverity.WARNING
+    )
+
+    assert (
+        issue.recommendation
+        == EqualizationRecommendation.REVIEW_EQUALIZATION
+    )
+
+
+def test_low_band_disabled():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=DummyBand(
+                enabled=False,
             ),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
+        )
+    )
+
+    assert result.issue_count == 1
+
+    issue = result.issues[0]
+
+    assert (
+        issue.title
+        == "Banda Low desabilitada"
+    )
+
+    assert (
+        issue.severity
+        == EqualizationSeverity.WARNING
+    )
+
+    assert (
+        issue.recommendation
+        == EqualizationRecommendation.REVIEW_EQUALIZATION
+    )
+
+
+def test_low_band_enabled():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
+        )
+    )
+
+    assert result.issue_count == 0
+    assert result.has_issues is False
+
+
+def test_low_mid_band_not_found():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=None,
+            high_mid=DummyBand(),
+            high=DummyBand(),
+        )
+    )
+
+    assert result.issue_count == 1
+
+    issue = result.issues[0]
+
+    assert issue.title == "Banda Low Mid inexistente"
+
+    assert (
+        issue.severity
+        == EqualizationSeverity.WARNING
+    )
+
+    assert (
+        issue.recommendation
+        == EqualizationRecommendation.REVIEW_EQUALIZATION
+    )
+
+
+def test_low_mid_band_disabled():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(
+                enabled=False,
+            ),
+            high_mid=DummyBand(),
+            high=DummyBand(),
+        )
+    )
+
+    assert result.issue_count == 1
+
+    issue = result.issues[0]
+
+    assert issue.title == "Banda Low Mid desabilitada"
+
+    assert (
+        issue.severity
+        == EqualizationSeverity.WARNING
+    )
+
+    assert (
+        issue.recommendation
+        == EqualizationRecommendation.REVIEW_EQUALIZATION
+    )
+
+
+def test_low_mid_band_enabled():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
+        )
+    )
+
+    assert result.issue_count == 0
+    assert result.has_issues is False
+
+
+def test_high_mid_band_not_found():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=None,
+            high=DummyBand(),
+        )
+    )
+
+    assert result.issue_count == 1
+
+    issue = result.issues[0]
+
+    assert issue.title == "Banda High Mid inexistente"
+
+    assert (
+        issue.severity
+        == EqualizationSeverity.WARNING
+    )
+
+    assert (
+        issue.recommendation
+        == EqualizationRecommendation.REVIEW_EQUALIZATION
+    )
+
+
+def test_high_mid_band_disabled():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(
+                enabled=False,
+            ),
+            high=DummyBand(),
+        )
+    )
+
+    assert result.issue_count == 1
+
+    issue = result.issues[0]
+
+    assert issue.title == "Banda High Mid desabilitada"
+
+    assert (
+        issue.severity
+        == EqualizationSeverity.WARNING
+    )
+
+    assert (
+        issue.recommendation
+        == EqualizationRecommendation.REVIEW_EQUALIZATION
+    )
+
+
+def test_high_mid_band_enabled():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
+        )
+    )
+
+    assert result.issue_count == 0
+    assert result.has_issues is False
+
+
+def test_high_band_not_found():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=None,
+        )
+    )
+
+    assert result.issue_count == 1
+
+    issue = result.issues[0]
+
+    assert issue.title == "Banda High inexistente"
+
+    assert (
+        issue.severity
+        == EqualizationSeverity.WARNING
+    )
+
+    assert (
+        issue.recommendation
+        == EqualizationRecommendation.REVIEW_EQUALIZATION
+    )
+
+
+def test_high_band_disabled():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(
+                enabled=False,
+            ),
+        )
+    )
+
+    assert result.issue_count == 1
+
+    issue = result.issues[0]
+
+    assert issue.title == "Banda High desabilitada"
+
+    assert (
+        issue.severity
+        == EqualizationSeverity.WARNING
+    )
+
+    assert (
+        issue.recommendation
+        == EqualizationRecommendation.REVIEW_EQUALIZATION
+    )
+
+
+def test_high_band_enabled():
+    analyzer = EqualizationAnalyzer()
+
+    result = analyzer.analyze(
+        DummyChannelWithEqualizer(
+            enabled=True,
+            hpf=DummyHPF(),
+            lpf=DummyHPF(),
+            low=DummyBand(),
+            low_mid=DummyBand(),
+            high_mid=DummyBand(),
+            high=DummyBand(),
         )
     )
 

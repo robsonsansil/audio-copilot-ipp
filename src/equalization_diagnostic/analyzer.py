@@ -24,6 +24,27 @@ class EqualizationAnalyzer:
     de equalização de um canal.
     """
 
+    def _add_warning(
+        self,
+        result: EqualizationResult,
+        *,
+        title: str,
+        description: str,
+        recommendation: EqualizationRecommendation,
+    ) -> None:
+        """
+        Adiciona uma advertência ao resultado.
+        """
+
+        result.add_issue(
+            EqualizationIssue(
+                title=title,
+                description=description,
+                severity=EqualizationSeverity.WARNING,
+                recommendation=recommendation,
+            )
+        )
+
     def analyze(
         self,
         channel,
@@ -45,21 +66,17 @@ class EqualizationAnalyzer:
         )
 
         if equalizer is None:
-            result.add_issue(
-                EqualizationIssue(
-                    title="Equalizador inexistente",
-                    description=(
-                        "O canal não possui configuração "
-                        "de equalização."
-                    ),
-                    severity=(
-                        EqualizationSeverity.WARNING
-                    ),
-                    recommendation=(
-                        EqualizationRecommendation
-                        .ENABLE_EQUALIZER
-                    ),
-                )
+            self._add_warning(
+                result,
+                title="Equalizador inexistente",
+                description=(
+                    "O canal não possui configuração "
+                    "de equalização."
+                ),
+                recommendation=(
+                    EqualizationRecommendation
+                    .ENABLE_EQUALIZER
+                ),
             )
 
             return result
@@ -69,20 +86,16 @@ class EqualizationAnalyzer:
             "enabled",
             False,
         ):
-            result.add_issue(
-                EqualizationIssue(
-                    title="Equalizador desabilitado",
-                    description=(
-                        "O equalizador está desabilitado."
-                    ),
-                    severity=(
-                        EqualizationSeverity.WARNING
-                    ),
-                    recommendation=(
-                        EqualizationRecommendation
-                        .ENABLE_EQUALIZER
-                    ),
-                )
+            self._add_warning(
+                result,
+                title="Equalizador desabilitado",
+                description=(
+                    "O equalizador está desabilitado."
+                ),
+                recommendation=(
+                    EqualizationRecommendation
+                    .ENABLE_EQUALIZER
+                ),
             )
 
             return result
@@ -98,21 +111,17 @@ class EqualizationAnalyzer:
         )
 
         if hpf is None:
-            result.add_issue(
-                EqualizationIssue(
-                    title="HPF inexistente",
-                    description=(
-                        "O equalizador não possui "
-                        "configuração de HPF."
-                    ),
-                    severity=(
-                        EqualizationSeverity.WARNING
-                    ),
-                    recommendation=(
-                        EqualizationRecommendation
-                        .ENABLE_HPF
-                    ),
-                )
+            self._add_warning(
+                result,
+                title="HPF inexistente",
+                description=(
+                    "O equalizador não possui "
+                    "configuração de HPF."
+                ),
+                recommendation=(
+                    EqualizationRecommendation
+                    .ENABLE_HPF
+                ),
             )
 
             return result
@@ -122,21 +131,17 @@ class EqualizationAnalyzer:
             "enabled",
             False,
         ):
-            result.add_issue(
-                EqualizationIssue(
-                    title="HPF desabilitado",
-                    description=(
-                        "O filtro passa-altas está "
-                        "desabilitado."
-                    ),
-                    severity=(
-                        EqualizationSeverity.WARNING
-                    ),
-                    recommendation=(
-                        EqualizationRecommendation
-                        .ENABLE_HPF
-                    ),
-                )
+            self._add_warning(
+                result,
+                title="HPF desabilitado",
+                description=(
+                    "O filtro passa-altas está "
+                    "desabilitado."
+                ),
+                recommendation=(
+                    EqualizationRecommendation
+                    .ENABLE_HPF
+                ),
             )
 
         #
@@ -150,21 +155,17 @@ class EqualizationAnalyzer:
         )
 
         if lpf is None:
-            result.add_issue(
-                EqualizationIssue(
-                    title="LPF inexistente",
-                    description=(
-                        "O equalizador não possui "
-                        "configuração de LPF."
-                    ),
-                    severity=(
-                        EqualizationSeverity.WARNING
-                    ),
-                    recommendation=(
-                        EqualizationRecommendation
-                        .ENABLE_LPF
-                    ),
-                )
+            self._add_warning(
+                result,
+                title="LPF inexistente",
+                description=(
+                    "O equalizador não possui "
+                    "configuração de LPF."
+                ),
+                recommendation=(
+                    EqualizationRecommendation
+                    .ENABLE_LPF
+                ),
             )
 
             return result
@@ -174,21 +175,17 @@ class EqualizationAnalyzer:
             "enabled",
             False,
         ):
-            result.add_issue(
-                EqualizationIssue(
-                    title="LPF desabilitado",
-                    description=(
-                        "O filtro passa-baixas está "
-                        "desabilitado."
-                    ),
-                    severity=(
-                        EqualizationSeverity.WARNING
-                    ),
-                    recommendation=(
-                        EqualizationRecommendation
-                        .ENABLE_LPF
-                    ),
-                )
+            self._add_warning(
+                result,
+                title="LPF desabilitado",
+                description=(
+                    "O filtro passa-baixas está "
+                    "desabilitado."
+                ),
+                recommendation=(
+                    EqualizationRecommendation
+                    .ENABLE_LPF
+                ),
             )
 
         return result

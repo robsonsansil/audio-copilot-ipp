@@ -933,7 +933,7 @@ Itens avaliados:
 
 ---
 
-# I-088 — Diagnóstico de Equalização
+# I-088 — Diagnóstico de Equalização ✅ (Concluído)
 
 Análise automática da resposta em frequência do canal.
 
@@ -963,13 +963,31 @@ Resultado esperado:
 
 ---
 
-# I-089 — Diagnóstico Geral
+# I-089 — Diagnóstico Geral ✅ (Concluído)
 
-Consolidação de todos os diagnósticos.
+Consolidação dos componentes responsáveis pelo diagnóstico de equalização.
 
-Resultado:
+## Objetivo
 
-- Resumo geral
+Unificar os mecanismos de análise em um único ponto de entrada (`GeneralDiagnostic`).
+
+## Etapas
+
+- ✅ I-089A — Consolidação da Análise
+- ✅ I-089B — Consolidação dos Problemas
+- ✅ I-089C — Consolidação das Prioridades
+- ✅ I-089D — Consolidação das Recomendações
+- ⏸ I-089E — Consolidação do Score de Conformidade *(adiada)*
+- ⏸ I-089F — Consolidação do Executive Summary *(adiada)*
+- ⏸ I-089G — Geração do Diagnostic Report *(adiada)*
+
+## Status
+
+Parcialmente concluída.
+
+Resultado atual:
+
+- Análise consolidada
 - Problemas encontrados
 - Severidade
 - Prioridades
@@ -977,98 +995,233 @@ Resultado:
 
 ---
 
-# I-090 — Sistema de Monitoramento (AUX)
+# I-090 — Padronização da API do Diagnóstico ✅ (Concluído)
 
-Implementação completa do modelo de monitoramento.
+Sprint técnica dedicada à padronização das interfaces públicas dos componentes do módulo de diagnóstico.
 
-Esta Sprint trata exclusivamente dos barramentos AUX.
+Esta Sprint não adiciona novas funcionalidades.
 
-Inclui:
+Seu objetivo é simplificar a integração entre os componentes existentes.
+
+## Inclui
+
+- Padronização do DiagnosticReport
+- Padronização do ExecutiveSummary
+- Padronização do ConformityScore
+- Padronização do IssuePrioritizer
+- Padronização do IntelligentRecommendationEngine
+
+## Objetivos
+
+- reduzir acoplamento
+- simplificar integrações
+- eliminar conversões desnecessárias
+- uniformizar interfaces
+- preparar o sistema para a conclusão do Diagnóstico Geral
+
+---
+
+# I-091 — Finalização do Diagnóstico Geral ✅ (Concluído)
+
+Conclusão da Sprint I-089 após a padronização das APIs.
+
+## Inclui
+
+- Consolidação do Score de Conformidade
+- Consolidação do Executive Summary
+- Geração do Diagnostic Report
+- Integração completa do GeneralDiagnostic
+
+Resultado esperado:
+
+- Diagnóstico totalmente consolidado
+- Relatório único
+- Ponto único de entrada para o sistema de diagnóstico
+
+---
+
+# FASE 4 — Infraestrutura de Consoles
+
+Nesta fase o Audio Copilot deixa de conhecer apenas a Soundcraft Ui24R e passa a possuir uma arquitetura capaz de representar qualquer console digital de áudio.
+
+O objetivo desta fase é criar um modelo interno totalmente independente do fabricante.
+
+Toda a inteligência do sistema passará a trabalhar sobre esse modelo, e não sobre arquivos ou APIs específicas.
+
+---
+
+# I-092 — Modelo de Console
+
+Implementação da abstração dos consoles digitais.
+
+## Inclui
+
+- Manufacturer
+- Console Family
+- Console Model
+- Firmware
+- Console Capabilities
+- Hardware Profile
+- Hardware Profiles reutilizáveis
+- Console Detector
+- Identificação automática do console
+- Seleção manual como fallback
+- Compatibilidade com múltiplos fabricantes
+
+## Objetivos
+
+- abstrair o equipamento físico
+- eliminar dependência da Soundcraft Ui
+- permitir suporte futuro a novos fabricantes
+- detectar automaticamente marca e modelo
+- manter compatibilidade com instalação manual
+- fornecer uma representação única do hardware para todo o sistema
+
+Nesta Sprint ainda não existe leitura de áudio.
+
+O sistema apenas identifica qual console está sendo utilizado e disponibiliza um modelo interno independente do fabricante.
+
+---
+
+# I-093 — Infraestrutura de Barramentos de Áudio
+
+Implementação da infraestrutura de barramentos do console.
+
+Todos os caminhos de áudio passam a ser representados por um modelo interno único, independente do fabricante.
+
+## Inclui
 
 - modelo de barramentos
 - tipos de barramento
 - nomes
 - grupos
-- envios
+- modos de envio
 - Pre/Post
 - mute
 - níveis
+- leitura dos barramentos
+- identificação automática dos barramentos disponíveis
+- normalização do estado do console
+- abstração independente do fabricante
 
-Tipos suportados:
+## Tipos suportados
 
-- Monitor de chão
-- In-ear
-- Side Fill
+- Main LR
+- AUX
+- Matrix
 - Broadcast
+- Recording
 - Streaming
-- Gravação
-- Envio externo
+- Headphones
+- Hardware Outputs
+
+## Objetivos
+
+- representar qualquer barramento de áudio
+- desacoplar o sistema do fabricante
+- preparar o motor para leitura do estado do console
+- criar um modelo interno único para qualquer console
 
 Nesta Sprint a IA ainda não interfere automaticamente.
 
 ---
 
-# I-091 — Sistema de Monitores
+# I-094 — Sistema de Destinos de Monitoramento
 
-Especialização dos barramentos AUX.
+Especialização dos barramentos destinados ao monitoramento.
 
-Cada monitor possuirá seu próprio perfil.
+Cada destino possuirá seu próprio perfil.
 
-Exemplos:
+## Exemplos
 
 - Monitor Pastor
 - Monitor Vocal
 - Monitor Banda
 - In-ear Individual
 - In-ear Compartilhado
+- Side Fill
+- Cue Monitor
 
-Cada barramento possuirá:
+## Cada destino possuirá
 
 - RecommendationProfile
 - Nome
 - Tipo
 - Prioridade
+- Destino físico
+- Saída utilizada
+- Barramento associado
+
+## Objetivos
+
+- compreender para onde cada destino envia áudio
+- permitir recomendações específicas
+- representar diferentes configurações entre fabricantes
 
 ---
 
-# I-092 — Sistema de FX
+# I-095 — Sistema de Processadores
 
-Validação dos processadores internos.
+Representação dos processamentos disponíveis em cada console.
 
-Inclui:
+## Inclui
 
+- Equalizador
+- Compressor
+- Gate
+- De-Esser
+- FX
 - Reverb
 - Delay
 - Chorus
 - FX Sends
 - FX Returns
 - Bypass
+- identificação automática dos recursos disponíveis
+- normalização dos processadores entre fabricantes
+
+## Objetivos
+
+- compreender os recursos existentes
+- abstrair diferenças entre fabricantes
+- preparar o motor de diagnóstico
+- criar um modelo interno único para todos os processadores
 
 ---
 
-# I-093 — Sistema de Roteamento
+# I-096 — Sistema de Roteamento
 
 Primeira representação completa do fluxo do áudio.
 
-O sistema conhecerá:
+O sistema conhecerá
 
 - Main LR
 - AUX
-- FX
 - Matrix
+- FX
 - USB
 - Broadcast
-- Gravação
+- Recording
+- Headphones
+- Hardware Outputs
 
-A partir desta Sprint o Audio Copilot deixa de enxergar apenas canais e passa a enxergar caminhos do áudio.
+## Nova capacidade
+
+Leitura automática do roteamento existente.
+
+O sistema deixa de depender de configuração manual.
+
+O roteamento passa a ser representado como um grafo direcionado.
+
+A partir desta Sprint o Audio Copilot passa a enxergar caminhos completos do áudio.
 
 ---
 
-# I-094 — Signal Path Engine
+# I-097 — Audio Signal Graph Engine
 
-Nova Engine responsável por modelar toda a topologia do sistema.
+Nova Engine responsável por representar toda a topologia do console.
 
-Ela conhecerá:
+Ela conhecerá
 
 - canais
 - barramentos
@@ -1079,129 +1232,111 @@ Ela conhecerá:
 - subwoofers
 - in-ear
 - broadcast
+- gravação
+- USB
+- hardware outputs
 
-Exemplo
+## Objetivos
 
-```
-Microfone
-
-↓
-
-Pré
-
-↓
-
-HPF
-
-↓
-
-EQ
-
-↓
-
-Compressor
-
-↓
-
-Main LR
-
-↓
-
-PA
-```
-
-Outro exemplo
-
-```
-Microfone
-
-↓
-
-Pré
-
-↓
-
-HPF
-
-↓
-
-EQ
-
-↓
-
-Compressor
-
-↓
-
-Aux 8
-
-↓
-
-Monitor
-```
+- reconstruir automaticamente toda a topologia do console
+- funcionar com qualquer fabricante suportado
+- criar um grafo completo do fluxo de áudio
 
 A IA deixa de analisar apenas canais.
 
-Agora ela analisa rotas.
+Agora ela compreende toda a estrutura do sistema.
 
 ---
 
-# I-095 — Diagnóstico de Rotas
+# I-098 — Diagnóstico de Rotas
 
 Cada rota passa a possuir diagnóstico próprio.
 
-Exemplos
+## Exemplos
 
-```
-Mic Pastor
+Microfone
+
+↓
+
+Pré
+
+↓
+
+HPF
+
+↓
+
+EQ
+
+↓
+
+Compressor
+
 ↓
 
 Main LR
+
 ↓
 
 PA
-```
 
-```
-Mic Pastor
+Outro exemplo
+
+Microfone
+
+↓
+
+Pré
+
+↓
+
+HPF
+
+↓
+
+EQ
+
+↓
+
+Compressor
+
 ↓
 
 Aux 8
+
 ↓
 
 Monitor
-```
 
-```
-Violão
-↓
-
-Main LR
-↓
-
-Sub
-```
-
-O diagnóstico passa a considerar:
+## O diagnóstico considera
 
 - origem
 - destino
 - processamento
 - ambiente
+- estado atual do console
+- consistência do roteamento
+
+## Auditoria automática
+
+- canais sem destino
+- barramentos sem origem
+- barramentos sem destino
+- barramentos sem utilização
+- FX órfãos
+- envios inconsistentes
+- canais sem nome
+- presets incompatíveis
+- saídas sem utilização
 
 ---
 
-# I-096 — Motor de Monitoramento Contínuo
+# I-099 — Motor de Monitoramento Contínuo
 
-A partir desta Sprint o Audio Copilot passa a funcionar continuamente.
-
-Não existe mais apenas o Checklist.
-
-Existe um monitor permanente.
+O Audio Copilot passa a monitorar continuamente o console.
 
 Fluxo
 
-```
 Leitura
 
 ↓
@@ -1215,78 +1350,87 @@ Decisão
 ↓
 
 Nova leitura
-```
 
-O sistema monitora continuamente:
+## Fontes de leitura
+
+- Estado do Console
+- Snapshot
+- WebSocket
+- API
+- Protocolos suportados
+
+## O sistema monitora
 
 - níveis
-- medidores
 - clipping
 - feedback
 - saturação
-- compressão
 - dinâmica
 - barramentos
+- processadores
 - saídas
 
-Objetivo:
+## Novas capacidades
 
-Antecipar problemas antes que eles sejam percebidos pelo operador.
+- detecção automática de alteração do estado do console
+- atualização contínua da topologia do sistema
+
+## Objetivo
+
+Antecipar problemas antes que sejam percebidos pelo operador.
 
 ---
 
-# I-097 — Sistema de Ações Inteligentes
-
-Grande diferencial do Audio Copilot.
+# I-100 — Sistema de Ações Inteligentes
 
 A IA deixa de apenas recomendar.
 
-Ela passa a agir.
+Ela passa a atuar sobre o console.
 
-Exemplos:
+## Exemplos
 
-- reduzir envio do AUX correto
+- reduzir AUX
 - reduzir Main LR
-- reduzir envio para Sub
-- aplicar notch automático
-- reduzir ganho
-- mutar temporariamente
+- reduzir Sub
+- aplicar notch
+- alterar ganho
 - alterar compressor
 - alterar EQ
+- mutar canal
+- restaurar configuração
 
-Toda ação deverá:
+Toda ação deverá
 
 - ser registrada
-- poder ser desfeita
-- gerar notificação ao operador
+- gerar auditoria
+- permitir desfazer
+- salvar estado anterior
 
 ---
 
-# I-098 — Recuperação Inteligente
+# I-101 — Recuperação Inteligente
 
-Após agir automaticamente, a IA continua monitorando.
+Após cada intervenção o sistema continua monitorando.
 
-Quando o problema desaparecer:
+Quando o problema desaparecer
 
-- restaura os volumes
+- restaura volumes
 - remove notch
 - restaura EQ
 - restaura compressor
 - restaura ganho
+- restaura estado anterior quando necessário
 
 Tudo automaticamente.
 
 ---
 
-# I-099 — IA Supervisora
+# I-102 — IA Supervisora
 
 Consolidação da inteligência operacional.
 
-A IA passa a trabalhar continuamente.
-
 Fluxo permanente
 
-```
 Monitorar
 
 ↓
@@ -1312,9 +1456,8 @@ Validar
 ↓
 
 Aprender
-```
 
-Ela deverá decidir:
+A IA deverá decidir
 
 - apenas alertar
 - sugerir
@@ -1322,117 +1465,10 @@ Ela deverá decidir:
 
 Sempre escolhendo a menor intervenção possível.
 
----
+Além disso
 
-# FASE 4 — Simulador
-
-## I-100 até I-114
-
-- Ui24R Simulator
-- Simulação de canais
-- Simulação de EQ
-- Simulação de Compressor
-- Simulação de Gate
-- Simulação de AUX
-- Simulação de FX
-- Snapshots
-- Cenas
-- Eventos simulados
-- Operação completa
-
-Será possível operar uma Ui24R virtual sem possuir o equipamento físico.
-
----
-
-# FASE 5 — Audio Copilot Inteligente
-
-## I-115 até I-139
-
-A IA passa a aprender continuamente.
-
-Inclui:
-
-- Aprendizado operacional
-- Perfil da igreja
-- Perfil dos operadores
-- Perfil dos músicos
-- Perfil dos pastores
-- Histórico de problemas
-- Recomendações preventivas
-- Ajustes preditivos
-- IA Conversacional
-- Otimização automática
-
-Exemplo
-
-O sistema aprende que:
-
-- determinado pastor gera feedback em 630 Hz quando utiliza determinado microfone;
-- um monitor específico costuma gerar microfonia em determinada posição;
-- determinado músico sempre solicita mais retorno.
-
-Antes mesmo do culto começar, a IA poderá sugerir ou preparar automaticamente a configuração ideal.
-
----
-
-# FASE 6 — Integração Real
-
-## I-140 até I-159
-
-Integração com equipamentos reais.
-
-Inclui:
-
-- Cliente Ui24R
-- Leitura
-- Escrita
-- Sincronização
-- Upload
-- Download
-- Snapshots Reais
-- Projetos
-- Eventos
-- Monitoramento em Tempo Real
-
----
-
-# FASE 7 — Versão 1.0
-
-## I-160 até I-180
-
-- Instalador
-- Atualizações
-- Configurações
-- Logs
-- Desempenho
-- Documentação
-- Ajuda integrada
-- Testes finais
-- Empacotamento
-- Release 1.0
-
----
-
-# Filosofia da Plataforma
-
-O Audio Copilot deixa de ser apenas um software de configuração de mesas digitais.
-
-Ele passa a atuar como um **Copiloto Inteligente de Áudio em Tempo Real**.
-
-Sua arquitetura é baseada em seis pilares:
-
-1. **Checklist** — valida a configuração antes do evento.
-2. **Recommendation Engine** — define a configuração ideal para cada canal.
-3. **Signal Path Engine** — compreende todo o caminho percorrido pelo áudio.
-4. **Real-Time Monitoring Engine** — monitora continuamente todos os sinais e barramentos.
-5. **Intelligent Action Engine** — executa intervenções automáticas com a menor alteração possível.
-6. **Operational Learning Engine** — aprende continuamente com a operação específica de cada igreja, operador e ambiente.
-
-## Princípios Fundamentais
-
-- A IA deve agir em milissegundos.
-- A IA deve intervir apenas no componente responsável pelo problema.
-- A IA deve preservar ao máximo a mixagem original.
-- Toda intervenção deve ser registrada e reversível.
-- A IA deve validar continuamente o resultado das ações executadas.
-- A IA deve aprender com o histórico operacional para antecipar problemas futuros.
+- compreender estados do console
+- comparar estados
+- detectar alterações
+- aprender padrões da igreja
+- adaptar-se automaticamente ao fabricante e ao modelo utilizados

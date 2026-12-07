@@ -53,6 +53,9 @@ class ProfileComparator:
         retorna o perfil carregado.
         """
 
+        if profile is None:
+            return {}
+
         return self.repository.get_profile(
             profile,
         )

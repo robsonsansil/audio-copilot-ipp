@@ -34,6 +34,16 @@ class EqualizationAnalyzer:
 
         result = EqualizationResult()
 
+        #
+        # Estado inicial da conformidade.
+        #
+
+        result.gain_ok = True
+        result.frequency_ok = True
+        result.q_ok = True
+        result.hpf_ok = True
+        result.lpf_ok = True
+
         equalizer = getattr(
             channel,
             "equalizer",
@@ -44,6 +54,13 @@ class EqualizationAnalyzer:
         # Equalizador inexistente
         #
         if equalizer is None:
+
+            result.gain_ok = False
+            result.frequency_ok = False
+            result.q_ok = False
+            result.hpf_ok = False
+            result.lpf_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="Equalizador inexistente",
@@ -63,6 +80,13 @@ class EqualizationAnalyzer:
         # Equalizador desabilitado
         #
         if not equalizer.enabled:
+
+            result.gain_ok = False
+            result.frequency_ok = False
+            result.q_ok = False
+            result.hpf_ok = False
+            result.lpf_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="Equalizador desabilitado",
@@ -88,6 +112,9 @@ class EqualizationAnalyzer:
         )
 
         if hpf is None:
+
+            result.hpf_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="HPF inexistente",
@@ -104,6 +131,9 @@ class EqualizationAnalyzer:
             return result
 
         if not hpf.enabled:
+
+            result.hpf_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="HPF desabilitado",
@@ -129,6 +159,9 @@ class EqualizationAnalyzer:
         )
 
         if lpf is None:
+
+            result.lpf_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="LPF inexistente",
@@ -145,6 +178,9 @@ class EqualizationAnalyzer:
             return result
 
         if not lpf.enabled:
+
+            result.lpf_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="LPF desabilitado",
@@ -170,6 +206,9 @@ class EqualizationAnalyzer:
         )
 
         if low is None:
+
+            result.gain_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="Banda Low inexistente",
@@ -186,6 +225,9 @@ class EqualizationAnalyzer:
             return result
 
         if not low.enabled:
+
+            result.gain_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="Banda Low desabilitada",
@@ -211,6 +253,9 @@ class EqualizationAnalyzer:
         )
 
         if low_mid is None:
+
+            result.gain_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="Banda Low Mid inexistente",
@@ -227,6 +272,9 @@ class EqualizationAnalyzer:
             return result
 
         if not low_mid.enabled:
+
+            result.gain_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="Banda Low Mid desabilitada",
@@ -252,6 +300,9 @@ class EqualizationAnalyzer:
         )
 
         if high_mid is None:
+
+            result.gain_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="Banda High Mid inexistente",
@@ -268,6 +319,9 @@ class EqualizationAnalyzer:
             return result
 
         if not high_mid.enabled:
+
+            result.gain_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="Banda High Mid desabilitada",
@@ -293,6 +347,9 @@ class EqualizationAnalyzer:
         )
 
         if high is None:
+
+            result.gain_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="Banda High inexistente",
@@ -309,6 +366,9 @@ class EqualizationAnalyzer:
             return result
 
         if not high.enabled:
+
+            result.gain_ok = False
+
             result.add_issue(
                 EqualizationIssue(
                     title="Banda High desabilitada",

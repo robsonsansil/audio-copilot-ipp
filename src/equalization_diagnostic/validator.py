@@ -18,20 +18,47 @@ from equalization_diagnostic.result import (
 
 class EqualizationValidator:
     """
-    Responsável por executar a validação
-    completa da equalização de um canal.
+    Executa a validação completa
+    da equalização de um canal.
     """
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+    ) -> None:
         """
-        Inicializa os componentes do
-        processo de validação.
+        Inicializa os componentes
+        utilizados na validação.
         """
 
-        self.analyzer = EqualizationAnalyzer()
-        self.recommendation_engine = (
+        self._analyzer = (
+            EqualizationAnalyzer()
+        )
+
+        self._recommendation_engine = (
             RecommendationEngine()
         )
+
+    @property
+    def analyzer(
+        self,
+    ) -> EqualizationAnalyzer:
+        """
+        Retorna o analisador de
+        equalização.
+        """
+
+        return self._analyzer
+
+    @property
+    def recommendation_engine(
+        self,
+    ) -> RecommendationEngine:
+        """
+        Retorna o mecanismo de
+        recomendações.
+        """
+
+        return self._recommendation_engine
 
     def validate(
         self,
@@ -39,23 +66,11 @@ class EqualizationValidator:
     ) -> EqualizationResult:
         """
         Executa a validação completa
-        do canal.
+        de um canal.
         """
 
         result = self.analyzer.analyze(
             channel,
         )
-
-        #
-        # Nesta primeira versão o
-        # RecommendationEngine apenas
-        # fornece o texto da recomendação.
-        # Futuramente ele poderá enriquecer
-        # o resultado automaticamente.
-        #
-        for issue in result.issues:
-            self.recommendation_engine.get_recommendation(
-                issue.recommendation
-            )
 
         return result

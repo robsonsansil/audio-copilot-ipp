@@ -5,13 +5,16 @@ Define as recomendações geradas pelo
 diagnóstico de equalização.
 """
 
+from __future__ import annotations
+
 from enum import Enum
 
 
 class EqualizationRecommendation(Enum):
     """
-    Recomendações possíveis para correção
-    das configurações de equalização.
+    Recomendações possíveis para
+    correção das configurações de
+    equalização.
     """
 
     NONE = "Nenhuma ação necessária."
@@ -92,9 +95,11 @@ class EqualizationRecommendation(Enum):
         "Revise toda a configuração da equalização."
     )
 
-    def __str__(self) -> str:
+    def __str__(
+        self,
+    ) -> str:
         """
-        Retorna uma representação textual
+        Retorna a representação textual
         da recomendação.
         """
 

@@ -1,9 +1,11 @@
 """
 Audio Copilot IPP
 
-Engine responsável por gerar
-recomendações inteligentes
-baseadas nos desvios encontrados.
+Motor inteligente de recomendações.
+
+Converte os problemas encontrados
+durante a análise em recomendações
+para correção da equalização.
 """
 
 from equalization_diagnostic.recommendation import (
@@ -13,52 +15,99 @@ from equalization_diagnostic.recommendation import (
 
 class IntelligentRecommendationEngine:
     """
-    Gera recomendações inteligentes
-    a partir das comparações realizadas.
+    Gera recomendações a partir
+    dos problemas encontrados
+    pelo diagnóstico.
     """
 
-    def generate(
+    def _extract_recommendation(
         self,
-        gain_ok: bool = True,
-        frequency_ok: bool = True,
-        q_ok: bool = True,
-        hpf_ok: bool = True,
-        lpf_ok: bool = True,
-    ) -> list[EqualizationRecommendation]:
+        issue,
+    ):
         """
-        Gera uma lista de recomendações.
+        Obtém a recomendação
+        de um problema.
         """
 
-        recommendations = []
+        return issue.recommendation
 
-        if not gain_ok:
+    def _add_recommendation(
+        self,
+        recommendations: list,
+        recommendation,
+    ) -> None:
+        """
+        Adiciona uma recomendação
+        caso ela seja válida e
+        ainda não exista.
+        """
+
+        if (
+            recommendation
+            == EqualizationRecommendation.NONE
+        ):
+            return
+
+        if recommendation not in recommendations:
             recommendations.append(
-                EqualizationRecommendation.ADJUST_LOW_GAIN
+                recommendation
             )
 
-        if not frequency_ok:
-            recommendations.append(
-                EqualizationRecommendation.ADJUST_LOW_FREQUENCY
-            )
-
-        if not q_ok:
-            recommendations.append(
-                EqualizationRecommendation.ADJUST_LOW_Q
-            )
-
-        if not hpf_ok:
-            recommendations.append(
-                EqualizationRecommendation.ENABLE_HPF
-            )
-
-        if not lpf_ok:
-            recommendations.append(
-                EqualizationRecommendation.ENABLE_LPF
-            )
+    def _ensure_default(
+        self,
+        recommendations: list,
+    ) -> None:
+        """
+        Garante que exista pelo menos
+        uma recomendação.
+        """
 
         if not recommendations:
             recommendations.append(
                 EqualizationRecommendation.NONE
             )
+
+    def generate(
+        self,
+        issues: list | None = None,
+    ) -> list:
+        """
+        Gera recomendações com base
+        na lista de problemas.
+
+        Parameters
+        ----------
+        issues:
+            Lista de objetos Issue
+            retornados pelo
+            EqualizationAnalyzer.
+
+        Returns
+        -------
+        list
+            Lista de recomendações.
+        """
+
+        if issues is None:
+            issues = []
+
+        recommendations = []
+
+        for issue in issues:
+
+            recommendation = (
+                self._extract_recommendation(
+                    issue,
+                )
+            )
+
+            self._add_recommendation(
+                recommendations,
+                recommendation,
+            )
+
+        self._ensure_default(
+            recommendations,
+        )
 
         return recommendations

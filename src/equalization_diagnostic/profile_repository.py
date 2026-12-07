@@ -1,8 +1,9 @@
 """
 Audio Copilot IPP
 
-Repositório dos perfis recomendados
-de equalização.
+Repositório dos perfis
+recomendados de
+equalização.
 """
 
 from equalization_diagnostic.profile import (
@@ -12,8 +13,9 @@ from equalization_diagnostic.profile import (
 
 class ProfileRepository:
     """
-    Responsável por fornecer os perfis
-    recomendados de equalização.
+    Responsável por fornecer os
+    perfis recomendados de
+    equalização.
     """
 
     def get_profile(
@@ -21,8 +23,9 @@ class ProfileRepository:
         profile: EqualizationProfile,
     ) -> dict:
         """
-        Retorna a configuração recomendada
-        para o perfil informado.
+        Retorna a configuração
+        recomendada para o
+        perfil informado.
         """
 
         profiles = {

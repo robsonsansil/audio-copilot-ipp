@@ -1050,7 +1050,7 @@ Toda a inteligência do sistema passará a trabalhar sobre esse modelo, e não s
 
 ---
 
-# I-092 — Modelo de Console
+# I-092 — Modelo de Console ✅ (Concluído)
 
 Implementação da abstração dos consoles digitais.
 
@@ -1083,7 +1083,7 @@ O sistema apenas identifica qual console está sendo utilizado e disponibiliza u
 
 ---
 
-# I-093 — Infraestrutura de Barramentos de Áudio
+# I-093 — Infraestrutura de Barramentos de Áudio ✅ (Concluído)
 
 Implementação da infraestrutura de barramentos do console.
 
@@ -1126,9 +1126,9 @@ Nesta Sprint a IA ainda não interfere automaticamente.
 
 ---
 
-# I-094 — Sistema de Destinos de Monitoramento
+# I-094 — Sistema de Destinos de Monitoramento ✅ (Concluído)
 
-Especialização dos barramentos destinados ao monitoramento.
+Modelagem dos destinos de monitoramento associados aos barramentos de áudio.
 
 Cada destino possuirá seu próprio perfil.
 
@@ -1160,7 +1160,7 @@ Cada destino possuirá seu próprio perfil.
 
 ---
 
-# I-095 — Sistema de Processadores
+# I-095 — Sistema de Processadores ✅ (Concluído)
 
 Representação dos processamentos disponíveis em cada console.
 
@@ -1189,7 +1189,7 @@ Representação dos processamentos disponíveis em cada console.
 
 ---
 
-# I-096 — Sistema de Roteamento
+# I-096 — Sistema de Roteamento ✅ (Concluído)
 
 Primeira representação completa do fluxo do áudio.
 
@@ -1211,21 +1211,242 @@ Leitura automática do roteamento existente.
 
 O sistema deixa de depender de configuração manual.
 
-O roteamento passa a ser representado como um grafo direcionado.
+O roteamento passa a ser representado internamente por um **Grafo Direcionado Acíclico (DAG)** sempre que possível, permitindo rastrear caminhos completos do áudio, identificar dependências e realizar diagnósticos automáticos.
 
 A partir desta Sprint o Audio Copilot passa a enxergar caminhos completos do áudio.
 
 ---
 
-# I-097 — Audio Signal Graph Engine
+# I-097 — Console Discovery Engine
 
-Nova Engine responsável por representar toda a topologia do console.
+## Objetivo
+
+A **Console Discovery Engine** é a primeira etapa executada após a conexão com um console de áudio.
+
+Sua responsabilidade é descobrir automaticamente toda a estrutura disponível no equipamento e construir um **Console Model**, que será utilizado por todas as demais camadas do Audio Copilot IPP.
+
+A partir desse momento, toda a IA passa a trabalhar exclusivamente sobre o **Console Model**, tornando-se independente do fabricante do console.
+
+---
+
+# M1 — Infraestrutura da Discovery Engine ✅
+
+## Objetivo
+
+Criar toda a infraestrutura base da Discovery Engine.
+
+## Entregas
+
+- ConsoleInfo
+- ConsoleCapabilities
+- ConsoleModel
+- DiscoveryReport
+- DiscoveryException
+- ManufacturerAdapter
+- ManufacturerRegistry
+- ConsoleDiscoveryEngine
+- suíte completa de testes
+
+## Critérios de conclusão
+
+- infraestrutura criada
+- testes unitários implementados
+- cobertura superior a 90%
+
+**Status:** ✅ Concluído
+
+---
+
+# M2 — Identificação do Console
+
+## Objetivo
+
+Identificar automaticamente o console conectado.
+
+## Entregas
+
+- localizar o ManufacturerAdapter adequado
+- conectar ao console
+- identificar fabricante
+- identificar modelo
+- identificar versão do firmware
+- preencher o ConsoleInfo
+- atualizar o ConsoleModel
+
+## Resultado esperado
+
+O sistema conhece exatamente qual console está conectado.
+
+---
+
+# M3 — Descoberta dos Barramentos
+
+## Objetivo
+
+Descobrir todos os barramentos disponíveis utilizando a infraestrutura já existente do módulo Routing.
+
+## Entregas
+
+Integração com:
+
+- AudioBusDetector
+- AudioBusMapper
+- AudioBusRepository
+
+Popular o ConsoleModel com:
+
+- Main
+- AUX
+- Matrix
+- FX
+- Broadcast
+- Recording
+- Hardware Outputs
+- Headphones
+
+## Resultado esperado
+
+O ConsoleModel passa a conhecer toda a estrutura de barramentos do console.
+
+---
+
+# M4 — Descoberta do Routing
+
+## Objetivo
+
+Construir o grafo completo de roteamento do console.
+
+## Entregas
+
+Integração com:
+
+- RouteDetector
+- RouteMapper
+- RouteRepository
+- RoutingGraph
+
+## Resultado esperado
+
+Toda conexão entre entradas, saídas e barramentos passa a estar representada no ConsoleModel.
+
+---
+
+# M5 — Descoberta dos Processadores
+
+## Objetivo
+
+Descobrir todos os processadores disponíveis no console.
+
+## Entregas
+
+Integração com:
+
+- ProcessorDetector
+- ProcessorMapper
+- ProcessorRepository
+
+Descobrir:
+
+- Equalizadores
+- Compressores
+- Gates
+- HPF
+- LPF
+- demais processadores suportados
+
+## Resultado esperado
+
+Todos os processadores disponíveis passam a integrar o ConsoleModel.
+
+---
+
+# M6 — Recursos Específicos do Fabricante
+
+## Objetivo
+
+Permitir que cada fabricante acrescente recursos próprios à Discovery.
+
+## Exemplos
+
+- Soundcraft
+- Yamaha
+- Behringer
+- Allen & Heath
+
+Cada ManufacturerAdapter poderá adicionar:
+
+- recursos exclusivos
+- capacidades específicas
+- funcionalidades proprietárias
+
+## Resultado esperado
+
+A Discovery passa a ser extensível para qualquer fabricante suportado.
+
+---
+
+# M7 — Consolidação da Discovery
+
+## Objetivo
+
+Construir o ConsoleModel definitivo.
+
+## Fluxo
+
+```text
+Conexão
+
+↓
+
+Identificação do Console
+
+↓
+
+Discovery dos Barramentos
+
+↓
+
+Discovery do Routing
+
+↓
+
+Discovery dos Processadores
+
+↓
+
+Recursos Específicos do Fabricante
+
+↓
+
+ConsoleModel
+```
+
+## Resultado esperado
+
+Ao final da Discovery Engine, o sistema possuirá uma representação completa do console conectado, contendo:
+
+- fabricante
+- modelo
+- firmware
+- barramentos
+- roteamento
+- processadores
+- recursos específicos do fabricante
+
+Esse modelo será utilizado por todas as demais etapas do Audio Copilot IPP, eliminando dependências diretas do hardware e tornando a IA independente do fabricante.
+
+---
+
+# I-098 — Audio Signal Graph Engine
+
+Nova Engine responsável por transformar o **Console Model** em um grafo completo do fluxo de áudio.
 
 Ela conhecerá
 
 - canais
 - barramentos
 - processadores
+- roteamentos
 - saídas
 - caixas
 - monitores
@@ -1239,20 +1460,23 @@ Ela conhecerá
 ## Objetivos
 
 - reconstruir automaticamente toda a topologia do console
+- criar um grafo completo do sistema
+- representar dependências entre todos os elementos
 - funcionar com qualquer fabricante suportado
-- criar um grafo completo do fluxo de áudio
 
 A IA deixa de analisar apenas canais.
 
-Agora ela compreende toda a estrutura do sistema.
+Agora ela compreende toda a arquitetura do sistema de áudio.
 
 ---
 
-# I-098 — Diagnóstico de Rotas
+# I-099 — Diagnóstico de Rotas
 
 Cada rota passa a possuir diagnóstico próprio.
 
 ## Exemplos
+
+### Exemplo 1
 
 Microfone
 
@@ -1280,7 +1504,7 @@ Main LR
 
 PA
 
-Outro exemplo
+### Exemplo 2
 
 Microfone
 
@@ -1316,6 +1540,7 @@ Monitor
 - ambiente
 - estado atual do console
 - consistência do roteamento
+- dependências entre rotas
 
 ## Auditoria automática
 
@@ -1331,13 +1556,21 @@ Monitor
 
 ---
 
-# I-099 — Motor de Monitoramento Contínuo
+# I-100 — Motor de Monitoramento Contínuo
 
 O Audio Copilot passa a monitorar continuamente o console.
 
-Fluxo
+## Fluxo
 
 Leitura
+
+↓
+
+Atualização do Console Model
+
+↓
+
+Atualização do Grafo
 
 ↓
 
@@ -1369,11 +1602,13 @@ Nova leitura
 - barramentos
 - processadores
 - saídas
+- alterações de roteamento
 
 ## Novas capacidades
 
-- detecção automática de alteração do estado do console
-- atualização contínua da topologia do sistema
+- detecção automática de alterações
+- atualização contínua da topologia
+- sincronização permanente do Console Model
 
 ## Objetivo
 
@@ -1381,11 +1616,11 @@ Antecipar problemas antes que sejam percebidos pelo operador.
 
 ---
 
-# I-100 — Sistema de Ações Inteligentes
+# I-101 — Sistema de Ações Inteligentes
 
 A IA deixa de apenas recomendar.
 
-Ela passa a atuar sobre o console.
+Ela passa a atuar diretamente sobre o console.
 
 ## Exemplos
 
@@ -1399,7 +1634,7 @@ Ela passa a atuar sobre o console.
 - mutar canal
 - restaurar configuração
 
-Toda ação deverá
+## Toda ação deverá
 
 - ser registrada
 - gerar auditoria
@@ -1408,7 +1643,7 @@ Toda ação deverá
 
 ---
 
-# I-101 — Recuperação Inteligente
+# I-102 — Recuperação Inteligente
 
 Após cada intervenção o sistema continua monitorando.
 
@@ -1425,11 +1660,19 @@ Tudo automaticamente.
 
 ---
 
-# I-102 — IA Supervisora
+# I-103 — IA Supervisora
 
 Consolidação da inteligência operacional.
 
-Fluxo permanente
+## Fluxo permanente
+
+Descobrir
+
+↓
+
+Modelar
+
+↓
 
 Monitorar
 
@@ -1457,7 +1700,7 @@ Validar
 
 Aprender
 
-A IA deverá decidir
+## A IA deverá decidir
 
 - apenas alertar
 - sugerir
@@ -1465,10 +1708,100 @@ A IA deverá decidir
 
 Sempre escolhendo a menor intervenção possível.
 
-Além disso
+## Além disso deverá
 
-- compreender estados do console
+- compreender estados completos do console
 - comparar estados
-- detectar alterações
+- detectar alterações em tempo real
 - aprender padrões da igreja
 - adaptar-se automaticamente ao fabricante e ao modelo utilizados
+- construir conhecimento operacional contínuo sobre o ambiente
+
+---
+
+# Arquitetura Geral
+
+```text
+                Console de Áudio
+                       │
+                       ▼
+        Console Discovery Engine
+                       │
+                       ▼
+               Console Model
+                       │
+                       ▼
+           Audio Signal Graph Engine
+                       │
+                       ▼
+              Routing Graph (DAG)
+                       │
+                       ▼
+           Diagnóstico de Rotas
+                       │
+                       ▼
+      Motor de Monitoramento Contínuo
+                       │
+                       ▼
+        Sistema de Ações Inteligentes
+                       │
+                       ▼
+         Recuperação Inteligente
+                       │
+                       ▼
+               IA Supervisora
+```
+
+## Fluxo de inicialização
+
+```text
+Conectar ao console
+
+↓
+
+Descobrir fabricante
+
+↓
+
+Descobrir modelo
+
+↓
+
+Descobrir firmware
+
+↓
+
+Ler canais
+
+↓
+
+Ler barramentos
+
+↓
+
+Ler processadores
+
+↓
+
+Ler roteamentos
+
+↓
+
+Construir Console Model
+
+↓
+
+Construir Audio Signal Graph
+
+↓
+
+Validar topologia
+
+↓
+
+Iniciar monitoramento contínuo
+
+↓
+
+IA Supervisora
+```

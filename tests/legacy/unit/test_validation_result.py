@@ -1,13 +1,13 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 test_validation_result.py
 
 Testes do modelo ValidationResult.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

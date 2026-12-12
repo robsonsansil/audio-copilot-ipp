@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Compressor
 
 Representa o compressor de um canal.

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Define o perfil de hardware
 de um console de áudio.

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Testes do
 ManufacturerAdapter.
@@ -19,6 +19,14 @@ from discovery.manufacturer_adapter import (
     ManufacturerAdapter,
 )
 
+from processors.processor_repository import (
+    ProcessorRepository,
+)
+
+from routing.route_repository import (
+    RouteRepository,
+)
+
 
 class FakeManufacturerAdapter(
     ManufacturerAdapter,
@@ -31,47 +39,108 @@ class FakeManufacturerAdapter(
 
     def connect(
         self,
-    ) -> None:
+    ) -> bool:
+        """
+        Simula uma
+        conexão com
+        sucesso.
+        """
 
-        pass
+        return True
 
     def disconnect(
         self,
     ) -> None:
+        """
+        Simula o
+        encerramento da
+        conexão.
+        """
 
-        pass
+        return None
 
     def is_connected(
         self,
     ) -> bool:
+        """
+        Informa que o
+        console está
+        conectado.
+        """
 
         return True
 
     def discover_info(
         self,
     ) -> ConsoleInfo:
+        """
+        Simula a leitura
+        das informações
+        do console.
+        """
 
-        info = (
-            ConsoleInfo()
+        return (
+            ConsoleInfo(
+                manufacturer=(
+                    "Soundcraft"
+                ),
+                model=(
+                    "Ui24R"
+                ),
+                firmware=(
+                    "3.4.5"
+                ),
+            )
         )
 
-        info.manufacturer = (
-            "Soundcraft"
+    def discover_routes(
+        self,
+    ) -> RouteRepository:
+        """
+        Simula a
+        descoberta do
+        roteamento.
+        """
+
+        return (
+            RouteRepository()
         )
 
-        info.model = (
-            "Ui24R"
+    def discover_processors(
+        self,
+    ) -> ProcessorRepository:
+        """
+        Simula a
+        descoberta dos
+        processadores.
+        """
+
+        return (
+            ProcessorRepository()
         )
 
-        info.firmware = (
-            "3.4.5"
-        )
+    def discover_manufacturer_features(
+        self,
+        model: ConsoleModel,
+    ) -> None:
+        """
+        Simula a
+        descoberta dos
+        recursos
+        específicos do
+        fabricante.
+        """
 
-        return info
+        return
 
     def discover(
         self,
     ) -> ConsoleModel:
+        """
+        Simula a
+        descoberta do
+        console.
+        """
 
         return (
             ConsoleModel()
@@ -89,7 +158,10 @@ def test_connect() -> None:
         FakeManufacturerAdapter()
     )
 
-    adapter.connect()
+    assert (
+        adapter.connect()
+        is True
+    )
 
 
 def test_disconnect() -> None:
@@ -154,6 +226,77 @@ def test_discover_info() -> None:
     assert (
         info.firmware
         == "3.4.5"
+    )
+
+
+def test_discover_routes() -> None:
+    """
+    Deve retornar um
+    RouteRepository.
+    """
+
+    adapter = (
+        FakeManufacturerAdapter()
+    )
+
+    routes = (
+        adapter.discover_routes()
+    )
+
+    assert isinstance(
+        routes,
+        RouteRepository,
+    )
+
+    assert (
+        routes.is_empty()
+        is True
+    )
+
+
+def test_discover_processors() -> None:
+    """
+    Deve retornar um
+    ProcessorRepository.
+    """
+
+    adapter = (
+        FakeManufacturerAdapter()
+    )
+
+    processors = (
+        adapter.discover_processors()
+    )
+
+    assert isinstance(
+        processors,
+        ProcessorRepository,
+    )
+
+    assert (
+        processors.is_empty()
+        is True
+    )
+
+
+def test_discover_manufacturer_features() -> None:
+    """
+    Deve permitir a
+    descoberta dos
+    recursos do
+    fabricante.
+    """
+
+    adapter = (
+        FakeManufacturerAdapter()
+    )
+
+    model = (
+        ConsoleModel()
+    )
+
+    adapter.discover_manufacturer_features(
+        model,
     )
 
 

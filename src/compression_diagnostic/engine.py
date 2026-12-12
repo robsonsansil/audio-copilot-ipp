@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Motor de diagnóstico de compressão.
 """

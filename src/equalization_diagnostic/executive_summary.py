@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Geração do resumo executivo
 do diagnóstico de equalização.

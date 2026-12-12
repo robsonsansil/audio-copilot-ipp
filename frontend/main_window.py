@@ -1,5 +1,5 @@
 """
-Janela principal do Audio Copilot IPP.
+Janela principal do Audio Copilot .
 """
 
 from PySide6.QtWidgets import (
@@ -19,7 +19,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("Audio Copilot IPP")
+        self.setWindowTitle("Audio Copilot ")
 
         # Abre maximizada
         self.showMaximized()

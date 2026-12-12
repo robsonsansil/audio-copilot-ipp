@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Aux Send
 
 Representa um envio AUX de um canal.

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Answer
 
 Representa uma resposta produzida pelo Assistente Técnico.

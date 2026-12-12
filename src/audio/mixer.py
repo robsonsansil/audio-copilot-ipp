@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Mixer
 
 Representa uma mesa de som completa.

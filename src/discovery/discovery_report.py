@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Relatório da
 Discovery Engine.
@@ -18,17 +18,27 @@ from discovery.console_model import (
 @dataclass
 class DiscoveryReport:
     """
-    Representa o resultado
-    da execução da
+    Representa o
+    resultado da
+    execução da
     Discovery Engine.
 
     O relatório contém
-    o Console Model
-    construído durante
-    a descoberta, além
-    de mensagens e
-    avisos produzidos
-    durante o processo.
+    o ConsoleModel
+    consolidado após
+    todas as etapas da
+    Discovery, além de
+    avisos, erros e
+    informações sobre a
+    execução.
+
+    O ConsoleModel é a
+    representação
+    definitiva do
+    console e será
+    utilizada por todas
+    as demais etapas do
+    Audio Copilot .
     """
 
     console_model: (
@@ -83,7 +93,9 @@ class DiscoveryReport:
             message,
         )
 
-        self.success = False
+        self.success = (
+            False
+        )
 
     def has_warnings(
         self,

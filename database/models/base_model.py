@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Modelo base para todas as entidades do sistema.
 """

@@ -1,6 +1,6 @@
 /*
 ==========================================================
- Audio Copilot IPP
+ Audio Copilot 
  Biblioteca Oficial de Presets
 
  search.js

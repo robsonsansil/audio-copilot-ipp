@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Página de gerenciamento de Projetos.
 """
@@ -25,7 +25,7 @@ class ProjectsPage(CrudPage):
     TITLE = "Projetos"
 
     SUBTITLE = (
-        "Gerenciamento dos projetos permanentes do Audio Copilot IPP."
+        "Gerenciamento dos projetos permanentes do Audio Copilot ."
     )
 
     ENTITY_NAME = "Projeto"

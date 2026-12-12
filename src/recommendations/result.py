@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Recommendation Result
 
 Resultado produzido pela Recommendation Engine.

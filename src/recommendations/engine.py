@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Recommendation Engine
 
 Responsável por gerar recomendações para os canais da mesa.

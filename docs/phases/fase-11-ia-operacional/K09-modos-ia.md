@@ -8,7 +8,7 @@
 
 # Objetivo
 
-Desenvolver um sistema de modos operacionais para a Inteligência Artificial do Audio Copilot IPP, permitindo adaptar seu comportamento conforme o perfil do operador, o tipo de programação e o nível de assistência desejado.
+Desenvolver um sistema de modos operacionais para a Inteligência Artificial do Audio Copilot , permitindo adaptar seu comportamento conforme o perfil do operador, o tipo de programação e o nível de assistência desejado.
 
 O objetivo desta Sprint não é alterar as capacidades da IA, mas definir diferentes formas de interação entre o operador e o sistema, variando desde um comportamento totalmente observador até um modo altamente colaborativo.
 

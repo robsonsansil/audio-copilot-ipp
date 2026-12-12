@@ -1,5 +1,5 @@
-﻿"""
-Audio Copilot IPP
+"""
+Audio Copilot 
 
 Testes do
 ProcessorCategory.
@@ -68,5 +68,5 @@ def test_total_categories() -> None:
         len(
             ProcessorCategory
         )
-        == 4
+        == 8
     )

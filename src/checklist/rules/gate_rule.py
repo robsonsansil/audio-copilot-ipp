@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Gate Rule
 
 Verifica se o Gate dos canais está de acordo

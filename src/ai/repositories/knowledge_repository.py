@@ -1,6 +1,6 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 knowledge_repository.py
 
@@ -10,7 +10,7 @@ Responsável pelo carregamento dos arquivos JSON e
 pela disponibilização dos itens de conhecimento.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

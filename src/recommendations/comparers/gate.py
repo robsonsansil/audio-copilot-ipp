@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Gate Comparer
 
 Compara a configuração atual do Gate com a

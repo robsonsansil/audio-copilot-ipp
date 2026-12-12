@@ -1,13 +1,13 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 test_validator_service.py
 
 Testes do ValidatorService.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

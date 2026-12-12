@@ -1,18 +1,18 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 validator_service.py
 
 Serviço responsável por executar todos os validadores
-do Audio Copilot IPP.
+do Audio Copilot .
 
 O ValidatorService percorre todos os canais da mesa de
 som e executa cada validador registrado, consolidando
 os resultados em um único ValidationResult.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

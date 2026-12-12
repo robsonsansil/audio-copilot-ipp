@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Página de gerenciamento de Eventos.
 """
@@ -25,7 +25,7 @@ class EventsPage(CrudPage):
     TITLE = "Eventos"
 
     SUBTITLE = (
-        "Gerenciamento dos eventos do Audio Copilot IPP."
+        "Gerenciamento dos eventos do Audio Copilot ."
     )
 
     ENTITY_NAME = "Evento"

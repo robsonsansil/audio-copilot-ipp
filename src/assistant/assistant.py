@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Technical Assistant
 
 Primeira interface conversacional do Audio Copilot.

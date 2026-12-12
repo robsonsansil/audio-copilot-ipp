@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Checklist Rule
 
 Define o contrato para todas as regras do Checklist Inteligente.

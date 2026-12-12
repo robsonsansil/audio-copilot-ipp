@@ -1,6 +1,6 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 knowledge_item.py
 
@@ -10,7 +10,7 @@ Representa um item de conhecimento utilizado pela IA
 para responder dúvidas sobre áudio profissional.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 
@@ -30,7 +30,7 @@ class KnowledgeItem:
 
     Esta classe representa exatamente o formato oficial
     utilizado pela Base de Conhecimento do
-    Audio Copilot IPP.
+    Audio Copilot .
     """
 
     id: str

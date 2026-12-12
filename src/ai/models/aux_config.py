@@ -1,6 +1,6 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 aux_config.py
 
@@ -10,7 +10,7 @@ Representa os parâmetros de um Aux utilizados pela
 Soundcraft Ui24R.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

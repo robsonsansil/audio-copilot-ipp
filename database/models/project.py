@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Modelo de Projeto.
 """
@@ -12,7 +12,7 @@ from database.models.base_model import BaseModel
 @dataclass
 class Project(BaseModel):
     """
-    Representa um Projeto do Audio Copilot IPP.
+    Representa um Projeto do Audio Copilot .
 
     Um projeto é um modelo permanente utilizado como
     base para criação de eventos.

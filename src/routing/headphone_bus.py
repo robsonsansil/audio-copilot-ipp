@@ -1,5 +1,5 @@
 ﻿"""
-Audio Copilot IPP
+Audio Copilot 
 
 Modelo de barramento
 Headphones.

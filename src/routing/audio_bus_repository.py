@@ -1,5 +1,5 @@
 ﻿"""
-Audio Copilot IPP
+Audio Copilot 
 
 RepositÃ³rio de
 barramentos de Ã¡udio.

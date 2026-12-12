@@ -1,8 +1,8 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Programa principal.
 """
 
-print("Audio Copilot IPP iniciado.")
+print("Audio Copilot  iniciado.")
 

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 HPF Rule
 
 Verifica se o High Pass Filter (HPF) dos canais está de acordo

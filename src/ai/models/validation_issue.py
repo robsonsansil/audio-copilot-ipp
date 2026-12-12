@@ -1,6 +1,6 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 validation_issue.py
 
@@ -10,7 +10,7 @@ Representa uma ocorrência encontrada durante a
 validação de uma configuração da mesa de som.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Componente genérico de tabela.
 
@@ -70,7 +70,7 @@ class InternalTable(QTableWidget):
 
 class DataTable(QWidget):
     """
-    Tabela reutilizável do Audio Copilot IPP.
+    Tabela reutilizável do Audio Copilot .
     """
 
     # ==================================================

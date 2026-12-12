@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Channel Classification Rule
 
 Responsável por identificar o tipo de cada canal

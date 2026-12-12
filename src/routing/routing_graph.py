@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Grafo de
 roteamento.
@@ -48,9 +48,7 @@ class RoutingGraph:
 
     def add_connection(
         self,
-        connection: (
-            RouteConnection
-        ),
+        connection: RouteConnection,
     ) -> None:
         """
         Adiciona uma

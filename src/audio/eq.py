@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Equalizer
 
 Representa o equalizador paramétrico de um canal.

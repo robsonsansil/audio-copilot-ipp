@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Define os fabricantes de
 consoles de áudio suportados

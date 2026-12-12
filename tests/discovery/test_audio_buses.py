@@ -1,164 +1,121 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Testes do
-ConsoleModel.
+AudioBuses.
 """
 
 from discovery.audio_buses import (
     AudioBuses,
 )
 
-from discovery.console_capabilities import (
-    ConsoleCapabilities,
-)
 
-from discovery.console_info import (
-    ConsoleInfo,
-)
-
-from discovery.console_model import (
-    ConsoleModel,
-)
-
-
-def create_console_model() -> (
-    ConsoleModel
+def create_audio_buses() -> (
+    AudioBuses
 ):
     """
-    Cria um modelo
-    padrão para os
+    Cria uma estrutura
+    utilizada nos
     testes.
     """
 
     return (
-        ConsoleModel(
-            info=ConsoleInfo(
-                manufacturer=(
-                    "Soundcraft"
-                ),
-                model="Ui24R",
-                firmware="3.4.5",
-            ),
-            capabilities=(
-                ConsoleCapabilities(
-                    channels=24,
-                    aux_buses=10,
-                )
-            ),
-        )
+        AudioBuses()
     )
 
 
-def test_info() -> None:
-    """
-    Deve armazenar
-    corretamente as
-    informações do
-    console.
-    """
-
-    model = (
-        create_console_model()
-    )
-
-    assert (
-        model.info.model
-        == "Ui24R"
-    )
-
-    assert (
-        model.info.manufacturer
-        == "Soundcraft"
-    )
-
-
-def test_capabilities() -> None:
-    """
-    Deve armazenar
-    corretamente as
-    capacidades do
-    console.
-    """
-
-    model = (
-        create_console_model()
-    )
-
-    assert (
-        model.capabilities.channels
-        == 24
-    )
-
-    assert (
-        model.capabilities.aux_buses
-        == 10
-    )
-
-
-def test_channels() -> None:
+def test_main() -> None:
     """
     Deve possuir a
-    lista de canais.
+    lista Main.
     """
 
-    model = (
-        create_console_model()
+    buses = (
+        create_audio_buses()
     )
 
     assert isinstance(
-        model.channels,
+        buses.main,
         list,
     )
 
 
-def test_audio_buses() -> None:
+def test_aux() -> None:
     """
     Deve possuir a
-    estrutura de
-    barramentos de
-    áudio.
+    lista Aux.
     """
 
-    model = (
-        create_console_model()
+    buses = (
+        create_audio_buses()
     )
 
     assert isinstance(
-        model.audio_buses,
-        AudioBuses,
-    )
-
-
-def test_processors() -> None:
-    """
-    Deve possuir a
-    lista de
-    processadores.
-    """
-
-    model = (
-        create_console_model()
-    )
-
-    assert isinstance(
-        model.processors,
+        buses.aux,
         list,
     )
 
 
-def test_routes() -> None:
+def test_matrix() -> None:
     """
     Deve possuir a
-    lista de rotas.
+    lista Matrix.
     """
 
-    model = (
-        create_console_model()
+    buses = (
+        create_audio_buses()
     )
 
     assert isinstance(
-        model.routes,
+        buses.matrix,
+        list,
+    )
+
+
+def test_fx() -> None:
+    """
+    Deve possuir a
+    lista FX.
+    """
+
+    buses = (
+        create_audio_buses()
+    )
+
+    assert isinstance(
+        buses.fx,
+        list,
+    )
+
+
+def test_broadcast() -> None:
+    """
+    Deve possuir a
+    lista Broadcast.
+    """
+
+    buses = (
+        create_audio_buses()
+    )
+
+    assert isinstance(
+        buses.broadcast,
+        list,
+    )
+
+
+def test_recording() -> None:
+    """
+    Deve possuir a
+    lista Recording.
+    """
+
+    buses = (
+        create_audio_buses()
+    )
+
+    assert isinstance(
+        buses.recording,
         list,
     )
 
@@ -170,67 +127,96 @@ def test_hardware_outputs() -> None:
     físicas.
     """
 
-    model = (
-        create_console_model()
+    buses = (
+        create_audio_buses()
     )
 
     assert isinstance(
-        model.hardware_outputs,
+        buses.hardware_outputs,
         list,
     )
 
 
-def test_metadata() -> None:
+def test_headphones() -> None:
     """
-    Deve possuir um
-    dicionário de
-    metadados.
+    Deve possuir a
+    lista de
+    headphones.
     """
 
-    model = (
-        create_console_model()
+    buses = (
+        create_audio_buses()
     )
 
     assert isinstance(
-        model.metadata,
-        dict,
+        buses.headphones,
+        list,
+    )
+
+
+def test_total_buses() -> None:
+    """
+    Deve calcular o
+    total de
+    barramentos.
+    """
+
+    buses = (
+        create_audio_buses()
+    )
+
+    buses.main.append(
+        "Main L/R",
+    )
+
+    buses.aux.append(
+        "Aux 1",
+    )
+
+    buses.fx.append(
+        "FX 1",
+    )
+
+    assert (
+        buses.total_buses()
+        == 3
     )
 
 
 def test_is_empty() -> None:
     """
-    Deve informar
-    quando o modelo
-    estiver vazio.
+    Deve informar que
+    não existem
+    barramentos.
     """
 
-    model = (
-        ConsoleModel()
+    buses = (
+        create_audio_buses()
     )
 
     assert (
-        model.is_empty()
+        buses.is_empty()
         is True
     )
 
 
 def test_is_not_empty() -> None:
     """
-    Deve informar
-    quando o modelo
-    possuir dados.
+    Deve informar que
+    existem
+    barramentos.
     """
 
-    model = (
-        create_console_model()
+    buses = (
+        create_audio_buses()
     )
 
-    model.audio_buses.main.append(
+    buses.main.append(
         "Main L/R",
     )
 
     assert (
-        model.is_empty()
+        buses.is_empty()
         is False
     )
 
@@ -241,11 +227,11 @@ def test_instance() -> None:
     instância válida.
     """
 
-    model = (
-        create_console_model()
+    buses = (
+        create_audio_buses()
     )
 
     assert isinstance(
-        model,
-        ConsoleModel,
+        buses,
+        AudioBuses,
     )

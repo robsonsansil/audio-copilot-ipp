@@ -1,4 +1,4 @@
-# Audio Copilot IPP
+# Audio Copilot 
 
 # Design System
 
@@ -8,7 +8,7 @@ Versão: 1.0
 
 # Objetivo
 
-O Design System define todas as regras visuais utilizadas pelo Audio Copilot IPP.
+O Design System define todas as regras visuais utilizadas pelo Audio Copilot .
 
 Seu objetivo é garantir consistência, reutilização, organização e facilidade de manutenção durante toda a evolução do projeto.
 
@@ -18,7 +18,7 @@ Todas as telas, componentes, ícones, imagens e temas devem seguir este document
 
 # Filosofia do Projeto
 
-O Audio Copilot IPP deve transmitir:
+O Audio Copilot  deve transmitir:
 
 - simplicidade;
 - organização;
@@ -134,7 +134,7 @@ Todos os módulos deverão possuir identidade visual compatível com o logo prin
 
 Exemplos:
 
-- Audio Copilot IPP
+- Audio Copilot 
 - Projetos
 - Eventos
 - Equipamentos
@@ -235,6 +235,6 @@ Novos temas poderão ser adicionados futuramente sem alteração da interface.
 
 # Evolução
 
-Este documento será atualizado conforme novas funcionalidades forem incorporadas ao Audio Copilot IPP.
+Este documento será atualizado conforme novas funcionalidades forem incorporadas ao Audio Copilot .
 
 Toda alteração visual deverá ser refletida neste documento.

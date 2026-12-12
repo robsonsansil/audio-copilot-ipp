@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Question
 
 Representa uma pergunta realizada ao Assistente Técnico.

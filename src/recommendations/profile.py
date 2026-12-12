@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Recommendation Profile
 
 Representa um perfil de recomendação para um tipo de canal.

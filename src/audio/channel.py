@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Audio Channel
 
 Representa um canal de entrada da mesa de som.

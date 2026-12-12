@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Priorização dos problemas
 encontrados na equalização.

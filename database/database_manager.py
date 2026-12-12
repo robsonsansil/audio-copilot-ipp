@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Gerenciador do banco de dados SQLite.
 """

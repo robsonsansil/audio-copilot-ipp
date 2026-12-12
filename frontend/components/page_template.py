@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Template padrão para todas as páginas da aplicação.
 """

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Nó de
 roteamento.
@@ -14,7 +14,10 @@ from routing.route_type import (
 )
 
 
-@dataclass
+@dataclass(
+    slots=True,
+    frozen=True,
+)
 class RouteNode:
     """
     Representa um nó do

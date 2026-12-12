@@ -8,7 +8,7 @@ Status: 🚧 Em Desenvolvimento
 
 # Objetivo
 
-Este documento define a estratégia oficial de implementação do Audio Copilot IPP.
+Este documento define a estratégia oficial de implementação do Audio Copilot .
 
 Seu objetivo é transformar toda a documentação produzida durante as fases de planejamento em um software funcional, estável e evolutivo.
 

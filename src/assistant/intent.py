@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Intent
 
 Representa a intenção identificada pelo

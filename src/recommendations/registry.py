@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Recommendation Registry
 
 Registro central dos perfis de recomendação.

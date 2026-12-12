@@ -1,7 +1,7 @@
 # Presets Oficiais
 
 > Igreja Presbiteriana de Piracicaba  
-> Projeto Audio Copilot IPP
+> Projeto Audio Copilot 
 
 ---
 
@@ -168,7 +168,7 @@ Os presets desta biblioteca possuem quatro objetivos principais:
 - Padronizar a operação da Soundcraft Ui24R.
 - Reduzir o tempo de montagem e regulagem.
 - Facilitar o treinamento de novos operadores.
-- Servir como base para o projeto **Audio Copilot IPP**, permitindo que futuras versões do sistema possam carregar, comparar, sugerir melhorias e documentar automaticamente as configurações da mesa.
+- Servir como base para o projeto **Audio Copilot **, permitindo que futuras versões do sistema possam carregar, comparar, sugerir melhorias e documentar automaticamente as configurações da mesa.
 
 ---
 

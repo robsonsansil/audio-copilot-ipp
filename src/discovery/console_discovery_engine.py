@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Console
 Discovery
@@ -24,6 +24,16 @@ class ConsoleDiscoveryEngine:
     Responsável pela
     descoberta completa
     do console.
+
+    A Discovery Engine
+    localiza um console
+    compatível e delega
+    ao ManufacturerAdapter
+    toda a construção do
+    ConsoleModel,
+    mantendo a IA
+    independente do
+    fabricante.
     """
 
     def __init__(
@@ -47,8 +57,37 @@ class ConsoleDiscoveryEngine:
         """
         Executa a
         descoberta
-        automática do
+        completa do
         console.
+
+        Fluxo:
+
+        Conexão
+
+        ↓
+
+        Identificação
+
+        ↓
+
+        Barramentos
+
+        ↓
+
+        Routing
+
+        ↓
+
+        Processadores
+
+        ↓
+
+        Recursos do
+        fabricante
+
+        ↓
+
+        ConsoleModel
         """
 
         start = (
@@ -76,7 +115,8 @@ class ConsoleDiscoveryEngine:
                 continue
 
             if (
-                not candidate.is_connected()
+                not candidate
+                .is_connected()
             ):
 
                 candidate.disconnect()
@@ -107,12 +147,8 @@ class ConsoleDiscoveryEngine:
 
         else:
 
-            console_model = (
-                adapter.discover()
-            )
-
             report.console_model = (
-                console_model
+                adapter.discover()
             )
 
             report.success = (

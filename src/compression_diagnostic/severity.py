@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Níveis de severidade do diagnóstico de compressão.
 """

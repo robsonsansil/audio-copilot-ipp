@@ -1,6 +1,6 @@
 # Arquitetura
 
-Nesta pasta ficam os diagramas e a arquitetura do Audio Copilot IPP.
+Nesta pasta ficam os diagramas e a arquitetura do Audio Copilot .
 
 Conteúdo:
 

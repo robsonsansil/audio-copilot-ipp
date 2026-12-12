@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Channel Type
 
 Define os tipos de canais reconhecidos pelo Checklist Inteligente.

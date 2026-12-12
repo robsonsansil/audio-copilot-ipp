@@ -12,7 +12,7 @@ Documentar a arquitetura geral de comunicação da Soundcraft Ui24, identificand
 
 Esta Sprint estabelece a base técnica que servirá de referência para todas as demais Sprints da Fase 9, permitindo compreender o funcionamento do sistema antes da análise individual de cada recurso (Fader, EQ, Compressor, Gate, FX, etc.).
 
-Ao final desta Sprint deverá estar claramente definido como um navegador estabelece conexão com a Ui24, como ocorre a troca de mensagens e como essas informações serão utilizadas pelo módulo de integração do Audio Copilot IPP.
+Ao final desta Sprint deverá estar claramente definido como um navegador estabelece conexão com a Ui24, como ocorre a troca de mensagens e como essas informações serão utilizadas pelo módulo de integração do Audio Copilot .
 
 ---
 
@@ -59,7 +59,7 @@ Esses recursos serão documentados individualmente nas Sprints seguintes.
 
 - Google Chrome
 - Wireshark
-- Audio Copilot IPP (ambiente de desenvolvimento)
+- Audio Copilot  (ambiente de desenvolvimento)
 
 ---
 
@@ -247,4 +247,4 @@ Esta é a Sprint inicial da Fase 9.
 
 Ao término desta Sprint deverá existir uma compreensão completa da arquitetura de comunicação da Ui24, permitindo que as próximas Sprints sejam dedicadas exclusivamente ao estudo de cada funcionalidade da mesa.
 
-Esta Sprint passa a ser a referência arquitetural oficial da integração entre a Soundcraft Ui24 e o Audio Copilot IPP.
+Esta Sprint passa a ser a referência arquitetural oficial da integração entre a Soundcraft Ui24 e o Audio Copilot .

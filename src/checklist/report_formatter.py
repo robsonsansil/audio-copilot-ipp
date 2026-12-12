@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Report Formatter
 
 Formata o resultado do Checklist Inteligente em texto.

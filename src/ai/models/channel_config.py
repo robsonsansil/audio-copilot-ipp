@@ -1,16 +1,16 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 channel_config.py
 
 Modelo de configuração de um canal da mesa de som.
 
 Representa todos os parâmetros relevantes de um canal
-utilizados pelos validadores do Audio Copilot IPP.
+utilizados pelos validadores do Audio Copilot .
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

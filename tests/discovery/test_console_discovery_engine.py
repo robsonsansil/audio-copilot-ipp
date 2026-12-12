@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Testes da
 ConsoleDiscoveryEngine.
@@ -31,6 +31,14 @@ from discovery.manufacturer_adapter import (
 
 from discovery.manufacturer_registry import (
     ManufacturerRegistry,
+)
+
+from processors.processor_repository import (
+    ProcessorRepository,
+)
+
+from routing.route_repository import (
+    RouteRepository,
 )
 
 
@@ -115,6 +123,46 @@ class FakeManufacturerAdapter(
             )
         )
 
+    def discover_routes(
+        self,
+    ) -> RouteRepository:
+        """
+        Simula a
+        descoberta do
+        roteamento.
+        """
+
+        return (
+            RouteRepository()
+        )
+
+    def discover_processors(
+        self,
+    ) -> ProcessorRepository:
+        """
+        Simula a
+        descoberta dos
+        processadores.
+        """
+
+        return (
+            ProcessorRepository()
+        )
+
+    def discover_manufacturer_features(
+        self,
+        model: ConsoleModel,
+    ) -> None:
+        """
+        Simula a
+        descoberta dos
+        recursos
+        específicos do
+        fabricante.
+        """
+
+        return
+
     def discover(
         self,
     ) -> ConsoleModel:
@@ -142,6 +190,18 @@ class FakeManufacturerAdapter(
 
         model.audio_buses.main = (
             discovery.main
+        )
+
+        model.routes = (
+            self.discover_routes()
+        )
+
+        model.processors = (
+            self.discover_processors()
+        )
+
+        self.discover_manufacturer_features(
+            model,
         )
 
         return (
@@ -274,6 +334,27 @@ def test_audio_buses() -> None:
     )
 
 
+def test_processors() -> None:
+    """
+    Deve retornar um
+    ProcessorRepository.
+    """
+
+    engine = (
+        create_engine()
+    )
+
+    report = (
+        engine.discover()
+    )
+
+    assert isinstance(
+        report.console_model
+        .processors,
+        ProcessorRepository,
+    )
+
+
 def test_success() -> None:
     """
     Deve finalizar a
@@ -290,7 +371,7 @@ def test_success() -> None:
     )
 
     assert (
-        report.success
+        report.is_success()
         is True
     )
 
@@ -335,7 +416,7 @@ def test_no_console_found() -> None:
     )
 
     assert (
-        report.success
+        report.is_success()
         is False
     )
 

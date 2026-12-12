@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Barra de ferramentas padrão das páginas.
 """

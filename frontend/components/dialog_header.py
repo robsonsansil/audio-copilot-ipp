@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Cabeçalho padrão para os diálogos.
 """

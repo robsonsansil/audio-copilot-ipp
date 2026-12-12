@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 LPF Comparer
 
 Compara a configuração atual do LPF com a

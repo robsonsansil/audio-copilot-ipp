@@ -1,8 +1,8 @@
-# Arquitetura Oficial do Audio Copilot IPP
+# Arquitetura Oficial do Audio Copilot 
 ## I-070 — Consolidação da Modelagem
 ### Versão 1.0
 
-**Produto:** Audio Copilot IPP  
+**Produto:** Audio Copilot   
 **Escopo:** plataforma de assistência à operação de áudio para igrejas  
 **Primeira integração:** Soundcraft Ui24R  
 **Primeira plataforma:** Windows  
@@ -12,7 +12,7 @@
 
 ## Missão deste documento
 
-Este documento estabelece a arquitetura oficial do Audio Copilot IPP. Toda nova funcionalidade, módulo, integração, refatoração ou decisão técnica deverá respeitar as definições aqui estabelecidas. Quando houver conflito entre uma implementação existente e este manual, prevalece a arquitetura definida neste documento, salvo decisão arquitetural posterior formalmente registada.
+Este documento estabelece a arquitetura oficial do Audio Copilot . Toda nova funcionalidade, módulo, integração, refatoração ou decisão técnica deverá respeitar as definições aqui estabelecidas. Quando houver conflito entre uma implementação existente e este manual, prevalece a arquitetura definida neste documento, salvo decisão arquitetural posterior formalmente registada.
 
 A arquitetura não descreve apenas como o sistema está hoje. Ela define como o Audio Copilot deverá evoluir durante todo o ciclo de vida do produto, desde a fundação inicial até IA, simulador, operação ao vivo, mobile, integrações e versões futuras.
 
@@ -1849,7 +1849,7 @@ A arquitetura está operacionalmente pronta quando um ambiente limpo consegue:
 
 ## 16.8 Decisão final
 
-O documento **Audio Copilot IPP — Arquitetura Oficial — I-070 — Consolidação da Modelagem — Versão 1.0** é a referência normativa da arquitetura do produto. A partir desta versão, o Audio Copilot deve ser desenvolvido pela arquitetura, não pela simples expansão da árvore de ficheiros. Cada novo módulo precisa de declarar:
+O documento **Audio Copilot  — Arquitetura Oficial — I-070 — Consolidação da Modelagem — Versão 1.0** é a referência normativa da arquitetura do produto. A partir desta versão, o Audio Copilot deve ser desenvolvido pela arquitetura, não pela simples expansão da árvore de ficheiros. Cada novo módulo precisa de declarar:
 
 - contexto a que pertence;
 - entidade ou agregado que manipula;
@@ -1863,4 +1863,4 @@ O documento **Audio Copilot IPP — Arquitetura Oficial — I-070 — Consolida�
 
 Esta é a arquitetura oficial que permite ao Audio Copilot crescer da configuração inicial da IPP para uma plataforma de IA, simulador, operação ao vivo, mobile e integrações sem perder o controle operacional, a explicabilidade e a capacidade de evolução.
 
-**Fim da Arquitetura Oficial do Audio Copilot IPP — I-070 — v1.0**
+**Fim da Arquitetura Oficial do Audio Copilot  — I-070 — v1.0**

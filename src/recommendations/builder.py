@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Recommendation Builder
 
 Responsável por construir recomendações de forma padronizada.

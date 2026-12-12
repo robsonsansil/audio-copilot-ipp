@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Feedback Frequency
 
 Representa uma frequência crítica de microfonia.

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Responsável por comparar parâmetros
 numéricos da equalização.

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Polarity Comparer
 
 Compara a configuração atual da polaridade com a

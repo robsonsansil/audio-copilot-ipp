@@ -1,9 +1,11 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Testes do
 RouteNode.
 """
+
+import pytest
 
 from routing.route_node import (
     RouteNode,
@@ -26,6 +28,22 @@ def create_node() -> RouteNode:
             RouteType.AUX
         ),
         enabled=True,
+    )
+
+
+def test_instance() -> None:
+    """
+    Deve criar uma
+    instância válida.
+    """
+
+    node = (
+        create_node()
+    )
+
+    assert isinstance(
+        node,
+        RouteNode,
     )
 
 
@@ -94,17 +112,38 @@ def test_is_enabled() -> None:
     )
 
 
-def test_instance() -> None:
+def test_disabled_node() -> None:
     """
-    Deve criar uma
-    instância válida.
+    Deve informar quando
+    o nó está desabilitado.
+    """
+
+    node = RouteNode(
+        name="Aux 2",
+        route_type=(
+            RouteType.AUX
+        ),
+        enabled=False,
+    )
+
+    assert (
+        node.is_enabled()
+        is False
+    )
+
+
+def test_immutable() -> None:
+    """
+    Não deve permitir
+    alteração após a
+    criação do objeto.
     """
 
     node = (
         create_node()
     )
 
-    assert isinstance(
-        node,
-        RouteNode,
-    )
+    with pytest.raises(
+        AttributeError,
+    ):
+        node.name = "Aux 3"

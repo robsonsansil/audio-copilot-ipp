@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Knowledge Base
 
 Base de conhecimento utilizada pelo

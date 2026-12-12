@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Phantom Power
 
 Representa a alimentação Phantom Power (+48V) de um canal.

@@ -1,6 +1,6 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 validation_severity.py
 
@@ -10,7 +10,7 @@ Define a criticidade dos problemas encontrados durante
 a validação da configuração da mesa de som.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

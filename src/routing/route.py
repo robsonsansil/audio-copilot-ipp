@@ -1,8 +1,8 @@
 ﻿"""
-Audio Copilot IPP
+Audio Copilot 
 
 Rota de
-Ã¡udio.
+áudio.
 """
 
 from dataclasses import (
@@ -20,11 +20,11 @@ class Route:
     """
     Representa um caminho
     completo percorrido
-    pelo Ã¡udio.
+    pelo áudio.
 
-    Uma rota Ã© composta por
-    uma sequÃªncia ordenada
-    de nÃ³s, iniciando na
+    Uma rota é composta por
+    uma sequência ordenada
+    de nós, iniciando na
     origem e terminando no
     destino.
 
@@ -32,27 +32,27 @@ class Route:
 
     Microfone
 
-        â†“
+        ↓
 
-    PrÃ©
+    Pré
 
-        â†“
+        ↓
 
     HPF
 
-        â†“
+        ↓
 
     EQ
 
-        â†“
+        ↓
 
     Compressor
 
-        â†“
+        ↓
 
     Main LR
 
-        â†“
+        ↓
 
     PA
 
@@ -60,17 +60,17 @@ class Route:
 
     Canal
 
-        â†“
+        ↓
 
     Aux 3
 
-        â†“
+        ↓
 
     Monitor Vocal
 
     As rotas permitem ao
     sistema compreender
-    todo o fluxo de Ã¡udio
+    todo o fluxo de áudio
     existente no console.
     """
 
@@ -87,13 +87,51 @@ class Route:
         node: RouteNode,
     ) -> None:
         """
-        Adiciona um nÃ³
+        Adiciona um nó
         ao final da rota.
         """
 
         self.nodes.append(
             node,
         )
+
+    def get_nodes(
+        self,
+    ) -> list[
+        RouteNode
+    ]:
+        """
+        Retorna todos os
+        nós da rota.
+        """
+
+        return list(
+            self.nodes,
+        )
+
+    def count(
+        self,
+    ) -> int:
+        """
+        Retorna a
+        quantidade
+        de nós.
+        """
+
+        return len(
+            self.nodes,
+        )
+
+    def clear(
+        self,
+    ) -> None:
+        """
+        Remove todos
+        os nós da
+        rota.
+        """
+
+        self.nodes.clear()
 
     def get_source(
         self,
@@ -102,11 +140,11 @@ class Route:
         | None
     ):
         """
-        Retorna o nÃ³ de
+        Retorna o nó de
         origem da rota.
         """
 
-        if not self.nodes:
+        if self.is_empty():
 
             return None
 
@@ -135,11 +173,11 @@ class Route:
         | None
     ):
         """
-        Retorna o nÃ³ de
+        Retorna o nó de
         destino da rota.
         """
 
-        if not self.nodes:
+        if self.is_empty():
 
             return None
 
@@ -166,13 +204,12 @@ class Route:
     ) -> bool:
         """
         Informa se a
-        rota estÃ¡ vazia.
+        rota está
+        vazia.
         """
 
         return (
-            len(
-                self.nodes,
-            )
+            self.count()
             == 0
         )
 
@@ -181,7 +218,7 @@ class Route:
     ) -> bool:
         """
         Informa se a
-        rota estÃ¡
+        rota está
         habilitada.
         """
 

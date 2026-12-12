@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Compressor Comparer
 
 Compara a configuração atual do Compressor com a

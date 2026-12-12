@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Repositório de consoles
 suportados pelo sistema.

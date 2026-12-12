@@ -1,6 +1,6 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 mixer_config.py
 
@@ -11,7 +11,7 @@ incluindo canais, auxiliares, efeitos e parâmetros
 globais utilizados pelo sistema de validação.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

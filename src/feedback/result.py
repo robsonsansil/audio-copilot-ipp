@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Feedback Result
 
 Representa o resultado do diagnóstico de microfonia.

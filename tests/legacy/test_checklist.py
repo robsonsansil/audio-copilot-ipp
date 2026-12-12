@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Teste do Checklist Inteligente.
 
@@ -139,7 +139,7 @@ def main():
 
     print()
     print("=" * 70)
-    print("AUDIO COPILOT IPP")
+    print("Audio Copilot ")
     print("CHECKLIST INTELIGENTE")
     print("=" * 70)
 

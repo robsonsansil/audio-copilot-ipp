@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Mapeador de
 rotas.
@@ -8,12 +8,15 @@ rotas.
 from routing.route import (
     Route,
 )
+
 from routing.route_node import (
     RouteNode,
 )
+
 from routing.route_repository import (
     RouteRepository,
 )
+
 from routing.route_type import (
     RouteType,
 )
@@ -28,7 +31,7 @@ class RouteMapper:
 
     def map(
         self,
-        snapshot: dict | None,
+        snapshot: dict |None,
     ) -> RouteRepository:
         """
         Converte um Snapshot
@@ -87,7 +90,9 @@ class RouteMapper:
             route.add_node(
                 RouteNode(
                     name=source,
-                    route_type=RouteType.AUX,
+                    route_type=(
+                        RouteType.AUX
+                    ),
                 )
             )
 
@@ -100,7 +105,9 @@ class RouteMapper:
             route.add_node(
                 RouteNode(
                     name=destination,
-                    route_type=RouteType.MAIN_LR,
+                    route_type=(
+                        RouteType.MAIN_LR
+                    ),
                 )
             )
 

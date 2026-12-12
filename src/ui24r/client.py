@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Cliente de comunicação com a Soundcraft Ui24R.
 """
 

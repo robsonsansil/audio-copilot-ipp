@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Compressor Rule
 
 Verifica se o Compressor dos canais está de acordo

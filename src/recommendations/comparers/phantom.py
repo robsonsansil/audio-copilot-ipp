@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Phantom Comparer
 
 Compara a configuração atual do Phantom Power com a

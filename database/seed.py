@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Dados iniciais (seed) do banco de dados.
 """

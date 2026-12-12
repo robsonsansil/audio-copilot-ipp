@@ -1,13 +1,13 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 test_gate_validator.py
 
 Testes do GateValidator.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

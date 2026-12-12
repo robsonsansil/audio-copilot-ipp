@@ -1,13 +1,13 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 test_fx_config.py
 
 Testes unitários do modelo FXConfig.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

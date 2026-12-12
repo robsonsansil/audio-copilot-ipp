@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 High Pass Filter
 
 Representa o filtro passa-altas (HPF) de um canal.

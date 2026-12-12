@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Feedback Engine
 
 Executa o diagnóstico de risco de microfonia.

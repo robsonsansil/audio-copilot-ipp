@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Checklist Engine
 
 Executa todas as regras do Checklist Inteligente.

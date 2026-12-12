@@ -1,10 +1,14 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Adaptador para o
 console Soundcraft
 Ui24R.
 """
+
+from discovery.audio_buses import (
+    AudioBuses,
+)
 
 from discovery.console_info import (
     ConsoleInfo,
@@ -16,6 +20,14 @@ from discovery.console_model import (
 
 from discovery.manufacturer_adapter import (
     ManufacturerAdapter,
+)
+
+from processors.processor_repository import (
+    ProcessorRepository,
+)
+
+from routing.route_repository import (
+    RouteRepository,
 )
 
 
@@ -143,21 +155,85 @@ class SoundcraftUi24RAdapter(
             )
         )
 
+    def discover_routes(
+        self,
+    ) -> RouteRepository:
+        """
+        Descobre o
+        roteamento do
+        console.
+
+        Implementação
+        provisória para
+        a Sprint M4.
+        """
+
+        return (
+            RouteRepository()
+        )
+
+    def discover_processors(
+        self,
+    ) -> ProcessorRepository:
+        """
+        Descobre todos os
+        processadores do
+        console.
+        """
+
+        return (
+            self._discover_processors()
+        )
+
     def _discover_audio_buses(
         self,
-    ) -> list:
+    ) -> AudioBuses:
         """
         Descobre os
         barramentos do
         console.
 
         Implementação será
-        realizada nos
-        próximos
-        milestones.
+        realizada no
+        M3.
         """
 
-        return []
+        return (
+            AudioBuses()
+        )
+
+    def _discover_processors(
+        self,
+    ) -> ProcessorRepository:
+        """
+        Descobre os
+        processadores do
+        console.
+
+        Implementação será
+        realizada no
+        M5.
+        """
+
+        return (
+            ProcessorRepository()
+        )
+
+    def discover_manufacturer_features(
+        self,
+        model: ConsoleModel,
+    ) -> None:
+        """
+        Descobre recursos
+        específicos do
+        fabricante.
+
+        Implementação será
+        realizada no
+        M6.
+        """
+
+        return
 
     def discover(
         self,
@@ -184,6 +260,18 @@ class SoundcraftUi24RAdapter(
 
         model.audio_buses = (
             self._discover_audio_buses()
+        )
+
+        model.routes = (
+            self.discover_routes()
+        )
+
+        model.processors = (
+            self.discover_processors()
+        )
+
+        self.discover_manufacturer_features(
+            model,
         )
 
         return (

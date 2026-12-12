@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Question Parser
 
 Responsável por identificar a intenção da pergunta

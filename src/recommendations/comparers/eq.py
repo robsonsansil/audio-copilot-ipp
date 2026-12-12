@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 EQ Comparer
 
 Compara a configuração atual do Equalizador com a

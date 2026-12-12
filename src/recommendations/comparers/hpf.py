@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 HPF Comparer
 
 Compara a configuração atual do HPF com a

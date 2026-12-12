@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 EQ Rules
 
 Verifica se o Equalizador (EQ) dos canais está de acordo

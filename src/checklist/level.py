@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Checklist Levels
 
 Define os níveis de severidade utilizados pelo Checklist Inteligente.

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Classe base para todos os diálogos de entidades.
 """

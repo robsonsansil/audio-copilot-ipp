@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Feedback Analyzer
 
 Responsável pela análise de risco de microfonia.

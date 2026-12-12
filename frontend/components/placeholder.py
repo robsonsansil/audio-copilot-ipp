@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Componente reutilizável para páginas ainda não implementadas.
 """

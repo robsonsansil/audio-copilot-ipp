@@ -1,4 +1,4 @@
-# Audio Copilot IPP
+# Audio Copilot 
 
 # Catálogo de Recursos Visuais
 
@@ -8,7 +8,7 @@ Versão: 1.0
 
 # Objetivo
 
-Este documento cataloga todos os recursos visuais disponíveis no Audio Copilot IPP.
+Este documento cataloga todos os recursos visuais disponíveis no Audio Copilot .
 
 Seu objetivo é facilitar a localização, reutilização e manutenção dos recursos gráficos utilizados pela aplicação.
 
@@ -151,7 +151,7 @@ resources/
 
 | Nome | Arquivo | Status |
 |------|---------|--------|
-| Audio Copilot IPP | audio_copilot.png | ☐ |
+| Audio Copilot  | audio_copilot.png | ☐ |
 | Biblioteca | biblioteca.png | ☐ |
 | Mixer | mixer.png | ☐ |
 | Projetos | projetos.png | ☐ |

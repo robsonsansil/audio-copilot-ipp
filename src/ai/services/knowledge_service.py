@@ -1,6 +1,6 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 knowledge_service.py
 
@@ -10,7 +10,7 @@ Responsável pelas regras de negócio relacionadas
 à Base de Conhecimento.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Aux Send Rule
 
 Verifica se os envios AUX dos canais estão de acordo

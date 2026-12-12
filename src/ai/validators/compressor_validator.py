@@ -1,6 +1,6 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 compressor_validator.py
 
@@ -11,7 +11,7 @@ inadequadas relacionadas ao compressor dos
 canais da mesa de som.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

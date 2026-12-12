@@ -1,6 +1,6 @@
 /*
 ==========================================================
- Audio Copilot IPP
+ Audio Copilot 
  Biblioteca Oficial de Presets
 
  script.js
@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", iniciarAplicacao);
 function iniciarAplicacao() {
 
     console.log("========================================");
-    console.log("Audio Copilot IPP");
+    console.log("Audio Copilot ");
     console.log("Biblioteca de Presets");
     console.log("Inicializando...");
     console.log("========================================");

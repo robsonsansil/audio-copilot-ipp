@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Mixer Rule
 
 Classe base para regras que analisam a mesa de som.

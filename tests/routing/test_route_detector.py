@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Testes do
 RouteDetector.
@@ -149,6 +149,20 @@ def test_detect_one_route() -> None:
     assert (
         repository.count()
         == 1
+    )
+
+    route = (
+        repository.get_all()[0]
+    )
+
+    assert (
+        route.source.name
+        == "Canal 1"
+    )
+
+    assert (
+        route.destination.name
+        == "Main LR"
     )
 
 

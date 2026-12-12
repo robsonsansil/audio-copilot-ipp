@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Barra superior da aplicação.
 """
@@ -37,7 +37,7 @@ class TopBar(QWidget):
 
         title_layout = QVBoxLayout()
 
-        title = QLabel("Audio Copilot IPP")
+        title = QLabel("Audio Copilot ")
         title.setStyleSheet("""
             font-size:18px;
             font-weight:bold;

@@ -1,6 +1,6 @@
 /*
 ==========================================================
- Audio Copilot IPP
+ Audio Copilot 
  Biblioteca Oficial de Presets
 
  presets.js
@@ -9,7 +9,7 @@
 
 const APP = {
 
-    nome: "Audio Copilot IPP",
+    nome: "Audio Copilot ",
 
     modulo: "Biblioteca Oficial de Presets",
 

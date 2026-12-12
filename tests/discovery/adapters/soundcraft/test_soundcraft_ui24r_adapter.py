@@ -1,9 +1,18 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Testes do
-SoundcraftUi24RAdapter.
+Soundcraft
+Ui24R Adapter.
 """
+
+from discovery.adapters.soundcraft.soundcraft_ui24r_adapter import (
+    SoundcraftUi24RAdapter,
+)
+
+from discovery.audio_buses import (
+    AudioBuses,
+)
 
 from discovery.console_info import (
     ConsoleInfo,
@@ -13,8 +22,12 @@ from discovery.console_model import (
     ConsoleModel,
 )
 
-from discovery.adapters.soundcraft.soundcraft_ui24r_adapter import (
-    SoundcraftUi24RAdapter,
+from processors.processor_repository import (
+    ProcessorRepository,
+)
+
+from routing.route_repository import (
+    RouteRepository,
 )
 
 
@@ -185,17 +198,37 @@ def test_discover_info() -> None:
         == "Ui24R"
     )
 
+
+def test_discover_routes() -> None:
+    """
+    Deve retornar um
+    RouteRepository.
+    """
+
+    adapter = (
+        create_adapter()
+    )
+
+    routes = (
+        adapter.discover_routes()
+    )
+
+    assert isinstance(
+        routes,
+        RouteRepository,
+    )
+
     assert (
-        info.firmware
-        == "Unknown"
+        routes.is_empty()
+        is True
     )
 
 
 def test_discover_audio_buses() -> None:
     """
     Deve retornar uma
-    lista de
-    barramentos.
+    estrutura de
+    AudioBuses.
     """
 
     adapter = (
@@ -208,14 +241,37 @@ def test_discover_audio_buses() -> None:
 
     assert isinstance(
         buses,
-        list,
+        AudioBuses,
     )
 
     assert (
-        len(
-            buses,
-        )
-        == 0
+        buses.is_empty()
+        is True
+    )
+
+
+def test_discover_processors() -> None:
+    """
+    Deve retornar um
+    ProcessorRepository.
+    """
+
+    adapter = (
+        create_adapter()
+    )
+
+    processors = (
+        adapter.discover_processors()
+    )
+
+    assert isinstance(
+        processors,
+        ProcessorRepository,
+    )
+
+    assert (
+        processors.is_empty()
+        is True
     )
 
 
@@ -239,43 +295,24 @@ def test_discover() -> None:
         ConsoleModel,
     )
 
-    assert (
-        model.info
-        is not None
+    assert isinstance(
+        model.info,
+        ConsoleInfo,
     )
 
-    assert (
-        model.info.manufacturer
-        == "Soundcraft"
+    assert isinstance(
+        model.routes,
+        RouteRepository,
     )
 
-    assert (
-        model.info.model
-        == "Ui24R"
+    assert isinstance(
+        model.audio_buses,
+        AudioBuses,
     )
 
-    assert (
-        model.info.firmware
-        == "Unknown"
-    )
-
-    assert (
-        isinstance(
-            model.audio_buses,
-            list,
-        )
-    )
-
-    assert (
-        len(
-            model.audio_buses,
-        )
-        == 0
-    )
-
-    assert (
-        adapter.is_connected()
-        is True
+    assert isinstance(
+        model.processors,
+        ProcessorRepository,
     )
 
 

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Checklist Result
 
 Representa o resultado da execução do Checklist Inteligente.

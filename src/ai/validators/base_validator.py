@@ -1,16 +1,16 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 base_validator.py
 
 Classe base para todos os validadores.
 
 Define a estrutura comum utilizada pelos validadores
-do Audio Copilot IPP.
+do Audio Copilot .
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

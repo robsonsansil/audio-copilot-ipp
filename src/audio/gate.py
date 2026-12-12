@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Gate
 
 Representa o Noise Gate de um canal.

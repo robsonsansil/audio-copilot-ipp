@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Base Checklist Rule
 
 Classe base para todas as regras do Checklist Inteligente.

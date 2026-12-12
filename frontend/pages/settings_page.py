@@ -14,7 +14,7 @@ class SettingsPage(PageTemplate):
             title="Configurações",
             subtitle=(
                 "Gerencie as preferências e parâmetros "
-                "do Audio Copilot IPP."
+                "do Audio Copilot ."
             ),
             show_toolbar=False,
         )

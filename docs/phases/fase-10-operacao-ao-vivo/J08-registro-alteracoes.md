@@ -274,4 +274,4 @@ Dessa forma, cada programação contribuirá para tornar o sistema mais intelige
 
 Ao término desta Sprint, o Audio Copilot deverá ser capaz de registrar automaticamente todas as alterações relevantes realizadas durante uma programação ao vivo, preservando um histórico cronológico completo da operação.
 
-Esse registro permitirá auditoria, rastreabilidade, aprendizado contínuo e geração de conhecimento operacional, servindo como uma verdadeira "caixa-preta" da Soundcraft Ui24R e constituindo uma das principais bases de inteligência do Audio Copilot IPP.
+Esse registro permitirá auditoria, rastreabilidade, aprendizado contínuo e geração de conhecimento operacional, servindo como uma verdadeira "caixa-preta" da Soundcraft Ui24R e constituindo uma das principais bases de inteligência do Audio Copilot .

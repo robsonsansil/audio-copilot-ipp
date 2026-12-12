@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 App Paths
 """
 
@@ -9,7 +9,7 @@ from pathlib import Path
 class AppPaths:
     """
     Centraliza todos os caminhos utilizados
-    pelo Audio Copilot IPP.
+    pelo Audio Copilot .
     """
 
     # ------------------------------------------------------------------

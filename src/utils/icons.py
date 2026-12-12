@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Utilitários relacionados aos ícones da aplicação.
 """

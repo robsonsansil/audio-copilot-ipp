@@ -1,8 +1,9 @@
 ﻿"""
-Audio Copilot IPP
+Audio Copilot 
 
 Categorias de
-processadores.
+processadores
+de áudio.
 """
 
 from enum import (
@@ -14,12 +15,31 @@ class ProcessorCategory(
     Enum,
 ):
     """
-    Categorias gerais dos
-    processadores de áudio.
+    Categorias de
+    processadores
+    suportadas pelo
+    Audio Copilot.
+
+    A categoria indica
+    onde o processador
+    atua dentro do
+    fluxo de áudio,
+    permitindo que a IA
+    trate fabricantes
+    diferentes de forma
+    padronizada.
     """
+
+    INPUT = (
+        "Input"
+    )
 
     DYNAMICS = (
         "Dynamics"
+    )
+
+    FILTER = (
+        "Filter"
     )
 
     EQUALIZATION = (
@@ -34,12 +54,21 @@ class ProcessorCategory(
         "Routing"
     )
 
+    OUTPUT = (
+        "Output"
+    )
+
+    MASTER = (
+        "Master"
+    )
+
     def __str__(
         self,
     ) -> str:
         """
-        Retorna a descrição
-        da categoria.
+        Retorna a
+        descrição da
+        categoria.
         """
 
         return (

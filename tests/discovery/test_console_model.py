@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Testes do
 ConsoleModel.
@@ -21,6 +21,18 @@ from discovery.console_model import (
     ConsoleModel,
 )
 
+from processors.processor_repository import (
+    ProcessorRepository,
+)
+
+from routing.route import (
+    Route,
+)
+
+from routing.route_repository import (
+    RouteRepository,
+)
+
 
 def create_console_model() -> (
     ConsoleModel
@@ -37,8 +49,12 @@ def create_console_model() -> (
                 manufacturer=(
                     "Soundcraft"
                 ),
-                model="Ui24R",
-                firmware="3.4.5",
+                model=(
+                    "Ui24R"
+                ),
+                firmware=(
+                    "3.4.5"
+                ),
             ),
             capabilities=(
                 ConsoleCapabilities(
@@ -132,9 +148,8 @@ def test_audio_buses() -> None:
 
 def test_processors() -> None:
     """
-    Deve possuir a
-    lista de
-    processadores.
+    Deve possuir um
+    ProcessorRepository.
     """
 
     model = (
@@ -143,14 +158,14 @@ def test_processors() -> None:
 
     assert isinstance(
         model.processors,
-        list,
+        ProcessorRepository,
     )
 
 
 def test_routes() -> None:
     """
-    Deve possuir a
-    lista de rotas.
+    Deve possuir um
+    RouteRepository.
     """
 
     model = (
@@ -159,7 +174,7 @@ def test_routes() -> None:
 
     assert isinstance(
         model.routes,
-        list,
+        RouteRepository,
     )
 
 
@@ -225,8 +240,8 @@ def test_is_not_empty() -> None:
         create_console_model()
     )
 
-    model.audio_buses.main.append(
-        object(),
+    model.routes.add(
+        Route(),
     )
 
     assert (

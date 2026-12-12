@@ -1,6 +1,6 @@
 # API da Ui24R
 
-Documentação da comunicação entre o Audio Copilot IPP e a mesa de som.
+Documentação da comunicação entre o Audio Copilot  e a mesa de som.
 
 Conteúdo:
 

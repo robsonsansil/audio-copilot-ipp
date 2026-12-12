@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Testes do
 RouteMapper.
@@ -148,6 +148,20 @@ def test_map_one_route() -> None:
         == 1
     )
 
+    route = (
+        repository.get_all()[0]
+    )
+
+    assert (
+        route.enabled
+        is True
+    )
+
+    assert (
+        route.count()
+        == 2
+    )
+
 
 def test_create_route() -> None:
     """
@@ -174,6 +188,11 @@ def test_create_route() -> None:
     assert isinstance(
         route,
         Route,
+    )
+
+    assert (
+        route.count()
+        == 2
     )
 
 

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Checklist Summary
 
 Resumo estatístico do resultado do Checklist Inteligente.

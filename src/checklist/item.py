@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Checklist Item
 
 Representa um único item gerado pelo Checklist Inteligente.

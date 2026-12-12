@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Phantom Rule
 
 Verifica se o Phantom Power dos canais está de acordo

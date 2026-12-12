@@ -1,5 +1,5 @@
 ﻿"""
-Audio Copilot IPP
+Audio Copilot 
 
 Detector de
 destinos de

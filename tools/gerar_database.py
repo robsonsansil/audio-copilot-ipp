@@ -1,9 +1,9 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 Gerador de database.js
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot 
 
 Descrição
 ---------
@@ -73,7 +73,7 @@ def obter_titulo(markdown: str, chave: str) -> str:
 # ==========================================================
 
 print("=" * 60)
-print("Audio Copilot IPP")
+print("Audio Copilot ")
 print("Gerador de database.js")
 print("=" * 60)
 print()
@@ -142,7 +142,7 @@ ARQUIVO_SAIDA.parent.mkdir(
 # ==========================================================
 
 cabecalho = """// ======================================================
-// Audio Copilot IPP
+// Audio Copilot 
 //
 // ESTE ARQUIVO É GERADO AUTOMATICAMENTE.
 //

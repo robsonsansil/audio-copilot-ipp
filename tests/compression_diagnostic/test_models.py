@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Testes das classes de modelo do diagnóstico de compressão.
 """

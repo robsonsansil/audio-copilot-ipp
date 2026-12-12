@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Funções utilitárias para manipulação de textos.
 """

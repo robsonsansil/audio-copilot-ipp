@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Modelo interno
 do console.
@@ -20,6 +20,14 @@ from discovery.console_capabilities import (
 
 from discovery.console_info import (
     ConsoleInfo,
+)
+
+from processors.processor_repository import (
+    ProcessorRepository,
+)
+
+from routing.route_repository import (
+    RouteRepository,
 )
 
 
@@ -63,12 +71,24 @@ class ConsoleModel:
         ),
     )
 
-    processors: list = field(
-        default_factory=list,
+    processors: (
+        ProcessorRepository
+    ) = field(
+        default_factory=(
+            ProcessorRepository
+        ),
     )
 
-    routes: list = field(
-        default_factory=list,
+    routes: (
+        RouteRepository
+    ) = field(
+        default_factory=(
+            RouteRepository
+        ),
+    )
+
+    manufacturer_features: dict = field(
+        default_factory=dict,
     )
 
     hardware_outputs: list = field(
@@ -98,16 +118,20 @@ class ConsoleModel:
                 self.audio_buses
                 .is_empty()
             )
-            and len(
-                self.processors,
+            and (
+                self.processors
+                .is_empty()
             )
-            == 0
-            and len(
-                self.routes,
+            and (
+                self.routes
+                .is_empty()
             )
-            == 0
             and len(
                 self.hardware_outputs,
+            )
+            == 0
+            and len(
+                self.manufacturer_features,
             )
             == 0
         )

@@ -1,5 +1,5 @@
 """
-Página inicial do Audio Copilot IPP.
+Página inicial do Audio Copilot .
 """
 
 from frontend.components.page_template import PageTemplate
@@ -13,7 +13,7 @@ class HomePage(PageTemplate):
         super().__init__(
             title="Home",
             subtitle=(
-                "Bem-vindo ao Audio Copilot IPP."
+                "Bem-vindo ao Audio Copilot ."
             ),
             show_toolbar=False,
         )

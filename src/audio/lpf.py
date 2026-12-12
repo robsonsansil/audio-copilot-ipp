@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Low Pass Filter
 
 Representa o filtro passa-baixas (LPF) de um canal.

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Interface para
 adaptadores de
@@ -17,6 +17,14 @@ from discovery.console_info import (
 
 from discovery.console_model import (
     ConsoleModel,
+)
+
+from processors.processor_repository import (
+    ProcessorRepository,
+)
+
+from routing.route_repository import (
+    RouteRepository,
 )
 
 
@@ -97,6 +105,60 @@ class ManufacturerAdapter(
         Retorna um
         ConsoleInfo
         preenchido.
+        """
+
+        raise (
+            NotImplementedError
+        )
+
+    @abstractmethod
+    def discover_routes(
+        self,
+    ) -> RouteRepository:
+        """
+        Descobre o
+        roteamento do
+        console.
+
+        Retorna um
+        RouteRepository
+        preenchido.
+        """
+
+        raise (
+            NotImplementedError
+        )
+
+    @abstractmethod
+    def discover_processors(
+        self,
+    ) -> ProcessorRepository:
+        """
+        Descobre todos os
+        processadores do
+        console.
+
+        Retorna um
+        ProcessorRepository
+        preenchido.
+        """
+
+        raise (
+            NotImplementedError
+        )
+
+    @abstractmethod
+    def discover_manufacturer_features(
+        self,
+        model: ConsoleModel,
+    ) -> None:
+        """
+        Descobre os
+        recursos
+        específicos do
+        fabricante e os
+        adiciona ao
+        ConsoleModel.
         """
 
         raise (

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Channel Aliases
 
 Carrega os aliases utilizados para identificar

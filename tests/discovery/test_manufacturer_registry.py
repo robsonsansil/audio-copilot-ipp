@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Testes do
 ManufacturerRegistry.
@@ -19,6 +19,14 @@ from discovery.manufacturer_adapter import (
 
 from discovery.manufacturer_registry import (
     ManufacturerRegistry,
+)
+
+from processors.processor_repository import (
+    ProcessorRepository,
+)
+
+from routing.route_repository import (
+    RouteRepository,
 )
 
 
@@ -75,11 +83,58 @@ class FakeManufacturerAdapter(
 
         return (
             ConsoleInfo(
-                manufacturer="Soundcraft",
-                model="Ui24R",
-                firmware="3.4.5",
+                manufacturer=(
+                    "Soundcraft"
+                ),
+                model=(
+                    "Ui24R"
+                ),
+                firmware=(
+                    "3.4.5"
+                ),
             )
         )
+
+    def discover_routes(
+        self,
+    ) -> RouteRepository:
+        """
+        Simula a
+        descoberta das
+        rotas do console.
+        """
+
+        return (
+            RouteRepository()
+        )
+
+    def discover_processors(
+        self,
+    ) -> ProcessorRepository:
+        """
+        Simula a
+        descoberta dos
+        processadores do
+        console.
+        """
+
+        return (
+            ProcessorRepository()
+        )
+
+    def discover_manufacturer_features(
+        self,
+        model: ConsoleModel,
+    ) -> None:
+        """
+        Simula a
+        descoberta dos
+        recursos
+        específicos do
+        fabricante.
+        """
+
+        return None
 
     def discover(
         self,
@@ -90,8 +145,16 @@ class FakeManufacturerAdapter(
         console.
         """
 
-        return (
+        model = (
             ConsoleModel()
+        )
+
+        self.discover_manufacturer_features(
+            model,
+        )
+
+        return (
+            model
         )
 
 

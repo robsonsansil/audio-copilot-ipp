@@ -1,6 +1,6 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 gate_validator.py
 
@@ -15,7 +15,7 @@ a equipe trabalha priorizando boa regulagem de ganho,
 compressão e equalização.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 
@@ -118,7 +118,7 @@ class GateValidator(BaseValidator):
                 problem="Gate habilitado.",
                 explanation=(
                     "No padrão de operação adotado pelo "
-                    "Audio Copilot IPP o Gate normalmente "
+                    "Audio Copilot  o Gate normalmente "
                     "não é utilizado."
                 ),
                 suggestion=(

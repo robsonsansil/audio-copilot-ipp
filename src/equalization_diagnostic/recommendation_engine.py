@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Engine responsável por fornecer recomendações
 para o diagnóstico de equalização.

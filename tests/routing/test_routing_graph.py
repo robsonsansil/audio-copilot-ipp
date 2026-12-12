@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Testes do
 RoutingGraph.
@@ -42,6 +42,22 @@ def create_connection() -> RouteConnection:
                 RouteType.MAIN_LR
             ),
         ),
+    )
+
+
+def test_instance() -> None:
+    """
+    Deve criar uma
+    instância válida.
+    """
+
+    graph = (
+        RoutingGraph()
+    )
+
+    assert isinstance(
+        graph,
+        RoutingGraph,
     )
 
 
@@ -100,6 +116,27 @@ def test_get_connections() -> None:
     )
 
 
+def test_count() -> None:
+    """
+    Deve retornar a
+    quantidade de
+    conexões.
+    """
+
+    graph = (
+        RoutingGraph()
+    )
+
+    graph.add_connection(
+        create_connection(),
+    )
+
+    assert (
+        graph.count()
+        == 1
+    )
+
+
 def test_clear() -> None:
     """
     Deve remover todas
@@ -119,27 +156,6 @@ def test_clear() -> None:
     assert (
         graph.count()
         == 0
-    )
-
-
-def test_count() -> None:
-    """
-    Deve retornar a
-    quantidade de
-    conexões.
-    """
-
-    graph = (
-        RoutingGraph()
-    )
-
-    graph.add_connection(
-        create_connection(),
-    )
-
-    assert (
-        graph.count()
-        == 1
     )
 
 
@@ -178,20 +194,4 @@ def test_is_not_empty() -> None:
     assert (
         graph.is_empty()
         is False
-    )
-
-
-def test_instance() -> None:
-    """
-    Deve criar uma
-    instância válida.
-    """
-
-    graph = (
-        RoutingGraph()
-    )
-
-    assert isinstance(
-        graph,
-        RoutingGraph,
     )

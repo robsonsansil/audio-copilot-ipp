@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Default Recommendation Profiles
 
 Perfis padrão utilizados pelo Recommendation Registry.

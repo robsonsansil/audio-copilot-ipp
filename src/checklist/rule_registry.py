@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Rule Registry
 
 Registro central das regras do Checklist Inteligente.

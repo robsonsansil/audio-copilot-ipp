@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 LPF Rule
 
 Verifica se o Low Pass Filter (LPF) dos canais está de acordo

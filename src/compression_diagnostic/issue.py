@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Representa uma inconsistência encontrada no diagnóstico
 de compressão.

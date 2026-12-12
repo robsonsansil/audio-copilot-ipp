@@ -1,5 +1,5 @@
 ﻿"""
-Audio Copilot IPP
+Audio Copilot 
 
 Mapeador de
 barramentos de Ã¡udio.

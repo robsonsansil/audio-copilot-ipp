@@ -1,6 +1,6 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 gate_config.py
 
@@ -10,7 +10,7 @@ Representa todos os parâmetros do Noise Gate
 utilizados pela Soundcraft Ui24R.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

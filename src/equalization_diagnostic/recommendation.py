@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 
 Define as recomendações geradas pelo
 diagnóstico de equalização.

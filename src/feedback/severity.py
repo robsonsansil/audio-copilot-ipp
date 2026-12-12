@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Severity
 
 Níveis de severidade do diagnóstico de microfonia.

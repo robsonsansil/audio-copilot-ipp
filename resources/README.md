@@ -1,6 +1,6 @@
 # Biblioteca de Recursos Visuais
 
-Esta pasta contém todos os recursos gráficos utilizados pelo Audio Copilot IPP.
+Esta pasta contém todos os recursos gráficos utilizados pelo Audio Copilot .
 
 ## Estrutura
 

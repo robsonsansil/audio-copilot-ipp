@@ -1,4 +1,4 @@
-# Audio Copilot IPP — Roadmap de Desenvolvimento
+# Audio Copilot  — Roadmap de Desenvolvimento
 
 ---
 
@@ -34,7 +34,7 @@ Arquitetura base do sistema.
 
 ## I-060 até I-079 ✅ (Concluído)
 
-Nesta fase são implementadas as entidades principais do Audio Copilot IPP.
+Nesta fase são implementadas as entidades principais do Audio Copilot .
 
 A infraestrutura criada na Fase 1 passa a ser reutilizada por todos os módulos.
 
@@ -173,7 +173,7 @@ Centralização das categorias utilizadas pelo sistema.
 
 ## Objetivo
 
-Implementar uma biblioteca centralizada de recursos visuais utilizada por todo o Audio Copilot IPP.
+Implementar uma biblioteca centralizada de recursos visuais utilizada por todo o Audio Copilot .
 
 Esta biblioteca será responsável por organizar e disponibilizar imagens, ícones e demais elementos gráficos utilizados pela interface, garantindo padronização, reutilização e facilidade de manutenção.
 
@@ -301,7 +301,7 @@ Logotipos utilizados pelo sistema.
 
 ### Conteúdo
 
-- Audio Copilot IPP
+- Audio Copilot 
 - Biblioteca Inteligente
 - Ui24R
 - Projetos
@@ -356,7 +356,7 @@ Logotipos utilizados pelo sistema.
 
 # Benefícios
 
-Ao final desta sprint, o Audio Copilot IPP possuirá uma infraestrutura visual padronizada, permitindo:
+Ao final desta sprint, o Audio Copilot  possuirá uma infraestrutura visual padronizada, permitindo:
 
 - reutilização de recursos gráficos;
 - maior organização do projeto;
@@ -439,7 +439,7 @@ Objetivos:
 
 ## I-080 até I-099
 
-Nesta fase nasce a inteligência do Audio Copilot IPP.
+Nesta fase nasce a inteligência do Audio Copilot .
 
 O objetivo desta fase não é desenvolver uma Inteligência Artificial conversacional, mas construir uma plataforma de conhecimento capaz de analisar, validar, diagnosticar e recomendar melhorias em sistemas de sonorização.
 
@@ -451,7 +451,7 @@ A IA conversacional será construída posteriormente utilizando esta base de con
 
 # I-081 — Base de Conhecimento ✅ (Concluído)
 
-Implementação da Base Oficial de Conhecimento do Audio Copilot IPP.
+Implementação da Base Oficial de Conhecimento do Audio Copilot .
 
 A Base de Conhecimento será responsável por armazenar todo o conhecimento técnico utilizado pela Engine de Diagnóstico.
 
@@ -727,7 +727,7 @@ Validation Engine
 - Fácil manutenção;
 - Fácil criação de novos validadores;
 - Reaproveitamento da Base de Conhecimento (I-081);
-- Compatível com futuras versões da IA do Audio Copilot IPP.
+- Compatível com futuras versões da IA do Audio Copilot .
 
 ---
 
@@ -753,7 +753,7 @@ O I-082 será considerado concluído quando:
 - todos os testes unitários estiverem aprovados;
 - o mecanismo puder ser expandido sem alteração das classes existentes, apenas adicionando novos validadores.
 
-# Roadmap — Audio Copilot IPP
+# Roadmap — Audio Copilot 
 ## Fase 3 — Inteligência Operacional
 
 ---
@@ -1217,591 +1217,1042 @@ A partir desta Sprint o Audio Copilot passa a enxergar caminhos completos do áu
 
 ---
 
-# I-097 — Console Discovery Engine
+# I-097 — Console Discovery Engine ✅ (Concluído)
 
-## Objetivo
+Responsável por descobrir automaticamente o console conectado e construir
+o Console Model, abstraindo completamente o fabricante.
 
-A **Console Discovery Engine** é a primeira etapa executada após a conexão com um console de áudio.
+Resultado:
 
-Sua responsabilidade é descobrir automaticamente toda a estrutura disponível no equipamento e construir um **Console Model**, que será utilizado por todas as demais camadas do Audio Copilot IPP.
+Console
+↓
 
-A partir desse momento, toda a IA passa a trabalhar exclusivamente sobre o **Console Model**, tornando-se independente do fabricante do console.
+Console Model
 
 ---
 
-# M1 — Infraestrutura da Discovery Engine ✅
+# I-098 — Audio Signal Graph Engine ✅ (Concluído)
 
-## Objetivo
+Responsável por transformar o Console Model em um grafo completo do fluxo
+de áudio.
 
-Criar toda a infraestrutura base da Discovery Engine.
+Resultado:
 
-## Entregas
+Console Model
 
-- ConsoleInfo
-- ConsoleCapabilities
-- ConsoleModel
-- DiscoveryReport
-- DiscoveryException
-- ManufacturerAdapter
-- ManufacturerRegistry
-- ConsoleDiscoveryEngine
-- suíte completa de testes
+↓
 
-## Critérios de conclusão
+Audio Graph
 
-- infraestrutura criada
-- testes unitários implementados
-- cobertura superior a 90%
+↓
 
-**Status:** ✅ Concluído
+Topologia completa do sistema
 
 ---
 
-# M2 — Identificação do Console
+# I-099 — Routing Diagnostics   ✅ (Concluído)
 
-## Objetivo
+Cada rota do sistema passa a possuir um diagnóstico inteligente.
 
-Identificar automaticamente o console conectado.
-
-## Entregas
-
-- localizar o ManufacturerAdapter adequado
-- conectar ao console
-- identificar fabricante
-- identificar modelo
-- identificar versão do firmware
-- preencher o ConsoleInfo
-- atualizar o ConsoleModel
-
-## Resultado esperado
-
-O sistema conhece exatamente qual console está conectado.
-
----
-
-# M3 — Descoberta dos Barramentos
-
-## Objetivo
-
-Descobrir todos os barramentos disponíveis utilizando a infraestrutura já existente do módulo Routing.
-
-## Entregas
-
-Integração com:
-
-- AudioBusDetector
-- AudioBusMapper
-- AudioBusRepository
-
-Popular o ConsoleModel com:
-
-- Main
-- AUX
-- Matrix
-- FX
-- Broadcast
-- Recording
-- Hardware Outputs
-- Headphones
-
-## Resultado esperado
-
-O ConsoleModel passa a conhecer toda a estrutura de barramentos do console.
-
----
-
-# M4 — Descoberta do Routing
-
-## Objetivo
-
-Construir o grafo completo de roteamento do console.
-
-## Entregas
-
-Integração com:
-
-- RouteDetector
-- RouteMapper
-- RouteRepository
-- RoutingGraph
-
-## Resultado esperado
-
-Toda conexão entre entradas, saídas e barramentos passa a estar representada no ConsoleModel.
-
----
-
-# M5 — Descoberta dos Processadores
-
-## Objetivo
-
-Descobrir todos os processadores disponíveis no console.
-
-## Entregas
-
-Integração com:
-
-- ProcessorDetector
-- ProcessorMapper
-- ProcessorRepository
-
-Descobrir:
-
-- Equalizadores
-- Compressores
-- Gates
-- HPF
-- LPF
-- demais processadores suportados
-
-## Resultado esperado
-
-Todos os processadores disponíveis passam a integrar o ConsoleModel.
-
----
-
-# M6 — Recursos Específicos do Fabricante
-
-## Objetivo
-
-Permitir que cada fabricante acrescente recursos próprios à Discovery.
-
-## Exemplos
-
-- Soundcraft
-- Yamaha
-- Behringer
-- Allen & Heath
-
-Cada ManufacturerAdapter poderá adicionar:
-
-- recursos exclusivos
-- capacidades específicas
-- funcionalidades proprietárias
-
-## Resultado esperado
-
-A Discovery passa a ser extensível para qualquer fabricante suportado.
-
----
-
-# M7 — Consolidação da Discovery
-
-## Objetivo
-
-Construir o ConsoleModel definitivo.
-
-## Fluxo
-
-```text
-Conexão
-
-↓
-
-Identificação do Console
-
-↓
-
-Discovery dos Barramentos
-
-↓
-
-Discovery do Routing
-
-↓
-
-Discovery dos Processadores
-
-↓
-
-Recursos Específicos do Fabricante
-
-↓
-
-ConsoleModel
-```
-
-## Resultado esperado
-
-Ao final da Discovery Engine, o sistema possuirá uma representação completa do console conectado, contendo:
-
-- fabricante
-- modelo
-- firmware
-- barramentos
-- roteamento
-- processadores
-- recursos específicos do fabricante
-
-Esse modelo será utilizado por todas as demais etapas do Audio Copilot IPP, eliminando dependências diretas do hardware e tornando a IA independente do fabricante.
-
----
-
-# I-098 — Audio Signal Graph Engine
-
-Nova Engine responsável por transformar o **Console Model** em um grafo completo do fluxo de áudio.
-
-Ela conhecerá
-
-- canais
-- barramentos
-- processadores
-- roteamentos
-- saídas
-- caixas
-- monitores
-- subwoofers
-- in-ear
-- broadcast
-- gravação
-- USB
-- hardware outputs
-
-## Objetivos
-
-- reconstruir automaticamente toda a topologia do console
-- criar um grafo completo do sistema
-- representar dependências entre todos os elementos
-- funcionar com qualquer fabricante suportado
-
-A IA deixa de analisar apenas canais.
-
-Agora ela compreende toda a arquitetura do sistema de áudio.
-
----
-
-# I-099 — Diagnóstico de Rotas
-
-Cada rota passa a possuir diagnóstico próprio.
-
-## Exemplos
-
-### Exemplo 1
-
-Microfone
-
-↓
-
-Pré
-
-↓
-
-HPF
-
-↓
-
-EQ
-
-↓
-
-Compressor
-
-↓
-
-Main LR
-
-↓
-
-PA
-
-### Exemplo 2
-
-Microfone
-
-↓
-
-Pré
-
-↓
-
-HPF
-
-↓
-
-EQ
-
-↓
-
-Compressor
-
-↓
-
-Aux 8
-
-↓
-
-Monitor
-
-## O diagnóstico considera
-
-- origem
-- destino
-- processamento
-- ambiente
-- estado atual do console
-- consistência do roteamento
-- dependências entre rotas
-
-## Auditoria automática
+Exemplos
 
 - canais sem destino
-- barramentos sem origem
-- barramentos sem destino
-- barramentos sem utilização
-- FX órfãos
-- envios inconsistentes
-- canais sem nome
-- presets incompatíveis
-- saídas sem utilização
+- barramentos órfãos
+- FX sem utilização
+- loops
+- inconsistências
+- análise do fluxo completo
+
+Resultado
+
+Audio Graph
+
+↓
+
+Diagnóstico de Rotas
 
 ---
 
-# I-100 — Motor de Monitoramento Contínuo
+# Fase 4 — Inteligência Operacional Autônoma
 
-O Audio Copilot passa a monitorar continuamente o console.
+Objetivo
 
-## Fluxo
+Transformar o Audio Copilot em um operador inteligente capaz de monitorar continuamente o console, compreender o contexto, tomar decisões, executar ações automaticamente e aprender continuamente, mantendo sempre a segurança operacional.
 
-Leitura
+---
 
-↓
-
-Atualização do Console Model
-
-↓
-
-Atualização do Grafo
-
-↓
-
-Análise
-
-↓
-
-Decisão
-
-↓
-
-Nova leitura
-
-## Fontes de leitura
-
-- Estado do Console
-- Snapshot
-- WebSocket
-- API
-- Protocolos suportados
-
-## O sistema monitora
-
-- níveis
-- clipping
-- feedback
-- saturação
-- dinâmica
-- barramentos
-- processadores
-- saídas
-- alterações de roteamento
-
-## Novas capacidades
-
-- detecção automática de alterações
-- atualização contínua da topologia
-- sincronização permanente do Console Model
+# I-100 — Continuous Monitoring ✅ (Concluído)
 
 ## Objetivo
 
-Antecipar problemas antes que sejam percebidos pelo operador.
+O Continuous Monitoring é responsável por manter um espelho completo do estado operacional do console em tempo real.
 
----
+Este módulo não toma decisões.
 
-# I-101 — Sistema de Ações Inteligentes
+Não altera parâmetros.
 
-A IA deixa de apenas recomendar.
+Não aplica correções.
 
-Ela passa a atuar diretamente sobre o console.
+Sua única responsabilidade é observar continuamente o console, detectar alterações, sincronizar os modelos internos, registrar eventos e disponibilizar essas informações para toda a plataforma.
 
-## Exemplos
-
-- reduzir AUX
-- reduzir Main LR
-- reduzir Sub
-- aplicar notch
-- alterar ganho
-- alterar compressor
-- alterar EQ
-- mutar canal
-- restaurar configuração
-
-## Toda ação deverá
-
-- ser registrada
-- gerar auditoria
-- permitir desfazer
-- salvar estado anterior
-
----
-
-# I-102 — Recuperação Inteligente
-
-Após cada intervenção o sistema continua monitorando.
-
-Quando o problema desaparecer
-
-- restaura volumes
-- remove notch
-- restaura EQ
-- restaura compressor
-- restaura ganho
-- restaura estado anterior quando necessário
-
-Tudo automaticamente.
-
----
-
-# I-103 — IA Supervisora
-
-Consolidação da inteligência operacional.
-
-## Fluxo permanente
-
-Descobrir
-
-↓
-
-Modelar
-
-↓
-
-Monitorar
-
-↓
-
-Prever
-
-↓
-
-Diagnosticar
-
-↓
-
-Decidir
-
-↓
-
-Executar
-
-↓
-
-Validar
-
-↓
-
-Aprender
-
-## A IA deverá decidir
-
-- apenas alertar
-- sugerir
-- agir automaticamente
-
-Sempre escolhendo a menor intervenção possível.
-
-## Além disso deverá
-
-- compreender estados completos do console
-- comparar estados
-- detectar alterações em tempo real
-- aprender padrões da igreja
-- adaptar-se automaticamente ao fabricante e ao modelo utilizados
-- construir conhecimento operacional contínuo sobre o ambiente
+Ao final desta sprint, o Continuous Monitoring será a única fonte oficial de dados em tempo real do Audio Copilot.
 
 ---
 
 # Arquitetura Geral
 
-```text
-                Console de Áudio
-                       │
-                       ▼
-        Console Discovery Engine
-                       │
-                       ▼
-               Console Model
-                       │
-                       ▼
-           Audio Signal Graph Engine
-                       │
-                       ▼
-              Routing Graph (DAG)
-                       │
-                       ▼
-           Diagnóstico de Rotas
-                       │
-                       ▼
-      Motor de Monitoramento Contínuo
-                       │
-                       ▼
-        Sistema de Ações Inteligentes
-                       │
-                       ▼
-         Recuperação Inteligente
-                       │
-                       ▼
-               IA Supervisora
-```
-
-## Fluxo de inicialização
-
-```text
-Conectar ao console
+Console
 
 ↓
 
-Descobrir fabricante
+Console Adapter
 
 ↓
 
-Descobrir modelo
+Monitoring Core
 
 ↓
 
-Descobrir firmware
+Polling Engine
 
 ↓
 
-Ler canais
+Console Snapshot
 
 ↓
 
-Ler barramentos
+State Synchronizer
 
 ↓
 
-Ler processadores
+Change Detector
 
 ↓
 
-Ler roteamentos
+Metrics Engine
 
 ↓
 
-Construir Console Model
+History Engine
 
 ↓
 
-Construir Audio Signal Graph
+Event Bus
 
 ↓
 
-Validar topologia
+Monitoring API
 
 ↓
 
-Iniciar monitoramento contínuo
+AI Supervisor
 
 ↓
 
-IA Supervisora
-```
+Knowledge Engine
+
+↓
+
+Learning Engine
+
+↓
+
+Dashboards
+
+↓
+
+Logs
+
+↓
+
+Plugins futuros
+
+---
+
+# Responsabilidades
+
+O Continuous Monitoring será responsável por
+
+- monitorar continuamente o console
+- sincronizar o Console Model
+- sincronizar o Audio Signal Graph
+- detectar alterações
+- registrar histórico
+- gerar eventos
+- disponibilizar uma API única para consulta do estado atual
+- servir como única fonte oficial de dados em tempo real
+
+---
+
+# I-100.1 — Monitoring Core ✅ (Concluído)
+
+Implementação da infraestrutura básica do monitoramento contínuo.
+
+Responsabilidades
+
+- inicialização
+- desligamento seguro
+- controle do ciclo de monitoramento
+- heartbeat
+- watchdog
+- reconexão automática
+- gerenciamento de estado
+- controle do ciclo de vida
+
+Resultado
+
+Motor principal do Continuous Monitoring.
+
+---
+
+# I-100.2 — Polling Engine ✅ (Concluído)
+
+Responsável por realizar a leitura periódica do console.
+
+Funções
+
+- controlar frequência de leitura
+- otimizar consultas
+- evitar leituras redundantes
+- agrupar comandos
+- controlar timeout
+- controlar reconexões
+
+Resultado
+
+Camada de comunicação contínua entre o Console Adapter e o Continuous Monitoring.
+
+---
+
+# I-100.3 — Console Snapshot ✅ (Concluído)
+
+Captura o estado completo do console.
+
+Inclui
+
+- canais
+- buses
+- FX
+- processadores
+- roteamento
+- cenas
+- snapshots
+- parâmetros globais
+
+Resultado
+
+Snapshot consistente da mesa em cada ciclo de leitura.
+
+---
+
+# I-100.4 — State Synchronizer ✅ (Concluído)
+
+Compara snapshots consecutivos.
+
+Responsabilidades
+
+- detectar diferenças
+- atualizar objetos
+- sincronizar Console Model
+- sincronizar Audio Signal Graph
+- evitar atualizações desnecessárias
+
+Resultado
+
+Estado interno sempre consistente.
+
+---
+
+# I-100.5 — Change Detector ✅ (Concluído)
+
+Responsável por identificar exatamente quais alterações ocorreram entre dois snapshots.
+
+Detecta alterações em
+
+## Canais
+
+- ganho
+- phantom
+- polaridade
+- HPF
+- LPF
+- gate
+- compressor
+- EQ
+- de-esser
+- panorama
+- mute
+- delay
+- inserts
+
+## Barramentos
+
+- AUX
+- FX
+- Matrix
+- Main LR
+- Subgrupos
+- DCA
+
+## Saídas
+
+- Main
+- Streaming
+- Broadcast
+- USB
+- Hardware Outputs
+- Monitores
+- Headphones
+
+## Processamento
+
+- FX
+- plugins
+- inserts
+- processadores externos
+
+## Roteamento
+
+- conexões
+- envios
+- retornos
+- mudanças de destino
+
+Resultado
+
+Lista estruturada de alterações detectadas.
+
+---
+
+# I-100.6 — Metrics Engine ✅ (Concluído)
+
+Monitoramento contínuo dos indicadores operacionais.
+
+Áudio
+
+- Peak
+- RMS
+- Headroom
+- Clipping
+- Overload
+- Silêncio
+- Relação sinal/ruído
+
+Infraestrutura
+
+- CPU
+- memória
+- latência
+- tempo de leitura
+- tempo de sincronização
+- taxa de atualização
+- dispositivos conectados
+- perda de comunicação
+
+Resultado
+
+Indicadores operacionais continuamente atualizados.
+
+---
+
+# I-100.7 — History Engine ✅ (Concluído)
+
+Registro cronológico de todas as alterações.
+
+Armazena
+
+- timestamp
+- parâmetro alterado
+- valor anterior
+- novo valor
+- origem
+- destino
+- responsável
+
+Responsáveis possíveis
+
+- operador
+- IA
+- snapshot
+- automação
+
+Resultado
+
+Histórico completo da operação.
+
+---
+
+# I-100.8 — Event Bus ✅ (Concluído)
+
+Infraestrutura central de comunicação interna do Audio Copilot.
+
+Nenhum módulo comunica diretamente com outro.
+
+Todos publicam e consomem eventos através do Event Bus.
+
+Características
+
+- Publish / Subscribe
+- múltiplos assinantes
+- filas internas
+- desacoplamento
+- ordenação temporal
+- priorização
+- auditoria
+
+Tipos de eventos
+
+## Console
+
+- conectado
+- desconectado
+- sincronizado
+
+## Canais
+
+- ganho alterado
+- mute alterado
+- EQ alterada
+- compressor alterado
+- phantom alterado
+- HPF alterado
+- LPF alterado
+
+## Barramentos
+
+- AUX alterado
+- FX alterado
+- Matrix alterada
+- Main LR alterado
+
+## Monitoramento
+
+- clipping detectado
+- feedback detectado
+- overload detectado
+- perda de sinal
+- silêncio detectado
+
+## Sistema
+
+- snapshot carregado
+- preset aplicado
+- operador alterou parâmetro
+- IA alterou parâmetro
+
+Estrutura do evento
+
+- id
+- timestamp
+- categoria
+- tipo
+- severidade
+- origem
+- destino
+- objeto afetado
+- valor anterior
+- novo valor
+- metadados
+
+Consumidores
+
+- AI Supervisor
+- Knowledge Engine
+- Intelligent Actions
+- Intelligent Recovery
+- Learning Engine
+- Dashboards
+- Logs
+- Auditoria
+- Plugins futuros
+
+Resultado
+
+Arquitetura completamente desacoplada.
+
+---
+
+# I-100.9 — Event Subscribers ✅ (Concluído)
+
+Implementação da infraestrutura para inscrição nos eventos.
+
+Responsabilidades
+
+- registro de assinantes
+- filtros por categoria
+- filtros por severidade
+- múltiplos consumidores
+- entrega assíncrona
+- tratamento de falhas
+- isolamento entre consumidores
+
+Resultado
+
+Todos os módulos superiores passam a receber eventos automaticamente.
+
+---
+
+# I-100.10 — Monitoring API ✅ (Concluído)
+
+API oficial do Continuous Monitoring.
+
+Nenhum módulo acessará diretamente o Console Adapter.
+
+Toda consulta será realizada através desta API.
+
+Disponibiliza
+
+- estado atual
+- último snapshot
+- histórico recente
+- métricas
+- eventos
+- estatísticas
+- consultas rápidas
+- estado do Console Model
+- estado do Audio Signal Graph
+
+Resultado
+
+Interface única de acesso ao estado operacional do sistema.
+
+---
+
+# Resultado Final
+
+Ao término da I-100, o Audio Copilot possuirá uma infraestrutura completa de monitoramento em tempo real capaz de
+
+- manter um espelho completo do console
+- sincronizar continuamente todos os modelos internos
+- detectar alterações em milissegundos
+- registrar todo o histórico operacional
+- calcular métricas continuamente
+- distribuir eventos para toda a plataforma
+- fornecer uma API única para consulta do estado do sistema
+
+A partir desse ponto, os módulos Knowledge Engine, AI Supervisor, Intelligent Actions, Intelligent Recovery, Learning Engine, Dashboards e futuras extensões operarão sobre uma base única, consistente, desacoplada e continuamente sincronizada.
+---
+
+# I-101 — Event Engine
+
+Todas as alterações detectadas pelo Continuous Monitoring passam a ser convertidas em eventos estruturados.
+
+Todo o restante do sistema trabalha baseado em eventos.
+
+## Exemplos
+
+- GAIN_CHANGED
+- EQ_CHANGED
+- HPF_CHANGED
+- AUX_CHANGED
+- CHANNEL_MUTED
+- SIGNAL_LOST
+- SIGNAL_RESTORED
+- CLIPPING_DETECTED
+- FEEDBACK_DETECTED
+- ROUTE_CHANGED
+- PROCESSOR_DISABLED
+- CONNECTION_LOST
+- CONNECTION_RESTORED
+- SNAPSHOT_LOADED
+
+## Resultado
+
+Continuous Monitoring
+
+↓
+
+Event Queue
+
+↓
+
+Eventos estruturados
+
+---
+
+# I-102 — Knowledge Engine
+
+Motor responsável por disponibilizar todo o conhecimento técnico oficial do Audio Copilot.
+
+O Knowledge Engine nunca toma decisões.
+
+Sua responsabilidade é fornecer conhecimento estruturado para toda a plataforma.
+
+## Componentes
+
+### Library Manager
+
+Responsável por
+
+- carregamento das bibliotecas
+- cache
+- indexação
+- pesquisa
+- validação
+- versionamento
+- atualização das bibliotecas
+
+---
+
+### Biblioteca Oficial
+
+#### Equipamentos
+
+- Microfones
+- Consoles
+- PA
+- Subwoofers
+- Monitores
+- Fones
+- Potências
+- Processadores
+- DI Box
+- Amplificadores
+- Sistemas sem fio
+- Interfaces de áudio
+- Acessórios
+
+#### Instrumentos
+
+- Violão
+- Guitarra
+- Baixo
+- Piano
+- Teclado
+- Cajón
+- Bateria
+- Saxofone
+- Trompete
+- Violino
+- Violoncelo
+- Flauta
+- Percussão
+
+#### Ambientes
+
+- Igrejas
+- Auditórios
+- Teatros
+- Ginásios
+- Outdoor
+- Estúdios
+
+#### Conhecimento de Áudio
+
+- Equalização
+- Compressão
+- Gate
+- HPF
+- LPF
+- De-esser
+- Feedback
+- Ganho
+- Acústica
+- Inteligibilidade
+- Boas práticas
+
+---
+
+### ACP Specification
+
+Define
+
+- estrutura dos arquivos
+- nomenclatura
+- categorias
+- versionamento
+- validação
+- compatibilidade
+
+Toda biblioteca oficial deverá seguir esta especificação.
+
+---
+
+## Resultado
+
+Conhecimento técnico totalmente offline disponível para toda a plataforma.
+
+---
+
+# I-103 — Decision Engine
+
+Motor responsável por transformar eventos em decisões.
+
+Não executa nenhuma ação.
+
+Sua responsabilidade é determinar qual estratégia deverá ser utilizada.
+
+## Entrada
+
+- Eventos
+- Estado atual do console
+- Audio Signal Graph
+- Knowledge Engine
+- Histórico
+- Learning Engine
+- Contexto
+
+## Saída
+
+Plano de ação estruturado.
+
+Exemplo
+
+Feedback detectado
+
+↓
+
+Microfone do pastor
+
+↓
+
+Auxiliar 2
+
+↓
+
+4,1 kHz
+
+↓
+
+Aplicar notch de -2 dB
+
+↓
+
+Validar resultado
+
+---
+
+# I-104 — Action Engine
+
+Responsável por executar ações diretamente no console.
+
+## Exemplos
+
+- alterar EQ
+- alterar compressor
+- alterar gate
+- alterar HPF
+- alterar LPF
+- alterar ganho
+- alterar AUX
+- alterar panorama
+- alterar FX
+- aplicar notch
+- mutar canal
+- alterar roteamento
+- restaurar snapshot
+
+## Toda ação deverá
+
+- registrar auditoria
+- salvar estado anterior
+- permitir rollback
+- registrar horário
+- registrar motivo da alteração
+- identificar o responsável pela ação
+
+---
+
+# I-105 — Recovery Engine
+
+Após cada intervenção, o sistema continua monitorando os resultados.
+
+Quando o problema desaparecer, a configuração original poderá ser restaurada automaticamente.
+
+## Exemplos
+
+- restaurar ganho
+- remover notch
+- restaurar EQ
+- restaurar compressor
+- restaurar gate
+- restaurar HPF
+- restaurar LPF
+- restaurar AUX
+- restaurar roteamento
+- restaurar snapshot
+
+O sistema passa a possuir recuperação automática.
+
+---
+
+# I-106 — AI Supervisor
+
+Consolidação da inteligência operacional.
+
+Este módulo passa a coordenar toda a plataforma.
+
+Ele não realiza processamento diretamente.
+
+Sua responsabilidade é decidir qual motor deverá atuar em cada situação.
+
+## Fluxo
+
+Discovery
+
+↓
+
+Console Model
+
+↓
+
+Audio Signal Graph
+
+↓
+
+Continuous Monitoring
+
+↓
+
+Event Engine
+
+↓
+
+Knowledge Engine
+
+↓
+
+Decision Engine
+
+↓
+
+Action Engine
+
+↓
+
+Recovery Engine
+
+↓
+
+Learning Engine
+
+## Responsabilidades
+
+- interpretar eventos
+- definir prioridades
+- coordenar motores
+- evitar conflitos
+- validar resultados
+- supervisionar decisões
+- controlar a autonomia da IA
+
+---
+
+# I-107 — Safety Engine
+
+Sistema responsável por garantir que nenhuma ação automática coloque o sistema em risco.
+
+## Responsabilidades
+
+- limitar ações automáticas
+- impedir alterações perigosas
+- validar limites operacionais
+- impedir conflitos
+- proteger canais críticos
+- registrar auditoria
+- permitir rollback
+
+## Modos de operação
+
+- Monitoramento
+- Assistido
+- Semiautomático
+- Totalmente Automático
+
+---
+
+# I-108 — Local AI Platform
+
+Infraestrutura responsável pela execução local da IA.
+
+Responsabilidades
+
+- instalação do runtime
+- download automático do modelo
+- atualização dos modelos
+- gerenciamento dos modelos
+- troca de modelos
+- compatibilidade de versões
+- execução totalmente offline
+- otimização para CPU
+- otimização para GPU
+
+Perfis
+
+- Essencial
+- Avançado
+- Profissional
+
+Resultado
+
+Toda IA do Audio Copilot funciona sem Internet.
+
+---
+
+# I-109 — Learning Engine
+
+Sistema responsável por aprender continuamente o comportamento específico de cada instalação.
+
+Aprende
+
+- comportamento do operador
+- comportamento da banda
+- comportamento do pastor
+- comportamento da igreja
+- respostas do PA
+- respostas dos monitores
+- histórico de ajustes
+- padrões recorrentes
+- eficácia das correções automáticas
+
+Nunca altera a Biblioteca Oficial.
+
+Mantém uma camada independente de conhecimento para cada instalação.
+
+---
+
+# I-110 — User Experience (UX)
+
+Construção da interface definitiva do Audio Copilot.
+
+Inclui
+
+- Desktop
+- Web
+- Progressive Web App
+- Dashboards
+- Visualização do grafo
+- Monitoramento em tempo real
+- Eventos em tempo real
+- Histórico de decisões
+- Histórico das ações da IA
+- Auditoria
+- Alertas
+- Assistente de configuração
+- Relatórios
+- Painéis personalizados
+
+O notebook passa a atuar também como servidor Web.
+
+---
+
+# I-111 — User & Access Management
+
+Sistema completo de usuários e permissões.
+
+Perfis
+
+- Administrador
+- Operador
+- Técnico
+- Pastor
+- Vocalista
+- Instrumentista
+- Visitante
+
+Cada perfil possuirá permissões específicas para visualização e controle da IA.
+
+---
+
+# I-112 — Installer & Deployment
+
+Instalador oficial do Audio Copilot.
+
+Durante a instalação será executado um assistente de configuração.
+
+Cadastro inicial
+
+- ambiente
+- dimensões
+- capacidade
+- tratamento acústico
+- equipamentos
+- instrumentos
+- console
+- PA
+- monitores
+- processadores
+
+Após a instalação o sistema monta automaticamente o perfil inicial da instalação.
+
+Todas as informações poderão ser alteradas posteriormente.
+
+---
+
+# Arquitetura Geral
+
+Console
+
+↓
+
+Console Discovery Engine
+
+↓
+
+Console Model
+
+↓
+
+Audio Signal Graph Engine
+
+↓
+
+Routing Diagnostics
+
+↓
+
+Continuous Monitoring
+
+↓
+
+Event Engine
+
+↓
+
+AI Supervisor
+
+├───────────────┬───────────────┬───────────────┐
+│               │               │
+▼               ▼               ▼
+
+Knowledge    Decision      Learning
+ Engine        Engine        Engine
+
+│               │
+│               ▼
+│         Safety Engine
+│               │
+└──────────────►│
+                ▼
+
+          Action Engine
+
+                │
+
+                ▼
+
+         Recovery Engine
+
+                │
+
+                ▼
+
+        User Experience
+
+                │
+
+                ▼
+
+    User & Access Management
+
+                │
+
+                ▼
+
+      Local AI Platform
+
+                │
+
+                ▼
+
+     Installer & Deployment

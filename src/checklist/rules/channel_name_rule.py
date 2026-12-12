@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Channel Name Rule
 
 Verifica se todos os canais possuem um nome.

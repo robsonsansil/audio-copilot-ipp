@@ -1,4 +1,4 @@
-# Audio Copilot IPP
+# Audio Copilot 
 
 ## Roadmap
 
@@ -248,7 +248,7 @@ Status: ✅ Concluída
 
 Realizar a engenharia reversa completa da Soundcraft Ui24R, documentando toda a arquitetura de comunicação entre a interface web e a mesa de som, desde a inicialização da conexão até o comportamento individual de cada recurso operacional.
 
-O objetivo desta fase não é apenas compreender o funcionamento da interface web, mas produzir uma **especificação técnica completa da API de comunicação da Ui24R**, que servirá como base para o desenvolvimento do módulo de integração do **Audio Copilot IPP**.
+O objetivo desta fase não é apenas compreender o funcionamento da interface web, mas produzir uma **especificação técnica completa da API de comunicação da Ui24R**, que servirá como base para o desenvolvimento do módulo de integração do **Audio Copilot **.
 
 Ao final desta fase, toda a comunicação entre o Audio Copilot e a Ui24R deverá estar completamente documentada, permitindo implementar uma integração robusta, bidirecional e independente da interface web original.
 
@@ -340,7 +340,7 @@ Ao término desta fase, o projeto deverá possuir uma documentação técnica co
 - tempos de resposta;
 - frequência das mensagens;
 - comportamento em múltiplos clientes;
-- especificação funcional e técnica da futura API do Audio Copilot IPP.
+- especificação funcional e técnica da futura API do Audio Copilot .
 
 Esta documentação será considerada a referência oficial para o desenvolvimento do módulo de integração da Ui24R e sustentará as próximas fases do projeto, especialmente as relacionadas à operação em tempo real, automação, inteligência artificial e monitoramento contínuo.
 
@@ -352,7 +352,7 @@ Status: ✅ Concluída
 
 ## Objetivo
 
-Desenvolver os recursos que permitirão ao Audio Copilot IPP atuar como um assistente operacional durante eventos ao vivo, acompanhando continuamente a programação, monitorando o estado da Soundcraft Ui24R e auxiliando o operador na tomada de decisões em tempo real.
+Desenvolver os recursos que permitirão ao Audio Copilot  atuar como um assistente operacional durante eventos ao vivo, acompanhando continuamente a programação, monitorando o estado da Soundcraft Ui24R e auxiliando o operador na tomada de decisões em tempo real.
 
 Ao final desta fase, o sistema deverá ser capaz de acompanhar toda a liturgia, identificar automaticamente o contexto operacional de cada momento do evento, sugerir ou executar ações previamente configuradas, registrar todas as alterações realizadas durante a operação e permitir que o operador assuma manualmente o controle da mesa sempre que necessário.
 

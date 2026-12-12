@@ -1,6 +1,6 @@
 """
 ==========================================================
-Audio Copilot IPP
+Audio Copilot 
 
 compressor_config.py
 
@@ -10,7 +10,7 @@ Representa todos os parâmetros do compressor
 utilizados pela Soundcraft Ui24R.
 
 Autor: Robson Sanches Silva
-Projeto: Audio Copilot IPP
+Projeto: Audio Copilot 
 ==========================================================
 """
 

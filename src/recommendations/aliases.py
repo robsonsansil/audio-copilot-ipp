@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot 
 Recommendation Alias Registry
 
 Responsável por carregar e consultar os aliases utilizados

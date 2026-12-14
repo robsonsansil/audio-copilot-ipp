@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://audio-copilot.dev/schema/amplifier.schema.json",
+  "title": "Audio Copilot Amplifier Schema",
+  "description": "Schema oficial para amplificadores de potência da Biblioteca do Audio Copilot.",
+
+  "type": "object",
+
+  "required": [
+    "id",
+    "slug",
+    "uuid",
+    "manufacturer",
+    "model",
+    "type",
+    "specs",
+    "knowledge"
+  ],
+
+  "additionalProperties": false,
+
+  "properties": {
+
+    "id": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "slug": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "uuid": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+
+    "manufacturer": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "model": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "aliases": {
+      "$ref": "common.schema.json#/$defs/tagList"
+    },
+
+    "type": {
+      "type": "string",
+      "enum": [
+        "power_amplifier"
+      ]
+    },
+
+    "tags": {
+      "$ref": "common.schema.json#/$defs/tagList"
+    },
+
+    "specs": {
+
+      "type": "object",
+
+      "additionalProperties": false,
+
+      "properties": {
+
+        "channels": {
+          "type": "integer",
+          "minimum": 1
+        },
+
+        "class": {
+          "type": "string",
+          "enum": [
+            "A",
+            "AB",
+            "D",
+            "H",
+            "TD"
+          ]
+        },
+
+        "power_8ohm_w": {
+          "type": "number",
+          "minimum": 0
+        },
+
+        "power_4ohm_w": {
+          "type": "number",
+          "minimum": 0
+        },
+
+        "power_2ohm_w": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+
+        "bridge_power_w": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+
+        "frequency_response_hz": {
+          "$ref": "common.schema.json#/$defs/frequencyRange"
+        },
+
+        "signal_to_noise_db": {
+          "type": "number"
+        },
+
+        "damping_factor": {
+          "type": "number"
+        },
+
+        "input_sensitivity_v": {
+          "type": "number"
+        },
+
+        "input_connectors": {
+          "$ref": "common.schema.json#/$defs/tagList"
+        },
+
+        "output_connectors": {
+          "$ref": "common.schema.json#/$defs/tagList"
+        },
+
+        "dimensions_mm": {
+          "$ref": "common.schema.json#/$defs/dimension3D"
+        },
+
+        "weight_kg": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+
+    "knowledge": {
+
+      "type": "object",
+
+      "additionalProperties": false,
+
+      "properties": {
+
+        "recommended_environment": {
+          "$ref": "common.schema.json#/$defs/tagList"
+        },
+
+        "recommended_speakers": {
+          "$ref": "common.schema.json#/$defs/tagList"
+        },
+
+        "recommended_impedance_ohms": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "uniqueItems": true
+        },
+
+        "bridge_supported": {
+          "type": "boolean"
+        },
+
+        "parallel_supported": {
+          "type": "boolean"
+        },
+
+        "limiter": {
+          "type": "boolean"
+        },
+
+        "fan_cooling": {
+          "type": "boolean"
+        },
+
+        "speech_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "music_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "reliability_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

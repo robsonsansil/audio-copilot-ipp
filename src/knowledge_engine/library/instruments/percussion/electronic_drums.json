@@ -1,0 +1,6846 @@
+{
+  "schema_version": "2.0.0",
+  "catalog_type": "electronic_drums",
+  "total_models": 55,
+  "total_brands": 14,
+  "items": [
+    {
+      "brand": "Roland",
+      "series": "V-Drums",
+      "model": "TD-02K",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PD-4",
+            "kick": "KT-1 Beaterless Pedal",
+            "tom1": "PD-4",
+            "tom2": "PD-4",
+            "tom3": "PD-4",
+            "hi_hat": "CY-5",
+            "crash": 1,
+            "ride": "CY-5"
+          },
+          "mesh_heads": false,
+          "zones": false,
+          "module": "TD-02",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Roland PCM Sound Engine",
+          "kits": 16,
+          "user_kits": 0
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "1 x 1/8 TRS Stereo (Shared Phones/Out)",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": false,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "education"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "fair",
+          "snare_response": "fair",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 50,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3.5:1",
+            "attack_ms": 20,
+            "release_ms": 150
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 70,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2023,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "roland",
+          "entry_level"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums",
+      "model": "TD-02KV",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PDX-8 (8\" Mesh)",
+            "kick": "KT-1 Beaterless Pedal",
+            "tom1": "PD-4",
+            "tom2": "PD-4",
+            "tom3": "PD-4",
+            "hi_hat": "CY-5",
+            "crash": 1,
+            "ride": "CY-5"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-02",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Roland PCM Sound Engine",
+          "kits": 16,
+          "user_kits": 0
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "1 x 1/8 TRS Stereo (Shared Phones/Out)",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": false,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "education"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "fair",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3.5:1",
+            "attack_ms": 20,
+            "release_ms": 150
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 70,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2023,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "roland",
+          "mesh"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums",
+      "model": "TD-07DMK",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PDX-8",
+            "kick": "KD-2 Kick Pad",
+            "tom1": "PDX-6A",
+            "tom2": "PDX-6A",
+            "tom3": "PDX-6A",
+            "hi_hat": "CY-5",
+            "crash": 1,
+            "ride": "CY-5"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-07",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Roland PCM / V-Edit",
+          "kits": 25,
+          "user_kits": 25
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "1 x 1/8 TRS Stereo (Shared Phones/Out)",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": false,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "home_studio"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 150
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 70,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums",
+      "model": "TD-07KV",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PDX-8",
+            "kick": "KD-10",
+            "tom1": "PDX-6A",
+            "tom2": "PDX-6A",
+            "tom3": "PDX-6A",
+            "hi_hat": "CY-5",
+            "crash": 1,
+            "ride": "CY-8"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-07",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Roland PCM / V-Edit",
+          "kits": 25,
+          "user_kits": 25
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "1 x 1/8 TRS Stereo (Shared Phones/Out)",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": false,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "home_studio",
+            "small_church"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 150
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 70,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2020,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums",
+      "model": "TD-07KVX",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PDX-12",
+            "kick": "KD-10",
+            "tom1": "PDX-8",
+            "tom2": "PDX-8",
+            "tom3": "PDX-8",
+            "hi_hat": "VH-10",
+            "crash": 2,
+            "ride": "CY-13R"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-07",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Roland PCM / V-Edit",
+          "kits": 25,
+          "user_kits": 25
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "1 x 1/8 TRS Stereo (Shared Phones/Out)",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": false,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "home_studio",
+            "small_church"
+          ],
+          "dynamic_range": "medium_high",
+          "kick_response": "good",
+          "snare_response": "very_good",
+          "cymbal_realism": "good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 140
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "church",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums",
+      "model": "TD-17KV2",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PDX-12",
+            "kick": "KD-10",
+            "tom1": "PDX-8",
+            "tom2": "PDX-8",
+            "tom3": "PDX-8",
+            "hi_hat": "CY-5",
+            "crash": 1,
+            "ride": "CY-12C-T"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-17",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Prismatic Sound Modeling",
+          "kits": 70,
+          "user_kits": 30
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "rehearsal",
+            "practice",
+            "small_live"
+          ],
+          "dynamic_range": "medium_high",
+          "kick_response": "good",
+          "snare_response": "very_good",
+          "cymbal_realism": "good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 140
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "practice",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums",
+      "model": "TD-17KVX2",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PDX-12",
+            "kick": "KD-10",
+            "tom1": "PDX-8",
+            "tom2": "PDX-8",
+            "tom3": "PDX-8",
+            "hi_hat": "VH-10",
+            "crash": 2,
+            "ride": "CY-14R-T"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-17",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Prismatic Sound Modeling",
+          "kits": 70,
+          "user_kits": 30
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "rehearsal",
+            "practice",
+            "small_live"
+          ],
+          "dynamic_range": "medium_high",
+          "kick_response": "good",
+          "snare_response": "very_good",
+          "cymbal_realism": "good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 140
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums",
+      "model": "TD-27KV2",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PD-140DS",
+            "kick": "KD-10",
+            "tom1": "PDX-100",
+            "tom2": "PDX-100",
+            "tom3": "PDX-100",
+            "hi_hat": "VH-14D",
+            "crash": 2,
+            "ride": "CY-18DR"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-27",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Prismatic Sound Modeling",
+          "kits": 75,
+          "user_kits": 25
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 2,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 28,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 2,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "overheads"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "studio",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums",
+      "model": "TD-50K2",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PD-140DS",
+            "kick": "KD-140",
+            "tom1": "PDX-100",
+            "tom2": "PDX-100",
+            "tom3": "PDX-100",
+            "hi_hat": "VH-14D",
+            "crash": 2,
+            "ride": "CY-18DR"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-50X",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "Prismatic Sound Modeling",
+          "kits": 100,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x XLR / 2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 32,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads",
+            "ambience"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "touring"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 30,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 95
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "touring",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums",
+      "model": "TD-50KV2",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PD-140DS",
+            "kick": "KD-180",
+            "tom1": "PD-108-BC",
+            "tom2": "PD-108-BC",
+            "tom3": "PD-128-BC",
+            "hi_hat": "VH-14D",
+            "crash": 2,
+            "ride": "CY-18DR"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-50X",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "Prismatic Sound Modeling",
+          "kits": 100,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x XLR / 2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 32,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads",
+            "ambience"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "touring"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 30,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 95
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "touring",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums 7 Series",
+      "model": "TD716",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PD-14DSX",
+            "kick": "KD-18-BK",
+            "tom1": "PD-10X",
+            "tom2": "PD-10X",
+            "tom3": "PD-12X",
+            "hi_hat": "VH-14D",
+            "crash": 2,
+            "ride": "CY-18DR"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "V71",
+          "polyphony": 256
+        },
+        "sound_engine": {
+          "technology": "V-Drums 7 Multi-Layer Sampling & Modeling",
+          "kits": 70,
+          "user_kits": 130
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x XLR / 2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 32,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads",
+            "ambience"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "touring"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 30,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 95
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2024,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "studio",
+          "roland",
+          "multitrack"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums Acoustic Design",
+      "model": "VAD307",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PDA120LS-BK",
+            "kick": "KD-180L-BK",
+            "tom1": "PDA100L-BK",
+            "tom2": "PDA100L-BK",
+            "tom3": "PDA120L-BK",
+            "hi_hat": "VH-10",
+            "crash": 2,
+            "ride": "CY-14R-T"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-17",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Prismatic Sound Modeling",
+          "kits": 70,
+          "user_kits": 30
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "worship",
+            "small_stage"
+          ],
+          "dynamic_range": "medium_high",
+          "kick_response": "very_good",
+          "snare_response": "very_good",
+          "cymbal_realism": "good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 18,
+            "release_ms": 130
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "acoustic_design",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums Acoustic Design",
+      "model": "VAD504",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PD-140DS",
+            "kick": "KD-200-MS",
+            "tom1": "PDA100-MS",
+            "tom2": "PDA140F-MS",
+            "tom3": null,
+            "hi_hat": "VH-14D",
+            "crash": 1,
+            "ride": "CY-18DR"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-27",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Prismatic Sound Modeling",
+          "kits": 75,
+          "user_kits": 25
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 2,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 28,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 2,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "overheads"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "acoustic_design",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums Acoustic Design",
+      "model": "VAD507",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PD-140DS",
+            "kick": "KD-200-MS",
+            "tom1": "PDA100-MS",
+            "tom2": "PDA120-MS",
+            "tom3": "PDA140F-MS",
+            "hi_hat": "VH-14D",
+            "crash": 2,
+            "ride": "CY-18DR"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-27",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Prismatic Sound Modeling",
+          "kits": 75,
+          "user_kits": 25
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 2,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 28,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 2,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "overheads"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "acoustic_design",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums Acoustic Design",
+      "model": "VAD706",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PD-140DS",
+            "kick": "KD-222",
+            "tom1": "PDA100",
+            "tom2": "PDA120",
+            "tom3": "PDA140F",
+            "hi_hat": "VH-14D",
+            "crash": 2,
+            "ride": "CY-18DR"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "TD-50X",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "Prismatic Sound Modeling",
+          "kits": 100,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x XLR / 2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 32,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads",
+            "ambience"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "touring"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 30,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 95
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "acoustic_design",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "V-Drums Acoustic Design",
+      "model": "VAD716",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "PD-14DSX",
+            "kick": "KD-22",
+            "tom1": "PDA100",
+            "tom2": "PDA120",
+            "tom3": "PDA140F",
+            "hi_hat": "VH-14D",
+            "crash": 2,
+            "ride": "CY-18DR"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "V71",
+          "polyphony": 256
+        },
+        "sound_engine": {
+          "technology": "V-Drums 7 Multi-Layer Sampling & Modeling",
+          "kits": 70,
+          "user_kits": 130
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x XLR / 2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 32,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads",
+            "ambience"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "touring"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 30,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 95
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2024,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "acoustic_design",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "SPD",
+      "model": "SPD-SX",
+      "instrument_type": "percussion_pad",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "9 Integrated Velocity Rubber Pads",
+            "kick": "2 External Dual-Trigger Inputs",
+            "tom1": "Integrated Pad",
+            "tom2": "Integrated Pad",
+            "tom3": "Integrated Pad",
+            "hi_hat": "External Foot Control",
+            "crash": 0,
+            "ride": "Integrated Pad"
+          },
+          "mesh_heads": false,
+          "zones": false,
+          "module": "SPD-SX Sampling Engine",
+          "polyphony": 20
+        },
+        "sound_engine": {
+          "technology": "16-bit/44.1kHz WAV Sample Playback",
+          "kits": 100,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 2,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 2,
+          "usb_multitrack": false,
+          "individual_channels": [
+            "master_lr",
+            "sub_out_lr"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "live",
+            "church",
+            "touring",
+            "hybrid_percussion"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "very_good",
+          "cymbal_realism": "good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2011,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "percussion_pad",
+          "sampler",
+          "live",
+          "church",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "SPD",
+      "model": "SPD-SX PRO",
+      "instrument_type": "percussion_pad",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "9 Integrated LED Rubber Pads",
+            "kick": "4 External Dual-Trigger Inputs",
+            "tom1": "Integrated Pad",
+            "tom2": "Integrated Pad",
+            "tom3": "Integrated Pad",
+            "hi_hat": "External Hi-Hat Control",
+            "crash": 0,
+            "ride": "Integrated Pad"
+          },
+          "mesh_heads": false,
+          "zones": false,
+          "module": "SPD-SX PRO Sampling Engine",
+          "polyphony": 32
+        },
+        "sound_engine": {
+          "technology": "48kHz/16-bit Multi-Layer WAV Sample Engine",
+          "kits": 200,
+          "user_kits": 200
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TRS Balanced",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 4,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 8,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 4,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "master_lr",
+            "direct_1",
+            "direct_2",
+            "direct_3",
+            "direct_4"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "live",
+            "church",
+            "touring",
+            "hybrid_percussion",
+            "studio"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 95
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "percussion_pad",
+          "sampler",
+          "live",
+          "touring",
+          "church",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "Octapad",
+      "model": "Octapad SPD-30",
+      "instrument_type": "percussion_pad",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "8 Isolated Rubber Pads",
+            "kick": "4 External Dual-Trigger Inputs",
+            "tom1": "Integrated Pad",
+            "tom2": "Integrated Pad",
+            "tom3": "Integrated Pad",
+            "hi_hat": "External FD-8/VH-11 Input",
+            "crash": 0,
+            "ride": "Integrated Pad"
+          },
+          "mesh_heads": false,
+          "zones": false,
+          "module": "SPD-30 Percussion Engine",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Roland Percussion Modeling + Phrase Loop",
+          "kits": 99,
+          "user_kits": 99
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "live",
+            "church",
+            "latin_percussion",
+            "hybrid_percussion"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "good",
+          "snare_response": "very_good",
+          "cymbal_realism": "good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2010,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "percussion_pad",
+          "octapad",
+          "live",
+          "church",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "Debut",
+      "model": "Debut Kit",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "6\" Mesh",
+            "kick": "Beaterless Kick Pedal",
+            "tom1": "6\" Mesh",
+            "tom2": "6\" Mesh",
+            "tom3": "6\" Mesh",
+            "hi_hat": "10\" Cymbal",
+            "crash": 1,
+            "ride": "10\" Cymbal"
+          },
+          "mesh_heads": true,
+          "zones": false,
+          "module": "Debut Sound Module",
+          "polyphony": 32
+        },
+        "sound_engine": {
+          "technology": "PCM Drum Voices",
+          "kits": 10,
+          "user_kits": 0
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": false,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "education"
+          ],
+          "dynamic_range": "low",
+          "kick_response": "fair",
+          "snare_response": "fair",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 50,
+          "recommended_lpf_hz": 15000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3.5:1",
+            "attack_ms": 20,
+            "release_ms": 150
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 70,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2020,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "alesis",
+          "entry_level"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "Turbo",
+      "model": "Turbo Mesh Kit",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "8\" Single-Zone Mesh",
+            "kick": "Beaterless Kick Pedal",
+            "tom1": "8\" Single-Zone Mesh",
+            "tom2": "8\" Single-Zone Mesh",
+            "tom3": "8\" Single-Zone Mesh",
+            "hi_hat": "10\" Cymbal",
+            "crash": 1,
+            "ride": "10\" Cymbal"
+          },
+          "mesh_heads": true,
+          "zones": false,
+          "module": "Turbo Drum Module",
+          "polyphony": 32
+        },
+        "sound_engine": {
+          "technology": "PCM Drum Voices",
+          "kits": 10,
+          "user_kits": 0
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": false,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "education"
+          ],
+          "dynamic_range": "low",
+          "kick_response": "fair",
+          "snare_response": "fair",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 50,
+          "recommended_lpf_hz": 15000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3.5:1",
+            "attack_ms": 20,
+            "release_ms": 150
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 70,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2019,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "alesis"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "Nitro",
+      "model": "Nitro Max",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "10\" Dual-Zone Mesh",
+            "kick": "Kick Tower Pad",
+            "tom1": "8\" Single-Zone Mesh",
+            "tom2": "8\" Single-Zone Mesh",
+            "tom3": "8\" Single-Zone Mesh",
+            "hi_hat": "10\" Cymbal",
+            "crash": 1,
+            "ride": "10\" Cymbal w/ Choke"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "Nitro Max Module",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "BFD Drum Sample Library PCM",
+          "kits": 32,
+          "user_kits": 16
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": false,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "home_studio",
+            "beginner_live"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3.5:1",
+            "attack_ms": 20,
+            "release_ms": 150
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2023,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "alesis",
+          "bfd"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "Nitro",
+      "model": "Nitro Pro",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "10\" Dual-Zone Deep Mesh",
+            "kick": "8\" Mesh Kick Tower",
+            "tom1": "8\" Dual-Zone Mesh",
+            "tom2": "8\" Dual-Zone Mesh",
+            "tom3": "8\" Dual-Zone Mesh",
+            "hi_hat": "10\" Single-Zone",
+            "crash": 1,
+            "ride": "10\" Single-Zone w/ Choke"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "Nitro Pro Module",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "BFD Sample Library PCM",
+          "kits": 36,
+          "user_kits": 16
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": false,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "home_studio",
+            "beginner_live"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3.5:1",
+            "attack_ms": 20,
+            "release_ms": 150
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2024,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "alesis"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "Surge",
+      "model": "Surge Mesh SE",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "10\" Dual-Zone Mesh",
+            "kick": "8\" Mesh Kick Tower",
+            "tom1": "8\" Dual-Zone Mesh",
+            "tom2": "8\" Dual-Zone Mesh",
+            "tom3": "8\" Dual-Zone Mesh",
+            "hi_hat": "10\" Cymbal",
+            "crash": 1,
+            "ride": "10\" Cymbal w/ Choke"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "Surge Drum Module",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "PCM Drum Voices",
+          "kits": 40,
+          "user_kits": 16
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "rehearsal"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 140
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "alesis"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "Command",
+      "model": "Command Mesh SE",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "10\" Dual-Zone Mesh",
+            "kick": "8\" Mesh Kick Tower",
+            "tom1": "8\" Dual-Zone Mesh",
+            "tom2": "8\" Dual-Zone Mesh",
+            "tom3": "8\" Dual-Zone Mesh",
+            "hi_hat": "10\" Cymbal",
+            "crash": 1,
+            "ride": "10\" Cymbal w/ Choke"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "Command Advanced Module",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "PCM + USB WAV Sample Load",
+          "kits": 74,
+          "user_kits": 20
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "rehearsal",
+            "small_church"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 140
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "alesis"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "Crimson",
+      "model": "Crimson III",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "12\" Dual-Zone Mesh",
+            "kick": "8\" Mesh Kick Pad",
+            "tom1": "8\" Dual-Zone Mesh",
+            "tom2": "8\" Dual-Zone Mesh",
+            "tom3": "10\" Dual-Zone Mesh",
+            "hi_hat": "12\" Cymbal Pad",
+            "crash": 2,
+            "ride": "14\" Triple-Zone"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "Crimson III Module",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "PCM / BFD Player Sample Playback",
+          "kits": 40,
+          "user_kits": 40
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "rehearsal",
+            "small_church"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 140
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2024,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "alesis"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "Strike",
+      "model": "Strike Pro Special Edition",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "14\" Dual-Zone Hybrid Wood Mesh",
+            "kick": "20\" Full-Size Hybrid Wood",
+            "tom1": "8\" Hybrid Wood Mesh",
+            "tom2": "10\" Hybrid Wood Mesh",
+            "tom3": "12\" Hybrid Wood Mesh",
+            "hi_hat": "14\" Movable Hi-Hat",
+            "crash": 3,
+            "ride": "16\" Triple-Zone"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "Strike Performance Module",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "Multi-Sampled Custom Sample Engine (SD Card)",
+          "kits": 136,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": false,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "hi_hat",
+            "ride",
+            "toms_lr",
+            "cymbals_lr"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "very_good",
+          "cymbal_realism": "good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2019,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "alesis",
+          "direct_outs"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "Strata",
+      "model": "Strata Core",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "12\" Dual-Zone Mesh",
+            "kick": "8\" Mesh Kick Tower",
+            "tom1": "8\" Dual-Zone Mesh",
+            "tom2": "8\" Dual-Zone Mesh",
+            "tom3": "10\" Dual-Zone Mesh",
+            "hi_hat": "12\" ARC Active Magnetic",
+            "crash": 2,
+            "ride": "14\" ARC Triple-Zone"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "Core Drum Module (7\" Touchscreen)",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "BFD3 Multi-Channel Acoustic Sample Engine",
+          "kits": 75,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "rehearsal"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "excellent",
+          "cymbal_realism": "very_good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 110
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2024,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "alesis",
+          "bfd"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "Strata",
+      "model": "Strata Prime",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "14\" Dual-Zone Mesh",
+            "kick": "20\" Strata Pro Bass Drum",
+            "tom1": "8\" Dual-Zone Mesh",
+            "tom2": "10\" Dual-Zone Mesh",
+            "tom3": "12\" Dual-Zone Mesh",
+            "hi_hat": "14\" ARC Active Magnetic",
+            "crash": 2,
+            "ride": "18\" ARC Triple-Zone"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "Prime Drum Module (10.1\" Touchscreen)",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "BFD3 Multi-Channel Acoustic Sample Engine",
+          "kits": 75,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x XLR",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 4,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 10,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 4,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "toms",
+            "cymbals"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "very_good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 110
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2024,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "studio",
+          "alesis",
+          "bfd"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "SamplePad",
+      "model": "SamplePad Pro",
+      "instrument_type": "percussion_pad",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "8 Dual-Zone Isolated Rubber Pads",
+            "kick": "2 External Trigger Inputs",
+            "tom1": "Integrated Pad",
+            "tom2": "Integrated Pad",
+            "tom3": "Integrated Pad",
+            "hi_hat": "External Foot Switch",
+            "crash": 0,
+            "ride": "Integrated Pad"
+          },
+          "mesh_heads": false,
+          "zones": true,
+          "module": "SamplePad Pro Engine",
+          "polyphony": 32
+        },
+        "sound_engine": {
+          "technology": "Internal PCM + SD Card WAV Playback",
+          "kits": 10,
+          "user_kits": 20
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "live",
+            "church",
+            "rehearsal",
+            "hybrid_percussion"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 18,
+            "release_ms": 130
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2014,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "percussion_pad",
+          "sampler",
+          "live",
+          "alesis"
+        ]
+      }
+    },
+    {
+      "brand": "Alesis",
+      "series": "Strike",
+      "model": "Strike MultiPad",
+      "instrument_type": "percussion_pad",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "9 Velocity RGB Rubber Pads",
+            "kick": "5 External Trigger Inputs",
+            "tom1": "Integrated Pad",
+            "tom2": "Integrated Pad",
+            "tom3": "Integrated Pad",
+            "hi_hat": "External Hi-Hat Control",
+            "crash": 0,
+            "ride": "Integrated Pad"
+          },
+          "mesh_heads": false,
+          "zones": false,
+          "module": "Strike MultiPad Engine",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "32GB Internal Sample Storage + Built-in Sampler & Looper",
+          "kits": 100,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 2,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 2,
+          "usb_multitrack": false,
+          "individual_channels": [
+            "main_lr",
+            "aux_lr"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "live",
+            "church",
+            "touring",
+            "hybrid_percussion"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "very_good",
+          "cymbal_realism": "good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2019,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "percussion_pad",
+          "sampler",
+          "live",
+          "alesis"
+        ]
+      }
+    },
+    {
+      "brand": "Yamaha",
+      "series": "DTX402",
+      "model": "DTX402K",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "7.5\" Rubber Pad",
+            "kick": "KU100 Silent Kick Unit",
+            "tom1": "7.5\" Rubber Pad",
+            "tom2": "7.5\" Rubber Pad",
+            "tom3": "7.5\" Rubber Pad",
+            "hi_hat": "10\" Cymbal Pad",
+            "crash": 1,
+            "ride": "10\" Cymbal Pad"
+          },
+          "mesh_heads": false,
+          "zones": false,
+          "module": "DTX402",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Yamaha AWM2 PCM",
+          "kits": 10,
+          "user_kits": 10
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "1 x 1/4 TRS Stereo (Shared Phones/Out)",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": false,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "education"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "fair",
+          "snare_response": "fair",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 50,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3.5:1",
+            "attack_ms": 20,
+            "release_ms": 150
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 70,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2018,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "yamaha"
+        ]
+      }
+    },
+    {
+      "brand": "Yamaha",
+      "series": "DTX402",
+      "model": "DTX452K",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "TP70S (7.5\" 3-Zone)",
+            "kick": "KP65 Kick Tower",
+            "tom1": "7.5\" Rubber Pad",
+            "tom2": "7.5\" Rubber Pad",
+            "tom3": "7.5\" Rubber Pad",
+            "hi_hat": "10\" Cymbal + HH65",
+            "crash": 1,
+            "ride": "10\" Cymbal Pad"
+          },
+          "mesh_heads": false,
+          "zones": true,
+          "module": "DTX402",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Yamaha AWM2 PCM",
+          "kits": 10,
+          "user_kits": 10
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "1 x 1/4 TRS Stereo (Shared Phones/Out)",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": false,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "education"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3.5:1",
+            "attack_ms": 20,
+            "release_ms": 150
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 70,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2018,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "yamaha"
+        ]
+      }
+    },
+    {
+      "brand": "Yamaha",
+      "series": "DTX6",
+      "model": "DTX6K-X",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "XP80 (8\" 3-Zone TCS)",
+            "kick": "KU100 Silent Kick",
+            "tom1": "7.5\" Rubber Pad",
+            "tom2": "7.5\" Rubber Pad",
+            "tom3": "7.5\" Rubber Pad",
+            "hi_hat": "10\" Cymbal + HH65",
+            "crash": 1,
+            "ride": "PCY135 (13\" 3-Zone)"
+          },
+          "mesh_heads": false,
+          "zones": true,
+          "module": "DTX-PRO",
+          "polyphony": 256
+        },
+        "sound_engine": {
+          "technology": "DTX-PRO Acoustic Studio Sampling + Kit Modifier",
+          "kits": 40,
+          "user_kits": 200
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "home_studio",
+            "small_church"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "good",
+          "snare_response": "very_good",
+          "cymbal_realism": "very_good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2020,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "yamaha",
+          "tcs"
+        ]
+      }
+    },
+    {
+      "brand": "Yamaha",
+      "series": "DTX6",
+      "model": "DTX6K2-X",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "XP80 (8\" 3-Zone TCS)",
+            "kick": "KP90",
+            "tom1": "7.5\" Rubber Pad",
+            "tom2": "7.5\" Rubber Pad",
+            "tom3": "7.5\" Rubber Pad",
+            "hi_hat": "RHH135",
+            "crash": 2,
+            "ride": "PCY135 (13\" 3-Zone)"
+          },
+          "mesh_heads": false,
+          "zones": true,
+          "module": "DTX-PRO",
+          "polyphony": 256
+        },
+        "sound_engine": {
+          "technology": "DTX-PRO Acoustic Studio Sampling + Kit Modifier",
+          "kits": 40,
+          "user_kits": 200
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "practice",
+            "home_studio",
+            "small_live"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "very_good",
+          "cymbal_realism": "very_good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2020,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "practice",
+          "yamaha",
+          "tcs"
+        ]
+      }
+    },
+    {
+      "brand": "Yamaha",
+      "series": "DTX6",
+      "model": "DTX6K3-X",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "XP80 (8\" 3-Zone TCS)",
+            "kick": "KP90",
+            "tom1": "XP70 (7\" TCS)",
+            "tom2": "XP70 (7\" TCS)",
+            "tom3": "XP70 (7\" TCS)",
+            "hi_hat": "RHH135",
+            "crash": 2,
+            "ride": "PCY135 (13\" 3-Zone)"
+          },
+          "mesh_heads": false,
+          "zones": true,
+          "module": "DTX-PRO",
+          "polyphony": 256
+        },
+        "sound_engine": {
+          "technology": "DTX-PRO Acoustic Studio Sampling + Kit Modifier",
+          "kits": 40,
+          "user_kits": 200
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "practice",
+            "home_studio",
+            "small_live"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "very_good",
+          "cymbal_realism": "very_good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2020,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "practice",
+          "yamaha",
+          "tcs"
+        ]
+      }
+    },
+    {
+      "brand": "Yamaha",
+      "series": "DTX8",
+      "model": "DTX8K-M",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "XP125SD-M (12\" Mesh)",
+            "kick": "KP90",
+            "tom1": "XP105T-M (10\" Mesh)",
+            "tom2": "XP105T-M (10\" Mesh)",
+            "tom3": "XP125T-M (12\" Mesh)",
+            "hi_hat": "RHH135",
+            "crash": 2,
+            "ride": "PCY155 (15\" 3-Zone)"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "DTX-PRO",
+          "polyphony": 256
+        },
+        "sound_engine": {
+          "technology": "DTX-PRO Acoustic Studio Sampling + Kit Modifier",
+          "kits": 40,
+          "user_kits": 200
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "excellent",
+          "cymbal_realism": "very_good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "yamaha",
+          "mesh"
+        ]
+      }
+    },
+    {
+      "brand": "Yamaha",
+      "series": "DTX8",
+      "model": "DTX8K-X",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "XP125SD-X (12\" TCS)",
+            "kick": "KP90",
+            "tom1": "XP105T-X (10\" TCS)",
+            "tom2": "XP105T-X (10\" TCS)",
+            "tom3": "XP125T-X (12\" TCS)",
+            "hi_hat": "RHH135",
+            "crash": 2,
+            "ride": "PCY155 (15\" 3-Zone)"
+          },
+          "mesh_heads": false,
+          "zones": true,
+          "module": "DTX-PRO",
+          "polyphony": 256
+        },
+        "sound_engine": {
+          "technology": "DTX-PRO Acoustic Studio Sampling + Kit Modifier",
+          "kits": 40,
+          "user_kits": 200
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "excellent",
+          "cymbal_realism": "very_good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "yamaha",
+          "tcs"
+        ]
+      }
+    },
+    {
+      "brand": "Yamaha",
+      "series": "DTX10",
+      "model": "DTX10K-M",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "XP125SD-M (12\" Mesh)",
+            "kick": "KP128 (12\" Mesh)",
+            "tom1": "XP105T-M (10\" Mesh)",
+            "tom2": "XP105T-M (10\" Mesh)",
+            "tom3": "XP125T-M (12\" Mesh)",
+            "hi_hat": "RHH135",
+            "crash": 2,
+            "ride": "PCY175 (17\" 3-Zone)"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "DTX-PROX",
+          "polyphony": 256
+        },
+        "sound_engine": {
+          "technology": "DTX-PROX Real Acoustic Studio Sampling + Kit Modifier",
+          "kits": 70,
+          "user_kits": 200
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 16,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads",
+            "ambience"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "touring"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 30,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "studio",
+          "yamaha",
+          "mesh"
+        ]
+      }
+    },
+    {
+      "brand": "Yamaha",
+      "series": "DTX10",
+      "model": "DTX10K-X",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "XP125SD-X (12\" TCS)",
+            "kick": "KP128 (12\" Mesh)",
+            "tom1": "XP105T-X (10\" TCS)",
+            "tom2": "XP105T-X (10\" TCS)",
+            "tom3": "XP125T-X (12\" TCS)",
+            "hi_hat": "RHH135",
+            "crash": 2,
+            "ride": "PCY175 (17\" 3-Zone)"
+          },
+          "mesh_heads": false,
+          "zones": true,
+          "module": "DTX-PROX",
+          "polyphony": 256
+        },
+        "sound_engine": {
+          "technology": "DTX-PROX Real Acoustic Studio Sampling + Kit Modifier",
+          "kits": 70,
+          "user_kits": 200
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 16,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads",
+            "ambience"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "touring"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 30,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "studio",
+          "yamaha",
+          "tcs"
+        ]
+      }
+    },
+    {
+      "brand": "Yamaha",
+      "series": "DTX-MULTI",
+      "model": "DTX-MULTI 12",
+      "instrument_type": "percussion_pad",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "12 Velocity Rubber Pads",
+            "kick": "5 External Trigger Inputs",
+            "tom1": "Integrated Pad",
+            "tom2": "Integrated Pad",
+            "tom3": "Integrated Pad",
+            "hi_hat": "External Hi-Hat Control",
+            "crash": 0,
+            "ride": "Integrated Pad"
+          },
+          "mesh_heads": false,
+          "zones": false,
+          "module": "DTX-MULTI 12 Engine",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Yamaha MOTIF-derived AWM2 + 64MB Flash Sample Memory",
+          "kits": 50,
+          "user_kits": 200
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 2,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 2,
+          "usb_multitrack": false,
+          "individual_channels": [
+            "main_lr",
+            "assignable_lr"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "live",
+            "church",
+            "orchestral",
+            "hybrid_percussion"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "good",
+          "snare_response": "very_good",
+          "cymbal_realism": "good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2010,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "percussion_pad",
+          "live",
+          "church",
+          "yamaha"
+        ]
+      }
+    },
+    {
+      "brand": "EFNOTE",
+      "series": "EFNOTE 3",
+      "model": "EFNOTE 3X",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "EFD-S1250 (12\"x5\" 3-Zone)",
+            "kick": "EFD-K1208 (12\"x8\" Mesh)",
+            "tom1": "EFD-T1070 (10\"x7\" Dual-Zone)",
+            "tom2": "EFD-T1070 (10\"x7\" Dual-Zone)",
+            "tom3": "EFD-T1212 (12\"x12\" Dual-Zone)",
+            "hi_hat": "EFD-H14 (14\" Optical 3-Zone)",
+            "crash": 2,
+            "ride": "EFD-C18 (18\" 3-Zone)"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "EFD-3X",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "Tru-Aco Multi-Layer Raw Acoustic Sampling",
+          "kits": 16,
+          "user_kits": 34
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS (via Multi-B)",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 8,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "home_studio"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 15,
+            "release_ms": 110
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "efnote"
+        ]
+      }
+    },
+    {
+      "brand": "EFNOTE",
+      "series": "EFNOTE 5",
+      "model": "EFNOTE 5X",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "EFD-S1250 (12\"x5\" 3-Zone)",
+            "kick": "EFD-K1612 (16\"x12\" Mesh)",
+            "tom1": "EFD-T1070 (10\"x7\" Dual-Zone)",
+            "tom2": "EFD-T1212 (12\"x12\" Dual-Zone)",
+            "tom3": "EFD-T1313 (13\"x13\" Dual-Zone)",
+            "hi_hat": "EFD-H14 (14\" Optical 3-Zone)",
+            "crash": 2,
+            "ride": "EFD-C18 (18\" 3-Zone)"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "EFD-5X",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "Tru-Aco Multi-Layer Raw Acoustic Sampling",
+          "kits": 17,
+          "user_kits": 83
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS (via Multi-B)",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 8,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 15,
+            "release_ms": 110
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "efnote"
+        ]
+      }
+    },
+    {
+      "brand": "EFNOTE",
+      "series": "EFNOTE 7",
+      "model": "EFNOTE 7X",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "EFD-S1455 (14\"x5.5\" 3-Zone)",
+            "kick": "EFD-K2015 (20\"x15\" Mesh)",
+            "tom1": "EFD-T1180 (11\"x8\" Dual-Zone)",
+            "tom2": "EFD-T1313 (13\"x13\" Dual-Zone)",
+            "tom3": "EFD-T1515 (15\"x15\" Dual-Zone)",
+            "hi_hat": "EFD-H14 (14\" Optical 3-Zone)",
+            "crash": 2,
+            "ride": "EFD-C20 (20\" 3-Zone)"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "EFD-7",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "Tru-Aco Multi-Layer Raw Acoustic Sampling",
+          "kits": 20,
+          "user_kits": 80
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS (via Multi-B)",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 8,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 30,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 15,
+            "release_ms": 110
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "efnote"
+        ]
+      }
+    },
+    {
+      "brand": "EFNOTE",
+      "series": "EFNOTE PRO",
+      "model": "EFNOTE PRO 703X",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "EFD-S1455 (14\"x5.5\" 3-Zone)",
+            "kick": "EFD-K2015 (20\"x15\" Mesh)",
+            "tom1": "EFD-T1070 (10\"x7\" Dual-Zone)",
+            "tom2": "EFD-T1180 (11\"x8\" Dual-Zone)",
+            "tom3": "EFD-T1515 (15\"x15\" Dual-Zone)",
+            "hi_hat": "EFD-H14 (14\" Optical 3-Zone)",
+            "crash": 2,
+            "ride": "EFD-C20 (20\" 3-Zone)"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "EFD-PRO",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "Tru-Aco Multi-Layer Raw Acoustic Sampling",
+          "kits": 27,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "12 x XLR Balanced Bus + 2 x 1/4 TS",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 12,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 12,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 12,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "crash1",
+            "crash2",
+            "ride",
+            "overheads"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "touring",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 30,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 12,
+            "release_ms": 100
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 95
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2023,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "touring",
+          "efnote",
+          "xlr_direct_out"
+        ]
+      }
+    },
+    {
+      "brand": "DWe",
+      "series": "DWe Wireless",
+      "model": "DWe 5-Piece Complete Bundle",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "14\"x6.5\" 5-Zone Wireless Maple",
+            "kick": "22\"x16\" Wireless Maple",
+            "tom1": "10\"x8\" Wireless Maple",
+            "tom2": "12\"x9\" Wireless Maple",
+            "tom3": "16\"x14\" Wireless Maple",
+            "hi_hat": "14\" 3-Zone Wireless Metal",
+            "crash": 2,
+            "ride": "18\" 3-Zone Wireless Metal"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "DrumLink Wireless Hub + DW Soundworks / Roland V71",
+          "polyphony": 256
+        },
+        "sound_engine": {
+          "technology": "DrumLink 2.4GHz Wireless + DW Soundworks Multi-Layer",
+          "kits": 70,
+          "user_kits": 130
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x XLR / 2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 32,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads",
+            "ambience"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "touring"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 30,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 95
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2023,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "wireless",
+          "dw",
+          "dwe"
+        ]
+      }
+    },
+    {
+      "brand": "Zildjian",
+      "series": "ALCHEM-E",
+      "model": "ALCHEM-E Gold EX",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "14\"x5\" 3-Zone Maple",
+            "kick": "20\"x14\" Maple",
+            "tom1": "10\"x7\" Maple",
+            "tom2": "12\"x8\" Maple",
+            "tom3": "14\"x12\" Maple",
+            "hi_hat": "14\" E-Family 3-Zone Metal",
+            "crash": 2,
+            "ride": "20\" E-Family 3-Zone Metal"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "Zildjian E-VAULT (ZEV1)",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "E-VAULT Multi-Layer Cymbal & Drum Modeling",
+          "kits": 50,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TRS Balanced",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 10,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "very_good",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2024,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "zildjian"
+        ]
+      }
+    },
+    {
+      "brand": "Pearl",
+      "series": "e/MERGE",
+      "model": "e/MERGE Traditional",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "EM-14S (14\" PUREtouch)",
+            "kick": "EM-KBP (18\" Kick)",
+            "tom1": "EM-10T (10\" PUREtouch)",
+            "tom2": "EM-12T (12\" PUREtouch)",
+            "tom3": "EM-14T (14\" PUREtouch)",
+            "hi_hat": "EM-14HH (14\" Dual-Zone)",
+            "crash": 1,
+            "ride": "EM-18R (18\" 3-Zone)"
+          },
+          "mesh_heads": false,
+          "zones": true,
+          "module": "MDL-1",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "Korg Wave Trigger Technology + HD Acoustic Samples",
+          "kits": 35,
+          "user_kits": 50
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 8,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "worship"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "excellent",
+          "cymbal_realism": "very_good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2020,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "pearl"
+        ]
+      }
+    },
+    {
+      "brand": "2Box",
+      "series": "DrumIt",
+      "model": "DrumIt Five MKII",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "12\" Dual-Zone Mesh",
+            "kick": "14\" Mesh Kick Drum",
+            "tom1": "10\" Dual-Zone Mesh",
+            "tom2": "10\" Dual-Zone Mesh",
+            "tom3": "12\" Dual-Zone Mesh",
+            "hi_hat": "12\" Movable Hi-Hat",
+            "crash": 2,
+            "ride": "14\" Triple-Zone Cymbal"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "DrumIt Five MKII Module",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "Open Architecture Multi-Layer WAV Engine (32GB)",
+          "kits": 100,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TRS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 6,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 6,
+          "usb_multitrack": false,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "cymbals"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "excellent",
+          "cymbal_realism": "very_good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2015,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "2box",
+          "direct_outs"
+        ]
+      }
+    },
+    {
+      "brand": "GEWA",
+      "series": "G9",
+      "model": "G9 Pro 5",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "14\"x5\" Dual-Zone Birch Mesh",
+            "kick": "18\"x14\" Birch Mesh",
+            "tom1": "10\"x7\" Birch Mesh",
+            "tom2": "12\"x8\" Birch Mesh",
+            "tom3": "14\"x12\" Birch Mesh",
+            "hi_hat": "14\" Dual-Zone Cymbal",
+            "crash": 2,
+            "ride": "18\" Triple-Zone Cymbal"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "G9 Drum Workstation (10\" Touchscreen)",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "High-Resolution Multi-Layer Acoustic Sampling (128GB)",
+          "kits": 40,
+          "user_kits": 100
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x XLR",
+            "stereo": true,
+            "balanced": true
+          },
+          "direct_outputs": 8,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 8,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 8,
+          "usb_multitrack": true,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "tom1",
+            "tom2",
+            "tom3",
+            "hi_hat",
+            "overheads"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "live",
+            "studio",
+            "touring"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "excellent",
+          "snare_response": "excellent",
+          "cymbal_realism": "very_good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 30,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 120
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 80,
+            "max": 95
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "electronic_drum",
+          "live",
+          "gewa",
+          "direct_outs"
+        ]
+      }
+    },
+    {
+      "brand": "ATV",
+      "series": "EXS",
+      "model": "EXS-5",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "xD-P13M (13\" Multi-Sensor Mesh)",
+            "kick": "xD-K13 (13\" Mesh)",
+            "tom1": "xD-P10M (10\" Mesh)",
+            "tom2": "xD-P10M (10\" Mesh)",
+            "tom3": "xD-P13M (13\" Mesh)",
+            "hi_hat": "aD-H14 (14\" Optical)",
+            "crash": 2,
+            "ride": "aD-C16 (16\" 3-Zone)"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "xD3",
+          "polyphony": 128
+        },
+        "sound_engine": {
+          "technology": "ATV Uncompressed Stereo Acoustic Sampling",
+          "kits": 5,
+          "user_kits": 20
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "studio",
+            "church"
+          ],
+          "dynamic_range": "high",
+          "kick_response": "very_good",
+          "snare_response": "excellent",
+          "cymbal_realism": "excellent"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 35,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 15,
+            "release_ms": 110
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 90
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2019,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "atv"
+        ]
+      }
+    },
+    {
+      "brand": "Simmons",
+      "series": "Titan",
+      "model": "Titan 70",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "12\" Dual-Zone Mesh",
+            "kick": "10\" Mesh Kick Tower",
+            "tom1": "8\" Dual-Zone Mesh",
+            "tom2": "8\" Dual-Zone Mesh",
+            "tom3": "10\" Dual-Zone Mesh",
+            "hi_hat": "12\" Dual-Zone",
+            "crash": 2,
+            "ride": "14\" Triple-Zone"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "Titan 70 Sound Module",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Simmons Multi-Layer Acoustic Library",
+          "kits": 50,
+          "user_kits": 25
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "rehearsal",
+            "small_church"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 140
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2023,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "simmons"
+        ]
+      }
+    },
+    {
+      "brand": "Carlsbro",
+      "series": "CSD",
+      "model": "CSD600",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "10\" Dual-Zone Mesh",
+            "kick": "8\" Mesh Kick Pad",
+            "tom1": "8\" Dual-Zone Mesh",
+            "tom2": "8\" Dual-Zone Mesh",
+            "tom3": "10\" Dual-Zone Mesh",
+            "hi_hat": "12\" Cymbal + Stand",
+            "crash": 2,
+            "ride": "14\" Triple-Zone"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "Commander 600",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "PCM Drum Voices",
+          "kits": 30,
+          "user_kits": 20
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "rehearsal",
+            "small_church"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 140
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2020,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "carlsbro"
+        ]
+      }
+    },
+    {
+      "brand": "Michael",
+      "series": "DDM",
+      "model": "DDM150",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "10\" Dual-Zone Mesh",
+            "kick": "8\" Mesh Kick Pad",
+            "tom1": "8\" Dual-Zone Mesh",
+            "tom2": "8\" Dual-Zone Mesh",
+            "tom3": "8\" Dual-Zone Mesh",
+            "hi_hat": "10\" Cymbal Pad",
+            "crash": 2,
+            "ride": "12\" Dual-Zone w/ Choke"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "DDM150 Sound Module",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "PCM Drum Voices",
+          "kits": 25,
+          "user_kits": 15
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 0,
+          "headphone_output": true,
+          "usb_audio": false,
+          "usb_channels": 0,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": false,
+          "assignable_outputs": 0,
+          "usb_multitrack": false,
+          "individual_channels": []
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "practice",
+            "rehearsal",
+            "small_church"
+          ],
+          "dynamic_range": "medium",
+          "kick_response": "good",
+          "snare_response": "good",
+          "cymbal_realism": "fair"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": 16000,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3.5:1",
+            "attack_ms": 20,
+            "release_ms": 150
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 70,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2023,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "practice",
+          "michael",
+          "brasil"
+        ]
+      }
+    },
+    {
+      "brand": "Medeli",
+      "series": "MZ",
+      "model": "MZ729",
+      "instrument_type": "electronic_drum",
+      "specs": {
+        "hardware": {
+          "pads": {
+            "snare": "12\" Dual-Zone Mesh",
+            "kick": "10\" Mesh Kick Pad",
+            "tom1": "8\" Dual-Zone Mesh",
+            "tom2": "10\" Dual-Zone Mesh",
+            "tom3": "12\" Dual-Zone Mesh",
+            "hi_hat": "12\" Dual-Zone Stand Hi-Hat",
+            "crash": 2,
+            "ride": "14\" Triple-Zone"
+          },
+          "mesh_heads": true,
+          "zones": true,
+          "module": "MZ729 Module",
+          "polyphony": 64
+        },
+        "sound_engine": {
+          "technology": "Multi-Layer PCM + USB WAV Import",
+          "kits": 50,
+          "user_kits": 30
+        }
+      },
+      "outputs": {
+        "connectivity": {
+          "main_output": {
+            "type": "line",
+            "connector": "2 x 1/4 TS",
+            "stereo": true,
+            "balanced": false
+          },
+          "direct_outputs": 4,
+          "headphone_output": true,
+          "usb_audio": true,
+          "usb_channels": 2,
+          "midi": {
+            "din": true,
+            "usb": true
+          }
+        },
+        "routing_capabilities": {
+          "independent_outputs": true,
+          "assignable_outputs": 4,
+          "usb_multitrack": false,
+          "individual_channels": [
+            "kick",
+            "snare",
+            "toms",
+            "cymbals"
+          ]
+        }
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "rehearsal",
+            "live"
+          ],
+          "dynamic_range": "medium_high",
+          "kick_response": "good",
+          "snare_response": "very_good",
+          "cymbal_realism": "good"
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "line",
+          "stereo_recommended": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": null,
+          "gate": {
+            "recommended": false
+          },
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 18,
+            "release_ms": 130
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 60,
+              "gain_db": 2,
+              "reason": "Kick punch"
+            },
+            {
+              "frequency_hz": 380,
+              "gain_db": -2,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 5000,
+              "gain_db": 2,
+              "reason": "Stick & transient attack"
+            }
+          ]
+        },
+        "gain_staging": {
+          "module_output_percent": {
+            "min": 75,
+            "max": 85
+          },
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS"
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "electronic_drum",
+          "church",
+          "medeli",
+          "direct_outs"
+        ]
+      }
+    }
+  ]
+}

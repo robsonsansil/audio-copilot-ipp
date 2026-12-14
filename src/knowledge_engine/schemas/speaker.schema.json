@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://audio-copilot.dev/schema/speaker.schema.json",
+  "title": "Audio Copilot Speaker Schema",
+  "description": "Schema oficial para caixas acústicas da Biblioteca do Audio Copilot.",
+
+  "type": "object",
+
+  "required": [
+    "id",
+    "slug",
+    "uuid",
+    "manufacturer",
+    "model",
+    "type",
+    "category",
+    "specs",
+    "knowledge"
+  ],
+
+  "additionalProperties": false,
+
+  "properties": {
+
+    "id": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "slug": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "uuid": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+
+    "manufacturer": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "model": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "aliases": {
+      "$ref": "common.schema.json#/$defs/tagList"
+    },
+
+    "type": {
+      "type": "string",
+      "enum": [
+        "speaker"
+      ]
+    },
+
+    "category": {
+      "type": "string",
+      "enum": [
+        "point_source",
+        "line_array",
+        "column_array",
+        "coaxial",
+        "subwoofer",
+        "stage_monitor",
+        "ceiling",
+        "wall",
+        "installation"
+      ]
+    },
+
+    "active": {
+      "type": "boolean"
+    },
+
+    "tags": {
+      "$ref": "common.schema.json#/$defs/tagList"
+    },
+
+    "specs": {
+      "type": "object",
+      "additionalProperties": false,
+
+      "properties": {
+
+        "rms_power_w": {
+          "type": "number",
+          "minimum": 0
+        },
+
+        "peak_power_w": {
+          "type": "number",
+          "minimum": 0
+        },
+
+        "impedance_ohms": {
+          "type": "number",
+          "minimum": 0
+        },
+
+        "max_spl_db": {
+          "type": "number"
+        },
+
+        "frequency_range_hz": {
+          "$ref": "common.schema.json#/$defs/frequencyRange"
+        },
+
+        "coverage_deg": {
+          "$ref": "common.schema.json#/$defs/coverageAngle"
+        },
+
+        "dimensions_mm": {
+          "$ref": "common.schema.json#/$defs/dimension3D"
+        },
+
+        "weight_kg": {
+          "type": "number",
+          "minimum": 0
+        },
+
+        "connectors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+
+    "knowledge": {
+
+      "type": "object",
+
+      "additionalProperties": false,
+
+      "properties": {
+
+        "feedback_resistance": {
+          "$ref": "common.schema.json#/$defs/rating"
+        },
+
+        "speech_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "music_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "recommended_environment": {
+          "$ref": "common.schema.json#/$defs/tagList"
+        },
+
+        "recommended_distance_m": {
+          "$ref": "common.schema.json#/$defs/frequencyRange"
+        },
+
+        "recommended_hpf_hz": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+
+        "recommended_lpf_hz": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+
+        "recommended_gain_db": {
+          "type": "number"
+        },
+
+        "recommended_subwoofer": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+
+        "avoid": {
+          "$ref": "common.schema.json#/$defs/tagList"
+        }
+      }
+    }
+  }
+}

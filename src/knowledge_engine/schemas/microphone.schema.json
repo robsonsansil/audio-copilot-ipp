@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://audio-copilot.dev/schema/microphone.schema.json",
+  "title": "Audio Copilot Microphone Schema",
+  "description": "Schema oficial para microfones da Biblioteca do Audio Copilot.",
+
+  "type": "object",
+
+  "required": [
+    "id",
+    "slug",
+    "uuid",
+    "manufacturer",
+    "model",
+    "type",
+    "category",
+    "transducer",
+    "polar_pattern",
+    "specs",
+    "knowledge"
+  ],
+
+  "additionalProperties": false,
+
+  "properties": {
+
+    "id": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "slug": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "uuid": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+
+    "manufacturer": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "model": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "aliases": {
+      "$ref": "common.schema.json#/$defs/tagList"
+    },
+
+    "type": {
+      "type": "string",
+      "enum": [
+        "microphone"
+      ]
+    },
+
+    "category": {
+      "type": "string"
+    },
+
+    "subtype": {
+      "type": "string"
+    },
+
+    "transducer": {
+      "type": "string",
+      "enum": [
+        "dynamic",
+        "condenser",
+        "ribbon",
+        "electret"
+      ]
+    },
+
+    "polar_pattern": {
+      "type": "string",
+      "enum": [
+        "omnidirectional",
+        "cardioid",
+        "supercardioid",
+        "hypercardioid",
+        "figure_8",
+        "shotgun"
+      ]
+    },
+
+    "application": {
+      "type": "string"
+    },
+
+    "tags": {
+      "$ref": "common.schema.json#/$defs/tagList"
+    },
+
+    "specs": {
+      "type": "object",
+      "additionalProperties": false,
+
+      "properties": {
+
+        "frequency_response_hz": {
+          "$ref": "common.schema.json#/$defs/frequencyRange"
+        },
+
+        "impedance_ohms": {
+          "type": "number",
+          "minimum": 0
+        },
+
+        "sensitivity_dbv_pa": {
+          "type": "number"
+        },
+
+        "max_spl_db": {
+          "type": "number"
+        },
+
+        "self_noise_db": {
+          "type": "number"
+        },
+
+        "phantom_power": {
+          "type": "boolean"
+        },
+
+        "connector": {
+          "type": "string"
+        },
+
+        "weight_g": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+
+    "knowledge": {
+
+      "type": "object",
+
+      "additionalProperties": false,
+
+      "properties": {
+
+        "feedback_resistance": {
+          "$ref": "common.schema.json#/$defs/rating"
+        },
+
+        "speech_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "music_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "recommended_gain_db": {
+          "type": "number"
+        },
+
+        "recommended_hpf_hz": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+
+        "recommended_lpf_hz": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+
+        "recommended_environment": {
+          "$ref": "common.schema.json#/$defs/tagList"
+        },
+
+        "avoid": {
+          "$ref": "common.schema.json#/$defs/tagList"
+        },
+
+        "equivalent_models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://audio-copilot.dev/schema/instrument.schema.json",
+  "title": "Audio Copilot Instrument Schema",
+  "description": "Schema oficial para instrumentos musicais da Biblioteca do Audio Copilot.",
+
+  "type": "object",
+
+  "required": [
+    "id",
+    "slug",
+    "uuid",
+    "manufacturer",
+    "family",
+    "model",
+    "category",
+    "type",
+    "specs",
+    "knowledge"
+  ],
+
+  "additionalProperties": false,
+
+  "properties": {
+
+    "id": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "slug": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "uuid": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+
+    "manufacturer": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "family": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "model": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "aliases": {
+      "$ref": "common.schema.json#/$defs/tagList"
+    },
+
+    "category": {
+      "type": "string",
+      "enum": [
+        "guitar",
+        "bass",
+        "keyboard",
+        "electronic_drums",
+        "cajon"
+      ]
+    },
+
+    "type": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "tags": {
+      "$ref": "common.schema.json#/$defs/tagList"
+    },
+
+    "specs": {
+
+      "type": "object",
+
+      "additionalProperties": false,
+
+      "properties": {
+
+        "pickup_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "passive",
+            "active",
+            "piezo",
+            "magnetic",
+            "humbucker",
+            "single_coil",
+            "active_preamp",
+            "line_output",
+            null
+          ]
+        },
+
+        "output_level": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "instrument",
+            "line",
+            null
+          ]
+        },
+
+        "stereo_output": {
+          "type": "boolean"
+        },
+
+        "balanced_output": {
+          "type": "boolean"
+        },
+
+        "phantom_required": {
+          "type": "boolean"
+        },
+
+        "frequency_range_hz": {
+          "$ref": "common.schema.json#/$defs/frequencyRange"
+        },
+
+        "dimensions_mm": {
+          "$ref": "common.schema.json#/$defs/dimension3D"
+        },
+
+        "weight_kg": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+
+    "knowledge": {
+
+      "type": "object",
+
+      "additionalProperties": false,
+
+      "properties": {
+
+        "recommended_di": {
+          "type": "boolean"
+        },
+
+        "recommended_input": {
+          "type": "string",
+          "enum": [
+            "mic",
+            "line",
+            "hi_z"
+          ]
+        },
+
+        "recommended_hpf_hz": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 20,
+          "maximum": 400
+        },
+
+        "recommended_lpf_hz": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1000,
+          "maximum": 22000
+        },
+
+        "recommended_gain_db": {
+          "type": "number"
+        },
+
+        "recommended_environment": {
+          "$ref": "common.schema.json#/$defs/tagList"
+        },
+
+        "speech_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "music_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "difficulty_level": {
+          "type": "string",
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ]
+        },
+
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

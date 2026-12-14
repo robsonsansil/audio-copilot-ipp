@@ -1770,7 +1770,7 @@ Eventos estruturados
 
 ---
 
-# I-102 — Knowledge Engine
+# I-102 — Knowledge Engine ✅ (Concluído)
 
 Motor responsável por disponibilizar todo o conhecimento técnico oficial do Audio Copilot.
 
@@ -1874,7 +1874,7 @@ Conhecimento técnico totalmente offline disponível para toda a plataforma.
 
 ---
 
-# I-103 — Decision Engine
+# I-103 — Decision Engine ✅ (Concluído)
 
 Motor responsável por transformar eventos em decisões.
 
@@ -1922,34 +1922,696 @@ Validar resultado
 
 ---
 
-# I-104 — Action Engine
+# I-104 — Knowledge Engine Infrastructure + Action Engine
 
-Responsável por executar ações diretamente no console.
+> Objetivo da Sprint:
+>
+> Transformar a Biblioteca Oficial do Audio Copilot em um serviço oficial reutilizável por toda a plataforma e, posteriormente, construir o Action Engine utilizando imediatamente esse conhecimento.
 
-## Exemplos
+---
 
-- alterar EQ
-- alterar compressor
-- alterar gate
-- alterar HPF
-- alterar LPF
-- alterar ganho
-- alterar AUX
-- alterar panorama
-- alterar FX
-- aplicar notch
-- mutar canal
-- alterar roteamento
-- restaurar snapshot
+# Visão Geral
 
-## Toda ação deverá
+Até a sprint **I-103** foi construída toda a inteligência responsável por monitorar, interpretar e diagnosticar o sistema de áudio.
 
+Nesta sprint o foco passa a ser a infraestrutura de conhecimento.
+
+A Biblioteca Oficial deixa de ser apenas um conjunto de arquivos JSON e passa a funcionar como um componente oficial da arquitetura.
+
+Após essa infraestrutura estar concluída será iniciado o Action Engine.
+
+---
+
+# Estrutura Geral
+
+```
+I-104
+
+M0 — Biblioteca Oficial (Concluído)
+
+M1 — Knowledge Engine Infrastructure
+
+M2 — Action Engine
+```
+
+---
+
+# M0 — Biblioteca Oficial ✅ (CONCLUÍDO)
+
+## Objetivo
+
+Construção da Biblioteca Oficial do Audio Copilot.
+
+Conteúdo desenvolvido utilizando Manus AI + Gemini e auditado manualmente.
+
+Toda a biblioteca permanece offline.
+
+---
+
+## Estrutura atual
+
+```
+knowledge_engine/
+
+    library/
+
+        amplifiers.json
+        consoles.json
+        microphones.json
+        speakers.json
+
+        instruments/
+
+            guitars/
+                acoustic_guitars.json
+                electric_guitars.json
+                keyboards.json
+
+            strings/
+                basses.json
+
+            percussion/
+                cajons.json
+                electronic_drums.json
+```
+
+---
+
+## Equipamentos suportados
+
+### Microfones
+
+- especificações técnicas
+- aplicações
+- padrões polares
+- phantom
+- sensibilidade
+- impedância
+- perfis para IA
+
+### Consoles
+
+- mixers digitais
+- mixers analógicos
+- recursos
+- canais
+- buses
+- processamento
+
+### Speakers
+
+- point source
+- line array
+- column array
+- caixas ativas
+- caixas passivas
+- subwoofers
+
+### Amplificadores
+
+- potência
+- bridge
+- DSP
+- filtros
+- impedâncias
+
+### Instrumentos
+
+Apenas instrumentos com captação elétrica nativa.
+
+- violão
+- guitarra
+- baixo
+- teclado
+- piano digital
+- órgão
+- cajón com captação
+- bateria eletrônica
+
+---
+
+# Resultado do M0
+
+Biblioteca Oficial criada e padronizada.
+
+---
+
+# M1 — Knowledge Engine Infrastructure
+
+Objetivo
+
+Transformar a Biblioteca Oficial em um serviço reutilizável por toda a plataforma.
+
+Nenhum módulo poderá acessar diretamente os arquivos JSON.
+
+Toda consulta deverá ocorrer através da Knowledge API.
+
+---
+
+# Estrutura
+
+```
+knowledge_engine/
+
+    api/
+
+    cache/
+
+    index/
+
+    repository/
+
+    schemas/
+
+    search/
+
+    validators/
+```
+
+---
+
+# M1.1 — Infraestrutura ✅ (Concluído)
+
+Criar toda a estrutura do módulo.
+
+```
+knowledge_engine/
+
+    api/
+
+    cache/
+
+    index/
+
+    repository/
+
+    schemas/
+
+    search/
+
+    validators/
+```
+
+Criar todos os `__init__.py`.
+
+Nenhuma lógica será implementada nesta etapa.
+
+---
+
+# M1.2 — Schemas Oficiais ✅ (Concluído)
+
+Criar os schemas oficiais da biblioteca.
+
+```
+schemas/
+
+    microphone.schema.json
+
+    speaker.schema.json
+
+    console.schema.json
+
+    amplifier.schema.json
+
+    instrument.schema.json
+```
+
+Objetivos
+
+- padronização
+- validação
+- evolução futura
+- compatibilidade
+
+---
+
+# M1.3 — Repository ✅ (Concluído)
+
+Criar a camada oficial de acesso à biblioteca.
+
+Responsabilidades
+
+- load
+- save
+- update
+- delete
+- reload
+- versionamento
+
+Todo acesso aos arquivos JSON deverá passar exclusivamente pelo Repository.
+
+---
+
+# M1.4 — Validators ✅ (Concluído)
+
+Criar os validadores oficiais.
+
+Responsabilidades
+
+- validar schema
+- validar tipos
+- validar obrigatórios
+- validar UUID
+- validar aliases
+- validar duplicidades
+- validar referências
+- validar consistência
+
+---
+
+# M1.5 — Index Engine
+
+Criar os índices da biblioteca.
+
+Indexação por
+
+- fabricante
+- modelo
+- categoria
+- aplicação
+- tags
+- tipo
+- phantom
+- polar pattern
+- impedância
+- resposta em frequência
+- SPL
+
+---
+
+# M1.6 — Cache Engine
+
+Criar cache em memória.
+
+Objetivos
+
+- evitar leitura repetitiva
+- acelerar pesquisas
+- reduzir acesso ao disco
+- carregar biblioteca apenas uma vez
+
+---
+
+# M1.7 — Search Engine
+
+Criar o motor oficial de pesquisa.
+
+Disponibilizar consultas como
+
+```
+find()
+
+search()
+
+find_by_brand()
+
+find_by_model()
+
+find_by_category()
+
+find_by_application()
+
+find_by_tag()
+
+find_similar()
+
+find_equivalent()
+```
+
+Também suportar pesquisas compostas.
+
+Exemplos
+
+- microfones dinâmicos para voz
+- speakers para igreja
+- amplificadores bridge
+- teclados com aftertouch
+
+---
+
+# M1.8 — Knowledge API
+
+Criar a interface pública.
+
+Exemplos
+
+```python
+knowledge.load()
+
+knowledge.reload()
+
+knowledge.validate()
+
+knowledge.search()
+
+knowledge.find()
+
+knowledge.get()
+
+knowledge.list_categories()
+
+knowledge.list_brands()
+
+knowledge.list_models()
+```
+
+Todos os motores utilizarão exclusivamente esta API.
+
+Nenhum módulo poderá abrir arquivos JSON diretamente.
+
+---
+
+# M1.9 — Integração
+
+Integrar o Knowledge Engine com
+
+- Decision Engine
+- Discovery Engine
+- Signal Graph Engine
+- Recommendation Engine
+- History Engine
+- AI Supervisor
+
+---
+
+# M1.10 — Testes
+
+Criar suíte completa de testes.
+
+Cobertura
+
+- Repository
+- Validators
+- Index
+- Cache
+- Search
+- API
+
+Testar
+
+- desempenho
+- consistência
+- duplicidade
+- pesquisa
+- cache
+- carregamento
+
+---
+
+# Resultado do M1
+
+Ao final desta etapa a Biblioteca Oficial passará a funcionar como um serviço oficial do Audio Copilot.
+
+Fluxo
+
+```
+Biblioteca JSON
+
+↓
+
+Repository
+
+↓
+
+Validators
+
+↓
+
+Index
+
+↓
+
+Cache
+
+↓
+
+Search
+
+↓
+
+Knowledge API
+
+↓
+
+Demais motores
+```
+
+---
+
+# M2 — Action Engine
+
+Após a conclusão do Knowledge Engine Infrastructure será iniciado o Action Engine.
+
+Todas as ações consultarão automaticamente a Biblioteca Oficial antes da execução.
+
+---
+
+## Objetivos
+
+Executar alterações diretamente na console.
+
+Toda ação deverá
+
+- consultar a Biblioteca Oficial
+- validar segurança
 - registrar auditoria
 - salvar estado anterior
 - permitir rollback
+- registrar operador
 - registrar horário
-- registrar motivo da alteração
-- identificar o responsável pela ação
+- registrar motivo
+
+---
+
+# Estrutura
+
+```
+action_engine/
+
+    actions/
+
+    executors/
+
+    queue/
+
+    rollback/
+
+    snapshot/
+
+    audit/
+
+    validators/
+
+    api/
+```
+
+---
+
+# M2.1 — Models
+
+Criar
+
+- Action
+- ActionType
+- ActionStatus
+- ActionResult
+- ActionContext
+
+---
+
+# M2.2 — Executors
+
+Criar executores especializados.
+
+- GainExecutor
+- EQExecutor
+- CompressorExecutor
+- GateExecutor
+- HPFExecutor
+- LPFExecutor
+- AuxExecutor
+- FXExecutor
+- PanExecutor
+- RoutingExecutor
+- SnapshotExecutor
+- MuteExecutor
+
+---
+
+# M2.3 — Queue
+
+Implementar fila de execução.
+
+Responsabilidades
+
+- prioridade
+- concorrência
+- cancelamento
+- ordenação
+
+---
+
+# M2.4 — Rollback
+
+Salvar estado anterior e restaurar automaticamente em caso de falha.
+
+---
+
+# M2.5 — Auditoria
+
+Registrar
+
+- horário
+- operador
+- origem
+- motivo
+- parâmetros antigos
+- parâmetros novos
+- resultado
+
+---
+
+# M2.6 — Snapshot Manager
+
+Fluxo
+
+```
+Salvar Snapshot
+
+↓
+
+Executar
+
+↓
+
+Sucesso?
+
+↓
+
+Sim → Confirmar
+
+Não → Rollback
+```
+
+---
+
+# M2.7 — Validators
+
+Validar
+
+- limites
+- permissões
+- conflitos
+- canais protegidos
+- modo operacional
+
+---
+
+# M2.8 — Action API
+
+Disponibilizar
+
+```python
+execute()
+
+preview()
+
+validate()
+
+rollback()
+
+queue()
+
+cancel()
+
+history()
+```
+
+---
+
+# Integração Knowledge → Action
+
+Exemplo
+
+```
+Action Engine
+
+↓
+
+Aplicar HPF
+
+↓
+
+Knowledge API
+
+↓
+
+Consultar Biblioteca
+
+↓
+
+HPF recomendado
+
+↓
+
+Executar
+```
+
+---
+
+```
+Action Engine
+
+↓
+
+Ativar Phantom
+
+↓
+
+Knowledge API
+
+↓
+
+Microfone suporta phantom?
+
+↓
+
+Executar
+```
+
+---
+
+```
+Action Engine
+
+↓
+
+Aplicar EQ
+
+↓
+
+Knowledge API
+
+↓
+
+Perfil recomendado
+
+↓
+
+Executar
+```
+
+---
+
+# Benefícios
+
+- Biblioteca Oficial integrada à arquitetura
+- API única de conhecimento
+- Nenhum acesso direto aos JSONs
+- Alta reutilização por todos os motores
+- Arquitetura modular
+- Escalabilidade
+- Action Engine utilizando imediatamente todo o conhecimento disponível
 
 ---
 

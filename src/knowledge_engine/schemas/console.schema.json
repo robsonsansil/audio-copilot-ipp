@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://audio-copilot.dev/schema/console.schema.json",
+  "title": "Audio Copilot Console Schema",
+  "description": "Schema oficial para consoles digitais da Biblioteca do Audio Copilot.",
+
+  "type": "object",
+
+  "required": [
+    "id",
+    "slug",
+    "uuid",
+    "manufacturer",
+    "model",
+    "type",
+    "specs",
+    "knowledge"
+  ],
+
+  "additionalProperties": false,
+
+  "properties": {
+
+    "id": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "slug": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "uuid": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+
+    "manufacturer": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "model": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+
+    "aliases": {
+      "$ref": "common.schema.json#/$defs/tagList"
+    },
+
+    "type": {
+      "type": "string",
+      "enum": [
+        "digital_console"
+      ]
+    },
+
+    "tags": {
+      "$ref": "common.schema.json#/$defs/tagList"
+    },
+
+    "specs": {
+
+      "type": "object",
+      "additionalProperties": false,
+
+      "properties": {
+
+        "channels": {
+          "type": "integer",
+          "minimum": 1
+        },
+
+        "buses": {
+          "type": "integer",
+          "minimum": 0
+        },
+
+        "auxes": {
+          "type": "integer",
+          "minimum": 0
+        },
+
+        "matrixes": {
+          "type": "integer",
+          "minimum": 0
+        },
+
+        "fx_engines": {
+          "type": "integer",
+          "minimum": 0
+        },
+
+        "dcas": {
+          "type": "integer",
+          "minimum": 0
+        },
+
+        "mute_groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+
+        "sample_rate_hz": {
+          "type": "integer"
+        },
+
+        "bit_depth": {
+          "type": "integer"
+        },
+
+        "network_protocols": {
+          "$ref": "common.schema.json#/$defs/tagList"
+        },
+
+        "remote_control": {
+          "type": "boolean"
+        },
+
+        "usb_recording": {
+          "type": "boolean"
+        },
+
+        "dante_ready": {
+          "type": "boolean"
+        },
+
+        "dimensions_mm": {
+          "$ref": "common.schema.json#/$defs/dimension3D"
+        },
+
+        "weight_kg": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+
+    "knowledge": {
+
+      "type": "object",
+
+      "additionalProperties": false,
+
+      "properties": {
+
+        "recommended_environment": {
+          "$ref": "common.schema.json#/$defs/tagList"
+        },
+
+        "recommended_channels": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "items": false
+        },
+
+        "speech_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "music_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "streaming_score": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "ease_of_use": {
+          "$ref": "common.schema.json#/$defs/score"
+        },
+
+        "expandable": {
+          "type": "boolean"
+        },
+
+        "supports_offline_editor": {
+          "type": "boolean"
+        },
+
+        "supports_scene_management": {
+          "type": "boolean"
+        },
+
+        "supports_show_management": {
+          "type": "boolean"
+        },
+
+        "supports_remote_mix": {
+          "type": "boolean"
+        },
+
+        "supports_multi_track_recording": {
+          "type": "boolean"
+        },
+
+        "supports_automatic_gain": {
+          "type": "boolean"
+        },
+
+        "supports_auto_mixer": {
+          "type": "boolean"
+        },
+
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

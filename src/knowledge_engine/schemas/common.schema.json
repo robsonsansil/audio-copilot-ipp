@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://audio-copilot.dev/schema/common.schema.json",
+  "title": "Audio Copilot Common Schema",
+  "description": "Definições compartilhadas por todos os equipamentos da Biblioteca Oficial do Audio Copilot.",
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "description": "UUID único do equipamento."
+    },
+
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+
+    "tagList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+
+    "frequencyRange": {
+      "type": "array",
+      "description": "Faixa de frequência em Hz.",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        }
+      ],
+      "items": false
+    },
+
+    "dimension3D": {
+      "type": "array",
+      "description": "Dimensões em milímetros.",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        }
+      ],
+      "items": false
+    },
+
+    "coverageAngle": {
+      "type": "array",
+      "description": "Cobertura horizontal e vertical em graus.",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        }
+      ],
+      "items": false
+    },
+
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+
+    "rating": {
+      "type": "string",
+      "enum": [
+        "very_low",
+        "low",
+        "medium",
+        "high",
+        "very_high"
+      ]
+    }
+  }
+}

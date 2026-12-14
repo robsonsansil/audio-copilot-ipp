@@ -1,0 +1,1409 @@
+{
+  "schema_version": "1.0",
+  "catalog_type": "cajons",
+  "total_models": 14,
+  "total_brands": 7,
+  "items": [
+    {
+      "brand": "MEINL",
+      "series": "Snarecraft",
+      "model": "PSC100B",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "Baltic Birch",
+          "front_plate": "Baltic Birch",
+          "finish": "Matte Black / Natural"
+        },
+        "dimensions_mm": {
+          "height": 502,
+          "width": 298,
+          "depth": 298
+        },
+        "weight_kg": 4.1,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "piezo",
+        "internal_microphone": false,
+        "hybrid": false,
+        "manufacturer": "Meinl",
+        "battery": false
+      },
+      "outputs": {
+        "connector": "1/4 TS",
+        "balanced_output": false,
+        "stereo": false,
+        "nominal_output": "-10 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "acoustic",
+            "worship",
+            "small_band"
+          ],
+          "bass_response": "high",
+          "snare_presence": "high",
+          "attack": "medium",
+          "dynamic_range": "high"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              50,
+              150
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6000
+            ],
+            "position": "top_edge"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "DI",
+          "requires_di": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 120
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 90,
+              "gain_db": 2,
+              "reason": "Bass"
+            },
+            {
+              "frequency_hz": 250,
+              "gain_db": -3,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 4000,
+              "gain_db": 2,
+              "reason": "Snare definition"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2018,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "acoustic",
+          "cajon",
+          "piezo",
+          "passive"
+        ]
+      }
+    },
+    {
+      "brand": "MEINL",
+      "series": "Woodcraft",
+      "model": "PWC100B",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "Baltic Birch",
+          "front_plate": "Baltic Birch",
+          "finish": "Natural Matte"
+        },
+        "dimensions_mm": {
+          "height": 502,
+          "width": 298,
+          "depth": 305
+        },
+        "weight_kg": 4.4,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "piezo",
+        "internal_microphone": false,
+        "hybrid": false,
+        "manufacturer": "Meinl",
+        "battery": false
+      },
+      "outputs": {
+        "connector": "1/4 TS",
+        "balanced_output": false,
+        "stereo": false,
+        "nominal_output": "-10 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "acoustic",
+            "worship",
+            "small_band"
+          ],
+          "bass_response": "high",
+          "snare_presence": "medium",
+          "attack": "medium",
+          "dynamic_range": "high"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              50,
+              150
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6000
+            ],
+            "position": "top_edge"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "DI",
+          "requires_di": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 120
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 90,
+              "gain_db": 2,
+              "reason": "Bass"
+            },
+            {
+              "frequency_hz": 250,
+              "gain_db": -3,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 4000,
+              "gain_db": 2,
+              "reason": "Snare definition"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2018,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "acoustic",
+          "cajon",
+          "piezo",
+          "strings"
+        ]
+      }
+    },
+    {
+      "brand": "MEINL",
+      "series": "Woodcraft Professional",
+      "model": "PWCP100MB",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "Baltic Birch",
+          "front_plate": "Makah Burl",
+          "finish": "Black / Satin Burl"
+        },
+        "dimensions_mm": {
+          "height": 502,
+          "width": 298,
+          "depth": 305
+        },
+        "weight_kg": 4.5,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "piezo",
+        "internal_microphone": false,
+        "hybrid": false,
+        "manufacturer": "Meinl",
+        "battery": false
+      },
+      "outputs": {
+        "connector": "1/4 TS",
+        "balanced_output": false,
+        "stereo": false,
+        "nominal_output": "-10 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "acoustic",
+            "worship",
+            "small_band"
+          ],
+          "bass_response": "high",
+          "snare_presence": "medium",
+          "attack": "high",
+          "dynamic_range": "high"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              50,
+              150
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6000
+            ],
+            "position": "top_edge"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "DI",
+          "requires_di": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 120
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 90,
+              "gain_db": 2,
+              "reason": "Bass"
+            },
+            {
+              "frequency_hz": 250,
+              "gain_db": -3,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 4000,
+              "gain_db": 2,
+              "reason": "Snare definition"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2019,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "acoustic",
+          "cajon",
+          "piezo",
+          "makah_burl"
+        ]
+      }
+    },
+    {
+      "brand": "MEINL",
+      "series": "Bass",
+      "model": "PSUBCAJ6B",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "Eco-friendly MDF",
+          "front_plate": "Baltic Birch",
+          "finish": "Black / Natural"
+        },
+        "dimensions_mm": {
+          "height": 489,
+          "width": 394,
+          "depth": 298
+        },
+        "weight_kg": 6.8,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "piezo",
+        "internal_microphone": false,
+        "hybrid": false,
+        "manufacturer": "Meinl",
+        "battery": false
+      },
+      "outputs": {
+        "connector": "1/4 TS",
+        "balanced_output": false,
+        "stereo": false,
+        "nominal_output": "-10 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "worship",
+            "live_stage",
+            "small_band"
+          ],
+          "bass_response": "very_high",
+          "snare_presence": "medium",
+          "attack": "medium",
+          "dynamic_range": "high"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              45,
+              140
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6000
+            ],
+            "position": "top_edge"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "DI",
+          "requires_di": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "3.5:1",
+            "attack_ms": 25,
+            "release_ms": 130
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 80,
+              "gain_db": 1,
+              "reason": "Sub bass control"
+            },
+            {
+              "frequency_hz": 240,
+              "gain_db": -3.5,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 4200,
+              "gain_db": 2.5,
+              "reason": "Snare definition"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2019,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "worship",
+          "cajon",
+          "piezo",
+          "subwoofer"
+        ]
+      }
+    },
+    {
+      "brand": "MEINL",
+      "series": "Jam",
+      "model": "PJC50B",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "Baltic Birch",
+          "front_plate": "Baltic Birch",
+          "finish": "Natural Matte"
+        },
+        "dimensions_mm": {
+          "height": 381,
+          "width": 260,
+          "depth": 260
+        },
+        "weight_kg": 3.0,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "piezo",
+        "internal_microphone": false,
+        "hybrid": false,
+        "manufacturer": "Meinl",
+        "battery": false
+      },
+      "outputs": {
+        "connector": "1/4 TS",
+        "balanced_output": false,
+        "stereo": false,
+        "nominal_output": "-10 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "acoustic",
+            "travel",
+            "small_band",
+            "church"
+          ],
+          "bass_response": "medium",
+          "snare_presence": "high",
+          "attack": "high",
+          "dynamic_range": "medium"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              60,
+              165
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6000
+            ],
+            "position": "top_edge"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "DI",
+          "requires_di": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 55,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 18,
+            "release_ms": 110
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 100,
+              "gain_db": 3,
+              "reason": "Compact body bass boost"
+            },
+            {
+              "frequency_hz": 280,
+              "gain_db": -3,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 4000,
+              "gain_db": 1.5,
+              "reason": "Snare definition"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2020,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "acoustic",
+          "travel",
+          "cajon",
+          "piezo",
+          "compact"
+        ]
+      }
+    },
+    {
+      "brand": "MEINL",
+      "series": "Slaptop",
+      "model": "PTOPCAJ2WN",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "Baltic Birch",
+          "front_plate": "Walnut",
+          "finish": "Matte"
+        },
+        "dimensions_mm": {
+          "height": 241,
+          "width": 470,
+          "depth": 362
+        },
+        "weight_kg": 3.8,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "piezo",
+        "internal_microphone": false,
+        "hybrid": false,
+        "manufacturer": "Meinl",
+        "battery": false
+      },
+      "outputs": {
+        "connector": "1/4 TS",
+        "balanced_output": false,
+        "stereo": false,
+        "nominal_output": "-10 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "acoustic",
+            "worship",
+            "small_band"
+          ],
+          "bass_response": "high",
+          "snare_presence": "high",
+          "attack": "high",
+          "dynamic_range": "high"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              55,
+              155
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6000
+            ],
+            "position": "left_and_right_edges"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "DI",
+          "requires_di": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 50,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 120
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 95,
+              "gain_db": 2,
+              "reason": "Bass"
+            },
+            {
+              "frequency_hz": 260,
+              "gain_db": -3,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 4000,
+              "gain_db": 2,
+              "reason": "Snare definition"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2017,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "acoustic",
+          "cajon",
+          "piezo",
+          "slaptop"
+        ]
+      }
+    },
+    {
+      "brand": "Roland",
+      "series": "ELCajon",
+      "model": "EC-10",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "MDF",
+          "front_plate": "Sapele Plywood",
+          "finish": "Black"
+        },
+        "dimensions_mm": {
+          "height": 495,
+          "width": 295,
+          "depth": 298
+        },
+        "weight_kg": 6.0,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "hybrid",
+        "piezo": true,
+        "internal_microphone": false,
+        "hybrid": true,
+        "manufacturer": "Roland",
+        "battery": true
+      },
+      "outputs": {
+        "connector": "1/4 TS",
+        "balanced_output": false,
+        "stereo": false,
+        "nominal_output": "-10 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "worship",
+            "live_stage",
+            "hybrid_electronic"
+          ],
+          "bass_response": "high",
+          "snare_presence": "high",
+          "attack": "high",
+          "dynamic_range": "high"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              45,
+              150
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6500
+            ],
+            "position": "top_edge"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "Line",
+          "requires_di": false,
+          "phantom_power": false,
+          "recommended_hpf_hz": 40,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "2.5:1",
+            "attack_ms": 15,
+            "release_ms": 100
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 80,
+              "gain_db": 1.5,
+              "reason": "Electronic & acoustic low end"
+            },
+            {
+              "frequency_hz": 250,
+              "gain_db": -2,
+              "reason": "Clean mid-lows"
+            },
+            {
+              "frequency_hz": 4500,
+              "gain_db": 1.5,
+              "reason": "Trigger & snare clarity"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2016,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "worship",
+          "cajon",
+          "electronic",
+          "hybrid",
+          "roland"
+        ]
+      }
+    },
+    {
+      "brand": "FSA",
+      "series": "Standard",
+      "model": "FS2501",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "Sumaúma",
+          "front_plate": "Sumaúma",
+          "finish": "Matte Black"
+        },
+        "dimensions_mm": {
+          "height": 510,
+          "width": 350,
+          "depth": 390
+        },
+        "weight_kg": 5.8,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "hybrid",
+        "piezo": true,
+        "internal_microphone": true,
+        "hybrid": true,
+        "manufacturer": "FSA",
+        "battery": false
+      },
+      "outputs": {
+        "connector": "XLR",
+        "balanced_output": true,
+        "stereo": false,
+        "nominal_output": "-40 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "worship",
+            "acoustic",
+            "small_band"
+          ],
+          "bass_response": "high",
+          "snare_presence": "high",
+          "attack": "medium",
+          "dynamic_range": "high"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              50,
+              150
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6000
+            ],
+            "position": "top_edge"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "Mic",
+          "requires_di": false,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 120
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 90,
+              "gain_db": 2,
+              "reason": "Bass"
+            },
+            {
+              "frequency_hz": 250,
+              "gain_db": -3,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 4000,
+              "gain_db": 2,
+              "reason": "Snare definition"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "worship",
+          "cajon",
+          "captacao_dupla",
+          "xlr",
+          "fsa"
+        ]
+      }
+    },
+    {
+      "brand": "FSA",
+      "series": "Design",
+      "model": "FC-6622",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "Sumaúma",
+          "front_plate": "Sumaúma",
+          "finish": "Graphic / Matte"
+        },
+        "dimensions_mm": {
+          "height": 520,
+          "width": 355,
+          "depth": 390
+        },
+        "weight_kg": 6.0,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "hybrid",
+        "piezo": true,
+        "internal_microphone": true,
+        "hybrid": true,
+        "manufacturer": "FSA",
+        "battery": false
+      },
+      "outputs": {
+        "connector": "XLR",
+        "balanced_output": true,
+        "stereo": false,
+        "nominal_output": "-40 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "worship",
+            "acoustic",
+            "small_band"
+          ],
+          "bass_response": "high",
+          "snare_presence": "high",
+          "attack": "medium",
+          "dynamic_range": "high"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              50,
+              150
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6000
+            ],
+            "position": "top_edge"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "Mic",
+          "requires_di": false,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 120
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 90,
+              "gain_db": 2,
+              "reason": "Bass"
+            },
+            {
+              "frequency_hz": 250,
+              "gain_db": -3,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 4000,
+              "gain_db": 2,
+              "reason": "Snare definition"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "worship",
+          "cajon",
+          "captacao_dupla",
+          "xlr",
+          "fsa"
+        ]
+      }
+    },
+    {
+      "brand": "FSA",
+      "series": "Gospel",
+      "model": "FG1518",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "Sumaúma",
+          "front_plate": "Sumaúma",
+          "finish": "Black / Graphic"
+        },
+        "dimensions_mm": {
+          "height": 550,
+          "width": 350,
+          "depth": 412
+        },
+        "weight_kg": 6.2,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "hybrid",
+        "piezo": true,
+        "internal_microphone": true,
+        "hybrid": true,
+        "manufacturer": "FSA",
+        "battery": false
+      },
+      "outputs": {
+        "connector": "XLR",
+        "balanced_output": true,
+        "stereo": false,
+        "nominal_output": "-40 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "worship",
+            "live_stage",
+            "small_band"
+          ],
+          "bass_response": "very_high",
+          "snare_presence": "high",
+          "attack": "medium",
+          "dynamic_range": "high"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              45,
+              145
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6000
+            ],
+            "position": "top_edge"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "Mic",
+          "requires_di": false,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 120
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 85,
+              "gain_db": 1.5,
+              "reason": "Bass"
+            },
+            {
+              "frequency_hz": 250,
+              "gain_db": -3,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 4000,
+              "gain_db": 2,
+              "reason": "Snare definition"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2022,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "worship",
+          "cajon",
+          "captacao_dupla",
+          "xlr",
+          "fsa"
+        ]
+      }
+    },
+    {
+      "brand": "FSA",
+      "series": "Strike",
+      "model": "SK 5088",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "Sumaúma",
+          "front_plate": "Sumaúma",
+          "finish": "Matte Black"
+        },
+        "dimensions_mm": {
+          "height": 500,
+          "width": 350,
+          "depth": 380
+        },
+        "weight_kg": 5.5,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "piezo",
+        "internal_microphone": false,
+        "hybrid": false,
+        "manufacturer": "FSA",
+        "battery": false
+      },
+      "outputs": {
+        "connector": "1/4 TS",
+        "balanced_output": false,
+        "stereo": false,
+        "nominal_output": "-10 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "church",
+            "worship",
+            "acoustic",
+            "small_band"
+          ],
+          "bass_response": "high",
+          "snare_presence": "medium",
+          "attack": "medium",
+          "dynamic_range": "high"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              50,
+              150
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6000
+            ],
+            "position": "top_edge"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "DI",
+          "requires_di": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 45,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 20,
+            "release_ms": 120
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 90,
+              "gain_db": 2,
+              "reason": "Bass"
+            },
+            {
+              "frequency_hz": 250,
+              "gain_db": -3,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 4000,
+              "gain_db": 2,
+              "reason": "Snare definition"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2021,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "church",
+          "worship",
+          "cajon",
+          "piezo",
+          "fsa",
+          "inclinado"
+        ]
+      }
+    },
+    {
+      "brand": "GECKO",
+      "series": "Octagonal Travel",
+      "model": "SD8S-COM",
+      "instrument_type": "cajon",
+      "specs": {
+        "body": {
+          "material": "Birch / Zebrawood",
+          "front_plate": "Zebrawood",
+          "finish": "Natural Satin"
+        },
+        "dimensions_mm": {
+          "height": 300,
+          "width": 300,
+          "depth": 95
+        },
+        "weight_kg": 1.81,
+        "snare_system": true,
+        "bass_port": true
+      },
+      "pickup": {
+        "type": "piezo",
+        "internal_microphone": false,
+        "hybrid": false,
+        "manufacturer": "GECKO",
+        "battery": false
+      },
+      "outputs": {
+        "connector": "1/4 TS",
+        "balanced_output": false,
+        "stereo": false,
+        "nominal_output": "-10 dBV"
+      },
+      "knowledge": {
+        "sound_profile": {
+          "applications": [
+            "acoustic",
+            "travel",
+            "small_band"
+          ],
+          "bass_response": "low",
+          "snare_presence": "high",
+          "attack": "high",
+          "dynamic_range": "medium"
+        },
+        "playing_zones": {
+          "bass": {
+            "frequency_range_hz": [
+              75,
+              180
+            ],
+            "position": "center"
+          },
+          "snare": {
+            "frequency_range_hz": [
+              1800,
+              6000
+            ],
+            "position": "top_edge"
+          }
+        }
+      },
+      "ai": {
+        "mixing_guidance": {
+          "preferred_input": "DI",
+          "requires_di": true,
+          "phantom_power": false,
+          "recommended_hpf_hz": 70,
+          "recommended_lpf_hz": null,
+          "compressor": {
+            "recommended": true,
+            "ratio": "3:1",
+            "attack_ms": 15,
+            "release_ms": 100
+          },
+          "gate": {
+            "recommended": false
+          },
+          "eq_starting_points": [
+            {
+              "frequency_hz": 110,
+              "gain_db": 3.5,
+              "reason": "Compensate shallow travel body"
+            },
+            {
+              "frequency_hz": 300,
+              "gain_db": -3,
+              "reason": "Remove boxiness"
+            },
+            {
+              "frequency_hz": 4000,
+              "gain_db": 1.5,
+              "reason": "Snare definition"
+            }
+          ]
+        },
+        "gain_staging": {
+          "nominal_level": "-18 dBFS",
+          "peak_level": "-10 dBFS",
+          "headroom_db": 10
+        }
+      },
+      "metadata": {
+        "release_year": 2023,
+        "status": "current",
+        "last_updated": "2026-12-14",
+        "tags": [
+          "acoustic",
+          "travel",
+          "cajon",
+          "piezo",
+          "gecko",
+          "octagonal"
+        ]
+      }
+    }
+  ]
+}

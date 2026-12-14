@@ -1,0 +1,3429 @@
+[
+  {
+    "id": "crown_xls_drivecore2_xls2502",
+    "brand": "Crown",
+    "manufacturer": {
+      "country": "USA"
+    },
+    "series": "XLS DriveCore 2",
+    "model": "XLS 2502",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "D",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 440,
+          "bridge": 1550
+        },
+        "4_ohm": {
+          "stereo": 775,
+          "bridge": 2400
+        },
+        "2_ohm": {
+          "stereo": 1200
+        }
+      },
+      "dsp": {
+        "built_in": true,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          100,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 360,
+      "current_draw_a": 3.2,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 103,
+      "thd_percent": 0.5,
+      "damping_factor": 200,
+      "input_connectors": [
+        "xlr",
+        "trs",
+        "rca"
+      ],
+      "output_connectors": [
+        "speakon",
+        "binding_post"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "low",
+      "weight_kg": 4.9
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        0,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "church",
+        "theater",
+        "conference",
+        "live_music"
+      ],
+      "recommended_speakers": [
+        "JBL",
+        "Electro-Voice",
+        "Yamaha"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 25,
+      "recommended_gain_mode": "0.775V",
+      "bridge_recommended": true,
+      "clip_behavior": "soft",
+      "thermal_stability": "high",
+      "reliability_score": 9.8,
+      "speech_score": 9.6,
+      "music_score": 9.7,
+      "avoid": [
+        "2ohm_continuous_operation",
+        "blocked_airflow",
+        "improper_bridge_connection"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "JBL SRX812",
+        "JBL SRX815",
+        "Electro-Voice ETX15",
+        "Yamaha CBR15"
+      ],
+      "recommended_subwoofers": [
+        "JBL SRX818S",
+        "Yamaha DXS18"
+      ]
+    }
+  },
+  {
+    "id": "qsc_gx_gx5",
+    "brand": "QSC",
+    "manufacturer": {
+      "country": "USA"
+    },
+    "series": "GX",
+    "model": "GX5",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "H",
+      "bridge_mode": false,
+      "power": {
+        "8_ohm": {
+          "stereo": 500,
+          "bridge": null
+        },
+        "4_ohm": {
+          "stereo": 700,
+          "bridge": null
+        },
+        "2_ohm": {
+          "stereo": null
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          120,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 750,
+      "current_draw_a": 6.3,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 100,
+      "thd_percent": 0.05,
+      "damping_factor": 100,
+      "input_connectors": [
+        "xlr",
+        "trs",
+        "rca"
+      ],
+      "output_connectors": [
+        "speakon",
+        "trs",
+        "binding_post"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 12.5
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        0,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "live_music",
+        "dj",
+        "church",
+        "bar_club"
+      ],
+      "recommended_speakers": [
+        "QSC",
+        "JBL",
+        "Electro-Voice",
+        "Yamaha"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "1.2V",
+      "bridge_recommended": false,
+      "clip_behavior": "guardrail_limiting",
+      "thermal_stability": "high",
+      "reliability_score": 9.7,
+      "speech_score": 9.5,
+      "music_score": 9.6,
+      "avoid": [
+        "2ohm_loads",
+        "bridge_mode_attempt",
+        "blocked_airflow"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "QSC E112",
+        "QSC E115",
+        "JBL JRX215",
+        "Yamaha CBR12"
+      ],
+      "recommended_subwoofers": [
+        "QSC E118SW",
+        "JBL JRX218S"
+      ]
+    }
+  },
+  {
+    "id": "lab_gruppen_fp_plus_fp10000q",
+    "brand": "Lab Gruppen",
+    "manufacturer": {
+      "country": "Sweden"
+    },
+    "series": "FP+",
+    "model": "FP 10000Q",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 4,
+      "class": "TD",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 1300,
+          "bridge": 4200
+        },
+        "4_ohm": {
+          "stereo": 2100,
+          "bridge": 5000
+        },
+        "2_ohm": {
+          "stereo": 2500
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          100,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 1800,
+      "current_draw_a": 15.0,
+      "frequency_response_hz": [
+        6.8,
+        34000
+      ],
+      "signal_to_noise_db": 112,
+      "thd_percent": 0.1,
+      "damping_factor": 500,
+      "input_connectors": [
+        "xlr"
+      ],
+      "output_connectors": [
+        "speakon",
+        "binding_post"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "high",
+      "weight_kg": 12.0
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": true
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 6,
+      "recommended_operating_temperature_c": [
+        0,
+        45
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "touring",
+        "stadium",
+        "festival",
+        "large_venue"
+      ],
+      "recommended_speakers": [
+        "L-Acoustics",
+        "d&b audiotechnik",
+        "Adamson",
+        "JBL VTX"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "35dB",
+      "bridge_recommended": true,
+      "clip_behavior": "vpl_controlled",
+      "thermal_stability": "very_high",
+      "reliability_score": 9.9,
+      "speech_score": 9.8,
+      "music_score": 9.9,
+      "avoid": [
+        "unregulated_ac_mains",
+        "dust_buildup_in_filters"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "JBL VTX A8",
+        "Adamson S10",
+        "Electro-Voice X2"
+      ],
+      "recommended_subwoofers": [
+        "JBL VTX S28",
+        "Adamson E119"
+      ]
+    }
+  },
+  {
+    "id": "powersoft_t_series_t604",
+    "brand": "Powersoft",
+    "manufacturer": {
+      "country": "Italy"
+    },
+    "series": "T Series",
+    "model": "T604",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 4,
+      "class": "D",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 1250,
+          "bridge": 3000
+        },
+        "4_ohm": {
+          "stereo": 1500,
+          "bridge": 3000
+        },
+        "2_ohm": {
+          "stereo": 1500
+        }
+      },
+      "dsp": {
+        "built_in": true,
+        "eq": true,
+        "delay": true,
+        "limiter": true,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          100,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 1200,
+      "current_draw_a": 10.0,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 110,
+      "thd_percent": 0.05,
+      "damping_factor": 5000,
+      "input_connectors": [
+        "xlr",
+        "aes3",
+        "dante"
+      ],
+      "output_connectors": [
+        "speakon"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 7.5
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": true
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        0,
+        45
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "touring",
+        "theater",
+        "house_of_worship",
+        "corporate_av"
+      ],
+      "recommended_speakers": [
+        "NEXO",
+        "RCF",
+        "dBTechnologies",
+        "Outline"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "32dB",
+      "bridge_recommended": true,
+      "clip_behavior": "truepower_limiter",
+      "thermal_stability": "very_high",
+      "reliability_score": 9.9,
+      "speech_score": 9.8,
+      "music_score": 9.9,
+      "avoid": [
+        "blocked_front_airflow",
+        "incorrect_dsp_preset"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "RCF TTL 6-A",
+        "NEXO GEO M10",
+        "JBL SRX835"
+      ],
+      "recommended_subwoofers": [
+        "RCF SUB 8006-AS",
+        "JBL SRX828S"
+      ]
+    }
+  },
+  {
+    "id": "behringer_europower_ep4000",
+    "brand": "Behringer",
+    "manufacturer": {
+      "country": "Germany"
+    },
+    "series": "Europower",
+    "model": "EP4000",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "H",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 550,
+          "bridge": 2800
+        },
+        "4_ohm": {
+          "stereo": 950,
+          "bridge": 4000
+        },
+        "2_ohm": {
+          "stereo": 1250
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          120,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 1600,
+      "current_draw_a": 13.5,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 100,
+      "thd_percent": 0.02,
+      "damping_factor": 300,
+      "input_connectors": [
+        "xlr",
+        "trs"
+      ],
+      "output_connectors": [
+        "speakon",
+        "binding_post"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "high",
+      "weight_kg": 16.6
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 6,
+      "recommended_operating_temperature_c": [
+        5,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "dj",
+        "small_club",
+        "rehearsal_room",
+        "budget_pa"
+      ],
+      "recommended_speakers": [
+        "Behringer",
+        "Peavey",
+        "JBL JRX",
+        "Wharfedale Pro"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 30,
+      "recommended_gain_mode": "1.23V",
+      "bridge_recommended": true,
+      "clip_behavior": "defeatable_limiter",
+      "thermal_stability": "moderate",
+      "reliability_score": 8.5,
+      "speech_score": 8.6,
+      "music_score": 8.8,
+      "avoid": [
+        "2ohm_continuous_heavy_bass",
+        "disabling_clip_limiter"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Behringer Eurolive B215XL",
+        "Peavey PV215",
+        "JBL JRX225"
+      ],
+      "recommended_subwoofers": [
+        "Behringer Eurolive B1800X PRO",
+        "Peavey PV118"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_px_px5",
+    "brand": "Yamaha",
+    "manufacturer": {
+      "country": "Japan"
+    },
+    "series": "PX",
+    "model": "PX5",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "D",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 500,
+          "bridge": 1000
+        },
+        "4_ohm": {
+          "stereo": 800,
+          "bridge": 1600
+        },
+        "2_ohm": {
+          "stereo": 500
+        }
+      },
+      "dsp": {
+        "built_in": true,
+        "eq": true,
+        "delay": true,
+        "limiter": true,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          100,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 230,
+      "current_draw_a": 2.3,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 101,
+      "thd_percent": 0.1,
+      "damping_factor": 100,
+      "input_connectors": [
+        "xlr",
+        "trs"
+      ],
+      "output_connectors": [
+        "speakon",
+        "trs",
+        "binding_post"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "low",
+      "weight_kg": 6.9
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        0,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "church",
+        "conference",
+        "live_music",
+        "portable_pa"
+      ],
+      "recommended_speakers": [
+        "Yamaha CBR",
+        "Yamaha CHR",
+        "Yamaha CZR",
+        "JBL"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "26dB",
+      "bridge_recommended": true,
+      "clip_behavior": "dsp_intelligent_limiter",
+      "thermal_stability": "high",
+      "reliability_score": 9.6,
+      "speech_score": 9.6,
+      "music_score": 9.5,
+      "avoid": [
+        "2ohm_continuous_operation",
+        "mismatched_dsp_speaker_preset"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Yamaha CBR12",
+        "Yamaha CBR15",
+        "Yamaha CHR15"
+      ],
+      "recommended_subwoofers": [
+        "Yamaha DXS15",
+        "Yamaha CXS18XLF"
+      ]
+    }
+  },
+  {
+    "id": "dynacord_l_series_l2800fd",
+    "brand": "Dynacord",
+    "manufacturer": {
+      "country": "Germany"
+    },
+    "series": "L Series",
+    "model": "L2800FD",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "H",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 950,
+          "bridge": 2800
+        },
+        "4_ohm": {
+          "stereo": 1400,
+          "bridge": 3600
+        },
+        "2_ohm": {
+          "stereo": 2300
+        }
+      },
+      "dsp": {
+        "built_in": true,
+        "eq": true,
+        "delay": true,
+        "limiter": true,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          100,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 850,
+      "current_draw_a": 7.5,
+      "frequency_response_hz": [
+        10,
+        21000
+      ],
+      "signal_to_noise_db": 107,
+      "thd_percent": 0.05,
+      "damping_factor": 300,
+      "input_connectors": [
+        "xlr"
+      ],
+      "output_connectors": [
+        "speakon"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "low",
+      "weight_kg": 16.2
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": true
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        5,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "touring",
+        "club",
+        "church",
+        "live_music"
+      ],
+      "recommended_speakers": [
+        "Electro-Voice",
+        "Dynacord",
+        "JBL",
+        "RCF"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "32dB",
+      "bridge_recommended": true,
+      "clip_behavior": "fir_drive_limiter",
+      "thermal_stability": "high",
+      "reliability_score": 9.7,
+      "speech_score": 9.7,
+      "music_score": 9.8,
+      "avoid": [
+        "blocked_front_to_rear_airflow"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Electro-Voice ELX200-15",
+        "Electro-Voice EKX-15",
+        "Dynacord Corus Evolution"
+      ],
+      "recommended_subwoofers": [
+        "Electro-Voice EKX-18S",
+        "Dynacord Sub 1.18"
+      ]
+    }
+  },
+  {
+    "id": "electro_voice_q_series_q1212",
+    "brand": "Electro-Voice",
+    "manufacturer": {
+      "country": "USA"
+    },
+    "series": "Q Series",
+    "model": "Q1212",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "H",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 850,
+          "bridge": 2400
+        },
+        "4_ohm": {
+          "stereo": 1500,
+          "bridge": 3600
+        },
+        "2_ohm": {
+          "stereo": 2400
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          120,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 900,
+      "current_draw_a": 7.8,
+      "frequency_response_hz": [
+        10,
+        40000
+      ],
+      "signal_to_noise_db": 110,
+      "thd_percent": 0.03,
+      "damping_factor": 300,
+      "input_connectors": [
+        "xlr"
+      ],
+      "output_connectors": [
+        "speakon"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 17.7
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        5,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "live_music",
+        "club",
+        "touring",
+        "church"
+      ],
+      "recommended_speakers": [
+        "Electro-Voice",
+        "Dynacord",
+        "JBL"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "32dB",
+      "bridge_recommended": true,
+      "clip_behavior": "soft",
+      "thermal_stability": "high",
+      "reliability_score": 9.6,
+      "speech_score": 9.5,
+      "music_score": 9.7,
+      "avoid": [
+        "insufficient_rack_ventilation"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Electro-Voice Tour X TX1152",
+        "Electro-Voice ETX-15P"
+      ],
+      "recommended_subwoofers": [
+        "Electro-Voice TX1181",
+        "Electro-Voice ETX-18SP"
+      ]
+    }
+  },
+  {
+    "id": "crest_audio_pro_200_pro8200",
+    "brand": "Crest Audio",
+    "manufacturer": {
+      "country": "USA"
+    },
+    "series": "Pro 200",
+    "model": "Pro 8200",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "H",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 825,
+          "bridge": 2900
+        },
+        "4_ohm": {
+          "stereo": 1450,
+          "bridge": 4500
+        },
+        "2_ohm": {
+          "stereo": 2250
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          120,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 1400,
+      "current_draw_a": 12.0,
+      "frequency_response_hz": [
+        10,
+        100000
+      ],
+      "signal_to_noise_db": 110,
+      "thd_percent": 0.025,
+      "damping_factor": 300,
+      "input_connectors": [
+        "xlr"
+      ],
+      "output_connectors": [
+        "speakon",
+        "binding_post"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 10.9
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": true
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 6,
+      "recommended_operating_temperature_c": [
+        0,
+        45
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "touring",
+        "live_music",
+        "festival",
+        "theater"
+      ],
+      "recommended_speakers": [
+        "Peavey",
+        "JBL",
+        "Electro-Voice",
+        "Martin Audio"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "x40",
+      "bridge_recommended": true,
+      "clip_behavior": "acl_active_clip_limiting",
+      "thermal_stability": "high",
+      "reliability_score": 9.5,
+      "speech_score": 9.5,
+      "music_score": 9.7,
+      "avoid": [
+        "sustained_2ohm_sine_waves"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Peavey QW 2",
+        "JBL SRX835"
+      ],
+      "recommended_subwoofers": [
+        "Peavey QW 218",
+        "JBL SRX828S"
+      ]
+    }
+  },
+  {
+    "id": "ashly_audio_klr_klr3200",
+    "brand": "Ashly Audio",
+    "manufacturer": {
+      "country": "USA"
+    },
+    "series": "KLR",
+    "model": "KLR-3200",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "H",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 650,
+          "bridge": 2200
+        },
+        "4_ohm": {
+          "stereo": 1100,
+          "bridge": 3200
+        },
+        "2_ohm": {
+          "stereo": 1600
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          100,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 800,
+      "current_draw_a": 6.8,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 109,
+      "thd_percent": 0.05,
+      "damping_factor": 380,
+      "input_connectors": [
+        "xlr",
+        "trs",
+        "euroblock"
+      ],
+      "output_connectors": [
+        "speakon"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "low",
+      "weight_kg": 12.0
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": false,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        0,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "church",
+        "theater",
+        "stadium",
+        "fixed_installation"
+      ],
+      "recommended_speakers": [
+        "Community",
+        "JBL",
+        "Electro-Voice",
+        "Bose"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 25,
+      "recommended_gain_mode": "1.4V",
+      "bridge_recommended": true,
+      "clip_behavior": "soft",
+      "thermal_stability": "high",
+      "reliability_score": 9.6,
+      "speech_score": 9.7,
+      "music_score": 9.5,
+      "avoid": [
+        "dirty_dust_filters"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Community R.5-94TZ",
+        "JBL Control 28-1"
+      ],
+      "recommended_subwoofers": [
+        "Community VLF208",
+        "JBL ASB6118"
+      ]
+    }
+  },
+  {
+    "id": "lea_professional_network_connect_704",
+    "brand": "LEA Professional",
+    "manufacturer": {
+      "country": "USA"
+    },
+    "series": "Network Connect",
+    "model": "Connect 704",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 4,
+      "class": "D",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 700,
+          "bridge": 1400
+        },
+        "4_ohm": {
+          "stereo": 700,
+          "bridge": 1400
+        },
+        "2_ohm": {
+          "stereo": 700
+        }
+      },
+      "dsp": {
+        "built_in": true,
+        "eq": true,
+        "delay": true,
+        "limiter": true,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          100,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 550,
+      "current_draw_a": 4.8,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 105,
+      "thd_percent": 0.1,
+      "damping_factor": 1000,
+      "input_connectors": [
+        "euroblock",
+        "dante"
+      ],
+      "output_connectors": [
+        "euroblock"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "low",
+      "weight_kg": 4.0
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": false,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        0,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "corporate_av",
+        "hospitality",
+        "church",
+        "fixed_installation"
+      ],
+      "recommended_speakers": [
+        "JBL",
+        "Bose",
+        "QSC",
+        "Sonance"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "26dB",
+      "bridge_recommended": true,
+      "clip_behavior": "smart_power_bridge_limiter",
+      "thermal_stability": "high",
+      "reliability_score": 9.7,
+      "speech_score": 9.8,
+      "music_score": 9.6,
+      "avoid": [
+        "blocking_1u_side_rear_vents"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "JBL CBT 70J-1",
+        "Bose DesignMax DM6SE"
+      ],
+      "recommended_subwoofers": [
+        "JBL Control SB2210",
+        "Bose DesignMax DM10S-SUB"
+      ]
+    }
+  },
+  {
+    "id": "peavey_cs_cs3000",
+    "brand": "Peavey",
+    "manufacturer": {
+      "country": "USA"
+    },
+    "series": "CS",
+    "model": "CS 3000",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "H",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 650,
+          "bridge": 2130
+        },
+        "4_ohm": {
+          "stereo": 1065,
+          "bridge": 3100
+        },
+        "2_ohm": {
+          "stereo": 1550
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          120,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 1100,
+      "current_draw_a": 9.5,
+      "frequency_response_hz": [
+        10,
+        50000
+      ],
+      "signal_to_noise_db": 105,
+      "thd_percent": 0.03,
+      "damping_factor": 300,
+      "input_connectors": [
+        "xlr",
+        "trs"
+      ],
+      "output_connectors": [
+        "speakon",
+        "binding_post"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 18.6
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        0,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "live_music",
+        "church",
+        "club",
+        "portable_pa"
+      ],
+      "recommended_speakers": [
+        "Peavey",
+        "JBL",
+        "Electro-Voice"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 25,
+      "recommended_gain_mode": "1.4V",
+      "bridge_recommended": true,
+      "clip_behavior": "ddt_compression",
+      "thermal_stability": "high",
+      "reliability_score": 9.4,
+      "speech_score": 9.3,
+      "music_score": 9.5,
+      "avoid": [
+        "improper_speaker_loads_below_2ohm"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Peavey SP 2",
+        "Peavey PV215"
+      ],
+      "recommended_subwoofers": [
+        "Peavey SP 118",
+        "Peavey PV118"
+      ]
+    }
+  },
+  {
+    "id": "wharfedale_pro_dp_dp4100",
+    "brand": "Wharfedale Pro",
+    "manufacturer": {
+      "country": "UK"
+    },
+    "series": "DP",
+    "model": "DP-4100",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 4,
+      "class": "D",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 1000,
+          "bridge": 3400
+        },
+        "4_ohm": {
+          "stereo": 1700,
+          "bridge": 5780
+        },
+        "2_ohm": {
+          "stereo": 2890
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          100,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 1350,
+      "current_draw_a": 11.5,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 105,
+      "thd_percent": 0.05,
+      "damping_factor": 1000,
+      "input_connectors": [
+        "xlr"
+      ],
+      "output_connectors": [
+        "speakon"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 9.1
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": true
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        0,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "touring",
+        "live_music",
+        "club",
+        "fixed_installation"
+      ],
+      "recommended_speakers": [
+        "Wharfedale Pro",
+        "JBL",
+        "RCF"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "35dB",
+      "bridge_recommended": true,
+      "clip_behavior": "soft",
+      "thermal_stability": "high",
+      "reliability_score": 9.2,
+      "speech_score": 9.2,
+      "music_score": 9.4,
+      "avoid": [
+        "blocked_1u_airflow"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Wharfedale Pro Delta-X15",
+        "Wharfedale Pro WLA-28"
+      ],
+      "recommended_subwoofers": [
+        "Wharfedale Pro Delta-X18B",
+        "Wharfedale Pro WLA-218B"
+      ]
+    }
+  },
+  {
+    "id": "bryston_cubed_4b3",
+    "brand": "Bryston",
+    "manufacturer": {
+      "country": "Canada"
+    },
+    "series": "Cubed",
+    "model": "4B3",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "AB",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 300,
+          "bridge": 900
+        },
+        "4_ohm": {
+          "stereo": 500,
+          "bridge": null
+        },
+        "2_ohm": {
+          "stereo": null
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": false,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          120,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 650,
+      "current_draw_a": 5.5,
+      "frequency_response_hz": [
+        1,
+        100000
+      ],
+      "signal_to_noise_db": 113,
+      "thd_percent": 0.005,
+      "damping_factor": 300,
+      "input_connectors": [
+        "xlr",
+        "rca"
+      ],
+      "output_connectors": [
+        "binding_post"
+      ],
+      "cooling": "passive_convection",
+      "fan_noise": "silent",
+      "weight_kg": 27.0
+    },
+    "protections": {
+      "clip_limiter": false,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": false,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 0,
+      "recommended_operating_temperature_c": [
+        5,
+        35
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "mastering_studio",
+        "recording_studio",
+        "audiophile_hifi",
+        "post_production"
+      ],
+      "recommended_speakers": [
+        "PMC",
+        "ATC",
+        "B&W",
+        "Focal"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 30,
+      "recommended_gain_mode": "29dB",
+      "bridge_recommended": true,
+      "clip_behavior": "hard_analog",
+      "thermal_stability": "high",
+      "reliability_score": 9.9,
+      "speech_score": 9.9,
+      "music_score": 10.0,
+      "avoid": [
+        "enclosed_unventilated_racks",
+        "4ohm_bridge_mode",
+        "pa_outdoor_events"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "PMC IB1S",
+        "Bowers & Wilkins 802 D4",
+        "Focal Sopra No2"
+      ],
+      "recommended_subwoofers": [
+        "PMC SB100"
+      ]
+    }
+  },
+  {
+    "id": "ciclotron_wattsom_dbk_dbk3000",
+    "brand": "Ciclotron",
+    "manufacturer": {
+      "country": "Brazil"
+    },
+    "series": "Wattsom DBK",
+    "model": "DBK 3000",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "AB",
+      "bridge_mode": false,
+      "power": {
+        "8_ohm": {
+          "stereo": 225,
+          "bridge": null
+        },
+        "4_ohm": {
+          "stereo": 375,
+          "bridge": null
+        },
+        "2_ohm": {
+          "stereo": null
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": false,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          127,
+          220
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 560,
+      "current_draw_a": 4.5,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 95,
+      "thd_percent": 0.05,
+      "damping_factor": 150,
+      "input_connectors": [
+        "trs"
+      ],
+      "output_connectors": [
+        "binding_post"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 11.5
+    },
+    "protections": {
+      "clip_limiter": false,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": false
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": false,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        5,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "church",
+        "small_venue",
+        "bar",
+        "rehearsal_room"
+      ],
+      "recommended_speakers": [
+        "Selenium",
+        "JBL",
+        "Attack",
+        "Oneal"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 25,
+      "recommended_gain_mode": "0.775V",
+      "bridge_recommended": false,
+      "clip_behavior": "hard",
+      "thermal_stability": "moderate",
+      "reliability_score": 8.9,
+      "speech_score": 8.8,
+      "music_score": 8.7,
+      "avoid": [
+        "loads_below_4ohm",
+        "blocked_rear_to_front_airflow"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "JBL Selenium JS151A",
+        "Attack VRM 1250"
+      ],
+      "recommended_subwoofers": [
+        "Selenium 15SW2P"
+      ]
+    }
+  },
+  {
+    "id": "oneal_op_op3600",
+    "brand": "Oneal",
+    "manufacturer": {
+      "country": "Brazil"
+    },
+    "series": "OP",
+    "model": "OP 3600",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "AB",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 210,
+          "bridge": 700
+        },
+        "4_ohm": {
+          "stereo": 350,
+          "bridge": null
+        },
+        "2_ohm": {
+          "stereo": null
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": false,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          120,
+          220
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 520,
+      "current_draw_a": 4.2,
+      "frequency_response_hz": [
+        10,
+        70000
+      ],
+      "signal_to_noise_db": 105,
+      "thd_percent": 0.03,
+      "damping_factor": 130,
+      "input_connectors": [
+        "xlr",
+        "trs"
+      ],
+      "output_connectors": [
+        "binding_post",
+        "speakon"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 12.0
+    },
+    "protections": {
+      "clip_limiter": false,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": false,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        5,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "church",
+        "conference",
+        "bar",
+        "small_live_music"
+      ],
+      "recommended_speakers": [
+        "Oneal",
+        "JBL",
+        "Frahm",
+        "Staner"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 25,
+      "recommended_gain_mode": "0.775V",
+      "bridge_recommended": true,
+      "clip_behavior": "hard",
+      "thermal_stability": "high",
+      "reliability_score": 8.8,
+      "speech_score": 8.9,
+      "music_score": 8.7,
+      "avoid": [
+        "4ohm_bridge_mode",
+        "2ohm_stereo_loads"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Oneal OPB 512",
+        "Oneal OPB 515"
+      ],
+      "recommended_subwoofers": [
+        "Oneal OPSB 3115"
+      ]
+    }
+  },
+  {
+    "id": "taramps_ds_ds800x4",
+    "brand": "Taramps",
+    "manufacturer": {
+      "country": "Brazil"
+    },
+    "series": "DS",
+    "model": "DS 800X4",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 4,
+      "class": "D",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 60,
+          "bridge": 250
+        },
+        "4_ohm": {
+          "stereo": 125,
+          "bridge": 400
+        },
+        "2_ohm": {
+          "stereo": 200
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": false,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          9,
+          16
+        ],
+        "frequency_hz": [
+          0,
+          0
+        ]
+      },
+      "power_consumption_w": 960,
+      "current_draw_a": 80.0,
+      "frequency_response_hz": [
+        10,
+        25000
+      ],
+      "signal_to_noise_db": 88,
+      "thd_percent": 0.1,
+      "damping_factor": 100,
+      "input_connectors": [
+        "rca"
+      ],
+      "output_connectors": [
+        "screw_terminal"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 1.4
+    },
+    "protections": {
+      "clip_limiter": false,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": false,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 6,
+      "recommended_operating_temperature_c": [
+        0,
+        45
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "automotive_audio",
+        "bob_box",
+        "portable_12v_system"
+      ],
+      "recommended_speakers": [
+        "JBL",
+        "Eros",
+        "Triton",
+        "Bravox"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "0.25V-4V",
+      "bridge_recommended": true,
+      "clip_behavior": "led_indicator_hard",
+      "thermal_stability": "high",
+      "reliability_score": 9.1,
+      "speech_score": 8.7,
+      "music_score": 9.0,
+      "avoid": [
+        "battery_voltage_below_9v",
+        "ac_mains_without_12v_psu"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "JBL Selenium 6x9",
+        "Eros E-312LC",
+        "JBL D250-X"
+      ],
+      "recommended_subwoofers": [
+        "Bravox UXP 12",
+        "JBL Tornado 15"
+      ]
+    }
+  },
+  {
+    "id": "soundigital_evo4_800_4",
+    "brand": "SounDigital",
+    "manufacturer": {
+      "country": "Brazil"
+    },
+    "series": "EVO 4.0",
+    "model": "800.4 EVO 4.0",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 4,
+      "class": "D",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 75,
+          "bridge": 250
+        },
+        "4_ohm": {
+          "stereo": 132,
+          "bridge": 400
+        },
+        "2_ohm": {
+          "stereo": 200
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": false,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          9,
+          16
+        ],
+        "frequency_hz": [
+          0,
+          0
+        ]
+      },
+      "power_consumption_w": 920,
+      "current_draw_a": 76.0,
+      "frequency_response_hz": [
+        10,
+        20000
+      ],
+      "signal_to_noise_db": 88,
+      "thd_percent": 0.1,
+      "damping_factor": 200,
+      "input_connectors": [
+        "rca"
+      ],
+      "output_connectors": [
+        "screw_terminal"
+      ],
+      "cooling": "passive_heatsink",
+      "fan_noise": "silent",
+      "weight_kg": 0.7
+    },
+    "protections": {
+      "clip_limiter": false,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": false,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 0,
+      "recommended_operating_temperature_c": [
+        0,
+        45
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "automotive_audio",
+        "bob_box",
+        "portable_12v_system"
+      ],
+      "recommended_speakers": [
+        "JBL",
+        "Eros",
+        "Triton",
+        "Bravox"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "0.5V-4V",
+      "bridge_recommended": true,
+      "clip_behavior": "led_indicator_hard",
+      "thermal_stability": "high",
+      "reliability_score": 9.3,
+      "speech_score": 8.9,
+      "music_score": 9.2,
+      "avoid": [
+        "battery_voltage_below_9v",
+        "2ohm_bridge_mode",
+        "ac_mains_without_12v_psu"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "JBL Selenium 6x9",
+        "Eros E-312LC",
+        "JBL D250-X"
+      ],
+      "recommended_subwoofers": [
+        "Bravox UXP 12",
+        "JBL Selenium Matador 12"
+      ]
+    }
+  },
+  {
+    "id": "studio_r_serie_z_z2",
+    "brand": "Studio R",
+    "manufacturer": {
+      "country": "Brazil"
+    },
+    "series": "Série Z",
+    "model": "Z2",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "AB",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 350,
+          "bridge": 1260
+        },
+        "4_ohm": {
+          "stereo": 630,
+          "bridge": 2000
+        },
+        "2_ohm": {
+          "stereo": 1000
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          127,
+          220
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 1350,
+      "current_draw_a": 11.0,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 110,
+      "thd_percent": 0.05,
+      "damping_factor": 2000,
+      "input_connectors": [
+        "xlr"
+      ],
+      "output_connectors": [
+        "binding_post"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 23.5
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": true
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 6,
+      "recommended_operating_temperature_c": [
+        5,
+        45
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "live_music",
+        "touring",
+        "church",
+        "club"
+      ],
+      "recommended_speakers": [
+        "Selenium",
+        "Eros",
+        "Snake",
+        "JBL"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "0.775V",
+      "bridge_recommended": true,
+      "clip_behavior": "soft_clip_noclip_circuit",
+      "thermal_stability": "very_high",
+      "reliability_score": 9.7,
+      "speech_score": 9.6,
+      "music_score": 9.7,
+      "avoid": [
+        "unstable_ac_mains",
+        "blocked_aluminum_duct_airflow"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "JBL Selenium JS151A",
+        "Attack VRM 1550"
+      ],
+      "recommended_subwoofers": [
+        "Selenium 18SW1P",
+        "Eros E-18 SDS 2.7K"
+      ]
+    }
+  },
+  {
+    "id": "attack_pp_pp3602",
+    "brand": "Attack",
+    "manufacturer": {
+      "country": "Brazil"
+    },
+    "series": "PP",
+    "model": "PP 3602",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "H",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 720,
+          "bridge": 2400
+        },
+        "4_ohm": {
+          "stereo": 1200,
+          "bridge": 3600
+        },
+        "2_ohm": {
+          "stereo": 1800
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          127,
+          220
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 2200,
+      "current_draw_a": 18.0,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 90,
+      "thd_percent": 0.1,
+      "damping_factor": 400,
+      "input_connectors": [
+        "xlr"
+      ],
+      "output_connectors": [
+        "binding_post",
+        "speakon"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "high",
+      "weight_kg": 25.0
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": true
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 6,
+      "recommended_operating_temperature_c": [
+        5,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "live_music",
+        "touring",
+        "church",
+        "club"
+      ],
+      "recommended_speakers": [
+        "Attack",
+        "JBL",
+        "Selenium",
+        "Eros"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "0.775V",
+      "bridge_recommended": true,
+      "clip_behavior": "soft",
+      "thermal_stability": "high",
+      "reliability_score": 9.5,
+      "speech_score": 9.4,
+      "music_score": 9.6,
+      "avoid": [
+        "loads_below_2ohm",
+        "disabling_high_pass_filter_on_subs"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Attack VRM 1550",
+        "Attack Line Array Versat"
+      ],
+      "recommended_subwoofers": [
+        "Attack VRS 1860",
+        "Attack VRS 2180"
+      ]
+    }
+  },
+  {
+    "id": "staner_pla_pla1600",
+    "brand": "Staner",
+    "manufacturer": {
+      "country": "Brazil"
+    },
+    "series": "PLA",
+    "model": "PLA 1600",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "AB",
+      "bridge_mode": false,
+      "power": {
+        "8_ohm": {
+          "stereo": 490,
+          "bridge": null
+        },
+        "4_ohm": {
+          "stereo": 800,
+          "bridge": null
+        },
+        "2_ohm": {
+          "stereo": null
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": false,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          127,
+          220
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 1100,
+      "current_draw_a": 9.0,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 98,
+      "thd_percent": 0.05,
+      "damping_factor": 200,
+      "input_connectors": [
+        "xlr",
+        "trs"
+      ],
+      "output_connectors": [
+        "binding_post",
+        "speakon"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 21.2
+    },
+    "protections": {
+      "clip_limiter": false,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        5,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "church",
+        "live_music",
+        "club",
+        "fixed_installation"
+      ],
+      "recommended_speakers": [
+        "Staner",
+        "JBL",
+        "Selenium",
+        "Oneal"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 25,
+      "recommended_gain_mode": "0.775V",
+      "bridge_recommended": false,
+      "clip_behavior": "hard",
+      "thermal_stability": "high",
+      "reliability_score": 9.3,
+      "speech_score": 9.2,
+      "music_score": 9.3,
+      "avoid": [
+        "2ohm_loads",
+        "bridge_mode_attempt"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Staner PS1501",
+        "JBL JRX215"
+      ],
+      "recommended_subwoofers": [
+        "Staner SW18",
+        "JBL JRX218S"
+      ]
+    }
+  },
+  {
+    "id": "rcf_ips_ips2700",
+    "brand": "RCF",
+    "manufacturer": {
+      "country": "Italy"
+    },
+    "series": "IPS",
+    "model": "IPS 2700",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "H",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 700,
+          "bridge": 2200
+        },
+        "4_ohm": {
+          "stereo": 1100,
+          "bridge": null
+        },
+        "2_ohm": {
+          "stereo": null
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          115,
+          230
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 950,
+      "current_draw_a": 8.0,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 100,
+      "thd_percent": 0.5,
+      "damping_factor": 300,
+      "input_connectors": [
+        "xlr"
+      ],
+      "output_connectors": [
+        "speakon"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "low",
+      "weight_kg": 12.1
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        0,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "touring",
+        "live_music",
+        "church",
+        "theater"
+      ],
+      "recommended_speakers": [
+        "RCF",
+        "JBL",
+        "Electro-Voice",
+        "Yamaha"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "32dB",
+      "bridge_recommended": true,
+      "clip_behavior": "soft",
+      "thermal_stability": "high",
+      "reliability_score": 9.6,
+      "speech_score": 9.6,
+      "music_score": 9.7,
+      "avoid": [
+        "4ohm_bridge_mode",
+        "2ohm_stereo_loads"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "RCF Compact A 15",
+        "RCF C 3110-126"
+      ],
+      "recommended_subwoofers": [
+        "RCF S 8018 II",
+        "JBL SRX818S"
+      ]
+    }
+  },
+  {
+    "id": "cambridge_audio_cx_cxa81",
+    "brand": "Cambridge Audio",
+    "manufacturer": {
+      "country": "UK"
+    },
+    "series": "CX",
+    "model": "CXA81",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "AB",
+      "bridge_mode": false,
+      "power": {
+        "8_ohm": {
+          "stereo": 80,
+          "bridge": null
+        },
+        "4_ohm": {
+          "stereo": 120,
+          "bridge": null
+        },
+        "2_ohm": {
+          "stereo": null
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          115,
+          230
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 750,
+      "current_draw_a": 6.2,
+      "frequency_response_hz": [
+        5,
+        60000
+      ],
+      "signal_to_noise_db": 105,
+      "thd_percent": 0.02,
+      "damping_factor": 110,
+      "input_connectors": [
+        "xlr",
+        "rca",
+        "usb",
+        "optical",
+        "coaxial"
+      ],
+      "output_connectors": [
+        "binding_post",
+        "sub_out",
+        "pre_out"
+      ],
+      "cooling": "passive_convection",
+      "fan_noise": "silent",
+      "weight_kg": 8.7
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": false,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 0,
+      "recommended_operating_temperature_c": [
+        5,
+        35
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "audiophile_hifi",
+        "living_room",
+        "listening_room",
+        "studio_monitoring"
+      ],
+      "recommended_speakers": [
+        "KEF",
+        "Bowers & Wilkins",
+        "Monitor Audio",
+        "Focal"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        6,
+        8
+      ],
+      "recommended_headroom_percent": 25,
+      "recommended_gain_mode": "integrated_preamp",
+      "bridge_recommended": false,
+      "clip_behavior": "cap5_protection_cutoff",
+      "thermal_stability": "high",
+      "reliability_score": 9.7,
+      "speech_score": 9.8,
+      "music_score": 9.9,
+      "avoid": [
+        "outdoor_pa_use",
+        "2ohm_speakers",
+        "blocking_top_vents"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "KEF R3 Meta",
+        "Bowers & Wilkins 606 S3",
+        "Monitor Audio Silver 100 7G"
+      ],
+      "recommended_subwoofers": [
+        "KEF KC62",
+        "SVS SB-1000 Pro"
+      ]
+    }
+  },
+  {
+    "id": "fosi_audio_v_series_v3",
+    "brand": "Fosi Audio",
+    "manufacturer": {
+      "country": "China"
+    },
+    "series": "V Series",
+    "model": "V3",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "D",
+      "bridge_mode": false,
+      "power": {
+        "8_ohm": {
+          "stereo": 85,
+          "bridge": null
+        },
+        "4_ohm": {
+          "stereo": 145,
+          "bridge": null
+        },
+        "2_ohm": {
+          "stereo": 180
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": false,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          100,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 150,
+      "current_draw_a": 1.5,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 110,
+      "thd_percent": 0.003,
+      "damping_factor": 150,
+      "input_connectors": [
+        "rca"
+      ],
+      "output_connectors": [
+        "binding_post",
+        "pre_out"
+      ],
+      "cooling": "passive_chassis_heatsink",
+      "fan_noise": "silent",
+      "weight_kg": 0.6
+    },
+    "protections": {
+      "clip_limiter": false,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": false,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 0,
+      "recommended_operating_temperature_c": [
+        0,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "desktop_audio",
+        "bedroom",
+        "small_living_room",
+        "nearfield_hifi"
+      ],
+      "recommended_speakers": [
+        "ELAC",
+        "KEF",
+        "Sony",
+        "Polk Audio"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "volume_potentiometer",
+      "bridge_recommended": false,
+      "clip_behavior": "hard",
+      "thermal_stability": "high",
+      "reliability_score": 9.1,
+      "speech_score": 9.3,
+      "music_score": 9.4,
+      "avoid": [
+        "using_underpowered_24v_psu_for_high_wattage",
+        "pa_live_sound"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "ELAC Debut 2.0 B6.2",
+        "KEF Q150",
+        "Sony SS-CS5"
+      ],
+      "recommended_subwoofers": [
+        "Elac SUB1010",
+        "Polk HTS 10"
+      ]
+    }
+  },
+  {
+    "id": "mackie_frs_frs2800",
+    "brand": "Mackie",
+    "manufacturer": {
+      "country": "USA"
+    },
+    "series": "FRS",
+    "model": "FRS 2800",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "H",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 500,
+          "bridge": 1700
+        },
+        "4_ohm": {
+          "stereo": 850,
+          "bridge": 2800
+        },
+        "2_ohm": {
+          "stereo": 1300
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": true
+      },
+      "power_supply": {
+        "voltage": [
+          120,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 980,
+      "current_draw_a": 8.2,
+      "frequency_response_hz": [
+        20,
+        25000
+      ],
+      "signal_to_noise_db": 105,
+      "thd_percent": 0.03,
+      "damping_factor": 300,
+      "input_connectors": [
+        "xlr",
+        "trs"
+      ],
+      "output_connectors": [
+        "speakon"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 10.0
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        0,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "live_music",
+        "dj",
+        "church",
+        "portable_pa"
+      ],
+      "recommended_speakers": [
+        "Mackie",
+        "JBL",
+        "Electro-Voice"
+      ],
+      "recommended_impedance_ohm": [
+        2,
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 20,
+      "recommended_gain_mode": "35dB",
+      "bridge_recommended": true,
+      "clip_behavior": "soft_limiter",
+      "thermal_stability": "high",
+      "reliability_score": 9.3,
+      "speech_score": 9.4,
+      "music_score": 9.5,
+      "avoid": [
+        "blocked_back_to_front_airflow"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Mackie C300z",
+        "JBL JRX215"
+      ],
+      "recommended_subwoofers": [
+        "Mackie SWA1801z",
+        "JBL JRX218S"
+      ]
+    }
+  },
+  {
+    "id": "alesis_ra_ra500",
+    "brand": "Alesis",
+    "manufacturer": {
+      "country": "USA"
+    },
+    "series": "RA",
+    "model": "RA500",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "AB",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 150,
+          "bridge": 500
+        },
+        "4_ohm": {
+          "stereo": 250,
+          "bridge": null
+        },
+        "2_ohm": {
+          "stereo": null
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": false,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          120,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 650,
+      "current_draw_a": 5.4,
+      "frequency_response_hz": [
+        10,
+        70000
+      ],
+      "signal_to_noise_db": 105,
+      "thd_percent": 0.02,
+      "damping_factor": 200,
+      "input_connectors": [
+        "xlr",
+        "trs",
+        "rca"
+      ],
+      "output_connectors": [
+        "binding_post"
+      ],
+      "cooling": "passive_convection",
+      "fan_noise": "silent",
+      "weight_kg": 13.0
+    },
+    "protections": {
+      "clip_limiter": false,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": false,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 0,
+      "recommended_operating_temperature_c": [
+        5,
+        35
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "recording_studio",
+        "broadcast",
+        "post_production",
+        "quiet_control_room"
+      ],
+      "recommended_speakers": [
+        "Alesis",
+        "Avantone",
+        "Yamaha NS10M",
+        "JBL Control"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 25,
+      "recommended_gain_mode": "1.23V",
+      "bridge_recommended": true,
+      "clip_behavior": "hard",
+      "thermal_stability": "high",
+      "reliability_score": 9.2,
+      "speech_score": 9.5,
+      "music_score": 9.5,
+      "avoid": [
+        "enclosed_racks_without_convection_space",
+        "4ohm_bridge_mode"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Alesis Monitor One Mk2",
+        "Avantone Pro CLA-10"
+      ],
+      "recommended_subwoofers": [
+        "JBL LSR310S"
+      ]
+    }
+  },
+  {
+    "id": "samson_sx_sx2400",
+    "brand": "Samson",
+    "manufacturer": {
+      "country": "USA"
+    },
+    "series": "SX",
+    "model": "SX2400",
+    "type": "power_amplifier",
+    "specs": {
+      "channels": 2,
+      "class": "H",
+      "bridge_mode": true,
+      "power": {
+        "8_ohm": {
+          "stereo": 500,
+          "bridge": 1500
+        },
+        "4_ohm": {
+          "stereo": 750,
+          "bridge": null
+        },
+        "2_ohm": {
+          "stereo": null
+        }
+      },
+      "dsp": {
+        "built_in": false,
+        "eq": false,
+        "delay": false,
+        "limiter": true,
+        "crossover": false
+      },
+      "power_supply": {
+        "voltage": [
+          120,
+          240
+        ],
+        "frequency_hz": [
+          50,
+          60
+        ]
+      },
+      "power_consumption_w": 900,
+      "current_draw_a": 7.5,
+      "frequency_response_hz": [
+        20,
+        20000
+      ],
+      "signal_to_noise_db": 104,
+      "thd_percent": 0.01,
+      "damping_factor": 350,
+      "input_connectors": [
+        "xlr",
+        "trs"
+      ],
+      "output_connectors": [
+        "speakon",
+        "binding_post"
+      ],
+      "cooling": "forced_air",
+      "fan_noise": "moderate",
+      "weight_kg": 18.0
+    },
+    "protections": {
+      "clip_limiter": true,
+      "thermal": true,
+      "dc": true,
+      "short_circuit": true,
+      "overload": true,
+      "soft_start": true
+    },
+    "applications": {
+      "speech": true,
+      "music": true,
+      "monitor": true,
+      "subwoofer": true,
+      "line_array": false
+    },
+    "maintenance": {
+      "fan_cleaning_interval_months": 12,
+      "recommended_operating_temperature_c": [
+        0,
+        40
+      ]
+    },
+    "knowledge": {
+      "recommended_environment": [
+        "live_music",
+        "dj",
+        "church",
+        "club"
+      ],
+      "recommended_speakers": [
+        "Samson",
+        "JBL",
+        "Peavey",
+        "Behringer"
+      ],
+      "recommended_impedance_ohm": [
+        4,
+        8
+      ],
+      "recommended_headroom_percent": 25,
+      "recommended_gain_mode": "34dB",
+      "bridge_recommended": true,
+      "clip_behavior": "soft_clip_protection",
+      "thermal_stability": "high",
+      "reliability_score": 9.0,
+      "speech_score": 9.1,
+      "music_score": 9.2,
+      "avoid": [
+        "2ohm_loads",
+        "4ohm_bridge_mode"
+      ]
+    },
+    "compatibility": {
+      "recommended_speakers": [
+        "Samson Resound HD15",
+        "JBL JRX215"
+      ],
+      "recommended_subwoofers": [
+        "Samson RS1800a",
+        "Peavey PV118"
+      ]
+    }
+  }
+]

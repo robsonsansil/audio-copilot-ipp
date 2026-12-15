@@ -2198,7 +2198,7 @@ Indexação por
 - SPL
 
 ---
-
+    o
 # M1.6 — Cache Engine
 
 Criar cache em memória.

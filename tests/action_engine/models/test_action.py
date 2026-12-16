@@ -13,10 +13,10 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from action_engine.models.action import Action
-from action_engine.models.action_context import ActionContext
-from action_engine.models.action_status import ActionStatus
-from action_engine.models.action_type import ActionType
+from src.action_engine.models.action import Action
+from src.action_engine.models.action_context import ActionContext
+from src.action_engine.models.action_status import ActionStatus
+from src.action_engine.models.action_type import ActionType
 
 
 def test_create_default_action():

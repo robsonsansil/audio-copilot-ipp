@@ -1922,6 +1922,8 @@ Validar resultado
 
 ---
 
+# Audio Copilot IPP
+
 # I-104 — Knowledge Engine Infrastructure + Action Engine
 
 > Objetivo da Sprint:
@@ -1944,7 +1946,7 @@ Após essa infraestrutura estar concluída será iniciado o Action Engine.
 
 # Estrutura Geral
 
-```
+```text
 I-104
 
 M0 — Biblioteca Oficial (Concluído)
@@ -1970,7 +1972,7 @@ Toda a biblioteca permanece offline.
 
 ## Estrutura atual
 
-```
+```text
 knowledge_engine/
 
     library/
@@ -2058,7 +2060,7 @@ Biblioteca Oficial criada e padronizada.
 
 # M1 — Knowledge Engine Infrastructure
 
-Objetivo
+## Objetivo
 
 Transformar a Biblioteca Oficial em um serviço reutilizável por toda a plataforma.
 
@@ -2070,7 +2072,7 @@ Toda consulta deverá ocorrer através da Knowledge API.
 
 # Estrutura
 
-```
+```text
 knowledge_engine/
 
     api/
@@ -2090,11 +2092,11 @@ knowledge_engine/
 
 ---
 
-# M1.1 — Infraestrutura ✅ (Concluído)
+# M1.1 — Infraestrutura ✅ (CONCLUÍDO)
 
 Criar toda a estrutura do módulo.
 
-```
+```text
 knowledge_engine/
 
     api/
@@ -2118,11 +2120,11 @@ Nenhuma lógica será implementada nesta etapa.
 
 ---
 
-# M1.2 — Schemas Oficiais ✅ (Concluído)
+# M1.2 — Schemas Oficiais ✅ (CONCLUÍDO)
 
 Criar os schemas oficiais da biblioteca.
 
-```
+```text
 schemas/
 
     microphone.schema.json
@@ -2145,7 +2147,7 @@ Objetivos
 
 ---
 
-# M1.3 — Repository ✅ (Concluído)
+# M1.3 — Repository ✅ (CONCLUÍDO)
 
 Criar a camada oficial de acesso à biblioteca.
 
@@ -2162,7 +2164,7 @@ Todo acesso aos arquivos JSON deverá passar exclusivamente pelo Repository.
 
 ---
 
-# M1.4 — Validators ✅ (Concluído)
+# M1.4 — Validators ✅ (CONCLUÍDO)
 
 Criar os validadores oficiais.
 
@@ -2179,7 +2181,7 @@ Responsabilidades
 
 ---
 
-# M1.5 — Index Engine
+# M1.5 — Index Engine ✅ (CONCLUÍDO)
 
 Criar os índices da biblioteca.
 
@@ -2198,8 +2200,8 @@ Indexação por
 - SPL
 
 ---
-    o
-# M1.6 — Cache Engine
+
+# M1.6 — Cache Engine ✅ (CONCLUÍDO)
 
 Criar cache em memória.
 
@@ -2212,13 +2214,13 @@ Objetivos
 
 ---
 
-# M1.7 — Search Engine
+# M1.7 — Search Engine ✅ (CONCLUÍDO)
 
 Criar o motor oficial de pesquisa.
 
 Disponibilizar consultas como
 
-```
+```python
 find()
 
 search()
@@ -2249,7 +2251,7 @@ Exemplos
 
 ---
 
-# M1.8 — Knowledge API
+# M1.8 — Knowledge API ✅ (CONCLUÍDO)
 
 Criar a interface pública.
 
@@ -2281,50 +2283,107 @@ Nenhum módulo poderá abrir arquivos JSON diretamente.
 
 ---
 
-# M1.9 — Integração
+# M1.9 — Integração ✅ (CONCLUÍDO)
 
-Integrar o Knowledge Engine com
+Integrar o Knowledge Engine aos motores consumidores utilizando exclusivamente a Knowledge API.
 
-- Decision Engine
+O M1.9 **não cria novos motores**.
+
+Sua responsabilidade é definir a arquitetura oficial de integração e garantir que todos os motores consumidores utilizem exclusivamente a Knowledge API.
+
+---
+
+## Objetivos
+
+- eliminar dependências diretas do Knowledge Engine;
+- padronizar o acesso à Biblioteca Oficial;
+- centralizar todas as consultas na Knowledge API;
+- desacoplar os consumidores da implementação interna;
+- preparar a arquitetura para os próximos motores da plataforma.
+
+---
+
+## Motores já existentes
+
+Os seguintes motores já existem no projeto e passam a utilizar exclusivamente a Knowledge API:
+
 - Discovery Engine
 - Signal Graph Engine
 - Recommendation Engine
 - History Engine
-- AI Supervisor
+
+Todos os acessos à Biblioteca Oficial deverão ocorrer exclusivamente através da Knowledge API.
 
 ---
 
-# M1.10 — Testes
+## Motores futuros
 
-Criar suíte completa de testes.
+Os seguintes motores ainda serão implementados nas próximas sprints e já deverão nascer compatíveis com esta arquitetura:
 
-Cobertura
+- Decision Engine
+- AI Supervisor
+
+Nenhum deles poderá acessar diretamente componentes internos do Knowledge Engine.
+
+---
+
+## Componentes privados
+
+Após o M1.9, os seguintes módulos passam a ser considerados implementação interna:
 
 - Repository
 - Validators
-- Index
-- Cache
-- Search
-- API
+- Index Engine
+- Cache Engine
+- Search Engine
 
-Testar
-
-- desempenho
-- consistência
-- duplicidade
-- pesquisa
-- cache
-- carregamento
+Esses módulos somente poderão ser utilizados pela própria Knowledge API.
 
 ---
 
-# Resultado do M1
+## API pública
 
-Ao final desta etapa a Biblioteca Oficial passará a funcionar como um serviço oficial do Audio Copilot.
+Todos os motores deverão utilizar exclusivamente os métodos públicos da Knowledge API.
 
-Fluxo
+Exemplo:
 
+```python
+knowledge.load()
+
+knowledge.reload()
+
+knowledge.validate()
+
+knowledge.search()
+
+knowledge.find()
+
+knowledge.get()
+
+knowledge.list_brands()
+
+knowledge.list_models()
+
+knowledge.list_categories()
+
+knowledge.list_applications()
+
+knowledge.list_tags()
+
+knowledge.is_loaded()
+
+knowledge.size()
+
+knowledge.statistics()
 ```
+
+Nenhum outro método deverá ser considerado público.
+
+---
+
+## Fluxo oficial
+
+```text
 Biblioteca JSON
 
 ↓
@@ -2337,15 +2396,15 @@ Validators
 
 ↓
 
-Index
+Index Engine
 
 ↓
 
-Cache
+Cache Engine
 
 ↓
 
-Search
+Search Engine
 
 ↓
 
@@ -2353,8 +2412,280 @@ Knowledge API
 
 ↓
 
-Demais motores
+Discovery Engine
+
+↓
+
+Signal Graph Engine
+
+↓
+
+Recommendation Engine
+
+↓
+
+History Engine
+
+↓
+
+(Futuros)
+
+Decision Engine
+
+AI Supervisor
 ```
+
+---
+
+## Arquitetura
+
+```text
+                    Knowledge API
+                          │
+      ┌───────────────────┼───────────────────┐
+      │                   │                   │
+Discovery Engine   Signal Graph Engine   Recommendation Engine
+      │                   │                   │
+      └───────────────┬───┴───────────────────┘
+                      │
+               History Engine
+                      │
+        ───────────────────────────────
+                      │
+           Decision Engine (futuro)
+                      │
+            AI Supervisor (futuro)
+```
+
+---
+
+## Encapsulamento
+
+Após o M1.9 ficam proibidos imports como:
+
+```python
+from knowledge_engine.repository import *
+from knowledge_engine.cache_engine import *
+from knowledge_engine.index_engine import *
+from knowledge_engine.search_engine import *
+```
+
+Todos deverão ser substituídos por:
+
+```python
+from knowledge_engine.knowledge_api import KnowledgeAPI
+```
+
+ou pela instância oficial da Knowledge API.
+
+---
+
+## Singleton
+
+Durante toda a execução do Audio Copilot deverá existir apenas uma instância oficial da Knowledge API.
+
+Todos os motores compartilharão essa mesma instância.
+
+Nunca deverão existir múltiplas bibliotecas carregadas simultaneamente.
+
+---
+
+## Ownership
+
+Os equipamentos continuam pertencendo exclusivamente ao Cache Engine.
+
+A Knowledge API apenas retorna referências para esses objetos.
+
+Nenhum motor poderá criar cópias dos equipamentos.
+
+---
+
+## Dependências
+
+A direção das dependências passa a ser obrigatoriamente:
+
+```text
+Motores
+
+↓
+
+Knowledge API
+
+↓
+
+Search Engine
+
+↓
+
+Index Engine
+
+↓
+
+Cache Engine
+
+↓
+
+Repository
+```
+
+Nunca o contrário.
+
+---
+
+## Benefícios
+
+Após esta integração o sistema passa a possuir:
+
+- baixo acoplamento;
+- alta coesão;
+- ponto único de acesso à Biblioteca Oficial;
+- reutilização completa do Knowledge Engine;
+- arquitetura modular;
+- facilidade de manutenção;
+- facilidade para evolução futura;
+- consumidores independentes da implementação interna.
+
+---
+
+## Regras
+
+Os motores
+
+✔ utilizam exclusivamente a Knowledge API
+
+✔ compartilham a mesma biblioteca
+
+✔ compartilham o mesmo cache
+
+✔ compartilham os mesmos índices
+
+✔ reutilizam os mesmos objetos
+
+Os motores
+
+✘ não acessam Repository
+
+✘ não acessam Validators
+
+✘ não acessam Cache Engine
+
+✘ não acessam Index Engine
+
+✘ não acessam Search Engine
+
+✘ não leem JSON
+
+✘ não gravam JSON
+
+---
+
+## Compatibilidade
+
+O M1.9 não altera:
+
+- Repository
+- Validators
+- Index Engine
+- Cache Engine
+- Search Engine
+
+Sua função é exclusivamente definir e consolidar a arquitetura oficial de integração da plataforma.
+
+---
+
+## Resultado esperado
+
+Ao final do M1.9, o Knowledge Engine passa a funcionar oficialmente como um serviço compartilhado por toda a plataforma.
+
+Todos os motores existentes utilizam exclusivamente a Knowledge API.
+
+Os motores futuros (Decision Engine e AI Supervisor) já deverão nascer compatíveis com esta arquitetura.
+
+A implementação interna da Biblioteca Oficial poderá evoluir sem impacto nos consumidores.
+
+---
+
+# FIM DO M1.9_SPEC.md
+
+---
+
+# M1.10 — Testes ✅ (CONCLUÍDO)
+
+Criar suíte completa de testes.
+
+Cobertura
+
+- Repository
+- Validators
+- Index Engine
+- Cache
+- Search
+- Knowledge API
+- Integração entre os motores do Knowledge Engine
+
+
+Testar
+
+- desempenho
+- consistência
+- duplicidade
+- pesquisa
+- cache
+- carregamento
+- integração entre os motores do Knowledge Engine
+
+
+Os testes unitários dos componentes já foram implementados nas etapas anteriores.
+
+O M1.10 é dedicado exclusivamente aos testes de integração do Knowledge Engine.
+
+Nenhum teste desta etapa deverá validar componentes isoladamente.
+
+Todos os testes deverão validar o funcionamento integrado da arquitetura completa.
+
+---
+
+# Resultado do M1
+
+Ao final desta etapa a Biblioteca Oficial passa a funcionar como um serviço oficial do Audio Copilot.
+
+Fluxo
+
+```text
+Biblioteca JSON
+
+↓
+
+Repository
+
+↓
+
+Validators
+
+↓
+
+Index Engine
+
+↓
+
+Cache Engine
+
+↓
+
+Search Engine
+
+↓
+
+Knowledge API
+
+↓
+
+Motores consumidores
+```
+
+Os motores existentes passam a utilizar exclusivamente a Knowledge API.
+
+Os motores futuros deverão nascer utilizando exclusivamente essa interface.
 
 ---
 
@@ -2385,7 +2716,7 @@ Toda ação deverá
 
 # Estrutura
 
-```
+```text
 action_engine/
 
     actions/
@@ -2475,7 +2806,7 @@ Registrar
 
 Fluxo
 
-```
+```text
 Salvar Snapshot
 
 ↓
@@ -2533,7 +2864,7 @@ history()
 
 Exemplo
 
-```
+```text
 Action Engine
 
 ↓
@@ -2559,7 +2890,7 @@ Executar
 
 ---
 
-```
+```text
 Action Engine
 
 ↓
@@ -2581,7 +2912,7 @@ Executar
 
 ---
 
-```
+```text
 Action Engine
 
 ↓
@@ -2608,10 +2939,367 @@ Executar
 - Biblioteca Oficial integrada à arquitetura
 - API única de conhecimento
 - Nenhum acesso direto aos JSONs
-- Alta reutilização por todos os motores
+- Alto desacoplamento entre consumidores e implementação
+- Reutilização por todos os motores
 - Arquitetura modular
 - Escalabilidade
 - Action Engine utilizando imediatamente todo o conhecimento disponível
+- Facilidade para evolução futura dos motores sem alterar o Knowledge Engine
+
+---
+
+# M2.9 — Integração com Knowledge API
+
+Após a conclusão de toda a infraestrutura do Action Engine, será realizada sua integração oficial com o Knowledge Engine.
+
+A partir desta etapa, nenhuma ação poderá consultar diretamente arquivos JSON, Repository, Cache ou qualquer componente interno do Knowledge Engine.
+
+Toda consulta técnica deverá ocorrer exclusivamente através da Knowledge API.
+
+---
+
+## Objetivos
+
+- integrar o Action Engine à Knowledge API;
+- utilizar automaticamente o conhecimento técnico antes da execução das ações;
+- eliminar dependências diretas entre motores;
+- garantir reutilização da Biblioteca Oficial;
+- desacoplar completamente a lógica de execução da origem dos dados.
+
+---
+
+## Fluxo Oficial
+
+```text
+Action API
+
+↓
+
+Action Executor
+
+↓
+
+Knowledge API
+
+↓
+
+Search Engine
+
+↓
+
+Cache Engine
+
+↓
+
+Biblioteca Oficial
+```
+
+---
+
+## Consultas automáticas
+
+Antes da execução de qualquer ação o Action Engine poderá consultar automaticamente:
+
+- equipamento
+- categoria
+- aplicação
+- recomendações
+- limitações
+- phantom power
+- impedância
+- potência
+- resposta em frequência
+- perfil recomendado
+
+---
+
+## Exemplos
+
+### HPF
+
+```text
+Executar HPF
+
+↓
+
+Consultar Biblioteca
+
+↓
+
+HPF recomendado
+
+↓
+
+Executar
+```
+
+---
+
+### Phantom
+
+```text
+Ativar Phantom
+
+↓
+
+Consultar Biblioteca
+
+↓
+
+Microfone suporta Phantom?
+
+↓
+
+Sim
+
+↓
+
+Executar
+```
+
+---
+
+### EQ
+
+```text
+Aplicar Equalização
+
+↓
+
+Consultar Biblioteca
+
+↓
+
+Perfil recomendado
+
+↓
+
+Executar
+```
+
+---
+
+### Compressor
+
+```text
+Aplicar Compressor
+
+↓
+
+Consultar Biblioteca
+
+↓
+
+Parâmetros sugeridos
+
+↓
+
+Executar
+```
+
+---
+
+## Responsabilidades
+
+O Action Engine
+
+✔ consulta a Knowledge API
+
+✔ utiliza recomendações oficiais
+
+✔ reutiliza objetos existentes
+
+✔ não cria cópias da Biblioteca
+
+O Action Engine
+
+✘ não lê JSON
+
+✘ não pesquisa diretamente
+
+✘ não cria índices
+
+✘ não modifica a Biblioteca Oficial
+
+---
+
+## Resultado esperado
+
+Todas as ações passam a utilizar automaticamente o conhecimento técnico da Biblioteca Oficial antes da execução.
+
+---
+
+# M2.10 — Testes Finais
+
+Criar a suíte completa de testes do Action Engine.
+
+Esta etapa valida toda a arquitetura construída durante o M2.
+
+---
+
+## Objetivos
+
+- validar toda a execução das ações;
+- validar integração com a Knowledge API;
+- validar rollback;
+- validar snapshots;
+- validar auditoria;
+- validar fila de execução;
+- validar validadores;
+- validar API pública.
+
+---
+
+## Cobertura
+
+Os testes deverão envolver conjuntamente:
+
+- Models
+- Executors
+- Queue
+- Rollback
+- Snapshot Manager
+- Audit Engine
+- Validators
+- Action API
+- Knowledge API
+
+---
+
+## Fluxo Oficial
+
+```text
+Action API
+
+↓
+
+Validators
+
+↓
+
+Snapshot
+
+↓
+
+Knowledge API
+
+↓
+
+Executor
+
+↓
+
+Auditoria
+
+↓
+
+Resultado
+```
+
+---
+
+## Testes obrigatórios
+
+### Execução
+
+Validar
+
+- execute()
+- preview()
+- validate()
+
+---
+
+### Queue
+
+Validar
+
+- prioridade
+- ordenação
+- cancelamento
+- concorrência
+
+---
+
+### Rollback
+
+Validar
+
+- snapshot anterior
+- restauração
+- falha
+- recuperação
+
+---
+
+### Auditoria
+
+Validar
+
+- operador
+- horário
+- motivo
+- parâmetros
+- resultado
+
+---
+
+### Snapshot
+
+Validar
+
+- criação
+- restauração
+- confirmação
+- descarte
+
+---
+
+### Validators
+
+Validar
+
+- limites
+- permissões
+- conflitos
+- canais protegidos
+- modo operacional
+
+---
+
+### Knowledge API
+
+Validar
+
+- consultas automáticas
+- recomendações
+- pesquisas
+- integração completa
+
+---
+
+## Critérios de aceitação
+
+Todo o fluxo deverá funcionar utilizando exclusivamente a Action API e a Knowledge API.
+
+Nenhum teste poderá acessar diretamente:
+
+- Repository
+- Cache Engine
+- Search Engine
+- Executors internos
+- Snapshot interno
+- Rollback interno
+
+Todos os testes deverão utilizar exclusivamente as APIs públicas.
+
+---
+
+## Resultado esperado
+
+Ao final do M2.10 o Action Engine estará oficialmente homologado como um serviço reutilizável do Audio Copilot.
+
+Toda ação será executada de forma segura, auditável, reversível e integrada ao Knowledge Engine.
 
 ---
 

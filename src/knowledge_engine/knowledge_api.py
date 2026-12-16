@@ -1,162 +1,139 @@
-"""
-Audio Copilot IPP
------------------
-I-102 - Knowledge Engine
-
-API pública do
-Knowledge Engine.
-
-Esta classe é a
-porta de entrada
-utilizada pelos
-demais módulos da
-plataforma.
-"""
-
 from __future__ import annotations
 
-from dataclasses import (
-    dataclass,
-    field,
-)
-
-from pathlib import (
-    Path,
-)
-
-from knowledge_engine.knowledge_engine import (
-    KnowledgeEngine,
-)
-
-from knowledge_engine.knowledge_item import (
-    KnowledgeItem,
-)
+from knowledge_engine.knowledge_manager import KnowledgeManager
+from knowledge_engine.search_query import SearchQuery
+from knowledge_engine.search_result import SearchResult
 
 
-@dataclass(
-    slots=True,
-)
 class KnowledgeAPI:
     """
-    API pública do
-    Knowledge
-    Engine.
+    Interface pública oficial do Knowledge Engine.
+
+    A KnowledgeAPI atua como uma fachada (Facade Pattern),
+    encapsulando todos os motores internos do Knowledge Engine.
+
+    Nenhum módulo externo deve acessar diretamente:
+
+    - Repository
+    - Validators
+    - Cache Engine
+    - Index Engine
+    - Search Engine
+
+    Toda interação deverá ocorrer exclusivamente através desta API.
     """
 
-    engine: (
-        KnowledgeEngine
-    ) = field(
-        default_factory=(
-            KnowledgeEngine
-        ),
-    )
-
-    def load(
-        self,
-        directory: Path,
-    ) -> None:
-        """
-        Carrega a
-        biblioteca.
-        """
-
-        self.engine.load(
-            directory
-        )
-
-    def reload(
-        self,
-        directory: Path,
-    ) -> None:
-        """
-        Recarrega a
-        biblioteca.
-        """
-
-        self.engine.reload(
-            directory
-        )
-
-    def get(
-        self,
-        item_id: str,
-    ) -> KnowledgeItem | None:
-        """
-        Obtém um item
-        pelo ID.
-        """
-
-        return (
-            self.engine.get(
-                item_id
-            )
-        )
-
-    def search(
-        self,
-        text: str,
-    ) -> list[
-        KnowledgeItem
-    ]:
-        """
-        Pesquisa itens
-        da biblioteca.
-        """
-
-        return (
-            self.engine.search(
-                text
-            )
-        )
-
-    def all(
-        self,
-    ) -> list[
-        KnowledgeItem
-    ]:
-        """
-        Retorna toda a
-        biblioteca.
-        """
-
-        return (
-            self.engine.all()
-        )
+    def __init__(self, manager: KnowledgeManager | None = None) -> None:
+        self._manager = manager or KnowledgeManager()
 
     @property
-    def total_items(
-        self,
-    ) -> int:
+    def manager(self) -> KnowledgeManager:
         """
-        Total de itens
-        carregados.
+        Retorna o KnowledgeManager utilizado pela API.
         """
+        return self._manager
 
+    def load(self, entries) -> None:
+        """
+        Carrega completamente a biblioteca.
+        """
+        self._manager.load(entries)
+
+    def reload(self, entries) -> None:
+        """
+        Recarrega completamente a biblioteca.
+        """
+        self._manager.reload(entries)
+
+    def validate(self) -> bool:
+        """
+        Executa a validação da biblioteca.
+        """
+        return self._manager.validate()
+
+    def search(self, query: SearchQuery) -> SearchResult:
+        """
+        Executa uma pesquisa composta.
+        """
+        return self._manager.search.search(query)
+
+    def find(self, key: str):
+        """
+        Executa uma pesquisa simples.
+        """
+        return self._manager.search.find(key)
+
+    def get(self, entry_id: str):
+        """
+        Obtém um equipamento pelo entry_id.
+        """
+        return self._manager.cache.get(entry_id)
+
+    def list_brands(self) -> list[str]:
+        """
+        Lista todas as marcas.
+        """
+        return self._manager.index.brand_index.keys()
+
+    def list_models(self) -> list[str]:
+        """
+        Lista todos os modelos.
+        """
+        return self._manager.index.model_index.keys()
+
+    def list_categories(self) -> list[str]:
+        """
+        Lista todas as categorias.
+        """
+        return self._manager.index.category_index.keys()
+
+    def list_applications(self) -> list[str]:
+        """
+        Lista todas as aplicações.
+        """
+        return self._manager.index.application_index.keys()
+
+    def list_tags(self) -> list[str]:
+        """
+        Lista todas as tags.
+        """
+        return self._manager.index.tag_index.keys()
+
+    def is_loaded(self) -> bool:
+        """
+        Indica se a biblioteca encontra-se carregada.
+        """
+        return self._manager.is_loaded()
+
+    def size(self) -> int:
+        """
+        Quantidade de equipamentos carregados.
+        """
+        return self._manager.size()
+
+    def statistics(self) -> dict:
+        """
+        Retorna estatísticas consolidadas da Biblioteca Oficial.
+        """
+        index = self._manager.index
+        search = self._manager.search.statistics
+
+        return {
+            "entry_count": self._manager.size(),
+            "loaded": self._manager.is_loaded(),
+            "brand_count": index.brand_index.count_keys(),
+            "model_count": index.model_index.count_keys(),
+            "category_count": index.category_index.count_keys(),
+            "application_count": index.application_index.count_keys(),
+            "tag_count": index.tag_index.count_keys(),
+            "attribute_count": index.attribute_index.count_keys(),
+            "search_count": search.search_count,
+            "last_result_count": search.last_result_count,
+        }
+
+    def __repr__(self) -> str:
         return (
-            self.engine.total_items
+            f"{self.__class__.__name__}"
+            f"(loaded={self.is_loaded()}, "
+            f"entries={self.size()})"
         )
-
-    @property
-    def is_empty(
-        self,
-    ) -> bool:
-        """
-        Indica se a
-        biblioteca
-        está vazia.
-        """
-
-        return (
-            self.engine.is_empty
-        )
-
-    def clear(
-        self,
-    ) -> None:
-        """
-        Remove todos
-        os itens da
-        biblioteca.
-        """
-
-        self.engine.clear()

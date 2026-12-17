@@ -2750,7 +2750,7 @@ Criar
 
 ---
 
-# M2.2 — Executors
+# M2.2 — Executors ✅ (CONCLUÍDO)
 
 Criar executores especializados.
 
@@ -2769,7 +2769,7 @@ Criar executores especializados.
 
 ---
 
-# M2.3 — Queue
+# M2.3 — Queue ✅ (CONCLUÍDO)
 
 Implementar fila de execução.
 
@@ -2782,13 +2782,13 @@ Responsabilidades
 
 ---
 
-# M2.4 — Rollback
+# M2.4 — Rollback ✅ (CONCLUÍDO)
 
 Salvar estado anterior e restaurar automaticamente em caso de falha.
 
 ---
 
-# M2.5 — Auditoria
+# M2.5 — Auditoria ✅ (CONCLUÍDO)
 
 Registrar
 
@@ -2802,7 +2802,7 @@ Registrar
 
 ---
 
-# M2.6 — Snapshot Manager
+# M2.6 — Snapshot Manager ✅ (CONCLUÍDO)
 
 Fluxo
 
@@ -2826,16 +2826,22 @@ Não → Rollback
 
 ---
 
-# M2.7 — Validators
+M2.7 — Validators ✅ (CONCLUÍDO)
 
-Validar
+Criar a infraestrutura oficial de validação do Action Engine.
 
-- limites
-- permissões
-- conflitos
-- canais protegidos
-- modo operacional
+Implementar:
 
+- Validator
+- ValidationResult
+- ValidatorManager
+- ValidatorError
+- LimitValidator
+- PermissionValidator
+- ConflictValidator
+- ProtectedChannelValidator
+- OperationModeValidator
+- ParameterValidator
 ---
 
 # M2.8 — Action API

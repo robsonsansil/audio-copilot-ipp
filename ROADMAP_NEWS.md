@@ -1924,7 +1924,7 @@ Validar resultado
 
 # Audio Copilot IPP
 
-# I-104 — Knowledge Engine Infrastructure + Action Engine
+# I-104 — Knowledge Engine Infrastructure + Action Engine ✅ (CONCLUÍDO)
 
 > Objetivo da Sprint:
 >
@@ -2844,9 +2844,23 @@ Implementar:
 - ParameterValidator
 ---
 
-# M2.8 — Action API
+# M2.8 — Action API ✅ (CONCLUÍDO)
 
-Disponibilizar
+## Objetivo
+
+Construir a API pública oficial do Action Engine.
+
+A Action API será o único ponto de entrada para utilização do Action Engine, encapsulando toda a infraestrutura construída nas etapas anteriores.
+
+Nesta etapa **não haverá integração com o Knowledge Engine**.
+
+A integração oficial ocorrerá exclusivamente no **M2.9**.
+
+---
+
+## API Pública
+
+Disponibilizar exclusivamente:
 
 ```python
 execute()
@@ -2864,113 +2878,7 @@ cancel()
 history()
 ```
 
----
-
-# Integração Knowledge → Action
-
-Exemplo
-
-```text
-Action Engine
-
-↓
-
-Aplicar HPF
-
-↓
-
-Knowledge API
-
-↓
-
-Consultar Biblioteca
-
-↓
-
-HPF recomendado
-
-↓
-
-Executar
-```
-
----
-
-```text
-Action Engine
-
-↓
-
-Ativar Phantom
-
-↓
-
-Knowledge API
-
-↓
-
-Microfone suporta phantom?
-
-↓
-
-Executar
-```
-
----
-
-```text
-Action Engine
-
-↓
-
-Aplicar EQ
-
-↓
-
-Knowledge API
-
-↓
-
-Perfil recomendado
-
-↓
-
-Executar
-```
-
----
-
-# Benefícios
-
-- Biblioteca Oficial integrada à arquitetura
-- API única de conhecimento
-- Nenhum acesso direto aos JSONs
-- Alto desacoplamento entre consumidores e implementação
-- Reutilização por todos os motores
-- Arquitetura modular
-- Escalabilidade
-- Action Engine utilizando imediatamente todo o conhecimento disponível
-- Facilidade para evolução futura dos motores sem alterar o Knowledge Engine
-
----
-
-# M2.9 — Integração com Knowledge API
-
-Após a conclusão de toda a infraestrutura do Action Engine, será realizada sua integração oficial com o Knowledge Engine.
-
-A partir desta etapa, nenhuma ação poderá consultar diretamente arquivos JSON, Repository, Cache ou qualquer componente interno do Knowledge Engine.
-
-Toda consulta técnica deverá ocorrer exclusivamente através da Knowledge API.
-
----
-
-## Objetivos
-
-- integrar o Action Engine à Knowledge API;
-- utilizar automaticamente o conhecimento técnico antes da execução das ações;
-- eliminar dependências diretas entre motores;
-- garantir reutilização da Biblioteca Oficial;
-- desacoplar completamente a lógica de execução da origem dos dados.
+Nenhum outro método deverá fazer parte da API pública.
 
 ---
 
@@ -2981,7 +2889,142 @@ Action API
 
 ↓
 
-Action Executor
+Validator Manager
+
+↓
+
+Snapshot Manager
+
+↓
+
+Executor
+
+↓
+
+Audit Engine
+
+↓
+
+Action Result
+```
+
+---
+
+## Responsabilidades
+
+A Action API será responsável por coordenar toda a infraestrutura do Action Engine.
+
+Ela deverá:
+
+- validar Actions;
+- criar Snapshots;
+- executar Actions;
+- realizar Rollback quando necessário;
+- registrar Auditoria;
+- manipular a Queue;
+- disponibilizar o histórico de execução.
+
+A Action API não deverá implementar regras específicas de negócio.
+
+Cada responsabilidade continuará pertencendo ao seu respectivo módulo.
+
+---
+
+## Encapsulamento
+
+Os consumidores do Action Engine deverão utilizar exclusivamente a Action API.
+
+Nenhum módulo externo poderá acessar diretamente:
+
+- Validators;
+- Executors;
+- Queue;
+- Snapshot Manager;
+- Rollback Manager;
+- Audit Engine.
+
+---
+
+## Dependências
+
+A Action API poderá depender exclusivamente de:
+
+- Models;
+- Validators;
+- Queue;
+- Snapshot Manager;
+- Executors;
+- Rollback;
+- Audit.
+
+---
+
+## Não é responsabilidade
+
+Nesta etapa, a Action API:
+
+✘ não consulta a Knowledge API;
+
+✘ não lê arquivos JSON;
+
+✘ não acessa Repository;
+
+✘ não acessa Cache Engine;
+
+✘ não acessa Search Engine;
+
+✘ não conhece equipamentos;
+
+✘ não consulta recomendações técnicas.
+
+---
+
+## Benefícios
+
+Após o M2.8 o Action Engine passa a possuir:
+
+- API pública única;
+- alto desacoplamento;
+- encapsulamento completo da infraestrutura;
+- facilidade para evolução futura;
+- baixo acoplamento entre consumidores e implementação.
+
+---
+
+## Resultado esperado
+
+Toda utilização do Action Engine passa a ocorrer exclusivamente através da Action API.
+
+A infraestrutura interna permanece totalmente encapsulada.
+
+---
+
+# M2.9 — Integração com Knowledge API ✅ (CONCLUÍDO)
+
+## Objetivo
+
+Integrar oficialmente o Action Engine ao Knowledge Engine.
+
+A partir desta etapa, toda consulta técnica deverá ocorrer exclusivamente através da Knowledge API.
+
+Nenhuma Action poderá acessar diretamente qualquer componente interno do Knowledge Engine.
+
+---
+
+## Objetivos
+
+- integrar o Action Engine à Knowledge API;
+- utilizar automaticamente o conhecimento técnico antes da execução das Actions;
+- eliminar dependências diretas entre motores;
+- garantir reutilização da Biblioteca Oficial;
+- desacoplar completamente a lógica de execução da origem dos dados.
+
+---
+
+## Fluxo Oficial
+
+```text
+Action API
 
 ↓
 
@@ -2998,24 +3041,30 @@ Cache Engine
 ↓
 
 Biblioteca Oficial
+
+↓
+
+Action Executor
 ```
 
 ---
 
 ## Consultas automáticas
 
-Antes da execução de qualquer ação o Action Engine poderá consultar automaticamente:
+Antes da execução de qualquer Action, a Action API poderá consultar automaticamente:
 
-- equipamento
-- categoria
-- aplicação
-- recomendações
-- limitações
-- phantom power
-- impedância
-- potência
-- resposta em frequência
-- perfil recomendado
+- equipamento;
+- categoria;
+- aplicação;
+- recomendações;
+- limitações;
+- phantom power;
+- impedância;
+- potência;
+- resposta em frequência;
+- perfil recomendado.
+
+Todas essas consultas deverão ocorrer exclusivamente através da Knowledge API.
 
 ---
 
@@ -3024,7 +3073,11 @@ Antes da execução de qualquer ação o Action Engine poderá consultar automat
 ### HPF
 
 ```text
-Executar HPF
+Action API
+
+↓
+
+Knowledge API
 
 ↓
 
@@ -3036,6 +3089,10 @@ HPF recomendado
 
 ↓
 
+Executor
+
+↓
+
 Executar
 ```
 
@@ -3044,11 +3101,11 @@ Executar
 ### Phantom
 
 ```text
-Ativar Phantom
+Action API
 
 ↓
 
-Consultar Biblioteca
+Knowledge API
 
 ↓
 
@@ -3056,7 +3113,7 @@ Microfone suporta Phantom?
 
 ↓
 
-Sim
+Executor
 
 ↓
 
@@ -3065,18 +3122,22 @@ Executar
 
 ---
 
-### EQ
+### Equalização
 
 ```text
-Aplicar Equalização
+Action API
 
 ↓
 
-Consultar Biblioteca
+Knowledge API
 
 ↓
 
 Perfil recomendado
+
+↓
+
+Executor
 
 ↓
 
@@ -3088,15 +3149,19 @@ Executar
 ### Compressor
 
 ```text
-Aplicar Compressor
+Action API
 
 ↓
 
-Consultar Biblioteca
+Knowledge API
 
 ↓
 
 Parâmetros sugeridos
+
+↓
+
+Executor
 
 ↓
 
@@ -3107,35 +3172,60 @@ Executar
 
 ## Responsabilidades
 
-O Action Engine
+O Action Engine:
 
-✔ consulta a Knowledge API
+✔ consulta exclusivamente a Knowledge API;
 
-✔ utiliza recomendações oficiais
+✔ utiliza recomendações oficiais;
 
-✔ reutiliza objetos existentes
+✔ reutiliza objetos existentes;
 
-✔ não cria cópias da Biblioteca
+✔ não cria cópias da Biblioteca Oficial.
 
-O Action Engine
+---
 
-✘ não lê JSON
+## Restrições
 
-✘ não pesquisa diretamente
+O Action Engine:
 
-✘ não cria índices
+✘ não lê JSON;
 
-✘ não modifica a Biblioteca Oficial
+✘ não consulta Repository;
+
+✘ não consulta Cache Engine;
+
+✘ não consulta Search Engine;
+
+✘ não cria índices;
+
+✘ não modifica a Biblioteca Oficial.
+
+---
+
+## Benefícios
+
+Após o M2.9 o Action Engine passa a possuir:
+
+- Biblioteca Oficial integrada à arquitetura;
+- API única de conhecimento;
+- nenhum acesso direto aos arquivos JSON;
+- alto desacoplamento entre consumidores e implementação;
+- reutilização completa do Knowledge Engine;
+- arquitetura modular;
+- escalabilidade;
+- utilização automática do conhecimento técnico antes da execução das Actions;
+- facilidade para evolução futura sem impacto na implementação interna do Knowledge Engine.
 
 ---
 
 ## Resultado esperado
 
-Todas as ações passam a utilizar automaticamente o conhecimento técnico da Biblioteca Oficial antes da execução.
+Todas as Actions passam a utilizar automaticamente o conhecimento técnico da Biblioteca Oficial antes da execução.
 
+Toda consulta técnica passa a ocorrer exclusivamente através da Knowledge API, mantendo a arquitetura desacoplada, reutilizável e preparada para evolução futura.
 ---
 
-# M2.10 — Testes Finais
+# M2.10 — Testes Finais ✅ (CONCLUÍDO)
 
 Criar a suíte completa de testes do Action Engine.
 
@@ -3309,58 +3399,107 @@ Toda ação será executada de forma segura, auditável, reversível e integrada
 
 ---
 
-# I-105 — Recovery Engine
+# I-105 — Live Audio Intelligence
 
-Após cada intervenção, o sistema continua monitorando os resultados.
+Versão: 2.0
 
-Quando o problema desaparecer, a configuração original poderá ser restaurada automaticamente.
+Status: APROVADO
 
-## Exemplos
+O Live Audio Intelligence é o módulo responsável por transformar o Audio Copilot em um verdadeiro copiloto durante a operação ao vivo.
 
-- restaurar ganho
-- remover notch
-- restaurar EQ
-- restaurar compressor
-- restaurar gate
-- restaurar HPF
-- restaurar LPF
-- restaurar AUX
-- restaurar roteamento
-- restaurar snapshot
+A partir deste módulo, o sistema deixa de apenas conhecer (Knowledge Engine) e executar ações (Action Engine), passando também a perceber, interpretar, antecipar e auxiliar o operador em tempo real.
 
-O sistema passa a possuir recuperação automática.
+O objetivo não é substituir o operador, mas reduzir sua carga de trabalho, preservar a qualidade da mixagem e aumentar a segurança operacional.
+
+Toda decisão deverá ser reversível, auditável e supervisionada pelo AI Supervisor.
 
 ---
 
-# I-106 — AI Supervisor
+# Objetivo
 
-Consolidação da inteligência operacional.
+Transformar o Audio Copilot em um sistema preditivo capaz de antecipar situações antes que elas ocorram.
 
-Este módulo passa a coordenar toda a plataforma.
+Enquanto sistemas convencionais apenas reagem aos eventos, o Live Audio Intelligence identifica indícios, estima intenções e oferece assistência contextual ao operador.
 
-Ele não realiza processamento diretamente.
+---
 
-Sua responsabilidade é decidir qual motor deverá atuar em cada situação.
+# Objetivos
 
-## Fluxo
+- monitorar continuamente todos os sinais da console;
+- analisar continuamente o ambiente operacional;
+- detectar intenção de utilização de qualquer canal;
+- antecipar eventos antes da ocorrência efetiva;
+- preservar a primeira palavra;
+- preservar a primeira nota;
+- reduzir o tempo de reação do operador;
+- reduzir intervenções manuais;
+- preservar a naturalidade da mixagem;
+- operar exclusivamente através das APIs públicas;
+- executar apenas ações reversíveis;
+- registrar todas as decisões na Auditoria.
 
-Discovery
+---
 
-↓
+# Escopo
 
-Console Model
+O Live Audio Intelligence poderá atuar sobre qualquer fonte de áudio da console.
 
-↓
+Incluindo:
 
-Audio Signal Graph
+- microfones com fio;
+- microfones sem fio;
+- headsets;
+- lapelas;
+- DI Boxes;
+- violão;
+- guitarra;
+- baixo;
+- teclado;
+- bateria eletrônica;
+- playback;
+- computadores;
+- canais auxiliares;
+- retornos;
+- efeitos;
+- qualquer canal de entrada.
 
-↓
+Além do áudio, também poderá utilizar informações provenientes de:
 
+- seleção de canais;
+- snapshots;
+- cenas;
+- automações da console;
+- MIDI;
+- OSC;
+- Timecode;
+- contexto operacional.
+
+---
+
+# Fluxo Oficial
+
+```text
 Continuous Monitoring
 
 ↓
 
+Audio Analysis
+
+↓
+
+Intent Detection
+
+↓
+
+Context Engine
+
+↓
+
 Event Engine
+
+↓
+
+AI Supervisor
 
 ↓
 
@@ -3377,171 +3516,530 @@ Action Engine
 ↓
 
 Recovery Engine
+```
+
+---
+
+# Arquitetura
+
+O Live Audio Intelligence será dividido em módulos independentes.
+
+```text
+I-105.1  Models
 
 ↓
 
-Learning Engine
+I-105.2  Audio Analysis
 
-## Responsabilidades
+↓
 
-- interpretar eventos
-- definir prioridades
-- coordenar motores
-- evitar conflitos
-- validar resultados
-- supervisionar decisões
-- controlar a autonomia da IA
+I-105.3  Intent Detection
 
----
+↓
 
-# I-107 — Safety Engine
+I-105.4  Context Engine
 
-Sistema responsável por garantir que nenhuma ação automática coloque o sistema em risco.
+↓
 
-## Responsabilidades
+I-105.5  Assistances
 
-- limitar ações automáticas
-- impedir alterações perigosas
-- validar limites operacionais
-- impedir conflitos
-- proteger canais críticos
-- registrar auditoria
-- permitir rollback
+↓
 
-## Modos de operação
+I-105.6  Sensitive Mode
 
-- Monitoramento
-- Assistido
-- Semiautomático
-- Totalmente Automático
+↓
+
+I-105.7  Decision Integration
+
+↓
+
+I-105.8  Public API
+
+↓
+
+I-105.9  Testes Finais
+```
+
+Cada módulo possui responsabilidade única.
 
 ---
 
-# I-108 — Local AI Platform
+# I-105.1 — Models
 
-Infraestrutura responsável pela execução local da IA.
+Objetivo
+
+Criar os modelos oficiais do Live Audio Intelligence.
+
+Modelos previstos
+
+- AudioEvent
+- Intent
+- Assistance
+- Context
+- ConfidenceScore
+- AssistanceResult
+- AssistanceMode
 
 Responsabilidades
 
-- instalação do runtime
-- download automático do modelo
-- atualização dos modelos
-- gerenciamento dos modelos
-- troca de modelos
-- compatibilidade de versões
-- execução totalmente offline
-- otimização para CPU
-- otimização para GPU
+- representar eventos;
+- representar intenções;
+- representar assistências;
+- representar contexto;
+- transportar resultados.
 
-Perfis
-
-- Essencial
-- Avançado
-- Profissional
-
-Resultado
-
-Toda IA do Audio Copilot funciona sem Internet.
+Nenhuma regra de negócio será implementada nesta etapa.
 
 ---
 
-# I-109 — Learning Engine
+# I-105.2 — Audio Analysis
 
-Sistema responsável por aprender continuamente o comportamento específico de cada instalação.
+Objetivo
 
-Aprende
+Extrair informações continuamente dos sinais monitorados.
 
-- comportamento do operador
-- comportamento da banda
-- comportamento do pastor
-- comportamento da igreja
-- respostas do PA
-- respostas dos monitores
-- histórico de ajustes
-- padrões recorrentes
-- eficácia das correções automáticas
+Responsabilidades
 
-Nunca altera a Biblioteca Oficial.
+- análise de RMS;
+- análise espectral;
+- análise temporal;
+- análise de transientes;
+- análise de dinâmica;
+- identificação de respiração;
+- identificação de palhetada;
+- identificação de ataque de baqueta;
+- identificação de movimentação do microfone;
+- geração de evidências.
 
-Mantém uma camada independente de conhecimento para cada instalação.
+Esta camada não toma decisões.
 
----
-
-# I-110 — User Experience (UX)
-
-Construção da interface definitiva do Audio Copilot.
-
-Inclui
-
-- Desktop
-- Web
-- Progressive Web App
-- Dashboards
-- Visualização do grafo
-- Monitoramento em tempo real
-- Eventos em tempo real
-- Histórico de decisões
-- Histórico das ações da IA
-- Auditoria
-- Alertas
-- Assistente de configuração
-- Relatórios
-- Painéis personalizados
-
-O notebook passa a atuar também como servidor Web.
+Apenas produz informações.
 
 ---
 
-# I-111 — User & Access Management
+# I-105.3 — Intent Detection
 
-Sistema completo de usuários e permissões.
+Objetivo
 
-Perfis
+Transformar evidências em intenções prováveis.
 
-- Administrador
-- Operador
-- Técnico
-- Pastor
-- Vocalista
-- Instrumentista
-- Visitante
+Responsabilidades
 
-Cada perfil possuirá permissões específicas para visualização e controle da IA.
+- combinar múltiplos sinais;
+- calcular probabilidade;
+- eliminar falsos positivos;
+- identificar intenção de utilização;
+- gerar eventos inteligentes.
 
----
+Nenhuma evidência isolada poderá produzir uma ação automática.
 
-# I-112 — Installer & Deployment
-
-Instalador oficial do Audio Copilot.
-
-Durante a instalação será executado um assistente de configuração.
-
-Cadastro inicial
-
-- ambiente
-- dimensões
-- capacidade
-- tratamento acústico
-- equipamentos
-- instrumentos
-- console
-- PA
-- monitores
-- processadores
-
-Após a instalação o sistema monta automaticamente o perfil inicial da instalação.
-
-Todas as informações poderão ser alteradas posteriormente.
+Toda decisão deverá considerar múltiplas evidências.
 
 ---
 
-# Arquitetura Geral
+# I-105.4 — Context Engine
 
-Console
+Objetivo
+
+Interpretar o contexto atual da operação.
+
+Exemplos
+
+- louvor;
+- oração;
+- leitura bíblica;
+- sermão;
+- Santa Ceia;
+- avisos;
+- encerramento.
+
+Responsabilidades
+
+- compreender o momento da operação;
+- ajustar prioridades;
+- fornecer contexto ao AI Supervisor;
+- melhorar a tomada de decisão.
+
+---
+
+# I-105.5 — Assistances
+
+Objetivo
+
+Implementar as assistências inteligentes do Audio Copilot.
+
+Exemplos
+
+- Smart Unmute;
+- Smart Mute;
+- Smart Gain;
+- Smart HPF;
+- Smart LPF;
+- Smart EQ;
+- Smart Compressor;
+- Smart Gate;
+- Smart AUX;
+- Smart FX;
+- Smart Routing;
+- Smart Recovery;
+- Smart Monitor.
+
+Cada assistência poderá ser habilitada ou desabilitada individualmente.
+
+---
+
+# I-105.6 — Sensitive Mode
+
+Objetivo
+
+Antecipar pequenas ações temporárias antes do evento efetivo.
+
+Exemplo
+
+```text
+Canal Mutado
 
 ↓
 
-Console Discovery Engine
+Respiração detectada
+
+↓
+
+Movimentação detectada
+
+↓
+
+Aumento gradual do RMS
+
+↓
+
+Confidence Score
+
+↓
+
+Pré-abertura temporária
+
+↓
+
+Primeira palavra preservada
+
+↓
+
+Sem atividade
+
+↓
+
+Retorno automático ao estado anterior
+```
+
+O mesmo princípio poderá ser aplicado a instrumentos.
+
+Exemplos
+
+- violão;
+- guitarra;
+- baixo;
+- teclado;
+- bateria eletrônica.
+
+Todas as alterações deverão ser automaticamente reversíveis.
+
+---
+
+# I-105.7 — Decision Integration
+
+Objetivo
+
+Integrar o Live Audio Intelligence aos demais motores.
+
+Fluxo
+
+```text
+Intent Detection
+
+↓
+
+AI Supervisor
+
+↓
+
+Knowledge Engine
+
+↓
+
+Decision Engine
+
+↓
+
+Safety Engine
+
+↓
+
+Action Engine
+```
+
+Nenhuma assistência poderá acessar diretamente:
+
+- Console;
+- Repository;
+- Cache;
+- Search;
+- Biblioteca Oficial.
+
+Toda decisão deverá utilizar exclusivamente APIs públicas.
+
+---
+
+# I-105.8 — Public API
+
+Criar a interface pública do Live Audio Intelligence.
+
+Métodos previstos
+
+```python
+analyze()
+
+detect()
+
+predict()
+
+assist()
+
+enable()
+
+disable()
+
+status()
+
+history()
+```
+
+Toda comunicação com o Live Audio Intelligence deverá ocorrer exclusivamente através desta API.
+
+---
+
+# I-105.9 — Testes Finais
+
+Objetivo
+
+Validar toda a arquitetura do Live Audio Intelligence.
+
+Cobertura
+
+- Models;
+- Audio Analysis;
+- Intent Detection;
+- Context Engine;
+- Assistances;
+- Sensitive Mode;
+- Public API;
+- integração com Knowledge Engine;
+- integração com AI Supervisor;
+- integração com Decision Engine;
+- integração com Action Engine;
+- integração com Recovery Engine.
+
+Todos os testes deverão utilizar exclusivamente as APIs públicas.
+
+---
+
+# Confidence Score
+
+Toda decisão será baseada em um nível de confiança.
+
+Exemplo
+
+```text
+Respiração .............. 20%
+
+Movimentação ............ 18%
+
+RMS ..................... 17%
+
+Análise espectral ....... 15%
+
+Histórico ............... 20%
+
+Contexto ................ 10%
+
+------------------------------
+
+Confidence Score = 100%
+```
+
+O Safety Engine utilizará este índice para definir o comportamento do sistema.
+
+---
+
+# Modos de Operação
+
+## Monitoramento
+
+Apenas observa.
+
+Nenhuma ação é executada.
+
+---
+
+## Assistido
+
+O sistema produz recomendações.
+
+Toda decisão permanece manual.
+
+---
+
+## Sensitive
+
+O sistema executa pequenas ações preventivas e temporárias.
+
+Todas as alterações deverão ser automaticamente reversíveis.
+
+---
+
+## Semiautomático
+
+Executa ações previamente autorizadas.
+
+O operador poderá cancelar qualquer ação.
+
+---
+
+## Totalmente Automático
+
+Executa ações conforme as políticas do Safety Engine.
+
+---
+
+# Princípios Arquiteturais
+
+O Live Audio Intelligence
+
+✔ antecipa eventos;
+
+✔ utiliza múltiplas evidências;
+
+✔ preserva a primeira palavra;
+
+✔ preserva a primeira nota;
+
+✔ reduz a carga operacional;
+
+✔ mantém o operador no controle;
+
+✔ consulta o Knowledge Engine antes de qualquer decisão técnica;
+
+✔ utiliza exclusivamente APIs públicas;
+
+✔ registra todas as decisões na Auditoria;
+
+✔ executa apenas ações reversíveis;
+
+✔ pode ser completamente configurado pelo operador.
+
+O Live Audio Intelligence
+
+✘ não acessa diretamente a Biblioteca Oficial;
+
+✘ não acessa Repository;
+
+✘ não acessa Search Engine;
+
+✘ não acessa Cache Engine;
+
+✘ não executa ações irreversíveis;
+
+✘ não substitui completamente o operador.
+
+---
+
+# Resultado esperado
+
+Ao final do I-105, o Audio Copilot deixa de ser um sistema reativo e passa a atuar como um verdadeiro copiloto inteligente.
+
+O sistema será capaz de:
+
+- perceber o ambiente;
+- interpretar o contexto operacional;
+- estimar intenções;
+- antecipar eventos;
+- oferecer assistências inteligentes;
+- preservar a naturalidade da operação;
+- reduzir a carga de trabalho do operador;
+- aumentar a segurança operacional;
+- aprender continuamente sem comprometer o controle humano.
+---
+
+# I-106 — Recovery Engine
+
+Sistema responsável pela recuperação automática das alterações realizadas durante a operação.
+
+Após cada intervenção, o sistema continua monitorando o comportamento do áudio.
+
+Quando a condição que originou determinada ação desaparecer, a configuração anterior poderá ser restaurada automaticamente.
+
+---
+
+## Objetivos
+
+- restaurar configurações automaticamente;
+- manter estabilidade operacional;
+- evitar alterações permanentes desnecessárias;
+- preservar a configuração original da console.
+
+---
+
+## Exemplos
+
+- restaurar mute;
+- restaurar ganho;
+- remover notch;
+- restaurar EQ;
+- restaurar compressor;
+- restaurar gate;
+- restaurar HPF;
+- restaurar LPF;
+- restaurar AUX;
+- restaurar FX;
+- restaurar roteamento;
+- restaurar snapshot.
+
+---
+
+## Fluxo
+
+```text
+Evento desaparece
+
+↓
+
+Recovery Engine
+
+↓
+
+Restaurar configuração original
+
+↓
+
+Auditoria
+```
+
+---
+
+# I-107 — AI Supervisor
+
+Sistema responsável por coordenar todos os motores inteligentes da plataforma.
+
+Ele não executa processamento diretamente.
+
+Sua responsabilidade é decidir qual motor deverá atuar em cada situação.
+
+---
+
+## Fluxo Oficial
+
+```text
+Discovery
 
 ↓
 
@@ -3549,11 +4047,7 @@ Console Model
 
 ↓
 
-Audio Signal Graph Engine
-
-↓
-
-Routing Diagnostics
+Audio Signal Graph
 
 ↓
 
@@ -3561,54 +4055,290 @@ Continuous Monitoring
 
 ↓
 
+Live Audio Intelligence
+
+↓
+
 Event Engine
 
 ↓
 
+Knowledge Engine
+
+↓
+
+Decision Engine
+
+↓
+
+Safety Engine
+
+↓
+
+Action Engine
+
+↓
+
+Recovery Engine
+
+↓
+
+Learning Engine
+```
+
+---
+
+## Responsabilidades
+
+- interpretar eventos;
+- definir prioridades;
+- evitar conflitos;
+- coordenar motores;
+- validar resultados;
+- controlar autonomia da IA;
+- supervisionar decisões automáticas.
+
+---
+
+# I-108 — Safety Engine
+
+Sistema responsável por garantir que nenhuma decisão automática coloque o áudio ou a operação em risco.
+
+Toda ação automática deverá passar obrigatoriamente pelo Safety Engine.
+
+---
+
+## Responsabilidades
+
+- limitar ações automáticas;
+- impedir alterações perigosas;
+- validar limites operacionais;
+- impedir conflitos;
+- proteger canais críticos;
+- impedir ações simultâneas incompatíveis;
+- registrar auditoria;
+- permitir rollback.
+
+---
+
+## Modos de Operação
+
+- Monitoramento;
+- Assistido;
+- Sensitive;
+- Semiautomático;
+- Totalmente Automático.
+
+---
+
+# I-109 — Local AI Platform
+
+Infraestrutura responsável pela execução local da Inteligência Artificial.
+
+Todo processamento deverá ocorrer localmente, sem dependência de Internet.
+
+---
+
+## Responsabilidades
+
+- instalação do runtime;
+- gerenciamento dos modelos;
+- download automático;
+- atualização de modelos;
+- troca de modelos;
+- compatibilidade entre versões;
+- execução offline;
+- otimização para CPU;
+- otimização para GPU.
+
+---
+
+## Perfis
+
+- Essencial;
+- Avançado;
+- Profissional.
+
+---
+
+## Resultado Esperado
+
+Toda IA do Audio Copilot funciona integralmente sem Internet.
+
+---
+
+# I-110 — Learning Engine
+
+Sistema responsável pelo aprendizado contínuo de cada instalação.
+
+O aprendizado nunca modifica a Biblioteca Oficial.
+
+Cada instalação possui sua própria camada de conhecimento.
+
+---
+
+## Aprende
+
+- comportamento do operador;
+- comportamento da banda;
+- comportamento do pastor;
+- comportamento da igreja;
+- padrões de utilização dos instrumentos;
+- padrões dos vocalistas;
+- respostas do PA;
+- respostas dos monitores;
+- histórico de ajustes;
+- eventos recorrentes;
+- eficácia das assistências inteligentes;
+- eficácia do Sensitive Mode.
+
+---
+
+# I-111 — User Experience (UX)
+
+Interface definitiva do Audio Copilot.
+
+---
+
+## Inclui
+
+- Desktop;
+- Web;
+- Progressive Web App;
+- dashboards;
+- visualização do grafo;
+- monitoramento em tempo real;
+- eventos em tempo real;
+- histórico de decisões;
+- histórico das ações automáticas;
+- histórico do Sensitive Mode;
+- auditoria;
+- alertas;
+- assistente de configuração;
+- relatórios;
+- painéis personalizados.
+
+---
+
+# I-112 — User & Access Management
+
+Sistema completo de usuários, perfis e permissões.
+
+---
+
+## Perfis
+
+- Administrador;
+- Operador;
+- Técnico;
+- Pastor;
+- Vocalista;
+- Instrumentista;
+- Visitante.
+
+Cada perfil possuirá permissões específicas para operação da IA.
+
+Também será possível definir quais recursos inteligentes estarão disponíveis para cada perfil.
+
+---
+
+# I-113 — Installer & Deployment
+
+Instalador oficial do Audio Copilot.
+
+Durante a instalação será executado um assistente completo de configuração da instalação.
+
+---
+
+## Cadastro Inicial
+
+- ambiente;
+- dimensões;
+- capacidade;
+- tratamento acústico;
+- equipamentos;
+- instrumentos;
+- console;
+- PA;
+- monitores;
+- processadores.
+
+Após a instalação, o sistema monta automaticamente o perfil inicial da instalação.
+
+Todas as informações poderão ser alteradas posteriormente.
+
+---
+
+# Arquitetura Geral
+
+```text
+Console
+    │
+    ▼
+Console Discovery Engine
+    │
+    ▼
+Console Model
+    │
+    ▼
+Audio Signal Graph Engine
+    │
+    ▼
+Routing Diagnostics
+    │
+    ▼
+Continuous Monitoring
+    │
+    ▼
+Live Audio Intelligence
+    │
+    ▼
+Event Engine
+    │
+    ▼
 AI Supervisor
+    │
+    ├───────────────┬────────────────┬────────────────┐
+    │               │                │
+    ▼               ▼                ▼
+Knowledge      Decision        Learning
+Engine         Engine          Engine
+    │               │
+    │               ▼
+    │         Safety Engine
+    │               │
+    └──────────────►│
+                    ▼
+              Action Engine
+                    │
+                    ▼
+             Recovery Engine
+                    │
+                    ▼
+            User Experience
+                    │
+                    ▼
+      User & Access Management
+                    │
+                    ▼
+           Local AI Platform
+                    │
+                    ▼
+        Installer & Deployment
+```
 
-├───────────────┬───────────────┬───────────────┐
-│               │               │
-▼               ▼               ▼
+---
 
-Knowledge    Decision      Learning
- Engine        Engine        Engine
+## Resultado Esperado
 
-│               │
-│               ▼
-│         Safety Engine
-│               │
-└──────────────►│
-                ▼
+Após a conclusão desta etapa, o Audio Copilot deixa de ser apenas um sistema de monitoramento e execução de ações, tornando-se um verdadeiro copiloto inteligente para operações de áudio ao vivo.
 
-          Action Engine
+O sistema será capaz de:
 
-                │
-
-                ▼
-
-         Recovery Engine
-
-                │
-
-                ▼
-
-        User Experience
-
-                │
-
-                ▼
-
-    User & Access Management
-
-                │
-
-                ▼
-
-      Local AI Platform
-
-                │
-
-                ▼
-
-     Installer & Deployment
+- perceber eventos em tempo real;
+- antecipar necessidades do operador;
+- preservar a primeira palavra e a primeira nota;
+- auxiliar na operação de microfones e instrumentos;
+- executar ações reversíveis e auditáveis;
+- aprender continuamente com cada instalação;
+- manter o operador sempre no controle da mixagem.

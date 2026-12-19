@@ -3933,7 +3933,7 @@ Essas evidências servirão como entrada para os módulos responsáveis pela inf
 
 ---
 
-# I-105.3 — Intent Detection
+# I-105.3 — Intent Detection ✅ (CONCLUÍDO)
 
 Versão: 1.0
 
@@ -4026,7 +4026,7 @@ Todos os modelos utilizados pertencem exclusivamente ao **I-105.1**.
 
 ---
 
-# Integração com o I-105.1
+# Integração com o I-105.1 ✅ (CONCLUÍDO)
 
 O Intent Detection utiliza diretamente os seguintes modelos oficiais:
 
@@ -4226,7 +4226,114 @@ O Intent Detection representa o **"córtex auditivo"** do Live Audio Intelligenc
 
 ---
 
-# I-105.4 — Context Engine
+# Roadmap — I-105.2 — Audio Analysis
+
+Status: ✅ Concluído
+
+## Objetivo
+
+Transformar continuamente objetos AudioEvent em objetos Evidence.
+
+## Pipeline
+
+```text
+AudioEvent
+    ↓
+Audio Analysis
+    ↓
+Evidence
+```
+
+## Componentes
+
+### Analyzers
+
+- RMSAnalyzer
+- SpectrumAnalyzer
+- TemporalAnalyzer
+- DynamicsAnalyzer
+- TransientAnalyzer
+
+### Detectors
+
+- BreathingDetector
+- ProximityDetector
+- MicrophoneMovementDetector
+- HandlingNoiseDetector
+- SilenceDetector
+- PickDetector
+- StickAttackDetector
+
+### Builders
+
+- EvidenceBuilder
+
+### Engine
+
+- AudioAnalysis
+
+## Resultado
+
+Produz continuamente objetos Evidence a partir dos eventos de áudio.
+
+---
+
+# Roadmap — I-105.3 — Intent Detection
+
+Status: ✅ Concluído
+
+## Objetivo
+
+Transformar continuamente objetos Evidence em objetos Intent.
+
+## Pipeline
+
+```text
+Evidence
+    ↓
+Intent Detection
+    ↓
+Intent
+```
+
+## Componentes
+
+### Correlation
+
+- EvidenceCorrelator
+
+### Probability
+
+- ProbabilityCalculator
+
+### Filtering
+
+- FalsePositiveFilter
+
+### Detectors
+
+- VocalIntentDetector
+- SpeechIntentDetector
+- InstrumentIntentDetector
+- MicrophoneIntentDetector
+- FeedbackIntentDetector
+- OperatorIntentDetector
+
+### Builders
+
+- IntentBuilder
+
+### Engine
+
+- IntentDetection
+
+## Resultado
+
+Produz continuamente objetos Intent confiáveis a partir de múltiplas evidências correlacionadas.
+
+---
+
+# I-105.4 — Context Engine ✅ (CONCLUÍDO)
 
 Objetivo
 

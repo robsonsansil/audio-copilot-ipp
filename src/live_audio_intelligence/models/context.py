@@ -4,12 +4,15 @@ Audio Copilot IPP
 I-105.1 — Live Audio Intelligence
 Model: Context
 
-Representa o contexto operacional atual do ambiente.
+Representa o contexto operacional atual estimado pelo sistema
+a partir da correlação de múltiplas intenções produzidas pelo
+Context Engine.
 
 Responsabilidades:
 - identificar o contexto atual;
-- transportar informações para os demais motores;
-- permitir decisões contextualizadas.
+- registrar o nível de confiança;
+- registrar o instante da identificação;
+- transportar metadados.
 
 Este modelo não possui regras de negócio.
 """
@@ -17,21 +20,26 @@ Este modelo não possui regras de negócio.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from typing import Any
 
 
 @dataclass(slots=True)
 class Context:
     """
-    Modelo oficial do contexto operacional utilizado pelo
-    Live Audio Intelligence.
+    Modelo oficial de contexto do Live Audio Intelligence.
     """
 
-    name: str
+    context_type: str
+    confidence: float = 0.0
+    timestamp: datetime = field(
+        default_factory=lambda: datetime.now(UTC)
+    )
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def __repr__(self) -> str:
         return (
             "Context("
-            f"name={self.name!r})"
+            f"context_type={self.context_type!r}, "
+            f"confidence={self.confidence})"
         )

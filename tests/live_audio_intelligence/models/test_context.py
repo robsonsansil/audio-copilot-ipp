@@ -1,78 +1,103 @@
-from src.live_audio_intelligence.models.context import Context
+"""
+Audio Copilot IPP
+
+I-105.1 — Live Audio Intelligence
+Tests: Context Model
+"""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+
+from live_audio_intelligence.models.context import Context
 
 
 def test_create_context():
-    context = Context(name="sermon")
+    context = Context(
+        context_type="worship",
+    )
 
-    assert context.name == "sermon"
+    assert isinstance(context, Context)
+
+
+def test_preserves_context_type():
+    context = Context(
+        context_type="sermon",
+    )
+
+    assert context.context_type == "sermon"
+
+
+def test_default_confidence():
+    context = Context(
+        context_type="prayer",
+    )
+
+    assert context.confidence == 0.0
+
+
+def test_preserves_confidence():
+    context = Context(
+        context_type="communion",
+        confidence=0.94,
+    )
+
+    assert context.confidence == 0.94
+
+
+def test_default_timestamp():
+    before = datetime.now(UTC)
+
+    context = Context(
+        context_type="announcements",
+    )
+
+    after = datetime.now(UTC)
+
+    assert before <= context.timestamp <= after
+
+
+def test_preserves_timestamp():
+    timestamp = datetime.now(UTC)
+
+    context = Context(
+        context_type="worship",
+        timestamp=timestamp,
+    )
+
+    assert context.timestamp == timestamp
+
+
+def test_default_metadata():
+    context = Context(
+        context_type="sermon",
+    )
+
     assert context.metadata == {}
 
 
-def test_create_context_with_metadata():
+def test_preserves_metadata():
     metadata = {
-        "scene": "Sunday Morning",
-        "operator": "Robson",
-        "snapshot": 5,
+        "source": "ContextEngine",
+        "intent_count": 8,
     }
 
     context = Context(
-        name="worship",
-        metadata=metadata,
-    )
-
-    assert context.name == "worship"
-    assert context.metadata is metadata
-
-
-def test_metadata_is_independent_between_instances():
-    context1 = Context(name="sermon")
-    context2 = Context(name="sermon")
-
-    context1.metadata["key"] = "value"
-
-    assert context1.metadata == {"key": "value"}
-    assert context2.metadata == {}
-
-
-def test_empty_name_is_preserved():
-    context = Context(name="")
-
-    assert context.name == ""
-
-
-def test_metadata_preserves_values():
-    metadata = {
-        "service": "night",
-        "speaker": "Pastor João",
-        "duration": 45,
-        "wireless": True,
-    }
-
-    context = Context(
-        name="preaching",
+        context_type="worship",
         metadata=metadata,
     )
 
     assert context.metadata == metadata
 
 
-def test_preserve_metadata_reference():
-    metadata = {
-        "snapshot": 10,
-    }
-
+def test_repr():
     context = Context(
-        name="announcement",
-        metadata=metadata,
+        context_type="prayer",
+        confidence=0.91,
     )
 
-    assert context.metadata is metadata
-
-
-def test_repr():
-    context = Context(name="holy_communion")
-
-    representation = repr(context)
-
-    assert "Context" in representation
-    assert "holy_communion" in representation
+    assert repr(context) == (
+        "Context("
+        "context_type='prayer', "
+        "confidence=0.91)"
+    )

@@ -5,12 +5,15 @@ I-105.1 — Live Audio Intelligence
 Model: Intent
 
 Representa uma intenção estimada pelo sistema a partir da
-combinação de múltiplos eventos detectados.
+correlação de múltiplas evidências produzidas pelo
+Intent Detection.
 
 Responsabilidades:
 - identificar a intenção;
-- armazenar evidências;
-- transportar informações para os demais motores.
+- armazenar o canal relacionado;
+- registrar o nível de confiança;
+- registrar o instante da detecção;
+- transportar metadados.
 
 Este modelo não possui regras de negócio.
 """
@@ -18,23 +21,28 @@ Este modelo não possui regras de negócio.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from typing import Any
 
 
 @dataclass(slots=True)
 class Intent:
     """
-    Modelo oficial de uma intenção estimada pelo
-    Live Audio Intelligence.
+    Modelo oficial de intenção do Live Audio Intelligence.
     """
 
-    name: str
-    evidences: list[str] = field(default_factory=list)
+    intent_type: str
+    channel: int
+    confidence: float = 0.0
+    timestamp: datetime = field(
+        default_factory=lambda: datetime.now(UTC)
+    )
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def __repr__(self) -> str:
         return (
             "Intent("
-            f"name={self.name!r}, "
-            f"evidences={len(self.evidences)})"
+            f"intent_type={self.intent_type!r}, "
+            f"channel={self.channel}, "
+            f"confidence={self.confidence})"
         )

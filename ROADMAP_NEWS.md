@@ -3564,41 +3564,207 @@ Cada módulo possui responsabilidade única.
 
 ---
 
-# I-105.1 — Models
+# I-105.1 — Models ✅ (CONCLUÍDO)
 
-Objetivo
+## Objetivo
 
-Criar os modelos oficiais do Live Audio Intelligence.
+Criar os modelos oficiais do **Live Audio Intelligence**.
 
-Modelos previstos
+Os modelos representam os objetos de transporte de informações entre os diversos motores da plataforma.
 
-- AudioEvent
-- Intent
-- Assistance
-- Context
-- ConfidenceScore
-- AssistanceResult
-- AssistanceMode
-
-Responsabilidades
-
-- representar eventos;
-- representar intenções;
-- representar assistências;
-- representar contexto;
-- transportar resultados.
-
-Nenhuma regra de negócio será implementada nesta etapa.
+Nenhum modelo implementa regras de negócio, toma decisões ou executa ações.
 
 ---
 
-# I-105.2 — Audio Analysis
+## Modelos Oficiais
 
-Objetivo
+- AudioEvent
+- Evidence
+- Intent
+- Context
+- ConfidenceScore
+- Assistance
+- AssistanceResult
+- AssistanceMode
 
-Extrair informações continuamente dos sinais monitorados.
+---
 
-Responsabilidades
+## Pipeline Arquitetural
+
+```text
+Continuous Monitoring
+
+↓
+
+AudioEvent
+
+↓
+
+Audio Analysis
+
+↓
+
+Evidence
+
+↓
+
+Intent Detection
+
+↓
+
+Intent
+
+↓
+
+ConfidenceScore
+
+↓
+
+Context
+
+↓
+
+AI Supervisor
+
+↓
+
+Knowledge Engine
+
+↓
+
+Decision Engine
+
+↓
+
+Action Engine
+```
+
+---
+
+## Responsabilidades
+
+Os modelos são responsáveis por:
+
+- representar eventos detectados;
+- representar evidências produzidas pelo Audio Analysis;
+- representar intenções estimadas;
+- representar o contexto operacional;
+- representar níveis de confiança;
+- representar assistências inteligentes;
+- transportar resultados entre os motores;
+- desacoplar os módulos da arquitetura;
+- estabelecer contratos públicos de comunicação entre os componentes do sistema.
+
+---
+
+## Princípios Arquiteturais
+
+Os modelos:
+
+- representam apenas informações;
+- não executam lógica de negócio;
+- não acessam APIs externas;
+- não conhecem a implementação dos motores;
+- podem ser reutilizados por qualquer módulo da plataforma;
+- são imutáveis sempre que possível;
+- utilizam exclusivamente estruturas de dados simples.
+
+---
+
+## Fora do Escopo
+
+Esta etapa **não** implementa:
+
+- análise de áudio;
+- interpretação de eventos;
+- detecção de intenções;
+- consultas ao Knowledge Engine;
+- tomada de decisão;
+- execução de ações;
+- auditoria;
+- comunicação com a console.
+
+---
+
+## Resultado
+
+Ao final do **I-105.1**, o Audio Copilot passa a possuir um conjunto oficial de modelos independentes que servem como base para todo o **Live Audio Intelligence**.
+
+A inclusão do modelo **Evidence** estabelece o contrato oficial entre o **Audio Analysis** e os motores responsáveis pela inferência de intenções, tornando a arquitetura mais desacoplada, extensível e preparada para os próximos módulos do I-105.
+
+---
+
+# I-105.2 — Audio Analysis ✅ (CONCLUÍDO)
+
+**Versão:** 1.0
+
+**Status:** APROVADO
+
+Este documento define oficialmente o módulo **Audio Analysis** do Live Audio Intelligence.
+
+Toda implementação deverá seguir rigorosamente esta especificação.
+
+---
+
+# Objetivo
+
+Extrair continuamente informações técnicas dos sinais monitorados pela console.
+
+O módulo **Audio Analysis** é responsável por transformar sinais de áudio em **Evidence**, que posteriormente serão interpretadas pelos módulos de inferência de intenção.
+
+O Audio Analysis **não interpreta**, **não decide** e **não executa ações**.
+
+Sua única responsabilidade é analisar continuamente o sinal e produzir evidências técnicas.
+
+---
+
+# Objetivos
+
+- analisar continuamente todos os canais monitorados;
+- extrair características relevantes do áudio;
+- identificar padrões acústicos;
+- produzir evidências padronizadas;
+- desacoplar a aquisição do sinal da inteligência de decisão;
+- fornecer informações confiáveis para os módulos superiores;
+- operar continuamente em tempo real.
+
+---
+
+# Fluxo Oficial
+
+```text
+Continuous Monitoring
+
+↓
+
+AudioEvent
+
+↓
+
+Audio Analysis
+
+↓
+
+Evidence
+
+↓
+
+Intent Detection
+
+↓
+
+Intent
+
+↓
+
+AI Supervisor
+```
+
+---
+
+# Responsabilidades
+
+O Audio Analysis é responsável por:
 
 - análise de RMS;
 - análise espectral;
@@ -3609,31 +3775,454 @@ Responsabilidades
 - identificação de palhetada;
 - identificação de ataque de baqueta;
 - identificação de movimentação do microfone;
-- geração de evidências.
+- identificação de silêncio;
+- identificação de ruído de manuseio;
+- identificação de proximidade do microfone;
+- geração de Evidence.
 
-Esta camada não toma decisões.
+---
 
-Apenas produz informações.
+# Arquitetura
+
+O módulo será composto pelos seguintes analisadores especializados.
+
+```text
+Audio Analysis
+
+├── RMS Analyzer
+
+├── Spectrum Analyzer
+
+├── Temporal Analyzer
+
+├── Transient Analyzer
+
+├── Dynamics Analyzer
+
+├── Breathing Detector
+
+├── Pick Detector
+
+├── Stick Attack Detector
+
+├── Microphone Movement Detector
+
+├── Silence Detector
+
+├── Handling Noise Detector
+
+├── Proximity Detector
+
+└── Evidence Builder
+```
+
+Cada componente possui responsabilidade única.
+
+Nenhum componente interpreta intenções.
+
+---
+
+# Entradas
+
+O Audio Analysis recebe exclusivamente:
+
+- AudioEvent;
+- amostras de áudio;
+- informações do canal;
+- timestamp do evento;
+- metadados do monitoramento.
+
+---
+
+# Saídas
+
+O Audio Analysis produz exclusivamente objetos do tipo:
+
+```text
+Evidence
+```
+
+Cada evidência representa apenas um fato observado durante a análise do sinal.
+
+Exemplos:
+
+- breathing_detected;
+- rms_growth;
+- transient_peak;
+- microphone_movement;
+- pick_attack;
+- stick_attack;
+- silence_detected;
+- handling_noise;
+- spectral_peak;
+- proximity_detected.
+
+---
+
+# Características das Evidências
+
+Cada Evidence deverá conter, quando aplicável:
+
+- tipo;
+- canal;
+- intensidade;
+- nível de confiança;
+- timestamp;
+- metadados.
+
+O módulo não deverá combinar múltiplas evidências.
+
+Cada analisador produz suas evidências de forma independente.
+
+---
+
+# Princípios Arquiteturais
+
+O Audio Analysis:
+
+- não interpreta intenção;
+- não consulta o Knowledge Engine;
+- não consulta o Decision Engine;
+- não executa ações;
+- não altera parâmetros da console;
+- não registra auditoria;
+- não realiza rollback;
+- não acessa a Action Engine;
+- não depende do Safety Engine.
+
+Sua única responsabilidade é produzir informações técnicas.
+
+---
+
+# Fora do Escopo
+
+O Audio Analysis não deverá:
+
+- decidir abertura de canais;
+- identificar contexto do culto;
+- decidir qual assistência utilizar;
+- aplicar EQ;
+- aplicar compressor;
+- aplicar gate;
+- alterar ganho;
+- executar mute ou unmute;
+- modificar snapshots;
+- controlar roteamentos.
+
+Todas essas responsabilidades pertencem aos módulos superiores.
+
+---
+
+# Dependências
+
+O módulo depende apenas de:
+
+- Continuous Monitoring;
+- AudioEvent;
+- Evidence.
+
+Ele não possui dependências diretas dos demais motores da plataforma.
+
+---
+
+# Resultado Esperado
+
+Ao final do **I-105.2**, o Audio Copilot será capaz de analisar continuamente todos os sinais de áudio da instalação e produzir evidências padronizadas sobre o comportamento acústico de cada canal.
+
+Essas evidências servirão como entrada para os módulos responsáveis pela inferência de intenções, garantindo uma arquitetura desacoplada, escalável e preparada para futuras evoluções do Live Audio Intelligence.
 
 ---
 
 # I-105.3 — Intent Detection
 
-Objetivo
+Versão: 1.0
 
-Transformar evidências em intenções prováveis.
+Status: APROVADO
 
-Responsabilidades
+Este documento define oficialmente o módulo **Intent Detection** do **Live Audio Intelligence**.
 
-- combinar múltiplos sinais;
+Toda implementação deverá seguir rigorosamente esta especificação.
+
+O **I-105.3** foi projetado para trabalhar em conjunto com os módulos **I-105.1 — Models** e **I-105.2 — Audio Analysis**, utilizando exclusivamente os modelos oficiais definidos pelo sistema.
+
+**Nenhum modelo deverá ser recriado, modificado ou duplicado nesta etapa.**
+
+Toda comunicação deverá ocorrer através dos modelos oficiais do **I-105.1**.
+
+Esta etapa **não altera a arquitetura do Live Audio Intelligence**.
+
+Seu objetivo é transformar múltiplas evidências em intenções prováveis, preservando o desacoplamento entre análise, interpretação e tomada de decisão.
+
+---
+
+# Objetivo
+
+Transformar um conjunto de objetos **Evidence** em objetos **Intent**.
+
+O Intent Detection representa a primeira camada de interpretação do sistema.
+
+Este módulo não toma decisões.
+
+Este módulo não controla a console.
+
+Este módulo apenas identifica intenções prováveis a partir das evidências produzidas pelo Audio Analysis.
+
+---
+
+# Objetivos
+
+- receber múltiplas evidências;
+- combinar sinais independentes;
+- calcular probabilidade de intenção;
+- reduzir falsos positivos;
+- identificar padrões recorrentes;
+- consolidar evidências relacionadas;
+- produzir objetos Intent;
+- operar continuamente em tempo real.
+
+---
+
+# Fluxo Oficial
+
+```text
+Continuous Monitoring
+
+↓
+
+AudioEvent
+(I-105.1)
+
+↓
+
+Audio Analysis
+(I-105.2)
+
+↓
+
+Evidence
+(I-105.1)
+
+↓
+
+Intent Detection
+
+↓
+
+Intent
+(I-105.1)
+
+↓
+
+Context Engine
+
+↓
+
+AI Supervisor
+```
+
+O Intent Detection recebe uma coleção de objetos **Evidence** e produz um ou mais objetos **Intent**.
+
+Todos os modelos utilizados pertencem exclusivamente ao **I-105.1**.
+
+---
+
+# Integração com o I-105.1
+
+O Intent Detection utiliza diretamente os seguintes modelos oficiais:
+
+- Evidence;
+- Intent.
+
+Nenhum desses modelos poderá ser alterado nesta etapa.
+
+Caso novos atributos sejam necessários futuramente, eles deverão ser adicionados exclusivamente ao **I-105.1**.
+
+---
+
+# Responsabilidades
+
+O módulo deverá:
+
+- combinar múltiplas evidências;
 - calcular probabilidade;
+- identificar padrões temporais;
+- correlacionar eventos simultâneos;
 - eliminar falsos positivos;
 - identificar intenção de utilização;
-- gerar eventos inteligentes.
+- consolidar múltiplas fontes de evidência;
+- produzir objetos Intent.
 
-Nenhuma evidência isolada poderá produzir uma ação automática.
+---
 
-Toda decisão deverá considerar múltiplas evidências.
+# Intenções Detectáveis
+
+Exemplos de intenções:
+
+- músico iniciando execução;
+- vocalista iniciando fala;
+- pregador iniciando mensagem;
+- operador realizando passagem de som;
+- músico afinando instrumento;
+- microfone sendo posicionado;
+- retorno sendo utilizado;
+- canal em preparação;
+- canal aguardando utilização;
+- instrumento ocioso;
+- possível feedback iminente;
+- possível erro operacional.
+
+Essas intenções representam apenas hipóteses probabilísticas.
+
+---
+
+# Probabilidade
+
+Toda Intent deverá possuir um nível de confiança.
+
+A probabilidade será calculada considerando:
+
+- quantidade de evidências;
+- diversidade das evidências;
+- consistência temporal;
+- histórico recente;
+- convergência entre analisadores.
+
+Nenhuma evidência isolada deverá produzir uma Intent de alta confiança.
+
+---
+
+# Correlação
+
+O módulo deverá correlacionar evidências provenientes de diferentes analisadores.
+
+Exemplo:
+
+- respiração detectada;
+- aumento gradual de RMS;
+- energia concentrada em médias frequências.
+
+↓
+
+Intenção provável:
+
+"Vocalista iniciando fala"
+
+---
+
+# Entrada
+
+O módulo recebe exclusivamente objetos **Evidence**.
+
+Não acessa diretamente:
+
+- Console Discovery;
+- Console Model;
+- Knowledge Engine;
+- Decision Engine;
+- Action Engine.
+
+---
+
+# Saída
+
+O módulo produz exclusivamente objetos **Intent**.
+
+Nenhuma decisão poderá ser tomada nesta camada.
+
+Nenhuma assistência poderá ser executada nesta etapa.
+
+---
+
+# Não é responsabilidade
+
+O Intent Detection não deverá:
+
+- abrir canais;
+- alterar ganho;
+- alterar EQ;
+- alterar compressor;
+- alterar gate;
+- alterar AUX;
+- modificar roteamentos;
+- acessar a console;
+- executar comandos;
+- controlar equipamentos.
+
+---
+
+# Dependências
+
+Depende apenas de:
+
+- Models oficiais do I-105.1;
+- Audio Analysis (I-105.2).
+
+Mais especificamente:
+
+- Evidence;
+- Intent.
+
+Não depende de:
+
+- Context Engine;
+- AI Supervisor;
+- Decision Engine;
+- Action Engine;
+- Recovery Engine;
+- Safety Engine.
+
+---
+
+# Compatibilidade Arquitetural
+
+O I-105.3 preserva integralmente a arquitetura definida anteriormente.
+
+Isso significa que:
+
+- nenhum modelo será redefinido;
+- nenhuma regra de negócio será adicionada aos modelos;
+- nenhuma dependência circular será criada;
+- nenhuma decisão será executada.
+
+Toda comunicação continuará sendo realizada exclusivamente através dos modelos oficiais.
+
+---
+
+# Princípios Arquiteturais
+
+O Intent Detection
+
+✔ trabalha continuamente;
+
+✔ utiliza exclusivamente os modelos oficiais;
+
+✔ interpreta evidências;
+
+✔ calcula probabilidades;
+
+✔ reduz falsos positivos;
+
+✔ produz apenas Intent;
+
+✔ não executa ações;
+
+✔ não controla equipamentos;
+
+✔ não conhece regras de negócio;
+
+✔ não toma decisões;
+
+✔ preserva integralmente a arquitetura do Live Audio Intelligence.
+
+---
+
+# Resultado esperado
+
+Ao final do **I-105.3**, o Audio Copilot possuirá um mecanismo capaz de transformar múltiplos objetos **Evidence** em objetos **Intent**, atribuindo probabilidades e eliminando falsos positivos.
+
+O módulo servirá como base para o **Context Engine**, permitindo que as próximas camadas interpretem o cenário completo antes que qualquer decisão seja considerada.
+
+O Intent Detection representa o **"córtex auditivo"** do Live Audio Intelligence.
 
 ---
 

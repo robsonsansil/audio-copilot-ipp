@@ -1,6 +1,6 @@
 # I-105.1 — Models
 
-Versão: 1.0
+Versão: 1.1
 
 Status: APROVADO
 
@@ -16,21 +16,22 @@ Nenhum modelo deverá conter regras de negócio.
 
 Criar os modelos oficiais utilizados pelo Live Audio Intelligence.
 
-Os modelos representam eventos, intenções, contexto operacional, assistências inteligentes e resultados produzidos pelo sistema.
+Os modelos representam os objetos de transporte utilizados por todos os motores da plataforma.
 
-Eles são responsáveis apenas pelo transporte de informações entre os motores da plataforma.
+Eles não executam processamento, não tomam decisões e não possuem dependências com outros módulos.
 
 ---
 
 # Objetivos
 
 - representar eventos detectados;
+- representar evidências produzidas pela análise de áudio;
 - representar intenções estimadas;
 - representar o contexto operacional;
 - representar assistências inteligentes;
 - representar níveis de confiança;
-- representar resultados das assistências;
-- desacoplar os motores através de modelos comuns;
+- representar resultados produzidos pelas assistências;
+- desacoplar todos os motores através de modelos comuns;
 - fornecer uma base estável para evolução futura.
 
 ---
@@ -42,11 +43,15 @@ Continuous Monitoring
 
 ↓
 
+AudioEvent
+
+↓
+
 Audio Analysis
 
 ↓
 
-Models
+Evidence
 
 ↓
 
@@ -54,7 +59,23 @@ Intent Detection
 
 ↓
 
+Intent
+
+↓
+
 Context Engine
+
+↓
+
+Context
+
+↓
+
+Assistances
+
+↓
+
+Assistance
 
 ↓
 
@@ -73,7 +94,7 @@ Decision Engine
 Action Engine
 ```
 
-Os modelos atuam como objetos de transporte entre todos os motores envolvidos.
+Os modelos atuam como objetos de transporte entre todos os motores do Live Audio Intelligence.
 
 ---
 
@@ -83,6 +104,8 @@ O módulo será composto pelos seguintes modelos:
 
 ```text
 AudioEvent
+
+Evidence
 
 Intent
 
@@ -117,7 +140,7 @@ Representar um evento detectado durante o monitoramento contínuo.
 - transiente;
 - palhetada;
 - ataque de baqueta;
-- proximidade do microfone;
+- aproximação ao microfone;
 - mudança de snapshot;
 - seleção de canal;
 - alteração de roteamento.
@@ -142,13 +165,56 @@ Representar um evento detectado durante o monitoramento contínuo.
 
 ---
 
+# Evidence
+
+## Objetivo
+
+Representar uma evidência técnica produzida pelo módulo Audio Analysis.
+
+Uma Evidence descreve uma característica observada no sinal de áudio, servindo como base para o cálculo das intenções.
+
+---
+
+## Exemplos
+
+- respiração detectada;
+- aumento de RMS;
+- pico de sinal;
+- transiente identificado;
+- energia em baixas frequências;
+- energia em médias frequências;
+- energia em altas frequências;
+- silêncio prolongado;
+- movimentação do microfone;
+- ruído de manuseio;
+- proximidade do microfone.
+
+---
+
+## Responsabilidades
+
+- representar uma evidência técnica;
+- armazenar seu nível de confiança;
+- transportar metadados da análise;
+- servir de entrada para o Intent Detection.
+
+---
+
+## Não é responsabilidade
+
+- interpretar intenções;
+- tomar decisões;
+- executar assistências.
+
+---
+
 # Intent
 
 ## Objetivo
 
 Representar uma intenção estimada pelo sistema.
 
-A intenção é produzida a partir da combinação de múltiplos eventos.
+Uma intenção é produzida pela correlação de múltiplas evidências.
 
 ---
 
@@ -166,8 +232,8 @@ A intenção é produzida a partir da combinação de múltiplos eventos.
 ## Responsabilidades
 
 - identificar a intenção;
-- armazenar evidências;
-- transportar informações para o AI Supervisor.
+- armazenar evidências relacionadas;
+- transportar informações para o Context Engine.
 
 ---
 
@@ -188,11 +254,14 @@ Representar o contexto operacional atual.
 
 ## Exemplos
 
+- preparação;
+- passagem de som;
 - louvor;
 - oração;
 - leitura bíblica;
 - sermão;
-- Santa Ceia;
+- santa ceia;
+- ofertas;
 - avisos;
 - encerramento.
 
@@ -217,7 +286,9 @@ Representar o contexto operacional atual.
 
 ## Objetivo
 
-Representar o nível de confiança de uma intenção.
+Representar o nível de confiança de uma inferência realizada pelo sistema.
+
+Pode ser utilizado para Evidence, Intent, Context e Assistance.
 
 ---
 
@@ -225,7 +296,8 @@ Representar o nível de confiança de uma intenção.
 
 - armazenar valor percentual;
 - transportar evidências utilizadas;
-- permitir validação pelo Safety Engine.
+- registrar fatores considerados;
+- permitir validação pelas camadas superiores.
 
 ---
 
@@ -286,7 +358,8 @@ Representar uma assistência inteligente disponível.
 
 - identificar a assistência;
 - armazenar configurações;
-- transportar parâmetros.
+- transportar parâmetros;
+- indicar estado de habilitação.
 
 ---
 
@@ -376,6 +449,10 @@ AudioEvent
 
 ↓
 
+Evidence
+
+↓
+
 Intent
 
 ↓
@@ -401,11 +478,17 @@ AssistanceResult
 
 Os modelos não deverão depender de:
 
+- Audio Analysis;
+- Intent Detection;
+- Context Engine;
+- Assistances;
+- AI Supervisor;
 - Knowledge Engine;
 - Decision Engine;
 - Action Engine;
 - Safety Engine;
 - Recovery Engine;
+- Learning Engine;
 - Console;
 - Biblioteca Oficial.
 
@@ -445,6 +528,6 @@ Os modelos
 
 # Resultado esperado
 
-Ao final do I-105.1 o Audio Copilot possuirá um conjunto oficial de modelos para representar eventos, intenções, contexto operacional, níveis de confiança, assistências inteligentes e resultados produzidos pelo Live Audio Intelligence.
+Ao final do **I-105.1**, o Audio Copilot possuirá um conjunto oficial de modelos para representar eventos, evidências, intenções, contexto operacional, níveis de confiança, assistências inteligentes e resultados produzidos pelo Live Audio Intelligence.
 
-Esses modelos servirão como base para todos os módulos subsequentes do I-105, garantindo desacoplamento, reutilização e consistência arquitetural em toda a plataforma.
+Esses modelos servirão como base para todos os módulos subsequentes do **I-105**, garantindo desacoplamento, reutilização e consistência arquitetural em toda a plataforma.

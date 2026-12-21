@@ -1,243 +1,104 @@
 """
-Audio Copilot IPP
------------------
-I-103 - Decision Engine
+decision_engine.py
 
-Motor responsável por
-coordenar todo o fluxo
-de tomada de decisão.
+Implementação principal do Decision Engine.
 
-O Decision Engine NÃO
-executa alterações na
-mesa de som.
+O Decision Engine é responsável por produzir uma Decision a partir das
+informações recebidas da camada de conhecimento (Knowledge Engine).
 
-Sua única responsabilidade
-é transformar um
-Decision Context em um
-Decision Plan válido.
+Nesta sprint (I-106), o motor possui uma implementação base, cuja
+responsabilidade é apenas encapsular os componentes necessários para a
+tomada de decisão. Algoritmos mais sofisticados serão adicionados em
+sprints futuras.
+
+O módulo é totalmente independente de fabricantes de consoles.
 """
 
 from __future__ import annotations
 
-from dataclasses import (
-    dataclass,
-    field,
-)
-
-from decision_engine.decision_builder import (
-    DecisionBuilder,
-)
-from decision_engine.decision_planner import (
-    DecisionPlanner,
-)
-from decision_engine.decision_prioritizer import (
-    DecisionPrioritizer,
-)
-from decision_engine.decision_strategy import (
-    DecisionStrategy,
-)
-from decision_engine.decision_validator import (
-    DecisionValidator,
-)
-from decision_engine.models.decision_context import (
-    DecisionContext,
-)
-from decision_engine.models.decision_plan import (
-    DecisionPlan,
-)
+from .action import Action
+from .action_plan import ActionPlan
+from .decision import Decision
+from .decision_configuration import DecisionConfiguration
+from .decision_reason import DecisionReason
+from .decision_result import DecisionResult
+from .decision_status import DecisionStatus
+from .decision_validator import DecisionValidator
+from .priority import Priority
 
 
-@dataclass(
-    slots=True,
-)
 class DecisionEngine:
     """
-    Coordena todas as
-    etapas do processo
-    de decisão.
+    Motor responsável pela geração de decisões.
     """
 
-    strategy: DecisionStrategy = field(
-        default_factory=DecisionStrategy,
-    )
-
-    builder: DecisionBuilder = field(
-        default_factory=DecisionBuilder,
-    )
-
-    validator: DecisionValidator = field(
-        default_factory=DecisionValidator,
-    )
-
-    prioritizer: DecisionPrioritizer = field(
-        default_factory=DecisionPrioritizer,
-    )
-
-    planner: DecisionPlanner = field(
-        default_factory=DecisionPlanner,
-    )
-
-    def run(
+    def __init__(
         self,
-        context: DecisionContext,
-    ) -> DecisionPlan:
-        """
-        Executa todo o
-        fluxo do motor de
-        decisão.
-        """
-
-        plan = self.builder.build(
-            self.strategy,
-            context,
-        )
-
-        if (
-            not self.validator.validate(
-                plan
-            )
-        ):
-            return DecisionPlan()
-
-        return self.planner.plan(
-            plan
-        )
-
-    def validate(
-        self,
-        plan: DecisionPlan,
-    ) -> bool:
-        """
-        Valida um plano.
-        """
-
-        return self.validator.validate(
-            plan
-        )
-
-    def prioritize(
-        self,
-        plans: list[
-            DecisionPlan
-        ],
-    ) -> list[
-        DecisionPlan
-    ]:
-        """
-        Ordena uma lista
-        de planos por
-        prioridade.
-        """
-
-        return (
-            self.prioritizer.prioritize(
-                plans
-            )
-        )
-
-    def highest_priority(
-        self,
-        plans: list[
-            DecisionPlan
-        ],
-    ) -> DecisionPlan | None:
-        """
-        Retorna o plano
-        de maior
-        prioridade.
-        """
-
-        return (
-            self.prioritizer.highest(
-                plans
-            )
-        )
-
-    def lowest_priority(
-        self,
-        plans: list[
-            DecisionPlan
-        ],
-    ) -> DecisionPlan | None:
-        """
-        Retorna o plano
-        de menor
-        prioridade.
-        """
-
-        return (
-            self.prioritizer.lowest(
-                plans
-            )
-        )
-
-    def clear_validation(
-        self,
+        configuration: DecisionConfiguration | None = None,
+        validator: DecisionValidator | None = None,
+        knowledge_provider: object | None = None,
     ) -> None:
-        """
-        Limpa o resultado
-        da última
-        validação.
-        """
-
-        self.validator.clear()
-
-    @property
-    def has_errors(
-        self,
-    ) -> bool:
-        """
-        Indica se a última
-        validação possui
-        erros.
-        """
-
-        return (
-            self.validator.has_errors
+        self._configuration = (
+            configuration
+            if configuration is not None
+            else DecisionConfiguration()
         )
 
-    @property
-    def has_warnings(
-        self,
-    ) -> bool:
-        """
-        Indica se a última
-        validação possui
-        avisos.
-        """
-
-        return (
-            self.validator.has_warnings
+        self._validator = (
+            validator
+            if validator is not None
+            else DecisionValidator(self._configuration)
         )
 
-    @property
-    def errors(
-        self,
-    ) -> list[
-        str
-    ]:
-        """
-        Retorna os erros
-        da última
-        validação.
-        """
-
-        return (
-            self.validator.errors
-        )
+        self._knowledge_provider = knowledge_provider
 
     @property
-    def warnings(
-        self,
-    ) -> list[
-        str
-    ]:
+    def configuration(self) -> DecisionConfiguration:
         """
-        Retorna os avisos
-        da última
-        validação.
+        Retorna a configuração utilizada pelo motor.
+        """
+        return self._configuration
+
+    @property
+    def validator(self) -> DecisionValidator:
+        """
+        Retorna o validador utilizado pelo motor.
+        """
+        return self._validator
+
+    @property
+    def knowledge_provider(self) -> object | None:
+        """
+        Retorna o provedor de conhecimento.
+        """
+        return self._knowledge_provider
+
+    def execute(self) -> DecisionResult:
+        """
+        Executa o processo de tomada de decisão.
+
+        Nesta implementação base, uma decisão simples é produzida apenas
+        para validar o funcionamento da arquitetura do módulo.
         """
 
-        return (
-            self.validator.warnings
+        action_plan = ActionPlan(
+            action=Action.NOTIFY_OPERATOR,
+            priority=Priority.medium(),
+            reason=DecisionReason(
+                title="Decisão padrão",
+                description=(
+                    "Nenhuma estratégia específica foi "
+                    "configurada para o mecanismo de decisão."
+                ),
+            ),
         )
+
+        decision = Decision(
+            action_plan=action_plan,
+            status=DecisionStatus.SUCCESS,
+            confidence=1.0,
+        )
+
+        self._validator.validate(decision)
+
+        return DecisionResult(decision=decision)

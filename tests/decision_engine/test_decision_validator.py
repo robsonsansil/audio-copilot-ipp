@@ -1,258 +1,256 @@
 """
-Audio Copilot IPP
------------------
-I-103 - Decision Engine
-
-Testes da classe
-DecisionValidator.
+Testes para decision_validator.py
 """
 
-from decision_engine.decision_validator import (
+from __future__ import annotations
+
+import pytest
+
+from src.decision_engine.action import Action
+from src.decision_engine.action_plan import ActionPlan
+from src.decision_engine.decision import Decision
+from src.decision_engine.decision_configuration import (
+    DecisionConfiguration,
+)
+from src.decision_engine.decision_reason import DecisionReason
+from src.decision_engine.decision_result import DecisionResult
+from src.decision_engine.decision_status import DecisionStatus
+from src.decision_engine.decision_validator import (
     DecisionValidator,
 )
-from decision_engine.models.decision_plan import (
-    DecisionPlan,
+from src.decision_engine.exceptions import (
+    InvalidActionPlanError,
+    InvalidDecisionError,
 )
+from src.decision_engine.priority import Priority
 
 
-def test_validate_empty_plan() -> None:
+def create_action_plan() -> ActionPlan:
+    return ActionPlan(
+        action=Action.MUTE,
+        priority=Priority.high(),
+        reason=DecisionReason(
+            title="Teste",
+            description="Justificativa de teste.",
+        ),
+    )
+
+
+def create_decision() -> Decision:
+    return Decision(
+        action_plan=create_action_plan(),
+        status=DecisionStatus.SUCCESS,
+        confidence=0.90,
+    )
+
+
+def create_result() -> DecisionResult:
+    return DecisionResult(create_decision())
+
+
+def test_configuration_property() -> None:
     """
-    Deve detectar
-    plano vazio.
-    """
-
-    validator = (
-        DecisionValidator()
-    )
-
-    plan = (
-        DecisionPlan()
-    )
-
-    result = (
-        validator.validate(
-            plan
-        )
-    )
-
-    assert (
-        not result
-    )
-
-    assert (
-        validator.has_errors
-    )
-
-    assert (
-        len(
-            validator.errors
-        )
-        == 1
-    )
-
-
-def test_validate_valid_plan() -> None:
-    """
-    Deve validar um
-    plano válido.
+    Deve expor a configuração utilizada.
     """
 
-    validator = (
-        DecisionValidator()
-    )
+    configuration = DecisionConfiguration()
 
-    plan = (
-        DecisionPlan(
-            name="Feedback",
-            description=(
-                "Plano de ação."
-            ),
-        )
-    )
+    validator = DecisionValidator(configuration)
 
-    plan.add_action(
-        "Aplicar notch"
-    )
-
-    result = (
-        validator.validate(
-            plan
-        )
-    )
-
-    assert result
-
-    assert (
-        validator.is_valid
-    )
-
-    assert (
-        not validator.has_errors
-    )
+    assert validator.configuration is configuration
 
 
-def test_plan_without_name() -> None:
+def test_validate_valid_decision() -> None:
     """
-    Deve gerar aviso
-    para plano sem
-    nome.
+    Uma decisão válida não deve gerar exceção.
     """
 
-    validator = (
-        DecisionValidator()
-    )
+    validator = DecisionValidator()
 
-    plan = (
-        DecisionPlan(
-            description=(
-                "Plano."
-            ),
-        )
-    )
-
-    plan.add_action(
-        "Ação"
-    )
-
-    validator.validate(
-        plan
-    )
-
-    assert (
-        validator.has_warnings
-    )
-
-    assert (
-        "Plano sem nome."
-        in validator.warnings
-    )
+    validator.validate(create_decision())
 
 
-def test_plan_without_description() -> None:
+def test_validate_result() -> None:
     """
-    Deve gerar aviso
-    para plano sem
-    descrição.
+    Um DecisionResult válido não deve gerar exceção.
     """
 
-    validator = (
-        DecisionValidator()
-    )
+    validator = DecisionValidator()
 
-    plan = (
-        DecisionPlan(
-            name="Plano"
-        )
-    )
-
-    plan.add_action(
-        "Ação"
-    )
-
-    validator.validate(
-        plan
-    )
-
-    assert (
-        validator.has_warnings
-    )
-
-    assert (
-        "Plano sem "
-        "descrição."
-        in validator.warnings
-    )
+    validator.validate_result(create_result())
 
 
-def test_report() -> None:
+def test_validate_none_decision() -> None:
     """
-    Deve retornar
-    relatório da
-    validação.
+    Decision None deve gerar InvalidDecisionError.
     """
 
-    validator = (
-        DecisionValidator()
-    )
+    validator = DecisionValidator()
 
-    validator.validate(
-        DecisionPlan()
-    )
-
-    report = (
-        validator.report()
-    )
-
-    assert (
-        "valid"
-        in report
-    )
-
-    assert (
-        "warnings"
-        in report
-    )
-
-    assert (
-        "errors"
-        in report
-    )
+    with pytest.raises(InvalidDecisionError):
+        validator.validate(None)
 
 
-def test_clear() -> None:
+def test_empty_action_plan_raises_exception() -> None:
     """
-    Deve limpar os
-    resultados da
-    validação.
+    Action.NONE deve ser rejeitada.
     """
 
-    validator = (
-        DecisionValidator()
+    validator = DecisionValidator()
+
+    action_plan = ActionPlan(
+        action=Action.NONE,
+        priority=Priority.low(),
+        reason=DecisionReason("Teste"),
     )
 
-    validator.validate(
-        DecisionPlan()
+    decision = Decision(
+        action_plan=action_plan,
+        status=DecisionStatus.SUCCESS,
+        confidence=1.0,
     )
 
-    validator.clear()
-
-    assert (
-        not validator.has_errors
-    )
-
-    assert (
-        not validator.has_warnings
-    )
+    with pytest.raises(InvalidActionPlanError):
+        validator.validate(decision)
 
 
-def test_is_valid_property() -> None:
+def test_action_plan_exceeds_limit() -> None:
     """
-    Deve refletir o
-    estado da última
-    validação.
+    Número de parâmetros acima do limite deve ser rejeitado.
     """
 
-    validator = (
-        DecisionValidator()
+    configuration = DecisionConfiguration(
+        maximum_action_parameters=1,
     )
 
-    plan = (
-        DecisionPlan(
-            name="Plano",
-            description=(
-                "Descrição"
-            ),
-        )
+    validator = DecisionValidator(configuration)
+
+    action_plan = (
+        create_action_plan()
+        .add_parameter("gain", 10)
+        .add_parameter("mute", True)
     )
 
-    plan.add_action(
-        "Executar ação"
+    decision = Decision(
+        action_plan=action_plan,
+        status=DecisionStatus.SUCCESS,
+        confidence=1.0,
     )
 
-    validator.validate(
-        plan
+    with pytest.raises(InvalidActionPlanError):
+        validator.validate(decision)
+
+
+def test_empty_reason_raises_exception() -> None:
+    """
+    Reason vazio deve ser rejeitado quando não permitido.
+    """
+
+    validator = DecisionValidator()
+
+    action_plan = ActionPlan(
+        action=Action.MUTE,
+        priority=Priority.medium(),
+        reason=DecisionReason(""),
     )
 
-    assert (
-        validator.is_valid
+    decision = Decision(
+        action_plan=action_plan,
+        status=DecisionStatus.SUCCESS,
+        confidence=1.0,
     )
+
+    with pytest.raises(InvalidActionPlanError):
+        validator.validate(decision)
+
+
+def test_empty_reason_allowed() -> None:
+    """
+    Deve aceitar reason vazio quando configurado.
+    """
+
+    configuration = DecisionConfiguration(
+        allow_empty_reason=True,
+    )
+
+    validator = DecisionValidator(configuration)
+
+    action_plan = ActionPlan(
+        action=Action.MUTE,
+        priority=Priority.medium(),
+        reason=DecisionReason(""),
+    )
+
+    decision = Decision(
+        action_plan=action_plan,
+        status=DecisionStatus.SUCCESS,
+        confidence=1.0,
+    )
+
+    validator.validate(decision)
+
+
+def test_is_valid_returns_true() -> None:
+    """
+    is_valid deve retornar True para decisões válidas.
+    """
+
+    validator = DecisionValidator()
+
+    assert validator.is_valid(create_decision())
+
+
+def test_is_valid_returns_false() -> None:
+    """
+    is_valid deve retornar False para decisões inválidas.
+    """
+
+    validator = DecisionValidator()
+
+    action_plan = ActionPlan(
+        action=Action.NONE,
+        priority=Priority.low(),
+        reason=DecisionReason("Teste"),
+    )
+
+    decision = Decision(
+        action_plan=action_plan,
+        status=DecisionStatus.SUCCESS,
+        confidence=1.0,
+    )
+
+    assert not validator.is_valid(decision)
+
+
+def test_is_result_valid_returns_true() -> None:
+    """
+    is_result_valid deve retornar True para resultados válidos.
+    """
+
+    validator = DecisionValidator()
+
+    assert validator.is_result_valid(create_result())
+
+
+def test_is_result_valid_returns_false() -> None:
+    """
+    is_result_valid deve retornar False para resultados inválidos.
+    """
+
+    validator = DecisionValidator()
+
+    action_plan = ActionPlan(
+        action=Action.NONE,
+        priority=Priority.low(),
+        reason=DecisionReason("Teste"),
+    )
+
+    decision = Decision(
+        action_plan=action_plan,
+        status=DecisionStatus.SUCCESS,
+        confidence=1.0,
+    )
+
+    result = DecisionResult(decision)
+
+    assert not validator.is_result_valid(result)

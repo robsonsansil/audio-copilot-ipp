@@ -1,181 +1,129 @@
 """
-Audio Copilot IPP
------------------
-I-103 - Decision Engine
+decision_validator.py
 
-Responsável por validar
-um Decision Plan antes
-de sua utilização.
+Validador do Decision Engine.
 
-O Validator não altera
-o plano.
+Este módulo concentra as regras de validação das entidades produzidas
+pelo Decision Engine. Seu objetivo é garantir que apenas decisões
+consistentes sejam entregues às camadas posteriores da plataforma.
 
-Sua responsabilidade é
-verificar se o plano é
-válido.
+O validador é independente de fabricantes e não executa nenhuma ação;
+ele apenas verifica a integridade dos objetos.
 """
 
 from __future__ import annotations
 
-from dataclasses import (
-    dataclass,
-    field,
+from .action import Action
+from .decision import Decision
+from .decision_configuration import DecisionConfiguration
+from .decision_result import DecisionResult
+from .exceptions import (
+    InvalidActionPlanError,
+    InvalidConfidenceError,
+    InvalidDecisionError,
 )
 
-from decision_engine.models.decision_plan import (
-    DecisionPlan,
-)
 
-
-@dataclass(
-    slots=True,
-)
 class DecisionValidator:
     """
-    Valida um
-    Decision Plan.
+    Responsável por validar objetos produzidos pelo Decision Engine.
     """
 
-    warnings: list[
-        str
-    ] = field(
-        default_factory=list,
-    )
-
-    errors: list[
-        str
-    ] = field(
-        default_factory=list,
-    )
-
-    def validate(
+    def __init__(
         self,
-        plan: DecisionPlan,
-    ) -> bool:
-        """
-        Executa todas as
-        validações.
-
-        Retorna True
-        quando o plano é
-        considerado
-        válido.
-        """
-
-        self.clear()
-
-        if (
-            plan.is_empty
-        ):
-            self.errors.append(
-                (
-                    "Plano de decisão "
-                    "vazio."
-                )
-            )
-
-        if (
-            not plan.name.strip()
-        ):
-            self.warnings.append(
-                (
-                    "Plano sem nome."
-                )
-            )
-
-        if (
-            not plan.description.strip()
-        ):
-            self.warnings.append(
-                (
-                    "Plano sem "
-                    "descrição."
-                )
-            )
-
-        return (
-            not self.has_errors
+        configuration: DecisionConfiguration | None = None,
+    ) -> None:
+        self._configuration = (
+            configuration
+            if configuration is not None
+            else DecisionConfiguration()
         )
 
     @property
-    def has_warnings(
-        self,
-    ) -> bool:
+    def configuration(self) -> DecisionConfiguration:
         """
-        Indica se existem
-        avisos.
+        Configuração utilizada pelo validador.
+        """
+        return self._configuration
+
+    def validate(self, decision: Decision) -> None:
+        """
+        Valida uma Decision.
+
+        Raises
+        ------
+        InvalidDecisionError
+            Quando a decisão é inconsistente.
         """
 
-        return (
-            len(
-                self.warnings
+        if decision is None:
+            raise InvalidDecisionError("Decision cannot be None.")
+
+        if not (
+            0.0 <= decision.confidence <= 1.0
+        ):
+            raise InvalidConfidenceError(
+                "Confidence must be between 0.0 and 1.0."
             )
-            > 0
-        )
 
-    @property
-    def has_errors(
-        self,
-    ) -> bool:
-        """
-        Indica se existem
-        erros.
-        """
-
-        return (
-            len(
-                self.errors
+        if (
+            decision.action_plan.action
+            is Action.NONE
+        ):
+            raise InvalidActionPlanError(
+                "ActionPlan must contain a valid action."
             )
-            > 0
-        )
 
-    @property
-    def is_valid(
+        if (
+            len(decision.action_plan.parameters)
+            > self.configuration.maximum_action_parameters
+        ):
+            raise InvalidActionPlanError(
+                "ActionPlan contains too many parameters."
+            )
+
+        if (
+            not self.configuration.allow_empty_reason
+            and not decision.action_plan.reason.title.strip()
+        ):
+            raise InvalidActionPlanError(
+                "DecisionReason cannot be empty."
+            )
+
+    def validate_result(
         self,
-    ) -> bool:
-        """
-        Indica se a
-        última validação
-        foi bem-sucedida.
-        """
-
-        return (
-            not self.has_errors
-        )
-
-    def report(
-        self,
-    ) -> dict[
-        str,
-        object,
-    ]:
-        """
-        Retorna um
-        relatório da
-        validação.
-        """
-
-        return {
-            "valid": (
-                self.is_valid
-            ),
-            "warnings": (
-                self.warnings.copy()
-            ),
-            "errors": (
-                self.errors.copy()
-            ),
-        }
-
-    def clear(
-        self,
+        result: DecisionResult,
     ) -> None:
         """
-        Limpa os
-        resultados da
-        validação.
+        Valida um DecisionResult.
         """
 
-        self.warnings.clear()
+        self.validate(result.decision)
 
-        self.errors.clear()
+    def is_valid(
+        self,
+        decision: Decision,
+    ) -> bool:
+        """
+        Retorna True quando a Decision é válida.
+        """
+
+        try:
+            self.validate(decision)
+            return True
+        except Exception:
+            return False
+
+    def is_result_valid(
+        self,
+        result: DecisionResult,
+    ) -> bool:
+        """
+        Retorna True quando o DecisionResult é válido.
+        """
+
+        try:
+            self.validate_result(result)
+            return True
+        except Exception:
+            return False

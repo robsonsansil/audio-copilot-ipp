@@ -1641,26 +1641,81 @@ Todas as assistências podem ser habilitadas ou desabilitadas individualmente co
 
 ---
 
-# I-105.6 — Public API
+## I-105.6 — Public API
 
-**Status:** ⏳ Previsto
+**Versão:** 1.0
 
-## Objetivo
+**Status:** ✅ Concluído
 
-Disponibilizar uma API pública única para acesso ao Live Audio Intelligence.
+---
 
-Nenhum módulo externo deverá acessar componentes internos diretamente.
+# Objetivo
 
-Toda comunicação ocorrerá através desta interface.
+Disponibilizar uma API pública única, estável e desacoplada para acesso ao **Live Audio Intelligence**.
 
-### Métodos previstos
+Nenhum módulo externo deverá acessar diretamente os componentes internos do sistema.
+
+Toda comunicação com o Live Audio Intelligence deverá ocorrer exclusivamente através desta API.
+
+A API pública deverá abstrair completamente a arquitetura interna, permitindo que novos motores e funcionalidades sejam adicionados sem impactar os consumidores da interface.
+
+---
+
+# Objetivos
+
+- fornecer uma interface única para o Live Audio Intelligence;
+- ocultar toda a complexidade da arquitetura interna;
+- desacoplar módulos consumidores dos motores internos;
+- permitir evolução da IA sem quebrar compatibilidade;
+- padronizar todas as operações do Live Audio Intelligence;
+- facilitar integrações futuras.
+
+---
+
+# Fluxo Oficial
+
+```text
+Aplicação
+
+↓
+
+Public API
+
+↓
+
+Audio Analysis
+
+↓
+
+Intent Detection
+
+↓
+
+Context Engine
+
+↓
+
+Assistances
+
+↓
+
+AI Supervisor
+
+↓
+
+Resultado
+```
+
+Toda comunicação deverá passar obrigatoriamente pela Public API.
+
+---
+
+# Métodos Públicos
+
+A API disponibilizará inicialmente os seguintes métodos:
 
 ```python
 analyze()
-
-detect()
-
-predict()
 
 assist()
 
@@ -1668,46 +1723,434 @@ enable()
 
 disable()
 
+configure()
+
 status()
 
 history()
+
+capabilities()
 ```
+
+---
+
+# analyze()
+
+## Objetivo
+
+Executar toda a cadeia de análise do Live Audio Intelligence.
+
+O método deverá acionar automaticamente:
+
+```text
+Audio Analysis
+
+↓
+
+Intent Detection
+
+↓
+
+Context Engine
+
+↓
+
+Confidence Score
+
+↓
+
+AI Supervisor
+```
+
+Retornando um objeto contendo:
+
+- eventos detectados;
+- evidências produzidas;
+- intenções estimadas;
+- contexto atual;
+- nível de confiança;
+- assistências recomendadas.
+
+O consumidor da API não precisará conhecer os módulos internos responsáveis por cada etapa.
+
+---
+
+# assist()
+
+## Objetivo
+
+Solicitar a execução de uma assistência inteligente.
+
+Exemplos:
+
+```python
+assist(
+    assistance="smart_unmute",
+    channel=5
+)
+```
+
+```python
+assist(
+    assistance="smart_gain",
+    channel=3
+)
+```
+
+A execução efetiva dependerá das políticas definidas pelo AI Supervisor, Decision Engine e Safety Engine.
+
+---
+
+# enable()
+
+## Objetivo
+
+Habilitar uma assistência inteligente.
+
+Exemplo:
+
+```python
+enable("smart_eq")
+```
+
+---
+
+# disable()
+
+## Objetivo
+
+Desabilitar uma assistência inteligente.
+
+Exemplo:
+
+```python
+disable("smart_eq")
+```
+
+---
+
+# configure()
+
+## Objetivo
+
+Alterar parâmetros de funcionamento do Live Audio Intelligence.
+
+Exemplos:
+
+```python
+configure(
+    mode="assisted"
+)
+```
+
+```python
+configure(
+    confidence_threshold=0.95
+)
+```
+
+---
+
+# status()
+
+## Objetivo
+
+Retornar o estado atual do Live Audio Intelligence.
+
+Entre as informações disponíveis:
+
+- contexto atual;
+- modo de operação;
+- assistências habilitadas;
+- intenções detectadas;
+- nível de confiança;
+- recomendações ativas;
+- estado geral da IA.
+
+---
+
+# history()
+
+## Objetivo
+
+Consultar o histórico de decisões e assistências produzidas.
+
+Exemplo:
+
+```text
+10:32
+
+Smart Unmute
+
+Confidence: 98%
+
+Executado
+
+----------------------
+
+10:35
+
+Smart HPF
+
+Confidence: 94%
+
+Recomendado
+
+Não executado
+```
+
+O histórico poderá ser utilizado para auditoria, análise e depuração.
+
+---
+
+# capabilities()
+
+## Objetivo
+
+Informar quais recursos estão disponíveis na instalação atual.
+
+Exemplo de retorno:
+
+```text
+Assistances
+
+- Smart Unmute
+- Smart EQ
+- Smart Gain
+
+Modos
+
+- Monitoramento
+- Assistido
+- Sensitive
+
+Knowledge Version
+
+1.4
+
+Learning
+
+Ativado
+
+Automatic Actions
+
+Disponível
+```
+
+Este método permitirá que aplicações externas adaptem automaticamente sua interface conforme as capacidades disponíveis.
+
+---
+
+# Responsabilidades
+
+A Public API é responsável por:
+
+- disponibilizar uma interface única para o Live Audio Intelligence;
+- encaminhar solicitações aos módulos internos;
+- abstrair a arquitetura da plataforma;
+- padronizar entradas e saídas;
+- preservar compatibilidade entre versões;
+- impedir acesso direto aos componentes internos.
+
+---
+
+# Não é responsabilidade
+
+A Public API não deverá:
+
+- analisar áudio;
+- detectar intenções;
+- interpretar contexto;
+- consultar diretamente o Knowledge Engine;
+- tomar decisões;
+- executar ações na console;
+- implementar regras de negócio.
+
+Sua única responsabilidade é disponibilizar uma interface pública para acesso ao Live Audio Intelligence.
+
+---
+
+# Dependências
+
+A Public API depende de:
+
+- I-105.1 — Models;
+- I-105.2 — Audio Analysis;
+- I-105.3 — Intent Detection;
+- I-105.4 — Context Engine;
+- I-105.5 — Assistances.
+
+Não deverá depender diretamente de:
+
+- Console;
+- Repository;
+- Cache;
+- Knowledge Engine;
+- Decision Engine;
+- Safety Engine;
+- Action Engine.
+
+Toda comunicação ocorrerá através das interfaces públicas dos respectivos módulos.
+
+---
+
+# Princípios Arquiteturais
+
+A Public API:
+
+✔ expõe uma interface única para toda a IA;
+
+✔ oculta completamente a arquitetura interna;
+
+✔ permanece estável entre versões;
+
+✔ desacopla consumidores dos motores internos;
+
+✔ facilita integrações futuras;
+
+✔ permite evolução da plataforma sem quebrar compatibilidade.
+
+A Public API:
+
+✘ não implementa lógica de negócio;
+
+✘ não executa ações;
+
+✘ não toma decisões;
+
+✘ não interpreta eventos;
+
+✘ não conhece detalhes internos dos motores inteligentes.
+
+---
+
+# Resultado Esperado
+
+Ao final do **I-105.6**, todo o **Live Audio Intelligence** poderá ser utilizado através de uma única interface pública, simples, estável e desacoplada.
+
+Aplicações externas, interfaces gráficas, plugins e futuros módulos da plataforma poderão consumir os recursos da IA sem depender da implementação interna dos motores, garantindo evolução contínua da arquitetura com total compatibilidade entre versões.
 
 ---
 
 # I-105.7 — Integração Final
 
-**Status:** ⏳ Previsto
+**Versão:** 1.0
 
-## Objetivo
+**Status:** ✅ Concluído
 
-Integrar todos os módulos desenvolvidos no I-105 em um único motor funcional.
+---
 
-Esta etapa validará toda a comunicação entre:
+# Objetivo
+
+Integrar todos os módulos desenvolvidos no **I-105 — Live Audio Intelligence** em um único motor funcional.
+
+Esta etapa validará toda a comunicação entre os componentes internos do Live Audio Intelligence, garantindo que todos operem de forma integrada, consistente e desacoplada.
+
+---
+
+# Módulos Integrados
+
+Serão integrados:
 
 - Models;
 - Audio Analysis;
 - Intent Detection;
 - Context Engine;
 - Assistances;
-- Public API;
+- Public API.
+
+Também serão validadas as integrações com os motores externos da plataforma:
+
 - AI Supervisor;
 - Decision Engine;
 - Safety Engine;
 - Action Engine.
 
-Também serão realizados:
+---
+
+# Validações
+
+Esta etapa realizará:
 
 - testes integrados;
 - testes de desempenho;
 - validação arquitetural;
-- validação dos fluxos oficiais;
+- validação dos pipelines oficiais;
+- validação dos modelos;
+- validação das assistências;
 - validação dos níveis de confiança;
-- validação das assistências.
+- validação da API pública;
+- validação da comunicação entre os motores.
 
 ---
 
-# Resultado esperado
+# Fluxo Oficial Validado
+
+```text
+Continuous Monitoring
+
+↓
+
+Audio Analysis
+
+↓
+
+Evidence
+
+↓
+
+Intent Detection
+
+↓
+
+Intent
+
+↓
+
+Context Engine
+
+↓
+
+Assistances
+
+↓
+
+Public API
+
+↓
+
+AI Supervisor
+
+↓
+
+Decision Engine
+
+↓
+
+Safety Engine
+
+↓
+
+Action Engine
+```
+
+---
+
+# Fora do Escopo
+
+Esta etapa não implementa:
+
+- tomada de decisão automática;
+- validação de segurança;
+- execução de comandos na console;
+- aprendizado contínuo;
+- recuperação automática.
+
+Essas responsabilidades pertencem às próximas fases do roadmap.
+
+---
+
+# Resultado Esperado
 
 Ao concluir o **I-105 — Live Audio Intelligence**, o Audio Copilot será capaz de:
 
@@ -1715,88 +2158,428 @@ Ao concluir o **I-105 — Live Audio Intelligence**, o Audio Copilot será capaz
 - produzir evidências técnicas em tempo real;
 - identificar intenções prováveis de operadores, músicos e locutores;
 - compreender o contexto operacional da apresentação;
+- reconhecer eventos relevantes durante a operação;
 - disponibilizar assistências inteligentes padronizadas;
 - calcular níveis de confiança para cada recomendação;
-- disponibilizar uma API pública única para integração com os demais motores da plataforma;
-- fornecer todas as informações necessárias para que o **AI Supervisor**, o **Decision Engine**, o **Safety Engine** e o **Action Engine** possam tomar decisões e executar ações automáticas de forma segura.
+- explicar tecnicamente cada assistência produzida;
+- disponibilizar uma API pública única para integração com os demais motores da plataforma.
 
-O **I-105** representa a camada de inteligência perceptiva do Audio Copilot.
+Ao término desta etapa, o Live Audio Intelligence estará completamente preparado para fornecer informações estruturadas ao restante da arquitetura.
 
-Embora ainda não execute comandos diretamente na console, ele entrega toda a capacidade necessária para que os motores responsáveis pela decisão, validação e execução automática atuem nas etapas seguintes do roadmap.
+A partir das próximas fases do roadmap:
+
+- **I-106 — Decision Engine** decidirá qual ação deverá ser executada;
+- **I-107 — Learning Engine** permitirá a evolução contínua do sistema;
+- **I-108 — Safety Engine** validará se a ação é segura;
+- **I-109 — Action Engine** executará os comandos automaticamente na console.
+
+---
+
+# Conclusão
+
+O **I-105** representa a conclusão da camada de inteligência perceptiva do Audio Copilot.
+
+Ao final desta fase, o sistema será capaz de perceber, analisar, interpretar e compreender completamente o ambiente de áudio ao vivo.
+
+Embora ainda não execute comandos diretamente na console, toda a inteligência necessária para decisões automáticas estará pronta e disponível para os motores responsáveis pelas próximas etapas da arquitetura.
 
 
 ---
 
-# Parte 3 — Motores de Decisão e Automação
-
-Esta etapa do roadmap reúne os motores responsáveis por transformar a inteligência produzida pelo **Live Audio Intelligence** em ações reais sobre a console, sempre de forma segura, auditável e reversível.
+# Parte 3 — Inteligência, Automação e Execução
 
 ---
 
 # I-106 — Decision Engine
 
-**Status:** ⏳ Previsto
-
-## Objetivo
-
-Receber as informações produzidas pelo **AI Supervisor**, consultar o **Knowledge Engine** e determinar qual assistência inteligente deverá ser utilizada em cada situação.
-
-O Decision Engine **não executa comandos na console**. Sua responsabilidade é decidir **o que deve ser feito**.
+**Status:** ✅ Concluído
 
 ---
 
-## Responsabilidades
+# Objetivo
+
+Receber todas as evidências produzidas pelo ecossistema de Inteligência Artificial do Audio Copilot, interpretar o contexto operacional e decidir quais ações deverão ser executadas.
+
+O Decision Engine representa o núcleo responsável pela tomada de decisão da plataforma.
+
+Seu papel é determinar **o que deve ser feito**, sem conhecer detalhes de protocolos, fabricantes ou modelos de consoles.
+
+Todas as decisões são produzidas utilizando um conjunto de ações genéricas da plataforma.
+
+A execução das ações será responsabilidade exclusiva dos módulos posteriores da arquitetura.
+
+---
+
+# Responsabilidades
+
+O Decision Engine será responsável por:
 
 - interpretar recomendações do AI Supervisor;
 - consultar o Knowledge Engine;
-- selecionar a assistência mais adequada;
-- definir parâmetros iniciais para cada assistência;
-- atribuir prioridade às ações;
-- resolver conflitos entre múltiplas recomendações;
-- gerar um plano de ação para o Safety Engine.
+- consultar o Learning Engine;
+- considerar preferências da instalação;
+- considerar preferências do operador;
+- interpretar o contexto operacional;
+- consolidar múltiplas evidências;
+- resolver conflitos entre recomendações;
+- selecionar assistências inteligentes;
+- calcular prioridades;
+- calcular nível de confiança da decisão;
+- gerar planos de ação;
+- produzir ações independentes da console.
 
 ---
 
-## Entradas
+# Entradas
 
-- AI Supervisor;
-- Context Engine;
-- Intent Detection;
-- Confidence Score;
-- Knowledge Engine;
-- configuração do operador.
+O Decision Engine poderá receber informações provenientes de diversos módulos.
 
----
+## AI Supervisor
 
-## Saídas
-
-- plano de ação;
-- assistência selecionada;
-- parâmetros sugeridos;
-- prioridade da ação.
+- recomendações consolidadas;
+- hipóteses;
+- diagnósticos.
 
 ---
 
-## Fora do escopo
+## Knowledge Engine
 
-O Decision Engine não deverá:
+- conhecimento técnico;
+- regras oficiais;
+- limitações técnicas;
+- boas práticas.
 
-- alterar parâmetros da console;
+---
+
+## Learning Engine
+
+- preferências aprendidas;
+- padrões recorrentes;
+- histórico da instalação;
+- perfil dos operadores.
+
+---
+
+## Context Engine
+
+- tipo de evento;
+- momento da apresentação;
+- ambiente;
+- operador ativo;
+- perfil da equipe.
+
+---
+
+## Intent Detection
+
+- intenção detectada;
+- probabilidade;
+- classificação.
+
+---
+
+## Confidence Score
+
+- confiança das evidências;
+- confiança da IA;
+- confiança do aprendizado.
+
+---
+
+## Configuração da instalação
+
+- modo operacional;
+- autonomia permitida;
+- canais protegidos;
+- limites configurados.
+
+---
+
+# Processo Decisório
+
+O Decision Engine seguirá, de forma simplificada, o seguinte fluxo:
+
+```text
+Evidências
+
+↓
+
+Consolidação
+
+↓
+
+Consulta ao Knowledge Engine
+
+↓
+
+Consulta ao Learning Engine
+
+↓
+
+Resolução de Conflitos
+
+↓
+
+Definição de Prioridade
+
+↓
+
+Plano de Ação
+
+↓
+
+Ações Genéricas
+```
+
+---
+
+# Plano de Ação
+
+O resultado principal do Decision Engine não será um comando.
+
+Será um **Plano de Ação**.
+
+Exemplo:
+
+```text
+Plano #418
+
+Prioridade:
+Alta
+
+Confiança:
+97%
+
+Objetivo:
+Reduzir risco de microfonia
+
+Ações:
+
+SET_GAIN(Channel 5, -3 dB)
+
+SET_EQ(Channel 5, Notch 3150Hz)
+
+MONITOR(10 s)
+
+Caso persista:
+
+MUTE(Channel 5)
+```
+
+Observe que ainda não existe qualquer referência à console utilizada.
+
+---
+
+# Modelo de Ações
+
+Todas as ações são independentes do fabricante.
+
+Exemplos:
+
+## Canais
+
+- MUTE
+- UNMUTE
+- SET_GAIN
+- SET_DELAY
+- SET_POLARITY
+
+---
+
+## Equalização
+
+- SET_EQ
+- RESET_EQ
+- ENABLE_EQ
+- DISABLE_EQ
+
+---
+
+## Compressor
+
+- SET_COMPRESSOR
+- BYPASS_COMPRESSOR
+
+---
+
+## Gate
+
+- SET_GATE
+- BYPASS_GATE
+
+---
+
+## Filtros
+
+- SET_HPF
+- SET_LPF
+
+---
+
+## AUX
+
+- SET_AUX
+- MUTE_AUX
+
+---
+
+## FX
+
+- SET_FX
+- ENABLE_FX
+- DISABLE_FX
+
+---
+
+## Snapshots
+
+- LOAD_SNAPSHOT
+- SAVE_SNAPSHOT
+
+---
+
+## Sistema
+
+- REQUEST_RESCAN
+- REQUEST_RECOVERY
+- GENERATE_ALERT
+
+---
+
+# Priorização
+
+Cada decisão receberá uma prioridade.
+
+Exemplo:
+
+| Prioridade | Situação |
+|------------|----------|
+| Crítica | risco imediato |
+| Alta | qualidade comprometida |
+| Média | melhoria recomendada |
+| Baixa | otimização opcional |
+| Informativa | apenas registrar |
+
+---
+
+# Resolução de Conflitos
+
+O Decision Engine deverá resolver automaticamente conflitos.
+
+Exemplo:
+
+Assistência A
+
+```text
+Aumentar ganho
+```
+
+Assistência B
+
+```text
+Reduzir ganho
+```
+
+Resultado:
+
+```text
+Selecionar apenas uma ação.
+
+ou
+
+Solicitar intervenção do operador.
+
+ou
+
+Descartar ambas.
+```
+
+---
+
+# Critérios de Decisão
+
+As decisões poderão considerar:
+
+- nível de confiança;
+- prioridade;
+- contexto;
+- regras do Knowledge Engine;
+- histórico do Learning Engine;
+- modo operacional;
+- limites configurados;
+- preferências do operador.
+
+---
+
+# Resultado Produzido
+
+O Decision Engine produzirá objetos estruturados.
+
+Exemplo:
+
+```python
+Decision
+
+ActionPlan
+
+DecisionReason
+
+DecisionPriority
+
+DecisionConfidence
+
+DecisionEvidence
+```
+
+Esses objetos serão consumidos pelo Safety Engine.
+
+---
+
+# Fora do Escopo
+
+O Decision Engine nunca deverá:
+
+- comunicar-se diretamente com consoles;
+- conhecer protocolos de fabricantes;
+- conhecer Drivers;
 - executar comandos;
-- ignorar regras de segurança;
-- comunicar-se diretamente com a Ui24R.
+- alterar parâmetros da console;
+- ignorar regras do Safety Engine;
+- ignorar limites configurados;
+- modificar aprendizado do Learning Engine.
 
+---
+
+# Princípios
+
+- totalmente desacoplado da console;
+- decisões explicáveis;
+- determinístico sempre que possível;
+- auditável;
+- testável;
+- independente de fabricante;
+- independente de protocolo;
+- baseado em evidências;
+- orientado por confiança.
+
+---
+
+# Resultado Esperado
+
+Ao concluir esta etapa, o Audio Copilot será capaz de transformar evidências produzidas pelos motores inteligentes em planos de ação consistentes, priorizados e independentes do hardware utilizado.
+
+O Decision Engine passará a representar o núcleo de tomada de decisão da plataforma, permitindo que todas as ações futuras sejam executadas de forma segura, rastreável e desacoplada dos fabricantes de consoles.
 ---
 
 # I-107 — Learning Engine
 
-**Status:** ⏳ Previsto
+**Status:** ✅ Concluído
 
 ## Objetivo
 
-Permitir que cada instalação evolua continuamente sem alterar a Biblioteca Oficial do sistema.
+Permitir que cada instalação evolua continuamente sem modificar a Biblioteca Oficial do sistema.
 
-Todo aprendizado será local e específico de cada igreja, teatro ou instalação.
+Todo aprendizado será local e específico de cada ambiente.
 
 ---
 
@@ -1805,14 +2588,12 @@ Todo aprendizado será local e específico de cada igreja, teatro ou instalaçã
 - comportamento do operador;
 - preferências de mixagem;
 - padrões da equipe técnica;
-- padrões dos músicos;
-- características do pastor;
-- comportamento dos vocalistas;
+- características dos músicos;
 - resposta acústica do ambiente;
-- padrões recorrentes de utilização;
 - eficácia das recomendações;
 - eficácia das ações automáticas;
-- histórico de ajustes realizados.
+- padrões recorrentes de utilização;
+- características específicas da instalação.
 
 ---
 
@@ -1832,21 +2613,20 @@ Todo aprendizado será local e específico de cada igreja, teatro ou instalaçã
 - aprendizado totalmente local;
 - aprendizado configurável;
 - aprendizado reversível;
-- aprendizado auditável.
+- aprendizado auditável;
+- independente da console utilizada.
 
 ---
 
 # I-108 — Safety Engine
 
-**Status:** ⏳ Previsto
+**Status:** ✅ Concluído
 
 ## Objetivo
 
 Garantir que nenhuma ação automática coloque a operação em risco.
 
-Toda ação produzida pelo Decision Engine deverá obrigatoriamente passar pelo Safety Engine antes de chegar à console.
-
-O Safety Engine decide **se uma ação pode ou não ser executada**.
+Toda ação produzida pelo Decision Engine deverá obrigatoriamente passar pelo Safety Engine antes da execução.
 
 ---
 
@@ -1857,8 +2637,8 @@ O Safety Engine decide **se uma ação pode ou não ser executada**.
 - proteger canais críticos;
 - limitar alterações simultâneas;
 - impedir conflitos entre assistências;
-- validar níveis de confiança mínimos;
-- respeitar o modo de operação selecionado;
+- validar níveis mínimos de confiança;
+- respeitar o modo operacional;
 - impedir ações fora dos limites definidos pelo operador;
 - registrar auditoria das validações.
 
@@ -1871,19 +2651,6 @@ O Safety Engine decide **se uma ação pode ou não ser executada**.
 - Sensitive;
 - Semiautomático;
 - Totalmente Automático.
-
----
-
-## Exemplos
-
-O Safety Engine poderá impedir ações como:
-
-- abrir um microfone bloqueado;
-- alterar ganho acima do limite permitido;
-- modificar canais protegidos;
-- executar duas assistências incompatíveis simultaneamente;
-- aplicar alterações durante um snapshot protegido;
-- executar ações com baixo nível de confiança.
 
 ---
 
@@ -1901,66 +2668,24 @@ Nenhuma ação automática será executada sem passar pela validação do Safety
 
 Executar na console as ações aprovadas pelo Safety Engine.
 
-O Action Engine representa a camada responsável por transformar decisões inteligentes em comandos reais enviados à mesa de som.
-
-Ele decide **como executar**, mas não **o que executar**.
+Toda comunicação com a console ocorre exclusivamente através do **Console Driver Framework**.
 
 ---
 
 ## Responsabilidades
 
-- comunicar-se com a console utilizando APIs públicas;
-- executar comandos aprovados pelo Safety Engine;
-- aplicar alterações de forma segura;
-- confirmar a execução;
-- detectar falhas na execução;
-- registrar auditoria;
-- notificar o Recovery Engine quando necessário.
+- executar ações aprovadas;
+- solicitar operações ao Console Driver Framework;
+- confirmar execuções;
+- detectar falhas;
+- iniciar rollback quando necessário;
+- registrar auditoria.
 
 ---
 
-## Será capaz de executar
-
-- mute;
-- unmute;
-- ajuste de ganho;
-- alteração de HPF;
-- alteração de LPF;
-- ajuste de equalização;
-- configuração de compressor;
-- configuração de gate;
-- alteração de AUX;
-- alteração de FX;
-- alteração de roteamentos;
-- troca de snapshots;
-- recuperação de parâmetros;
-- demais comandos suportados pela console.
-
----
-
-## Princípios
-
-O Action Engine:
-
-- nunca toma decisões;
-- nunca ignora o Safety Engine;
-- utiliza exclusivamente APIs públicas;
-- registra todas as alterações;
-- executa apenas comandos autorizados;
-- suporta reversão automática quando aplicável.
-
----
-
-# Resultado esperado
-
-Ao final desta etapa, o Audio Copilot possuirá todos os motores necessários para executar ações automáticas de forma segura.
-
-O fluxo oficial passará a ser:
+## Fluxo
 
 ```text
-AI Supervisor
-        │
-        ▼
 Decision Engine
         │
         ▼
@@ -1970,235 +2695,910 @@ Safety Engine
 Action Engine
         │
         ▼
+Console Driver Framework
+        │
+        ▼
+Driver da Console
+        │
+        ▼
 Console
 ```
 
-Com essa arquitetura:
+---
 
-- o **AI Supervisor** coordena a inteligência da plataforma;
-- o **Decision Engine** decide o que deve ser feito;
-- o **Safety Engine** valida se a ação pode ser executada;
-- o **Action Engine** executa o comando na console.
+## Resultado esperado
 
-Essa separação de responsabilidades torna a arquitetura mais segura, desacoplada, testável e preparada para futuras expansões.
+Executar comandos reais de forma segura, desacoplada e independente do fabricante da console.
 
 ---
 
-# Parte 4 — Plataforma, Interface e Implantação
-
-Esta etapa conclui o roadmap do Audio Copilot, fornecendo toda a infraestrutura necessária para que o sistema possa ser instalado, utilizado e administrado em ambientes reais, funcionando de forma totalmente local, segura e intuitiva.
-
----
-
-# I-110 — Local AI Platform
+# I-110 — Console Driver Framework
 
 **Status:** ⏳ Previsto
+
+---
+
+# Objetivo
+
+Disponibilizar toda a infraestrutura necessária para permitir que o Audio Copilot opere com diferentes fabricantes e modelos de mesas de som digitais, mantendo todos os demais motores completamente independentes do hardware.
+
+O Console Driver Framework será responsável por descobrir, conectar, comunicar e abstrair qualquer console suportada pela plataforma.
+
+Nenhum outro módulo conhecerá protocolos específicos de fabricantes.
+
+---
+
+# Visão Geral
+
+```text
+               Audio Copilot
+                     │
+                     ▼
+         Console Driver Framework
+                     │
+     ┌───────────────┼────────────────┐
+     ▼               ▼                ▼
+ Ui24R Driver   Duonn Driver     X32 Driver
+     ▼               ▼                ▼
+  Console        Console         Console
+```
+
+---
+
+# Responsabilidades
+
+O Console Driver Framework será responsável por:
+
+- localizar consoles na rede;
+- estabelecer conexão;
+- gerenciar sessões;
+- abstrair protocolos proprietários;
+- traduzir comandos genéricos da plataforma;
+- monitorar estados da console;
+- disponibilizar capacidades do equipamento;
+- detectar limitações do hardware;
+- fornecer uma API única para todos os motores.
+
+---
+
+# Estrutura prevista
+
+```text
+console_drivers/
+
+    framework/
+
+    base/
+
+    discovery/
+
+    registry/
+
+    capabilities/
+
+    transport/
+
+    ui24r/
+
+    duonn/
+
+    x32/
+
+    m32/
+
+    wing/
+
+    dm3/
+
+    sq/
+
+    qu/
+
+    avantis/
+
+    custom/
+```
+
+---
+
+# Componentes do Framework
+
+## Driver Registry
+
+Responsável por registrar todos os drivers disponíveis.
+
+Exemplo:
+
+- Ui24R Driver
+- Duonn Atrium Driver
+- Behringer X32 Driver
+- Yamaha DM3 Driver
+- Allen & Heath SQ Driver
+- Drivers futuros
+
+---
+
+## Driver Discovery
+
+Responsável por localizar automaticamente consoles na rede.
+
+Será utilizado durante:
+
+- instalação;
+- configuração inicial;
+- troca de console;
+- reconexão automática.
+
+---
+
+## Driver Capabilities
+
+Cada driver deverá informar automaticamente quais recursos suporta.
+
+Exemplo:
+
+```text
+Gain
+
+EQ
+
+Compressor
+
+Gate
+
+Delay
+
+FX
+
+Snapshots
+
+Scenes
+
+Mute Groups
+
+DCA
+
+MIDI
+
+OSC
+
+Metering
+
+RTA
+```
+
+Dessa forma o Audio Copilot adapta automaticamente suas funcionalidades.
+
+---
+
+## Driver Transport
+
+Camada responsável pela comunicação física.
+
+Cada driver poderá utilizar diferentes tecnologias:
+
+- HTTP
+- HTTPS
+- WebSocket
+- TCP
+- UDP
+- OSC
+- MIDI
+- APIs proprietárias
+- protocolos binários
+- futuras APIs oficiais
+
+---
+
+# Processo de Configuração Inicial
+
+Durante a primeira execução do Audio Copilot, o usuário deverá selecionar a marca e o modelo da console.
+
+Exemplo:
+
+```text
+Fabricante
+
+( ) Soundcraft
+
+( ) Behringer
+
+( ) Yamaha
+
+( ) Allen & Heath
+
+( ) Duonn
+
+( ) Outro
+```
+
+Após selecionar o modelo, o sistema iniciará o processo de descoberta.
+
+---
+
+# Descoberta Automática
+
+Inspirada no assistente de instalação de impressoras.
+
+Fluxo:
+
+```text
+Selecionar modelo
+
+↓
+
+Verificar interfaces de rede
+
+↓
+
+Wi-Fi
+
+Ethernet
+
+↓
+
+Identificar gateways
+
+↓
+
+Escanear sub-redes
+
+↓
+
+Localizar consoles compatíveis
+
+↓
+
+Console encontrada
+
+↓
+
+Validar Driver
+
+↓
+
+Testar comunicação
+
+↓
+
+Salvar configuração
+```
+
+O Driver Discovery poderá utilizar:
+
+- broadcast;
+- multicast;
+- mDNS;
+- SSDP;
+- protocolos específicos;
+- portas conhecidas;
+- assinaturas de fabricantes.
+
+---
+
+# Configuração Manual
+
+Caso a descoberta automática não encontre nenhuma console, o operador poderá informar manualmente o endereço IP.
+
+Exemplo:
+
+```text
+IP da console
+
+192.168.0.50
+
+[ Testar conexão ]
+```
+
+Após validar a comunicação, a configuração será armazenada.
+
+---
+
+# Tecnologias de Comunicação
+
+Cada driver poderá utilizar diferentes formas de comunicação.
+
+Exemplos:
+
+## Soundcraft Ui24R
+
+- HTTP
+- WebSocket
+- API REST
+- TCP/IP
+
+---
+
+## Duonn Atrium 20S
+
+- HTTP
+- WebSocket
+- TCP/IP
+- Porta 8088
+- Frames binários
+- CRC16 Modbus
+
+---
+
+## Behringer X32
+
+- OSC
+- UDP
+
+---
+
+## Yamaha DM3
+
+- protocolo proprietário
+- APIs futuras
+
+---
+
+## Allen & Heath
+
+- protocolo proprietário
+- APIs futuras
+
+---
+
+# Filosofia
+
+O Audio Copilot nunca dependerá de um protocolo específico.
+
+Todos os motores trabalharão apenas com ações genéricas.
+
+Exemplo:
+
+```text
+SET_GAIN
+
+↓
+
+Driver
+
+↓
+
+Comando específico da console
+```
+
+---
+
+# Fluxo de Execução
+
+```text
+Decision Engine
+
+↓
+
+Safety Engine
+
+↓
+
+Action Engine
+
+↓
+
+Console Driver Framework
+
+↓
+
+Driver
+
+↓
+
+Console
+```
+
+---
+
+# Fluxo de Monitoramento
+
+```text
+Console
+
+↓
+
+Driver
+
+↓
+
+Framework
+
+↓
+
+Continuous Monitoring
+
+↓
+
+Audio Events
+```
+
+---
+
+# Compatibilidade
+
+O Framework permitirá adicionar novos fabricantes sem alterar qualquer motor inteligente.
+
+Para suportar uma nova console será necessário apenas:
+
+1. criar um novo Driver;
+2. registrar o Driver;
+3. implementar os recursos suportados.
+
+Nenhum outro módulo sofrerá alterações.
+
+---
+
+# Requisitos para novos Drivers
+
+Todo Driver deverá implementar obrigatoriamente:
+
+- conexão;
+- desconexão;
+- descoberta;
+- leitura de canais;
+- leitura de parâmetros;
+- monitoramento;
+- execução de comandos;
+- consulta de capacidades;
+- identificação do firmware;
+- identificação do modelo;
+- identificação da versão do protocolo.
+
+---
+
+# Compatibilidade Parcial
+
+Nem todas as consoles possuirão exatamente os mesmos recursos.
+
+Exemplo:
+
+```text
+Ui24R
+
+✓ Gate
+
+✓ EQ
+
+✓ FX
+
+✓ Snapshot
+
+✓ Automação
+
+Duonn
+
+✓ Gate
+
+✓ EQ
+
+✓ FX
+
+✓ Snapshot
+
+✗ Automação Avançada
+```
+
+O Driver informará automaticamente essas limitações ao Framework.
+
+---
+
+# Extensibilidade
+
+O projeto deverá ser preparado para suportar:
+
+- APIs oficiais;
+- APIs futuras;
+- protocolos proprietários;
+- protocolos reversamente documentados;
+- drivers desenvolvidos pela comunidade;
+- plugins de terceiros.
+
+---
+
+# Princípios
+
+- independência de fabricante;
+- API única para toda a plataforma;
+- responsabilidade única;
+- baixo acoplamento;
+- alta extensibilidade;
+- descoberta automática;
+- configuração manual como alternativa;
+- comunicação totalmente auditável;
+- testes independentes por Driver.
+
+---
+
+# Resultado esperado
+
+Ao final desta etapa, o Audio Copilot será capaz de operar com diferentes fabricantes de consoles digitais utilizando exatamente os mesmos motores inteligentes.
+
+A adição de uma nova mesa de som exigirá apenas o desenvolvimento de um novo Driver, sem qualquer alteração na arquitetura principal da plataforma.
+---
+
+# Parte 4 — Plataforma
+
+Esta parte reúne os módulos responsáveis pela infraestrutura de execução, interação com o usuário, gerenciamento da instalação e preparação do ambiente operacional do Audio Copilot.
+
+Os módulos desta etapa fornecem toda a base necessária para que os motores inteligentes operem de forma integrada, segura e independente da plataforma utilizada.
+
+---
+
+# I-111 — Local AI Platform
+
+**Status:** ⏳ Previsto
+
+---
 
 ## Objetivo
 
 Disponibilizar toda a infraestrutura necessária para execução local dos modelos de Inteligência Artificial utilizados pelo Audio Copilot.
 
-Todo o processamento de IA deverá ocorrer localmente, sem dependência de conexão com a Internet.
+Todo o processamento deverá ocorrer localmente, preservando a privacidade do usuário e eliminando a dependência de conexão permanente com a Internet.
 
 ---
 
 ## Responsabilidades
 
-- instalar o ambiente de execução da IA;
-- gerenciar modelos de IA;
-- realizar download e atualização dos modelos;
-- controlar versões dos modelos;
-- executar inferências localmente;
-- selecionar automaticamente CPU ou GPU;
-- otimizar desempenho conforme o hardware disponível;
-- permitir funcionamento totalmente offline.
+A Local AI Platform será responsável por:
 
----
-
-## Perfis previstos
-
-- Essencial;
-- Avançado;
-- Profissional.
-
-Cada perfil utilizará modelos de IA compatíveis com a capacidade do computador onde o Audio Copilot estiver instalado.
-
----
-
-## Resultado esperado
-
-Ao final desta etapa, toda a inteligência artificial do Audio Copilot funcionará localmente, preservando privacidade, reduzindo latência e eliminando dependências de serviços externos.
-
----
-
-# I-111 — User Experience (UX)
-
-**Status:** ⏳ Previsto
-
-## Objetivo
-
-Desenvolver a interface definitiva do Audio Copilot, proporcionando uma experiência moderna, intuitiva e eficiente para operadores de áudio de diferentes níveis de conhecimento.
-
----
-
-## Inclui
-
-- aplicação Desktop;
-- aplicação Web;
-- Progressive Web App (PWA);
-- dashboards personalizáveis;
-- monitoramento em tempo real;
-- visualização da console;
-- visualização do fluxo de sinal;
-- visualização dos eventos detectados;
-- histórico de recomendações;
-- histórico das decisões automáticas;
-- histórico das ações executadas;
-- auditoria completa;
-- alertas inteligentes;
-- assistente de configuração;
-- geração de relatórios;
-- painéis personalizados.
+- executar os modelos locais de Inteligência Artificial;
+- gerenciar os recursos computacionais da plataforma;
+- otimizar o uso de CPU, GPU e memória;
+- disponibilizar serviços comuns para os motores inteligentes;
+- permitir atualização independente dos modelos de IA;
+- fornecer uma API unificada para utilização dos modelos locais.
 
 ---
 
 ## Princípios
 
-A interface deverá:
-
-- ser intuitiva;
-- priorizar informações relevantes;
-- reduzir a carga cognitiva do operador;
-- permitir acesso rápido às assistências inteligentes;
-- facilitar o acompanhamento das decisões da IA;
-- manter transparência sobre todas as ações executadas.
+- processamento totalmente local;
+- funcionamento offline;
+- independência de serviços em nuvem;
+- privacidade por padrão;
+- modularidade;
+- escalabilidade.
 
 ---
 
-## Resultado esperado
+## Resultado Esperado
 
-O operador poderá acompanhar, compreender e controlar toda a atuação do Audio Copilot por meio de uma interface clara, organizada e responsiva.
+Ao concluir esta etapa, toda a Inteligência Artificial do Audio Copilot poderá ser executada localmente, garantindo baixa latência, maior disponibilidade e total independência de serviços externos.
 
 ---
 
-# I-112 — User & Access Management
+# I-112 — User Experience (UX)
 
 **Status:** ⏳ Previsto
 
+---
+
 ## Objetivo
 
-Implementar um sistema completo de gerenciamento de usuários, perfis e permissões.
+Desenvolver a interface definitiva do Audio Copilot.
 
-Cada usuário terá acesso apenas aos recursos compatíveis com sua função dentro da operação.
+A interface deverá apresentar todas as informações necessárias para que o operador compreenda o estado da plataforma, acompanhe as recomendações produzidas pelos motores inteligentes e interaja com o sistema de maneira simples, intuitiva e transparente.
+
+Além dos recursos existentes, a interface deverá apresentar informações detalhadas da console conectada.
+
+---
+
+## Responsabilidades
+
+O módulo de User Experience será responsável por:
+
+- apresentar o estado da console;
+- exibir diagnósticos produzidos pelos motores inteligentes;
+- permitir configuração da plataforma;
+- apresentar recomendações e justificativas;
+- disponibilizar histórico de ações;
+- permitir gerenciamento das preferências do operador;
+- disponibilizar configurações de privacidade;
+- fornecer acesso ao Programa de Melhoria Contínua.
+
+---
+
+## Exemplo
+
+```text
+Console
+
+DUONN Atrium 20 S
+
+Driver 1.0
+
+Firmware 2.4
+
+Compatibilidade 96%
+
+Recursos
+
+✓ EQ
+✓ Gate
+✓ Compressor
+✓ FX
+✓ Snapshot
+✓ Automação
+```
+
+---
+
+## Princípios
+
+- interface intuitiva;
+- transparência nas decisões da IA;
+- baixa curva de aprendizado;
+- foco na operação ao vivo;
+- acessibilidade;
+- consistência visual.
+
+---
+
+## Resultado Esperado
+
+Ao concluir esta etapa, o operador terá acesso a uma interface moderna, organizada e orientada ao contexto operacional, permitindo acompanhar e controlar todos os recursos da plataforma.
+
+---
+
+# I-113 — User & Access Management
+
+**Status:** ⏳ Previsto
+
+---
+
+## Objetivo
+
+Gerenciar usuários, perfis de acesso e permissões da plataforma.
+
+O módulo deverá controlar quem pode utilizar determinadas funcionalidades do Audio Copilot, garantindo segurança operacional e rastreabilidade das ações realizadas.
+
+---
+
+## Responsabilidades
+
+Será responsável por:
+
+- cadastro de usuários;
+- autenticação;
+- gerenciamento de perfis;
+- controle de permissões;
+- definição de operadores autorizados;
+- histórico de acessos;
+- integração com auditoria da plataforma.
 
 ---
 
 ## Perfis previstos
 
+Exemplos:
+
 - Administrador;
+- Técnico de Áudio;
 - Operador;
-- Técnico;
-- Pastor;
-- Vocalista;
-- Instrumentista;
 - Visitante.
 
----
-
-## Responsabilidades
-
-- autenticação de usuários;
-- gerenciamento de perfis;
-- controle de permissões;
-- configuração dos níveis de autonomia da IA;
-- habilitação e desabilitação de assistências;
-- proteção de funcionalidades críticas;
-- registro de auditoria por usuário.
+Cada perfil poderá possuir permissões específicas para operação, configuração e administração da plataforma.
 
 ---
 
-## Será possível definir
+## Princípios
 
-- quem poderá operar a console;
-- quem poderá alterar configurações;
-- quem poderá habilitar automações;
-- quais assistências estarão disponíveis;
-- quais níveis de autonomia poderão ser utilizados;
-- quais módulos poderão ser acessados.
-
----
-
-## Resultado esperado
-
-Cada instalação poderá configurar regras de acesso específicas para sua equipe, garantindo maior segurança e controle operacional.
+- menor privilégio possível;
+- rastreabilidade;
+- segurança;
+- flexibilidade;
+- independência da console.
 
 ---
 
-# I-113 — Installer & Deployment
+## Resultado Esperado
+
+Ao concluir esta etapa, o Audio Copilot será capaz de controlar diferentes perfis de utilização, protegendo funcionalidades críticas e registrando todas as operações realizadas pelos usuários.
+
+---
+
+# I-114 — Installer & Deployment
 
 **Status:** ⏳ Previsto
 
-## Objetivo
+---
 
-Disponibilizar o instalador oficial do Audio Copilot, acompanhado de um assistente completo de configuração inicial.
+# Objetivo
 
-O objetivo é permitir que uma nova instalação esteja pronta para utilização com o mínimo de configuração manual.
+Disponibilizar o instalador oficial do Audio Copilot.
+
+O Installer & Deployment será responsável por preparar completamente a plataforma para utilização, realizando a configuração inicial da instalação, localizando automaticamente a console, selecionando o Driver adequado e permitindo que o usuário configure as opções de privacidade e participação no Programa de Melhoria Contínua.
+
+Todo o processo deverá ser simples, guiado e transparente, permitindo que o operador coloque o sistema em funcionamento com o mínimo de intervenção manual.
 
 ---
 
-## Cadastro inicial
+# Responsabilidades
 
-Durante a instalação será possível informar:
+O Installer & Deployment será responsável por:
 
-- tipo de ambiente;
-- dimensões do local;
-- capacidade de público;
-- tratamento acústico;
-- console utilizada;
-- sistema de PA;
-- monitores;
-- processadores;
-- microfones;
-- instrumentos;
-- amplificadores;
-- demais equipamentos de áudio.
-
----
-
-## Responsabilidades
-
-- instalar todos os componentes do sistema;
-- validar dependências;
-- configurar serviços necessários;
-- detectar automaticamente a console;
-- criar a configuração inicial da instalação;
-- preparar o ambiente para funcionamento da IA;
-- validar compatibilidade do hardware;
-- permitir atualizações futuras.
+- instalar todos os componentes da plataforma;
+- verificar os requisitos do sistema;
+- detectar interfaces de rede disponíveis;
+- localizar automaticamente a console;
+- identificar fabricante e modelo;
+- selecionar automaticamente o Driver adequado;
+- validar compatibilidade entre Driver e firmware;
+- testar a comunicação com a console;
+- configurar os parâmetros iniciais da instalação;
+- permitir configuração manual quando necessário;
+- configurar os modos de operação do Audio Copilot;
+- permitir participação opcional no Programa de Melhoria Contínua;
+- concluir a instalação com validação completa do ambiente.
 
 ---
 
-## Resultado esperado
+# Fluxo de Instalação
 
-Após a conclusão da instalação, o Audio Copilot estará pronto para operar com uma configuração inicial consistente, permitindo que o operador comece a utilizar o sistema rapidamente.
+```text
+Iniciando instalação
+
+↓
+
+Verificação dos requisitos
+
+↓
+
+Instalação dos componentes
+
+↓
+
+Detecção das interfaces de rede
+
+↓
+
+Localização automática da console
+
+↓
+
+Identificação do fabricante
+
+↓
+
+Seleção automática do Driver
+
+↓
+
+Teste de comunicação
+
+↓
+
+Validação de compatibilidade
+
+↓
+
+Configuração inicial da instalação
+
+↓
+
+Configuração do modo operacional
+
+↓
+
+Programa de Melhoria Contínua (Opcional)
+
+↓
+
+Instalação concluída
+```
 
 ---
 
-# Resultado esperado da Parte 4
+# Descoberta Automática
 
-Ao concluir esta etapa, o Audio Copilot contará com toda a infraestrutura necessária para utilização em ambientes reais.
+Durante a instalação, o sistema tentará localizar automaticamente consoles compatíveis presentes na rede.
 
-O sistema será capaz de:
+Fluxo:
 
-- executar Inteligência Artificial localmente e sem Internet;
-- oferecer uma interface moderna, intuitiva e responsiva;
-- permitir acesso seguro baseado em perfis e permissões;
-- gerenciar diferentes níveis de autonomia da IA;
-- ser instalado e configurado por meio de um assistente guiado;
-- detectar automaticamente a infraestrutura de áudio da instalação;
-- disponibilizar um ambiente completo, seguro e pronto para operação.
+```text
+Selecionar fabricante
 
-Com a conclusão da Parte 4, o roadmap do Audio Copilot estará completo, abrangendo desde a descoberta automática da console até a operação inteligente, segura e totalmente integrada de um verdadeiro copiloto para áudio ao vivo.
+↓
+
+Selecionar modelo
+
+↓
+
+Escanear rede
+
+↓
+
+Console encontrada
+
+↓
+
+Driver compatível localizado
+
+↓
+
+Teste de comunicação
+
+↓
+
+Salvar configuração
+```
+
+O processo poderá utilizar:
+
+- broadcast;
+- multicast;
+- mDNS;
+- SSDP;
+- protocolos específicos;
+- portas conhecidas;
+- assinaturas dos fabricantes.
+
+---
+
+# Configuração Manual
+
+Caso nenhuma console seja encontrada automaticamente, o usuário poderá informar manualmente:
+
+- endereço IP;
+- porta de comunicação;
+- credenciais (quando aplicável).
+
+Após validar a comunicação, a configuração será armazenada para futuras conexões.
+
+---
+
+# Programa de Melhoria Contínua
+
+Ao final da instalação, o usuário poderá optar por participar do Programa de Melhoria Contínua do Audio Copilot.
+
+Essa participação será totalmente opcional e dependerá de autorização explícita do operador.
+
+Exemplo:
+
+```text
+Deseja participar do Programa de Melhoria Contínua?
+
+( ) Sim
+
+( ) Não
+```
+
+Caso aceite, será possível configurar:
+
+- envio automático de diagnósticos;
+- envio manual de relatórios técnicos;
+- compartilhamento de estatísticas anônimas;
+- recebimento de recomendações de atualização;
+- participação em versões de testes (opcional).
+
+Todas essas opções poderão ser alteradas posteriormente nas configurações do sistema.
+
+---
+
+# Princípios
+
+O Installer & Deployment seguirá os seguintes princípios:
+
+- instalação totalmente guiada;
+- configuração automática sempre que possível;
+- configuração manual como alternativa;
+- transparência em todas as etapas;
+- independência de fabricante;
+- validação completa da instalação;
+- consentimento explícito para qualquer compartilhamento de informações;
+- funcionamento integral da plataforma mesmo sem conexão com a Internet.
+
+---
+
+# Resultado Esperado
+
+Ao concluir esta etapa, o Audio Copilot estará completamente instalado, configurado e pronto para operar com a console conectada.
+
+O sistema terá identificado automaticamente o hardware suportado, configurado o Driver adequado, validado a comunicação e preparado toda a infraestrutura necessária para os motores inteligentes da plataforma.
+
+Caso o usuário opte por participar do Programa de Melhoria Contínua, o sistema também estará preparado para enviar diagnósticos, estatísticas de utilização e relatórios técnicos de forma segura, transparente e sempre respeitando as configurações de privacidade definidas pelo operador.
 
 ---
 
@@ -2206,66 +3606,129 @@ Com a conclusão da Parte 4, o roadmap do Audio Copilot estará completo, abrang
 
 Esta seção consolida toda a arquitetura do **Audio Copilot**, demonstrando como cada motor da plataforma se relaciona, quais são os fluxos oficiais de processamento, os princípios arquiteturais adotados e o roadmap completo do projeto.
 
+A arquitetura foi projetada em dois grandes ciclos independentes:
+
+- **Ciclo Operacional**, responsável pelo funcionamento em tempo real durante a operação da console.
+- **Ciclo de Evolução do Produto**, responsável por orientar a evolução contínua da plataforma a partir de diagnósticos e feedbacks enviados voluntariamente pelos usuários.
+
+Essa separação garante que toda a inteligência operacional funcione integralmente de forma local, enquanto a evolução do produto ocorre apenas quando o usuário optar por participar do Programa de Melhoria Contínua.
+
 ---
 
 # Arquitetura Geral
 
 ```text
-                               ┌───────────────────────────┐
-                               │        Soundcraft Ui24R   │
-                               └─────────────┬─────────────┘
-                                             │
-                                             ▼
-                          I-097  Discovery Engine
-                                             │
-                                             ▼
-                    I-098  Audio Signal Graph Engine
-                                             │
-                                             ▼
-                       I-099  Routing Diagnostics
-                                             │
-                                             ▼
-                     I-100  Continuous Monitoring
-                                             │
-                                             ▼
-                 I-105  Live Audio Intelligence
-                                             │
-                         ┌───────────────────┼───────────────────┐
-                         │                   │                   │
-                         ▼                   ▼                   ▼
-                 I-103 AI Supervisor   I-104 Knowledge    I-107 Learning
-                                           Engine             Engine
-                         │
-                         ▼
-                 I-106 Decision Engine
-                         │
-                         ▼
-                  I-108 Safety Engine
-                         │
-                         ▼
-                  I-109 Action Engine
-                         │
-                         ▼
-                         Console
-                         │
-                         ▼
-                I-102 Intelligent Recovery
-                         │
-                         ▼
-                  Auditoria / Histórico
-                         │
-                         ▼
-               I-111 User Experience (UX)
-                         │
-                         ▼
-          I-112 User & Access Management
-                         │
-                         ▼
-               I-110 Local AI Platform
-                         │
-                         ▼
-            I-113 Installer & Deployment
+                           CICLO OPERACIONAL
+═══════════════════════════════════════════════════════════════════════
+
+                          I-097 Discovery Engine
+                                         │
+                                         ▼
+                   I-098 Audio Signal Graph Engine
+                                         │
+                                         ▼
+                     I-099 Routing Diagnostics
+                                         │
+                                         ▼
+                   I-100 Continuous Monitoring
+                                         │
+                                         ▼
+               I-105 Live Audio Intelligence
+                                         │
+                     ┌───────────────────┼───────────────────┐
+                     │                   │                   │
+                     ▼                   ▼                   ▼
+             I-103 AI Supervisor   I-104 Knowledge    I-107 Learning
+                                       Engine             Engine
+                     │
+                     ▼
+             I-106 Decision Engine
+                     │
+                     ▼
+              I-108 Safety Engine
+                     │
+                     ▼
+              I-109 Action Engine
+                     │
+                     ▼
+         I-110 Console Driver Framework
+                     │
+         ┌───────────┼────────────┬──────────────┐
+         ▼           ▼            ▼              ▼
+     Ui24R       Atrium20S      X32          Outros
+     Driver        Driver       Driver        Drivers
+                     │
+                     ▼
+                  Console
+                     │
+                     ▼
+          I-102 Intelligent Recovery
+                     │
+                     ▼
+              Auditoria / Histórico
+                     │
+                     ▼
+             I-112 User Experience (UX)
+                     │
+                     ▼
+        I-113 User & Access Management
+                     │
+                     ▼
+             I-111 Local AI Platform
+                     │
+                     ▼
+          I-114 Installer & Deployment
+
+═══════════════════════════════════════════════════════════════════════
+                 CICLO DE EVOLUÇÃO DO PRODUTO
+═══════════════════════════════════════════════════════════════════════
+
+      Programa de Melhoria Contínua (Opcional)
+                     │
+                     ▼
+             I-201 Telemetry Engine
+                     │
+                     ▼
+      I-202 Diagnostic Report Engine
+                     │
+                     ▼
+           I-203 Feedback Engine
+                     │
+                     ▼
+      I-204 Knowledge Collection
+                     │
+                     ▼
+      I-205 Release Intelligence
+                     │
+                     ▼
+         I-206 Feature Ranking
+                     │
+                     ▼
+ I-207 Anonymous Learning Dataset
+                     │
+                     ▼
+ I-208 Update Recommendation Engine
+                     │
+                     ▼
+       Próximas versões do Audio Copilot
 ```
+
+---
+
+# Visão Geral da Arquitetura
+
+A arquitetura do Audio Copilot foi concebida para separar completamente a operação da evolução do produto.
+
+O **Ciclo Operacional** executa toda a inteligência em tempo real, desde a descoberta da console até a execução segura das ações aprovadas pelo Safety Engine.
+
+Já o **Ciclo de Evolução do Produto** inicia-se após a utilização do sistema e existe exclusivamente para apoiar a melhoria contínua da plataforma. Quando autorizado pelo usuário, o Audio Copilot poderá enviar diagnósticos técnicos, estatísticas de utilização e sugestões para auxiliar a equipe de desenvolvimento na priorização de novas funcionalidades e correções.
+
+Essa separação garante que:
+
+- a operação nunca dependa da Internet;
+- o desempenho do sistema permaneça inalterado;
+- toda coleta de informações seja opcional;
+- o compartilhamento de dados ocorra somente mediante consentimento explícito do operador.
 
 ---
 
@@ -2275,6 +3738,10 @@ Esta seção consolida toda a arquitetura do **Audio Copilot**, demonstrando com
 
 ```text
 Console
+
+↓
+
+Driver
 
 ↓
 
@@ -2299,6 +3766,10 @@ Routing Diagnostics
 
 ```text
 Console
+
+↓
+
+Driver
 
 ↓
 
@@ -2362,6 +3833,14 @@ Action Engine
 
 ↓
 
+Console Driver Framework
+
+↓
+
+Driver da Console
+
+↓
+
 Console
 ```
 
@@ -2374,11 +3853,15 @@ Ação Executada
 
 ↓
 
-Intelligent Recovery
+Driver
 
 ↓
 
-Restauração Automática
+Console
+
+↓
+
+Intelligent Recovery
 
 ↓
 
@@ -2387,7 +3870,7 @@ Auditoria
 
 ---
 
-## Fluxo de Aprendizado
+## Fluxo de Aprendizado Local
 
 ```text
 Operação
@@ -2407,6 +3890,46 @@ Melhoria das Recomendações
 
 ---
 
+## Fluxo de Evolução do Produto
+
+```text
+Operação
+
+↓
+
+Diagnóstico Local
+
+↓
+
+Consentimento do Usuário
+
+↓
+
+Programa de Melhoria Contínua
+
+↓
+
+Telemetry Engine
+
+↓
+
+Diagnostic Report Engine
+
+↓
+
+Knowledge Collection
+
+↓
+
+Release Intelligence
+
+↓
+
+Nova versão do Audio Copilot
+```
+
+---
+
 # Motores da Plataforma
 
 | Motor | Responsabilidade |
@@ -2418,242 +3941,30 @@ Melhoria das Recomendações
 | Live Audio Intelligence | Produzir inteligência contextual |
 | AI Supervisor | Coordenar os motores inteligentes |
 | Knowledge Engine | Fornecer conhecimento técnico oficial |
-| Decision Engine | Decidir quais ações deverão ser executadas |
-| Safety Engine | Validar a segurança das decisões |
-| Action Engine | Executar comandos na console |
-| Intelligent Recovery | Restaurar automaticamente alterações temporárias |
+| Decision Engine | Produzir planos de ação inteligentes |
 | Learning Engine | Aprender continuamente com cada instalação |
-
----
-
-# Pipelines Oficiais
-
-## Pipeline de Descoberta
-
-```text
-Discovery
-
-↓
-
-Console Model
-
-↓
-
-Audio Signal Graph
-
-↓
-
-Routing Diagnostics
-```
-
----
-
-## Pipeline de Inteligência
-
-```text
-Continuous Monitoring
-
-↓
-
-Audio Analysis
-
-↓
-
-Evidence
-
-↓
-
-Intent Detection
-
-↓
-
-Context Engine
-
-↓
-
-AI Supervisor
-```
-
----
-
-## Pipeline de Automação
-
-```text
-AI Supervisor
-
-↓
-
-Decision Engine
-
-↓
-
-Safety Engine
-
-↓
-
-Action Engine
-
-↓
-
-Console
-```
-
----
-
-## Pipeline de Aprendizado
-
-```text
-Console
-
-↓
-
-Histórico
-
-↓
-
-Learning Engine
-
-↓
-
-Aprimoramento das Recomendações
-```
-
----
-
-# Dependências entre os Motores
-
-```text
-Discovery Engine
-        │
-        ▼
-Audio Signal Graph Engine
-        │
-        ▼
-Routing Diagnostics
-        │
-        ▼
-Continuous Monitoring
-        │
-        ▼
-Live Audio Intelligence
-        │
-        ▼
-AI Supervisor
-        │
-        ├──────────────┐
-        ▼              ▼
-Knowledge Engine   Learning Engine
-        │
-        ▼
-Decision Engine
-        │
-        ▼
-Safety Engine
-        │
-        ▼
-Action Engine
-        │
-        ▼
-Intelligent Recovery
-```
-
-Cada motor possui responsabilidade única e comunica-se exclusivamente por interfaces públicas.
-
----
-
-# Modos de Operação
-
-## Monitoramento
-
-- apenas observa;
-- nenhuma ação é executada;
-- registra eventos e métricas.
-
----
-
-## Assistido
-
-- produz recomendações;
-- todas as decisões permanecem com o operador.
-
----
-
-## Sensitive
-
-- executa pequenas ações preventivas;
-- todas as alterações são temporárias;
-- todas as alterações são automaticamente reversíveis.
-
----
-
-## Semiautomático
-
-- executa apenas ações previamente autorizadas;
-- permite cancelamento imediato pelo operador.
-
----
-
-## Totalmente Automático
-
-- executa ações automaticamente;
-- todas as decisões passam pelo Safety Engine;
-- todas as ações são registradas na auditoria.
-
----
-
-# Princípios Arquiteturais
-
-A arquitetura do Audio Copilot segue os seguintes princípios:
-
-## Inteligência desacoplada
-
-Cada motor possui responsabilidade única.
-
----
-
-## APIs públicas
-
-Toda comunicação entre motores ocorre exclusivamente por APIs públicas.
-
----
-
-## Segurança em primeiro lugar
-
-Nenhuma ação automática é executada sem validação do Safety Engine.
-
----
-
-## Auditoria completa
-
-Todas as decisões e ações são registradas.
-
----
-
-## Reversibilidade
-
-Toda alteração automática deve poder ser revertida.
-
----
-
-## Operação offline
-
-Toda a plataforma pode funcionar sem conexão com a Internet.
-
----
-
-## Escalabilidade
-
-Novos motores podem ser adicionados sem alterar os existentes.
-
----
-
-## Modularidade
-
-Cada módulo pode ser desenvolvido, testado e evoluído de forma independente.
+| Safety Engine | Validar a segurança das decisões |
+| Action Engine | Executar ações aprovadas |
+| Console Driver Framework | Abstrair protocolos e gerenciar Drivers |
+| Intelligent Recovery | Restaurar automaticamente alterações temporárias |
+| Local AI Platform | Executar os modelos locais de IA |
+| User Experience | Disponibilizar a interface do sistema |
+| User & Access Management | Gerenciar usuários, permissões e perfis |
+| Installer & Deployment | Instalar e configurar automaticamente a plataforma |
+| Telemetry Engine | Coletar métricas opcionais de utilização |
+| Diagnostic Report Engine | Produzir relatórios técnicos da instalação |
+| Feedback Engine | Receber sugestões, dúvidas e relatos dos usuários |
+| Knowledge Collection | Consolidar informações recebidas das instalações |
+| Release Intelligence | Transformar diagnósticos em conhecimento para evolução |
+| Feature Ranking | Priorizar funcionalidades futuras |
+| Anonymous Learning Dataset | Construir base estatística anonimizada |
+| Update Recommendation Engine | Recomendar atualizações compatíveis com cada instalação |
 
 ---
 
 # Roadmap Consolidado
+
+## Núcleo Operacional
 
 | Fase | Módulo | Situação |
 |------|--------|----------|
@@ -2665,37 +3976,47 @@ Cada módulo pode ser desenvolvido, testado e evoluído de forma independente.
 | I-102 | Intelligent Recovery | ✅ Concluído |
 | I-103 | AI Supervisor | ✅ Concluído |
 | I-104 | Knowledge Engine | ✅ Concluído |
-| I-105 | Live Audio Intelligence | 🚧 Em desenvolvimento |
-| I-105.1 | Models | ✅ Concluído |
-| I-105.2 | Audio Analysis | ✅ Concluído |
-| I-105.3 | Intent Detection | ✅ Concluído |
-| I-105.4 | Context Engine | ✅ Concluído |
-| I-105.5 | Assistances | ✅ Concluído |
-| I-105.6 | Public API | ⏳ Previsto |
-| I-105.7 | Integração Final | ⏳ Previsto |
-| I-106 | Decision Engine | ⏳ Previsto |
-| I-107 | Learning Engine | ⏳ Previsto |
-| I-108 | Safety Engine | ⏳ Previsto |
+| I-105 | Live Audio Intelligence | ✅ Concluído |
+| I-106 | Decision Engine | ✅ Concluído |
+| I-107 | Learning Engine | ✅ Concluído |
+| I-108 | Safety Engine | ✅ Concluído |
 | I-109 | Action Engine | ⏳ Previsto |
-| I-110 | Local AI Platform | ⏳ Previsto |
-| I-111 | User Experience (UX) | ⏳ Previsto |
-| I-112 | User & Access Management | ⏳ Previsto |
-| I-113 | Installer & Deployment | ⏳ Previsto |
+| I-110 | Console Driver Framework | ⏳ Previsto |
+| I-111 | Local AI Platform | ⏳ Previsto |
+| I-112 | User Experience (UX) | ⏳ Previsto |
+| I-113 | User & Access Management | ⏳ Previsto |
+| I-114 | Installer & Deployment | ⏳ Previsto |
+
+---
+
+## Evolução do Produto
+
+| Fase | Módulo | Situação |
+|------|--------|----------|
+| I-201 | Telemetry Engine | ⏳ Futuro |
+| I-202 | Diagnostic Report Engine | ⏳ Futuro |
+| I-203 | Feedback Engine | ⏳ Futuro |
+| I-204 | Knowledge Collection | ⏳ Futuro |
+| I-205 | Release Intelligence | ⏳ Futuro |
+| I-206 | Feature Ranking | ⏳ Futuro |
+| I-207 | Anonymous Learning Dataset | ⏳ Futuro |
+| I-208 | Update Recommendation Engine | ⏳ Futuro |
 
 ---
 
 # Resultado Final
 
-Ao término de todas as fases do roadmap, o Audio Copilot deixará de ser apenas um software de monitoramento para tornar-se um verdadeiro **copiloto inteligente para áudio ao vivo**.
+Ao término de todas as fases do roadmap, o Audio Copilot tornar-se-á uma plataforma universal para consoles digitais, preparada tanto para operar em tempo real quanto para evoluir continuamente ao longo de seu ciclo de vida.
 
 O sistema será capaz de:
 
-- descobrir automaticamente a console e toda a sua estrutura;
+- descobrir automaticamente consoles de diferentes fabricantes;
+- utilizar Drivers específicos para cada protocolo suportado;
 - construir um modelo completo do fluxo de sinal;
 - monitorar continuamente centenas de parâmetros em tempo real;
 - compreender o contexto operacional da apresentação;
 - reconhecer intenções de operadores, músicos e locutores;
-- produzir recomendações inteligentes e justificadas;
+- produzir recomendações inteligentes, explicáveis e justificadas;
 - aprender continuamente com cada instalação;
 - validar automaticamente todas as decisões antes da execução;
 - executar ações diretamente na console quando autorizado;
@@ -2703,7 +4024,281 @@ O sistema será capaz de:
 - registrar todas as decisões e ações para auditoria;
 - operar integralmente sem conexão com a Internet;
 - oferecer uma interface moderna, intuitiva e transparente;
-- adaptar-se a diferentes perfis de usuários e níveis de autonomia;
-- preservar a qualidade da mixagem, reduzir a carga operacional do técnico e aumentar a segurança durante eventos ao vivo.
+- adaptar-se a diferentes fabricantes sem alterar sua inteligência;
+- preservar a qualidade da mixagem, reduzir a carga operacional do técnico e aumentar a segurança durante eventos ao vivo;
+- permitir, opcionalmente, o envio de diagnósticos e estatísticas para apoiar a evolução contínua da plataforma;
+- orientar futuras versões do produto com base em evidências reais de utilização, preservando sempre a privacidade e a autonomia de cada instalação.
 
-Em sua forma completa, o Audio Copilot atuará como um parceiro inteligente e confiável, acompanhando continuamente a operação, antecipando necessidades, protegendo a mixagem e auxiliando o operador na tomada de decisões, sem jamais retirar dele o controle sobre o sistema.
+Em sua forma completa, o Audio Copilot atuará como um parceiro inteligente e confiável, acompanhando continuamente a operação, antecipando necessidades, protegendo a mixagem e auxiliando o operador na tomada de decisões, enquanto evolui de forma consistente a partir da experiência real de sua comunidade de usuários.
+
+---
+
+# Parte 6 — Evolução do Produto (Roadmap Interno)
+
+Esta seção descreve o planejamento de evolução do **Audio Copilot** após seu lançamento comercial.
+
+Diferentemente das partes anteriores, que especificam funcionalidades da plataforma utilizadas durante a operação do sistema, esta parte apresenta a estratégia de evolução contínua do produto.
+
+Seu objetivo é estabelecer os mecanismos que permitirão à equipe de desenvolvimento compreender como o Audio Copilot está sendo utilizado, identificar oportunidades de melhoria e orientar futuras versões da plataforma.
+
+Embora algumas funcionalidades sejam disponibilizadas aos usuários — como envio de diagnósticos, sugestões e verificação de atualizações — a maior parte dos módulos descritos nesta seção constitui uma infraestrutura interna de apoio ao desenvolvimento do produto.
+
+Toda coleta de informações será **opcional** e dependerá sempre de autorização explícita do usuário.
+
+Nenhuma informação será compartilhada automaticamente sem consentimento do operador.
+
+---
+
+# Objetivos
+
+Esta etapa tem como objetivos:
+
+- acompanhar a utilização real do Audio Copilot;
+- compreender as necessidades dos usuários;
+- identificar problemas recorrentes;
+- orientar o planejamento de novas versões;
+- reduzir o tempo entre a identificação de um problema e sua correção;
+- priorizar funcionalidades com base em evidências reais;
+- aumentar continuamente a qualidade da plataforma.
+
+---
+
+# Visão Geral
+
+```text
+                 Usuários do Audio Copilot
+                            │
+                            ▼
+          Programa de Melhoria Contínua (Opcional)
+                            │
+                            ▼
+                  Relatórios e Feedbacks
+                            │
+                            ▼
+               Plataforma Interna da Equipe
+                            │
+        ┌───────────────────┼────────────────────┐
+        ▼                   ▼                    ▼
+ Telemetria           Diagnósticos         Sugestões
+        │                   │                    │
+        └───────────────┬───┴────────────────────┘
+                        ▼
+             Consolidação de Informações
+                        │
+                        ▼
+              Inteligência para Releases
+                        │
+                        ▼
+                Planejamento do Roadmap
+                        │
+                        ▼
+             Próximas versões do Produto
+```
+
+---
+
+# Componentes Planejados
+
+## I-201 — Telemetry Engine
+
+**Status:** ⏳ Futuro
+
+### Objetivo
+
+Coletar métricas técnicas de utilização da plataforma, sempre respeitando as configurações de privacidade definidas pelo usuário.
+
+Exemplos:
+
+- funcionalidades utilizadas;
+- frequência de utilização;
+- versão instalada;
+- modelo da console;
+- versão do Driver;
+- recursos habilitados.
+
+O funcionamento do Audio Copilot não dependerá desse recurso.
+
+---
+
+## I-202 — Diagnostic Report Engine
+
+**Status:** ⏳ Futuro
+
+### Objetivo
+
+Produzir automaticamente relatórios técnicos da instalação para auxiliar a equipe de suporte quando o usuário optar por compartilhá-los.
+
+Exemplos:
+
+- configuração da instalação;
+- versões dos módulos;
+- estado dos motores;
+- mensagens de erro;
+- falhas de comunicação;
+- informações úteis para diagnóstico.
+
+---
+
+## I-203 — Feedback Engine
+
+**Status:** ⏳ Futuro
+
+### Objetivo
+
+Disponibilizar um canal integrado para comunicação entre o usuário e a equipe do Audio Copilot.
+
+Permitirá:
+
+- envio de sugestões;
+- relato de problemas;
+- dúvidas;
+- solicitação de novas funcionalidades;
+- anexação automática de diagnósticos.
+
+---
+
+## I-204 — Knowledge Collection
+
+**Status:** ⏳ Futuro
+
+### Objetivo
+
+Consolidar as informações recebidas das instalações participantes do Programa de Melhoria Contínua.
+
+Permitirá identificar:
+
+- problemas recorrentes;
+- dificuldades operacionais;
+- funcionalidades mais utilizadas;
+- oportunidades de melhoria;
+- necessidades de documentação.
+
+---
+
+## I-205 — Release Intelligence
+
+**Status:** ⏳ Futuro
+
+### Objetivo
+
+Transformar os dados consolidados em conhecimento para orientar a evolução do produto.
+
+Será responsável por identificar automaticamente:
+
+- módulos que necessitam melhorias;
+- funcionalidades pouco utilizadas;
+- recursos mais solicitados;
+- tendências de utilização;
+- prioridades para futuras versões.
+
+---
+
+## I-206 — Feature Ranking
+
+**Status:** ⏳ Futuro
+
+### Objetivo
+
+Classificar automaticamente as funcionalidades desejadas pelos usuários para apoiar a definição do roadmap.
+
+O ranking poderá considerar:
+
+- quantidade de solicitações;
+- impacto operacional;
+- frequência de utilização;
+- prioridade técnica;
+- complexidade de implementação.
+
+---
+
+## I-207 — Anonymous Learning Dataset
+
+**Status:** ⏳ Futuro
+
+### Objetivo
+
+Construir uma base estatística anonimizada para apoiar estudos e melhorias dos algoritmos utilizados pelo Audio Copilot.
+
+Essa base permitirá:
+
+- reduzir falsos positivos;
+- aumentar a precisão das recomendações;
+- melhorar níveis de confiança;
+- validar novos algoritmos.
+
+Nenhuma instalação individual será identificada.
+
+---
+
+## I-208 — Update Recommendation Engine
+
+**Status:** ⏳ Futuro
+
+### Objetivo
+
+Auxiliar os usuários na atualização do Audio Copilot.
+
+Será responsável por recomendar:
+
+- novas versões;
+- atualizações de Drivers;
+- correções importantes;
+- melhorias de desempenho;
+- funcionalidades compatíveis com cada instalação.
+
+---
+
+# Funcionalidades Visíveis ao Usuário
+
+Embora esta etapa represente um roadmap interno, algumas funcionalidades serão disponibilizadas ao usuário final, como:
+
+- participar do Programa de Melhoria Contínua;
+- enviar diagnósticos técnicos;
+- enviar sugestões;
+- relatar problemas;
+- verificar atualizações;
+- receber recomendações de novas versões;
+- participar de versões Beta (opcional).
+
+Todos esses recursos permanecerão configuráveis e poderão ser desativados a qualquer momento.
+
+---
+
+# Princípios
+
+A evolução do produto seguirá os seguintes princípios:
+
+- participação totalmente opcional;
+- consentimento explícito do usuário;
+- transparência sobre todas as informações compartilhadas;
+- respeito à privacidade;
+- anonimização sempre que possível;
+- independência da operação local;
+- funcionamento integral do Audio Copilot mesmo sem acesso à Internet;
+- utilização das informações exclusivamente para evolução da plataforma.
+
+---
+
+# Relação com o Learning Engine
+
+É importante distinguir o **Learning Engine (I-107)** da infraestrutura descrita nesta etapa.
+
+| Learning Engine | Evolução do Produto |
+|-----------------|---------------------|
+| Atua durante a operação | Atua entre versões do produto |
+| Aprende localmente | Aprende com informações consolidadas da comunidade |
+| Beneficia apenas a instalação atual | Beneficia toda a plataforma |
+| Não compartilha informações | Compartilha apenas mediante autorização |
+| Personaliza recomendações locais | Orienta futuras releases |
+
+Os dois mecanismos são independentes e complementares.
+
+---
+
+# Resultado Esperado
+
+Com a implantação desta estratégia, a evolução do Audio Copilot deixará de depender exclusivamente de decisões internas da equipe de desenvolvimento e passará a ser orientada por evidências reais de utilização.
+
+Diagnósticos, sugestões, estatísticas e feedbacks enviados voluntariamente pelos usuários permitirão identificar prioridades, validar novas funcionalidades e direcionar futuras versões da plataforma de forma mais consistente.
+
+Dessa maneira, o Audio Copilot evoluirá continuamente ao longo de seu ciclo de vida, preservando a privacidade dos usuários, mantendo sua operação totalmente independente da Internet e oferecendo melhorias cada vez mais alinhadas às necessidades reais de sua comunidade.

@@ -20,7 +20,9 @@ from src.action_engine.models.action_type import ActionType
 
 
 class PanExecutor(Executor):
-    """Executor responsável por ações de PAN."""
+    """
+    Executor responsável por ações de PAN.
+    """
 
     def supports(self, action: Action) -> bool:
         """
@@ -55,4 +57,7 @@ class PanExecutor(Executor):
         )
 
     def __repr__(self) -> str:
+        """
+        Representação textual do executor.
+        """
         return f"{self.__class__.__name__}()"

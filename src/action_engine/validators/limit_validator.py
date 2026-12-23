@@ -1,77 +1,116 @@
 """
 Audio Copilot IPP
+Action Engine - LimitValidator
 
-M2.7 — Limit Validator
+M2.7 — Validators
 
-Responsável por validar se os parâmetros de uma Action
-estão dentro dos limites permitidos.
+Implementa o Validator responsável por verificar se os parâmetros
+de um ActionPlan permanecem dentro dos limites permitidos.
 
-Este Validator não realiza qualquer alteração na Action.
-Sua única responsabilidade é verificar limites previamente
-informados.
+Este Validator valida exclusivamente os limites previamente
+configurados para cada parâmetro.
 
-Autor: Audio Copilot
+Ele não altera parâmetros, não executa Actions e não toma decisões
+sobre aprovação do plano.
+
+A decisão final pertence ao Safety Engine.
 """
 
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any
 
-from .validation_result import ValidationResult
-from .validator import Validator
+from src.action_engine.models.action_plan import ActionPlan
+from src.action_engine.validators.validation_result import ValidationResult
+from src.action_engine.validators.validator import Validator
 
 
 class LimitValidator(Validator):
     """
-    Validator responsável por validar limites dos parâmetros.
+    Validator responsável pela verificação de limites.
 
-    Nenhum cálculo é realizado.
+    Este Validator verifica se os parâmetros presentes no
+    ActionPlan permanecem dentro dos limites permitidos.
 
-    Apenas verifica se os valores pertencem aos limites
-    previamente definidos.
+    Exemplos de utilização:
+
+        • ganho máximo;
+        • ganho mínimo;
+        • PAN permitido;
+        • frequência máxima;
+        • frequência mínima.
+
+    Fluxo arquitetural:
+
+        ActionPlan
+             ↓
+        LimitValidator
+             ↓
+      ValidationResult
+             ↓
+        Safety Engine
+
+    Este Validator nunca altera os parâmetros recebidos.
     """
 
     def __init__(
         self,
-        limits: Mapping[str, tuple[float | int, float | int]] | None = None,
+        limits: Mapping[
+            str,
+            tuple[float | int, float | int],
+        ]
+        | None = None,
     ) -> None:
         """
-        Inicializa o Validator.
+        Inicializa o LimitValidator.
 
         Parameters
         ----------
         limits:
-            Dicionário contendo os limites permitidos.
+            Dicionário contendo os limites permitidos para cada
+            parâmetro.
 
-            Exemplo:
+            Exemplo::
 
-            {
-                "gain": (-60.0, 20.0),
-                "pan": (-100.0, 100.0),
-            }
+                {
+                    "gain": (-60.0, 20.0),
+                    "pan": (-100.0, 100.0),
+                }
         """
         self._limits = dict(limits or {})
 
-    def supports(self, action: Any) -> bool:
+    def supports(self, plan: ActionPlan) -> bool:
         """
-        Este Validator suporta qualquer Action.
+        Este Validator suporta qualquer ActionPlan.
         """
         return True
 
-    def validate(self, action: Any) -> ValidationResult:
+    def validate(
+        self,
+        plan: ActionPlan,
+    ) -> ValidationResult:
         """
-        Valida todos os parâmetros da Action.
+        Valida os limites dos parâmetros do ActionPlan.
 
-        Espera que a Action possua um atributo
-        chamado 'parameters', contendo um dicionário.
+        Espera que o plano possua um atributo chamado
+        ``parameters`` contendo um dicionário.
 
-        Caso um parâmetro possua limite definido,
-        seu valor deverá estar dentro do intervalo.
+        Apenas os parâmetros configurados em ``limits`` serão
+        avaliados.
         """
-        parameters = getattr(action, "parameters", {})
+        parameters = getattr(plan, "parameters", {})
+
+        if not isinstance(parameters, dict):
+            return ValidationResult(
+                success=False,
+                validator=self.__class__.__name__,
+                message="Parameters must be a dictionary.",
+                code="INVALID_PARAMETERS",
+                severity="ERROR",
+            )
 
         for name, value in parameters.items():
+
             if name not in self._limits:
                 continue
 
@@ -80,23 +119,27 @@ class LimitValidator(Validator):
             if value < minimum or value > maximum:
                 return ValidationResult(
                     success=False,
+                    validator=self.__class__.__name__,
                     message=(
                         f"Parameter '{name}' "
                         f"out of allowed range "
                         f"({minimum}..{maximum})."
                     ),
-                    validator=self.__class__.__name__,
+                    code="LIMIT_EXCEEDED",
+                    severity="ERROR",
                 )
 
         return ValidationResult(
             success=True,
-            message="Validation succeeded.",
             validator=self.__class__.__name__,
+            message="Limit validation succeeded.",
+            code="LIMITS_OK",
+            severity="INFO",
         )
 
     def __repr__(self) -> str:
         """
-        Representação textual do Validator.
+        Retorna uma representação resumida do LimitValidator.
         """
         return (
             f"{self.__class__.__name__}"

@@ -1,142 +1,69 @@
 """
 Audio Copilot IPP
-Action Engine - M2.6 Snapshot Manager
 
-snapshot_manager.py
+M2.4 — SnapshotManager
 
-Implementa o gerenciador oficial de Snapshots do Action Engine.
+Responsável por gerenciar a criação e o armazenamento de Snapshots.
 
-O SnapshotManager é responsável exclusivamente pelo ciclo de vida
-dos Snapshots utilizados durante a execução das Actions.
+Nesta etapa (M2.4), o gerenciamento é realizado apenas em memória.
+Não há integração com a console nem persistência em disco.
 
 Autor: Audio Copilot IPP
 """
 
 from __future__ import annotations
 
-from typing import Dict
-
-from .snapshot import Snapshot
-from .snapshot_exception import SnapshotError
+from src.action_engine.snapshot.snapshot import Snapshot
+from src.action_engine.snapshot.snapshot_exception import (
+    InvalidStateError,
+)
+from src.action_engine.snapshot.snapshot_result import SnapshotResult
 
 
 class SnapshotManager:
     """
-    Gerencia o ciclo de vida dos Snapshots.
+    Gerenciador responsável pelo ciclo de vida dos Snapshots.
 
     Responsabilidades
     -----------------
-    - criar Snapshots;
-    - armazenar Snapshots temporários;
-    - localizar Snapshots;
-    - confirmar Snapshots;
-    - descartar Snapshots.
-
-    Esta classe não executa Actions, não realiza Rollback,
-    não registra auditoria e não realiza validações.
+    - Validar o estado recebido.
+    - Criar um Snapshot.
+    - Simular o armazenamento do Snapshot.
+    - Não acessar diretamente a console.
+    - Não executar regras de negócio.
     """
 
-    def __init__(self) -> None:
+    def create(self, state: dict) -> SnapshotResult:
         """
-        Inicializa um SnapshotManager vazio.
+        Cria um Snapshot.
+
+        Nesta etapa (M2.4), nenhuma comunicação com a console é
+        realizada. A criação do Snapshot é apenas simulada.
+
+        Args:
+            state:
+                Estado atual a ser armazenado.
+
+        Returns:
+            SnapshotResult indicando o resultado da operação.
+
+        Raises:
+            InvalidStateError:
+                Caso o estado informado seja inexistente.
         """
-        self._snapshots: Dict[str, Snapshot] = {}
+        if state is None:
+            raise InvalidStateError("State cannot be None.")
 
-    def create(self, snapshot: Snapshot) -> None:
-        """
-        Registra um novo Snapshot.
+        snapshot = Snapshot(state=state)
 
-        Parameters
-        ----------
-        snapshot:
-            Snapshot a ser armazenado.
-
-        Raises
-        ------
-        SnapshotError
-            Caso o objeto informado não seja um Snapshot.
-        """
-        if not isinstance(snapshot, Snapshot):
-            raise SnapshotError("Invalid Snapshot.")
-
-        self._snapshots[snapshot.snapshot_id] = snapshot
-
-    def get(self, snapshot_id: str) -> Snapshot:
-        """
-        Recupera um Snapshot armazenado.
-
-        Parameters
-        ----------
-        snapshot_id:
-            Identificador do Snapshot.
-
-        Returns
-        -------
-        Snapshot
-
-        Raises
-        ------
-        SnapshotError
-            Caso o Snapshot não exista.
-        """
-        try:
-            return self._snapshots[snapshot_id]
-        except KeyError as exc:
-            raise SnapshotError("Snapshot not found.") from exc
-
-    def confirm(self, snapshot_id: str) -> None:
-        """
-        Confirma um Snapshot.
-
-        Após a confirmação, o Snapshot deixa de fazer parte
-        dos Snapshots temporários.
-
-        Parameters
-        ----------
-        snapshot_id:
-            Identificador do Snapshot.
-
-        Raises
-        ------
-        SnapshotError
-            Caso o Snapshot não exista.
-        """
-        if snapshot_id not in self._snapshots:
-            raise SnapshotError("Snapshot not found.")
-
-        del self._snapshots[snapshot_id]
-
-    def discard(self, snapshot_id: str) -> None:
-        """
-        Descarta um Snapshot.
-
-        Parameters
-        ----------
-        snapshot_id:
-            Identificador do Snapshot.
-
-        Raises
-        ------
-        SnapshotError
-            Caso o Snapshot não exista.
-        """
-        if snapshot_id not in self._snapshots:
-            raise SnapshotError("Snapshot not found.")
-
-        del self._snapshots[snapshot_id]
-
-    def size(self) -> int:
-        """
-        Retorna a quantidade de Snapshots armazenados.
-
-        Returns
-        -------
-        int
-        """
-        return len(self._snapshots)
+        return SnapshotResult(
+            success=True,
+            message="Snapshot created successfully.",
+            snapshot_id=snapshot.id,
+        )
 
     def __repr__(self) -> str:
         """
-        Retorna a representação textual do SnapshotManager.
+        Representação textual do SnapshotManager.
         """
-        return f"SnapshotManager(snapshots={self.size()})"
+        return f"{self.__class__.__name__}()"

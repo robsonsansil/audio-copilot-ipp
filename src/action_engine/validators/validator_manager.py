@@ -1,103 +1,180 @@
 """
 Audio Copilot IPP
-Action Engine - M2.7 Validators
+Action Engine - ValidatorManager
 
-validator_manager.py
+M2.7 — Validators
 
 Implementa o gerenciador oficial dos Validators do Action Engine.
 
-O ValidatorManager é responsável por executar todos os Validators
-registrados, interrompendo o processo na primeira falha.
+O ValidatorManager é responsável exclusivamente por coordenar a
+execução dos Validators registrados e consolidar seus resultados.
 
-Autor: Audio Copilot IPP
+Ele não executa Actions, não toma decisões sobre aprovação ou rejeição
+de um ActionPlan e não possui conhecimento sobre o Safety Engine,
+Drivers ou Consoles.
+
+A decisão final sobre permitir ou não a execução do plano pertence ao
+Safety Engine.
 """
 
 from __future__ import annotations
 
 from typing import Iterable
 
-from .validation_result import ValidationResult
-from .validator import Validator
-from .validator_exception import ValidatorError
+from src.action_engine.models.action_plan import ActionPlan
+from src.action_engine.validators.validation_result import ValidationResult
+from src.action_engine.validators.validator import Validator
+from src.action_engine.validators.validator_exception import ValidatorError
 
 
 class ValidatorManager:
     """
-    Gerencia a execução dos Validators registrados.
+    Gerenciador oficial dos Validators.
 
-    O ValidatorManager não executa Actions, não modifica objetos e
-    apenas coordena a execução dos Validators especializados.
+    O ValidatorManager coordena a execução dos Validators registrados e
+    consolida todos os ValidationResults produzidos.
+
+    Fluxo arquitetural:
+
+        ActionPlan
+             ↓
+      ValidatorManager
+             ↓
+          Validator
+             ↓
+     ValidationResult(s)
+             ↓
+        Safety Engine
+             ↓
+        SafetyResult
+
+    O ValidatorManager nunca interrompe a execução na primeira falha.
+    Todos os Validators aplicáveis são executados para que o Safety
+    Engine possua uma visão completa do plano.
     """
 
-    def __init__(self, validators: Iterable[Validator] | None = None) -> None:
+    def __init__(
+        self,
+        validators: Iterable[Validator] | None = None,
+    ) -> None:
         """
         Inicializa o ValidatorManager.
 
         Parameters
         ----------
         validators:
-            Coleção de Validators registrados.
+            Coleção inicial de Validators.
         """
         self._validators: list[Validator] = []
 
         if validators is not None:
             for validator in validators:
-                if not isinstance(validator, Validator):
-                    raise ValidatorError("Invalid validator.")
-                self._validators.append(validator)
+                self.register(validator)
 
-    def validate(self, action: object) -> ValidationResult:
+    @property
+    def validators(self) -> tuple[Validator, ...]:
         """
-        Executa todos os Validators registrados.
+        Retorna os Validators registrados.
+        """
+        return tuple(self._validators)
 
-        A execução é interrompida imediatamente na primeira falha.
+    def register(self, validator: Validator) -> None:
+        """
+        Registra um Validator.
 
         Parameters
         ----------
-        action:
-            Action a ser validada.
-
-        Returns
-        -------
-        ValidationResult
-            Resultado da validação.
+        validator:
+            Validator a ser registrado.
 
         Raises
         ------
         ValidatorError
-            Caso algum Validator inválido esteja registrado.
+            Caso o objeto informado não seja um Validator.
         """
-        last_result: ValidationResult | None = None
+        if not isinstance(validator, Validator):
+            raise ValidatorError("Invalid validator.")
+
+        self._validators.append(validator)
+
+    def unregister(self, validator: Validator) -> bool:
+        """
+        Remove um Validator.
+
+        Parameters
+        ----------
+        validator:
+            Validator a ser removido.
+
+        Returns
+        -------
+        bool
+            True quando removido.
+            False caso não esteja registrado.
+        """
+        if validator in self._validators:
+            self._validators.remove(validator)
+            return True
+
+        return False
+
+    def clear(self) -> None:
+        """
+        Remove todos os Validators registrados.
+        """
+        self._validators.clear()
+
+    def validate(
+        self,
+        plan: ActionPlan,
+    ) -> tuple[ValidationResult, ...]:
+        """
+        Executa todos os Validators compatíveis com o ActionPlan.
+
+        Parameters
+        ----------
+        plan:
+            Plano de execução.
+
+        Returns
+        -------
+        tuple[ValidationResult, ...]
+            Todos os resultados produzidos pelos Validators.
+
+        Raises
+        ------
+        ValidatorError
+            Caso algum Validator produza um resultado inválido.
+        """
+        results: list[ValidationResult] = []
 
         for validator in self._validators:
 
-            if not isinstance(validator, Validator):
-                raise ValidatorError("Invalid validator.")
-
-            if not validator.supports(action):
+            if not validator.supports(plan):
                 continue
 
-            result = validator.validate(action)
+            result = validator.validate(plan)
 
             if not isinstance(result, ValidationResult):
-                raise ValidatorError("Validator returned an invalid result.")
+                raise ValidatorError(
+                    "Validator returned an invalid ValidationResult."
+                )
 
-            if not result.success:
-                return result
+            results.append(result)
 
-            last_result = result
+        return tuple(results)
 
-        if last_result is None:
-            return ValidationResult(
-                success=True,
-                message="No validators executed.",
-                validator="ValidatorManager",
-            )
-
-        return last_result
+    def __len__(self) -> int:
+        """
+        Retorna a quantidade de Validators registrados.
+        """
+        return len(self._validators)
 
     def __repr__(self) -> str:
         """
-        Representação textual do ValidatorManager.
+        Retorna uma representação resumida do ValidatorManager.
         """
-        return f"ValidatorManager(validators={len(self._validators)})"
+        return (
+            "ValidatorManager("
+            f"validators={len(self._validators)})"
+        )

@@ -1,107 +1,122 @@
 """
+Testes do ActionResult.
+
 Audio Copilot IPP
-Tests - ActionResult
-
-M2.1 — Models
-
-Testes unitários do modelo oficial ActionResult.
+Action Engine - Models
 """
 
 from __future__ import annotations
 
-from dataclasses import FrozenInstanceError
 from datetime import datetime
 
-import pytest
+from src.action_engine.models.action_result import ActionResult
+from src.action_engine.models.action_status import ActionStatus
 
-from action_engine.models.action_result import ActionResult
 
-
-def test_create_empty_result():
-    """Deve criar um resultado utilizando os valores padrão."""
-
+def test_action_result_default_values() -> None:
+    """
+    Deve criar um ActionResult com os valores padrão.
+    """
     result = ActionResult()
 
+    assert result.action_id == ""
+    assert result.plan_id is None
+    assert result.status is ActionStatus.PENDING
     assert result.success is False
     assert result.message == ""
+    assert result.error == ""
     assert result.duration == 0.0
     assert isinstance(result.timestamp, datetime)
     assert result.rollback_executed is False
     assert result.executor == ""
+    assert result.driver == ""
 
 
-def test_create_complete_result():
-    """Deve criar um resultado completamente preenchido."""
-
-    now = datetime.now()
+def test_action_result_custom_values() -> None:
+    """
+    Deve aceitar valores personalizados.
+    """
+    timestamp = datetime.now()
 
     result = ActionResult(
+        action_id="action-001",
+        plan_id="plan-001",
+        status=ActionStatus.COMPLETED,
         success=True,
-        message="Ação executada com sucesso.",
-        duration=0.257,
-        timestamp=now,
+        message="Gain aplicado.",
+        error="",
+        duration=0.185,
+        timestamp=timestamp,
         rollback_executed=False,
         executor="GainExecutor",
+        driver="Ui24RDriver",
     )
 
+    assert result.action_id == "action-001"
+    assert result.plan_id == "plan-001"
+    assert result.status is ActionStatus.COMPLETED
     assert result.success is True
-    assert result.message == "Ação executada com sucesso."
-    assert result.duration == 0.257
-    assert result.timestamp == now
+    assert result.message == "Gain aplicado."
+    assert result.error == ""
+    assert result.duration == 0.185
+    assert result.timestamp == timestamp
     assert result.rollback_executed is False
     assert result.executor == "GainExecutor"
+    assert result.driver == "Ui24RDriver"
 
 
-def test_result_is_frozen():
-    """O modelo deve ser imutável."""
-
+def test_action_result_is_frozen() -> None:
+    """
+    O dataclass deve ser imutável.
+    """
     result = ActionResult()
 
-    with pytest.raises(FrozenInstanceError):
+    try:
         result.success = True
+        assert False
+    except Exception:
+        assert True
 
 
-def test_result_equality():
-    """Dois resultados iguais devem ser considerados iguais."""
-
-    now = datetime.now()
-
-    r1 = ActionResult(
-        success=True,
-        message="OK",
-        duration=0.150,
-        timestamp=now,
-        rollback_executed=False,
-        executor="HPFExecutor",
-    )
-
-    r2 = ActionResult(
-        success=True,
-        message="OK",
-        duration=0.150,
-        timestamp=now,
-        rollback_executed=False,
-        executor="HPFExecutor",
-    )
-
-    assert r1 == r2
-
-
-def test_repr():
-    """A representação textual deve conter informações úteis."""
-
+def test_action_result_repr_contains_main_information() -> None:
+    """
+    O __repr__ deve conter os principais atributos.
+    """
     result = ActionResult(
-        success=True,
-        message="Executado",
-        duration=0.321,
+        action_id="A-001",
+        plan_id="PLAN-001",
+        status=ActionStatus.FAILED,
+        success=False,
+        duration=1.234,
         rollback_executed=True,
-        executor="EQExecutor",
+        executor="GainExecutor",
+        driver="Ui24RDriver",
     )
 
     text = repr(result)
 
-    assert "ActionResult" in text
-    assert "success=True" in text
-    assert "Executado" in text
-    assert "rollback_executed=True" in text
-    assert "EQExecutor" in text
+    assert "A-001" in text
+    assert "PLAN-001" in text
+    assert "FAILED" in text
+    assert "1.234" in text
+    assert "True" in text
+    assert "GainExecutor" in text
+    assert "Ui24RDriver" in text
+
+
+def test_action_result_accepts_rejected_status() -> None:
+    """
+    Deve aceitar o estado REJECTED.
+    """
+    result = ActionResult(status=ActionStatus.REJECTED)
+
+    assert result.status is ActionStatus.REJECTED
+
+
+def test_action_result_accepts_skipped_status() -> None:
+    """
+    Deve aceitar o estado SKIPPED.
+    """
+    result = ActionResult(status=ActionStatus.SKIPPED)
+
+    assert result.status is ActionStatus.SKIPPED

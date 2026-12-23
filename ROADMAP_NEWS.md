@@ -2662,53 +2662,413 @@ Nenhuma ação automática será executada sem passar pela validação do Safety
 
 # I-109 — Action Engine
 
-**Status:** ⏳ Previsto
-
-## Objetivo
-
-Executar na console as ações aprovadas pelo Safety Engine.
-
-Toda comunicação com a console ocorre exclusivamente através do **Console Driver Framework**.
+**Status:** ✅ Concluído
 
 ---
 
-## Responsabilidades
+# Objetivo
 
-- executar ações aprovadas;
+Executar, de forma segura, determinística e controlada, todas as ações aprovadas pelo Safety Engine.
+
+O Action Engine representa a camada oficial de execução da plataforma. Seu papel é transformar ações genéricas produzidas pelo Decision Engine em solicitações ao **Console Driver Framework**, que as encaminhará ao **Console Driver Plugin** ativo. O plugin será responsável por converter essas solicitações em comandos específicos da console digital conectada.
+
+O Action Engine nunca interpreta contexto, não toma decisões, não conhece fabricantes, modelos ou protocolos proprietários. Sua única responsabilidade é garantir que as ações aprovadas sejam executadas corretamente, registradas e acompanhadas até sua conclusão.
+
+---
+
+# Responsabilidades
+
+O Action Engine será responsável por:
+
+- receber Action Plans aprovados pelo Safety Engine;
+- executar ações na ordem definida pelo plano;
 - solicitar operações ao Console Driver Framework;
-- confirmar execuções;
-- detectar falhas;
-- iniciar rollback quando necessário;
-- registrar auditoria.
+- acompanhar o resultado de cada execução;
+- confirmar sucesso ou falha das operações;
+- interromper a execução quando necessário;
+- iniciar rollback de ações reversíveis;
+- registrar auditoria completa de todas as execuções;
+- informar o resultado ao restante da plataforma;
+- executar ações de forma totalmente independente do fabricante, modelo ou protocolo da console digital.
 
 ---
 
-## Fluxo
+# Entradas
+
+O Action Engine receberá exclusivamente objetos aprovados pelo Safety Engine.
+
+Exemplo:
 
 ```text
-Decision Engine
-        │
-        ▼
-Safety Engine
-        │
-        ▼
-Action Engine
-        │
-        ▼
+SafetyResult
+
+↓
+
+ActionPlan
+
+↓
+
+Action
+```
+
+Cada Action Plan poderá conter uma ou mais Actions sequenciais.
+
+---
+
+# Processo de Execução
+
+Cada Action seguirá o fluxo abaixo.
+
+```text
+Receber Action Plan
+
+↓
+
+Validar aprovação
+
+↓
+
+Selecionar próxima Action
+
+↓
+
 Console Driver Framework
-        │
-        ▼
-Driver da Console
-        │
-        ▼
-Console
+
+↓
+
+Console Driver Plugin
+
+↓
+
+Console Digital
+
+↓
+
+ExecutionResult
+
+↓
+
+Registrar Auditoria
+
+↓
+
+Próxima Action
 ```
 
 ---
 
-## Resultado esperado
+# Fluxo Arquitetural
 
-Executar comandos reais de forma segura, desacoplada e independente do fabricante da console.
+O Action Engine representa a camada de execução da plataforma e atua como elo entre a tomada de decisão inteligente e a comunicação efetiva com qualquer console digital suportada.
+
+Seu posicionamento na arquitetura pode ser representado pelo seguinte fluxo:
+
+```text
+Evidence
+
+↓
+
+Decision Engine
+
+↓
+
+Decision
+
+↓
+
+ActionPlan
+
+↓
+
+Safety Engine
+
+↓
+
+SafetyResult
+
+↓
+
+Action Engine
+
+↓
+
+Console Driver Framework
+
+↓
+
+Console Driver Plugin
+
+↓
+
+Digital Audio Console
+
+↓
+
+ExecutionResult
+
+↓
+
+Audit Engine
+```
+
+Nesse fluxo:
+
+- o **Decision Engine** decide **o que deve ser feito**;
+- o **Safety Engine** valida **se a Action pode ser executada**;
+- o **Action Engine** executa **o plano aprovado**;
+- o **Console Driver Framework** encaminha Actions genéricas ao plugin adequado;
+- o **Console Driver Plugin** traduz as Actions para comandos específicos da console e comunica-se utilizando o protocolo do fabricante;
+- o **ExecutionResult** informa o resultado da operação para os demais módulos da plataforma;
+- o **Audit Engine** registra toda a execução para rastreabilidade, diagnóstico e futuras análises.
+
+Essa separação de responsabilidades garante que toda a inteligência da plataforma permaneça completamente desacoplada dos protocolos de comunicação, fabricantes e modelos de consoles digitais, permitindo que novos plugins sejam adicionados sem qualquer alteração nos motores inteligentes.
+
+---
+
+# Ordem de Execução
+
+As Actions deverão respeitar exatamente a sequência definida pelo Decision Engine.
+
+Exemplo:
+
+```text
+Plano #418
+
+1. SET_GAIN(Channel 5, -3 dB)
+
+2. SET_EQ(Channel 5, Notch 3150 Hz)
+
+3. MONITOR(10 s)
+
+4. MUTE(Channel 5)
+```
+
+O Action Engine nunca poderá reorganizar essa sequência.
+
+---
+
+# Tipos de Resultado
+
+Cada Action poderá produzir um dos seguintes resultados:
+
+| Resultado | Descrição |
+|-----------|-----------|
+| Executada | comando concluído com sucesso |
+| Ignorada | Action cancelada antes da execução |
+| Falhou | erro durante a execução |
+| Rejeitada | recusada pelo Console Driver Plugin |
+| Revertida | rollback executado |
+
+---
+
+# Tratamento de Falhas
+
+Caso uma Action falhe, o Action Engine poderá:
+
+- interromper o Action Plan;
+- registrar a falha;
+- solicitar rollback;
+- informar o AI Supervisor;
+- gerar evento de auditoria;
+- solicitar nova decisão ao Decision Engine, quando aplicável.
+
+---
+
+# Rollback
+
+Algumas Actions poderão ser revertidas automaticamente.
+
+Exemplo:
+
+```text
+SET_GAIN
+
+↓
+
+Valor anterior armazenado
+
+↓
+
+Falha detectada
+
+↓
+
+Restaurar valor original
+```
+
+Nem todas as Actions serão reversíveis.
+
+O **Console Driver Plugin** informará ao **Console Driver Framework** quais operações suportam rollback e quais estados precisam ser preservados para futura restauração.
+
+---
+
+# Auditoria
+
+Toda execução deverá gerar um registro contendo:
+
+- data e hora;
+- operador ativo;
+- fabricante da console;
+- modelo da console;
+- Console Driver Plugin utilizado;
+- versão do plugin (quando aplicável);
+- Action executada;
+- parâmetros enviados;
+- resultado obtido;
+- tempo de execução;
+- mensagens de erro (quando existirem).
+
+---
+
+# Relação com o Console Driver Framework
+
+O Action Engine nunca conhecerá protocolos específicos nem fabricantes.
+
+A comunicação sempre seguirá o fluxo abaixo:
+
+```text
+Action
+
+↓
+
+Console Driver Framework
+
+↓
+
+Console Driver Plugin
+
+↓
+
+Protocolo do Fabricante
+
+↓
+
+Console Digital
+```
+
+Exemplo utilizando uma Soundcraft Ui24R:
+
+```text
+SET_GAIN
+
+↓
+
+Console Driver Framework
+
+↓
+
+Ui24R Driver Plugin
+
+↓
+
+HTTP
+
+↓
+
+Ui24R
+```
+
+Exemplo utilizando uma Behringer X32:
+
+```text
+SET_GAIN
+
+↓
+
+Console Driver Framework
+
+↓
+
+X32 Driver Plugin
+
+↓
+
+OSC
+
+↓
+
+Behringer X32
+```
+
+Exemplo utilizando uma Allen & Heath SQ:
+
+```text
+SET_GAIN
+
+↓
+
+Console Driver Framework
+
+↓
+
+SQ Driver Plugin
+
+↓
+
+TCP/IP
+
+↓
+
+Allen & Heath SQ
+```
+
+Para o Action Engine, todas essas execuções são completamente transparentes.
+
+---
+
+# Objetos Produzidos
+
+O módulo poderá produzir objetos como:
+
+```python
+ExecutionResult
+
+ExecutionStatus
+
+ExecutionLog
+
+RollbackPlan
+
+ExecutionError
+```
+
+---
+
+# Fora do Escopo
+
+O Action Engine nunca deverá:
+
+- decidir quais Actions executar;
+- interpretar contexto operacional;
+- validar regras de segurança;
+- conhecer protocolos proprietários;
+- conhecer fabricantes específicos;
+- conhecer modelos específicos de consoles;
+- acessar diretamente a console;
+- modificar decisões do Decision Engine.
+
+---
+
+# Princípios
+
+- responsabilidade única;
+- execução determinística;
+- desacoplamento dos fabricantes;
+- desacoplamento dos modelos de consoles;
+- rastreabilidade completa;
+- auditável;
+- reversível quando possível;
+- orientado a eventos;
+- independente do protocolo da console;
+- extensível por meio de Console Driver Plugins.
+
+---
+
+# Resultado Esperado
+
+Ao concluir esta etapa, o Audio Copilot será capaz de executar, de forma segura, determinística e auditável, qualquer Action Plan aprovado pelo Safety Engine utilizando qualquer console digital suportada pelo Console Driver Framework.
+
+O Action Engine passará a representar a camada oficial de execução da arquitetura, mantendo toda a inteligência da plataforma completamente desacoplada dos protocolos, fabricantes e modelos de consoles digitais. Novos **Console Driver Plugins** poderão ser adicionados ao sistema sem qualquer alteração no Action Engine ou nos demais motores inteligentes da plataforma.
 
 ---
 
@@ -2720,28 +3080,41 @@ Executar comandos reais de forma segura, desacoplada e independente do fabricant
 
 # Objetivo
 
-Disponibilizar toda a infraestrutura necessária para permitir que o Audio Copilot opere com diferentes fabricantes e modelos de mesas de som digitais, mantendo todos os demais motores completamente independentes do hardware.
+Disponibilizar toda a infraestrutura necessária para permitir que o Audio Copilot opere com diferentes fabricantes e modelos de consoles digitais, mantendo todos os demais motores completamente independentes do hardware.
 
-O Console Driver Framework será responsável por descobrir, conectar, comunicar e abstrair qualquer console suportada pela plataforma.
+O Console Driver Framework será responsável por localizar, conectar, comunicar, monitorar e abstrair qualquer console digital suportada pela plataforma.
 
-Nenhum outro módulo conhecerá protocolos específicos de fabricantes.
+Nenhum outro módulo conhecerá protocolos proprietários, APIs específicas ou detalhes de implementação de fabricantes.
+
+Toda comunicação com o hardware ocorrerá exclusivamente através do Console Driver Framework e de seus respectivos Console Driver Plugins.
 
 ---
 
 # Visão Geral
 
 ```text
-               Audio Copilot
-                     │
-                     ▼
-         Console Driver Framework
-                     │
-     ┌───────────────┼────────────────┐
-     ▼               ▼                ▼
- Ui24R Driver   Duonn Driver     X32 Driver
-     ▼               ▼                ▼
-  Console        Console         Console
+                    Audio Copilot
+
+                          │
+
+                          ▼
+
+             Console Driver Framework
+
+                          │
+
+        ┌─────────────────┼──────────────────┐
+
+        ▼                 ▼                  ▼
+
+Ui24R Driver Plugin   X32 Driver Plugin   SQ Driver Plugin
+
+        ▼                 ▼                  ▼
+
+     Ui24R              Behringer X32      Allen & Heath SQ
 ```
+
+O Framework atua como uma camada de abstração entre a plataforma e qualquer console digital suportada.
 
 ---
 
@@ -2751,17 +3124,22 @@ O Console Driver Framework será responsável por:
 
 - localizar consoles na rede;
 - estabelecer conexão;
+- encerrar conexões;
 - gerenciar sessões;
+- selecionar automaticamente o Console Driver Plugin adequado;
 - abstrair protocolos proprietários;
-- traduzir comandos genéricos da plataforma;
-- monitorar estados da console;
-- disponibilizar capacidades do equipamento;
+- encaminhar Actions ao plugin ativo;
+- receber respostas da console;
+- monitorar eventos da console;
+- disponibilizar capacidades da console;
 - detectar limitações do hardware;
-- fornecer uma API única para todos os motores.
+- monitorar o estado da conexão;
+- realizar Health Check da comunicação;
+- fornecer uma API única para todos os motores do Audio Copilot.
 
 ---
 
-# Estrutura prevista
+# Estrutura Prevista
 
 ```text
 console_drivers/
@@ -2770,34 +3148,42 @@ console_drivers/
 
     base/
 
-    discovery/
-
     registry/
+
+    discovery/
 
     capabilities/
 
     transport/
 
-    ui24r/
+    health/
 
-    duonn/
+    events/
 
-    x32/
+    plugins/
 
-    m32/
+        ui24r/
 
-    wing/
+        x32/
 
-    dm3/
+        m32/
 
-    sq/
+        wing/
 
-    qu/
+        dm3/
 
-    avantis/
+        sq/
 
-    custom/
+        qu/
+
+        avantis/
+
+        duonn/
+
+        custom/
 ```
+
+Cada fabricante será implementado como um plugin completamente independente.
 
 ---
 
@@ -2805,77 +3191,90 @@ console_drivers/
 
 ## Driver Registry
 
-Responsável por registrar todos os drivers disponíveis.
+Responsável por registrar todos os Console Driver Plugins disponíveis.
 
-Exemplo:
+Exemplos:
 
-- Ui24R Driver
-- Duonn Atrium Driver
-- Behringer X32 Driver
-- Yamaha DM3 Driver
-- Allen & Heath SQ Driver
+- Ui24R Driver Plugin
+- X32 Driver Plugin
+- Wing Driver Plugin
+- SQ Driver Plugin
+- Yamaha DM3 Driver Plugin
 - Drivers futuros
+
+O Registry permitirá localizar automaticamente o plugin correto para cada console.
 
 ---
 
 ## Driver Discovery
 
-Responsável por localizar automaticamente consoles na rede.
+Responsável pela descoberta automática de consoles digitais na rede.
 
 Será utilizado durante:
 
 - instalação;
 - configuração inicial;
 - troca de console;
-- reconexão automática.
+- reconexão automática;
+- diagnóstico de rede.
 
 ---
 
 ## Driver Capabilities
 
-Cada driver deverá informar automaticamente quais recursos suporta.
+Cada Console Driver Plugin deverá informar automaticamente todas as capacidades suportadas pela console.
 
-Exemplo:
+Exemplos:
 
 ```text
 Gain
 
 EQ
 
-Compressor
+HPF
+
+LPF
 
 Gate
+
+Compressor
 
 Delay
 
 FX
 
-Snapshots
+Mute
 
-Scenes
+Phantom
 
-Mute Groups
+Snapshot
+
+Scene
 
 DCA
 
-MIDI
-
-OSC
+Mute Groups
 
 Metering
 
 RTA
+
+OSC
+
+MIDI
 ```
 
-Dessa forma o Audio Copilot adapta automaticamente suas funcionalidades.
+As capacidades poderão variar conforme fabricante, modelo e firmware.
+
+Os motores inteligentes utilizarão essas informações para adaptar automaticamente seu comportamento.
 
 ---
 
 ## Driver Transport
 
-Camada responsável pela comunicação física.
+Camada responsável exclusivamente pela comunicação física.
 
-Cada driver poderá utilizar diferentes tecnologias:
+Cada plugin poderá utilizar tecnologias diferentes, como:
 
 - HTTP
 - HTTPS
@@ -2884,15 +3283,50 @@ Cada driver poderá utilizar diferentes tecnologias:
 - UDP
 - OSC
 - MIDI
+- APIs REST
 - APIs proprietárias
 - protocolos binários
 - futuras APIs oficiais
+
+O restante da plataforma nunca conhecerá essas tecnologias.
+
+---
+
+## Driver Health
+
+Responsável por monitorar continuamente a comunicação com a console.
+
+Funções:
+
+- verificar conectividade;
+- detectar perda de comunicação;
+- medir latência;
+- identificar reconexões;
+- informar indisponibilidade.
+
+---
+
+## Driver Events
+
+Responsável por receber eventos produzidos pela console.
+
+Exemplos:
+
+- alteração manual de ganho;
+- mute realizado na mesa;
+- mudança de cena;
+- alteração de snapshot;
+- conexão;
+- desconexão;
+- mudança de firmware.
+
+Esses eventos serão encaminhados aos motores responsáveis pelo monitoramento contínuo.
 
 ---
 
 # Processo de Configuração Inicial
 
-Durante a primeira execução do Audio Copilot, o usuário deverá selecionar a marca e o modelo da console.
+Durante a primeira execução do Audio Copilot, o usuário deverá selecionar o fabricante e o modelo da console.
 
 Exemplo:
 
@@ -2912,17 +3346,19 @@ Fabricante
 ( ) Outro
 ```
 
-Após selecionar o modelo, o sistema iniciará o processo de descoberta.
+Após selecionar o modelo, o Framework iniciará automaticamente o processo de descoberta.
 
 ---
 
 # Descoberta Automática
 
-Inspirada no assistente de instalação de impressoras.
-
 Fluxo:
 
 ```text
+Selecionar fabricante
+
+↓
+
 Selecionar modelo
 
 ↓
@@ -2937,10 +3373,6 @@ Ethernet
 
 ↓
 
-Identificar gateways
-
-↓
-
 Escanear sub-redes
 
 ↓
@@ -2949,11 +3381,11 @@ Localizar consoles compatíveis
 
 ↓
 
-Console encontrada
+Selecionar Console Driver Plugin
 
 ↓
 
-Validar Driver
+Validar compatibilidade
 
 ↓
 
@@ -2964,26 +3396,29 @@ Testar comunicação
 Salvar configuração
 ```
 
-O Driver Discovery poderá utilizar:
+O processo poderá utilizar:
 
 - broadcast;
 - multicast;
 - mDNS;
 - SSDP;
-- protocolos específicos;
 - portas conhecidas;
-- assinaturas de fabricantes.
+- assinaturas de fabricantes;
+- protocolos específicos.
 
 ---
 
 # Configuração Manual
 
-Caso a descoberta automática não encontre nenhuma console, o operador poderá informar manualmente o endereço IP.
+Caso nenhuma console seja encontrada automaticamente, o operador poderá informar manualmente:
+
+- endereço IP;
+- porta (quando necessário).
 
 Exemplo:
 
 ```text
-IP da console
+IP
 
 192.168.0.50
 
@@ -2991,75 +3426,6 @@ IP da console
 ```
 
 Após validar a comunicação, a configuração será armazenada.
-
----
-
-# Tecnologias de Comunicação
-
-Cada driver poderá utilizar diferentes formas de comunicação.
-
-Exemplos:
-
-## Soundcraft Ui24R
-
-- HTTP
-- WebSocket
-- API REST
-- TCP/IP
-
----
-
-## Duonn Atrium 20S
-
-- HTTP
-- WebSocket
-- TCP/IP
-- Porta 8088
-- Frames binários
-- CRC16 Modbus
-
----
-
-## Behringer X32
-
-- OSC
-- UDP
-
----
-
-## Yamaha DM3
-
-- protocolo proprietário
-- APIs futuras
-
----
-
-## Allen & Heath
-
-- protocolo proprietário
-- APIs futuras
-
----
-
-# Filosofia
-
-O Audio Copilot nunca dependerá de um protocolo específico.
-
-Todos os motores trabalharão apenas com ações genéricas.
-
-Exemplo:
-
-```text
-SET_GAIN
-
-↓
-
-Driver
-
-↓
-
-Comando específico da console
-```
 
 ---
 
@@ -3082,11 +3448,11 @@ Console Driver Framework
 
 ↓
 
-Driver
+Console Driver Plugin
 
 ↓
 
-Console
+Console Digital
 ```
 
 ---
@@ -3094,15 +3460,15 @@ Console
 # Fluxo de Monitoramento
 
 ```text
-Console
+Console Digital
 
 ↓
 
-Driver
+Console Driver Plugin
 
 ↓
 
-Framework
+Console Driver Framework
 
 ↓
 
@@ -3121,29 +3487,31 @@ O Framework permitirá adicionar novos fabricantes sem alterar qualquer motor in
 
 Para suportar uma nova console será necessário apenas:
 
-1. criar um novo Driver;
-2. registrar o Driver;
-3. implementar os recursos suportados.
+1. criar um novo Console Driver Plugin;
+2. registrar o plugin no Driver Registry;
+3. implementar as capacidades suportadas.
 
-Nenhum outro módulo sofrerá alterações.
+Nenhum outro módulo da plataforma sofrerá alterações.
 
 ---
 
-# Requisitos para novos Drivers
+# Requisitos para novos Plugins
 
-Todo Driver deverá implementar obrigatoriamente:
+Todo Console Driver Plugin deverá implementar obrigatoriamente:
 
+- descoberta;
 - conexão;
 - desconexão;
-- descoberta;
 - leitura de canais;
 - leitura de parâmetros;
 - monitoramento;
 - execução de comandos;
 - consulta de capacidades;
-- identificação do firmware;
+- identificação do fabricante;
 - identificação do modelo;
-- identificação da versão do protocolo.
+- identificação do firmware;
+- identificação da versão do protocolo;
+- Health Check.
 
 ---
 
@@ -3166,7 +3534,21 @@ Ui24R
 
 ✓ Automação
 
-Duonn
+SQ
+
+✓ Gate
+
+✓ EQ
+
+✓ FX
+
+✓ Snapshot
+
+✓ DCA
+
+✓ Scenes
+
+DM3
 
 ✓ Gate
 
@@ -3179,42 +3561,49 @@ Duonn
 ✗ Automação Avançada
 ```
 
-O Driver informará automaticamente essas limitações ao Framework.
+Cada Console Driver Plugin informará automaticamente essas capacidades ao Framework.
 
 ---
 
 # Extensibilidade
 
-O projeto deverá ser preparado para suportar:
+O projeto deverá suportar:
 
 - APIs oficiais;
 - APIs futuras;
 - protocolos proprietários;
 - protocolos reversamente documentados;
-- drivers desenvolvidos pela comunidade;
-- plugins de terceiros.
+- plugins desenvolvidos pela comunidade;
+- plugins de terceiros;
+- novos fabricantes sem alterações na arquitetura principal.
 
 ---
 
 # Princípios
 
 - independência de fabricante;
+- independência de modelo;
 - API única para toda a plataforma;
 - responsabilidade única;
 - baixo acoplamento;
 - alta extensibilidade;
+- arquitetura baseada em plugins;
 - descoberta automática;
 - configuração manual como alternativa;
-- comunicação totalmente auditável;
-- testes independentes por Driver.
+- comunicação auditável;
+- monitoramento contínuo;
+- testes independentes por plugin.
 
 ---
 
-# Resultado esperado
+# Resultado Esperado
 
-Ao final desta etapa, o Audio Copilot será capaz de operar com diferentes fabricantes de consoles digitais utilizando exatamente os mesmos motores inteligentes.
+Ao concluir esta etapa, o Audio Copilot será capaz de operar com diferentes fabricantes e modelos de consoles digitais utilizando exatamente os mesmos motores inteligentes.
 
-A adição de uma nova mesa de som exigirá apenas o desenvolvimento de um novo Driver, sem qualquer alteração na arquitetura principal da plataforma.
+A adição de uma nova console exigirá apenas o desenvolvimento de um novo Console Driver Plugin, sem qualquer alteração no Action Engine, Decision Engine, Safety Engine ou demais módulos da plataforma.
+
+O Console Driver Framework passará a representar a camada oficial de abstração entre o Audio Copilot e qualquer hardware suportado, garantindo escalabilidade, baixo acoplamento e evolução contínua da plataforma.
+
 ---
 
 # Parte 4 — Plataforma

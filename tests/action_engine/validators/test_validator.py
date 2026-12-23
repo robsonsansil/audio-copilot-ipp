@@ -1,94 +1,72 @@
 """
 Audio Copilot IPP
-Action Engine - M2.7 Validators
+Action Engine - Validator
 
-test_validator.py
+M2.7 — Validators
 
-Testes unitários da classe base Validator.
-
-Autor: Audio Copilot IPP
+Testes da classe base Validator.
 """
 
 from __future__ import annotations
 
 import pytest
 
+from src.action_engine.models.action_plan import ActionPlan
 from src.action_engine.validators.validation_result import ValidationResult
 from src.action_engine.validators.validator import Validator
 
 
-class FakeValidator(Validator):
+class DummyValidator(Validator):
     """
-    Implementação simples da classe base Validator
-    utilizada durante os testes.
+    Implementação simples utilizada apenas nos testes.
     """
 
-    def supports(self, action: object) -> bool:
+    def supports(self, plan: ActionPlan) -> bool:
         return True
 
-    def validate(self, action: object) -> ValidationResult:
+    def validate(self, plan: ActionPlan) -> ValidationResult:
         return ValidationResult(
             success=True,
+            validator="DummyValidator",
             message="Validation succeeded.",
-            validator=self.__class__.__name__,
         )
 
 
-def test_create_validator() -> None:
+def test_validator_supports_returns_true() -> None:
     """
-    Deve criar um Validator concreto.
+    supports() deve retornar True quando implementado.
     """
-    validator = FakeValidator()
+    validator = DummyValidator()
 
-    assert isinstance(validator, Validator)
+    assert validator.supports(ActionPlan()) is True
 
 
-def test_supports_method() -> None:
+def test_validator_validate_returns_validation_result() -> None:
     """
-    Deve implementar o método supports().
+    validate() deve retornar um ValidationResult.
     """
-    validator = FakeValidator()
+    validator = DummyValidator()
 
-    assert validator.supports(object()) is True
-
-
-def test_validate_method() -> None:
-    """
-    Deve implementar o método validate().
-    """
-    validator = FakeValidator()
-
-    result = validator.validate(object())
-
-    assert result.success is True
-    assert result.validator == "FakeValidator"
-
-
-def test_validate_returns_validation_result() -> None:
-    """
-    O método validate() deve retornar ValidationResult.
-    """
-    validator = FakeValidator()
-
-    result = validator.validate(object())
+    result = validator.validate(ActionPlan())
 
     assert isinstance(result, ValidationResult)
+    assert result.success is True
+    assert result.validator == "DummyValidator"
+    assert result.message == "Validation succeeded."
 
 
-def test_repr() -> None:
+def test_validator_repr() -> None:
     """
-    Deve possuir representação textual.
+    __repr__ deve retornar o nome da classe.
     """
-    validator = FakeValidator()
+    validator = DummyValidator()
 
-    representation = repr(validator)
-
-    assert "FakeValidator" in representation
+    assert repr(validator) == "DummyValidator()"
 
 
 def test_validator_is_abstract() -> None:
     """
-    A classe Validator não pode ser instanciada diretamente.
+    Validator não pode ser instanciado diretamente.
     """
     with pytest.raises(TypeError):
         Validator()

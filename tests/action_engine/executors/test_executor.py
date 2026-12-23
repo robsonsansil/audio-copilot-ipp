@@ -1,94 +1,81 @@
 """
-Testes do Executor base.
-
 Audio Copilot IPP
 
-M2.2 — Executors
+Tests — Executor Base
 """
 
 from __future__ import annotations
 
+import pytest
+
 from src.action_engine.executors.executor import Executor
-from src.action_engine.models.action import Action
 from src.action_engine.models.action_result import ActionResult
 
 
 class DummyExecutor(Executor):
-    """Executor concreto utilizado apenas para testes."""
+    """
+    Executor fictício utilizado apenas para testes.
+    """
 
-    def supports(self, action: Action) -> bool:
+    def supports(self, action) -> bool:
         return True
 
-    def execute(self, action: Action) -> ActionResult:
-        return ActionResult(
-            success=True,
-            message="Executed successfully.",
-            executor=self.__class__.__name__,
-        )
+    def execute(self, action) -> ActionResult:
+        return ActionResult(success=True)
 
 
-def test_executor_is_abstract() -> None:
+class IncompleteExecutor(Executor):
     """
-    A classe Executor não pode ser instanciada diretamente.
+    Executor propositalmente incompleto.
     """
-    try:
-        Executor()  # type: ignore[abstract]
-        instantiated = True
-    except TypeError:
-        instantiated = False
 
-    assert instantiated is False
+    pass
 
 
-def test_dummy_executor_inherits_executor() -> None:
+class TestExecutor:
     """
-    DummyExecutor deve herdar de Executor.
+    Testes da classe base Executor.
     """
-    executor = DummyExecutor()
 
-    assert isinstance(executor, Executor)
+    def test_executor_cannot_be_instantiated_directly(self):
+        """
+        Executor é abstrato.
+        """
+        with pytest.raises(TypeError):
+            Executor()
 
+    def test_incomplete_executor_cannot_be_instantiated(self):
+        """
+        Classes derivadas devem implementar todos
+        os métodos abstratos.
+        """
+        with pytest.raises(TypeError):
+            IncompleteExecutor()
 
-def test_supports_returns_bool() -> None:
-    """
-    supports() deve retornar um booleano.
-    """
-    executor = DummyExecutor()
-    action = Action()
+    def test_dummy_executor_supports(self):
+        """
+        supports() deve retornar o valor implementado
+        pela classe concreta.
+        """
+        executor = DummyExecutor()
 
-    result = executor.supports(action)
+        assert executor.supports(None) is True
 
-    assert isinstance(result, bool)
-    assert result is True
+    def test_dummy_executor_execute_returns_action_result(self):
+        """
+        execute() deve retornar ActionResult.
+        """
+        executor = DummyExecutor()
 
+        result = executor.execute(None)
 
-def test_execute_returns_action_result() -> None:
-    """
-    execute() deve retornar um ActionResult.
-    """
-    executor = DummyExecutor()
-    action = Action()
+        assert isinstance(result, ActionResult)
+        assert result.success is True
 
-    result = executor.execute(action)
+    def test_repr(self):
+        """
+        __repr__ deve utilizar o nome da classe.
+        """
+        executor = DummyExecutor()
 
-    assert isinstance(result, ActionResult)
-    assert result.success is True
-    assert result.executor == "DummyExecutor"
-
-
-def test_executor_has_no_internal_state() -> None:
-    """
-    O Executor base não deve possuir atributos próprios.
-    """
-    executor = DummyExecutor()
-
-    assert executor.__dict__ == {}
-
-
-def test_repr() -> None:
-    """
-    __repr__ deve retornar o nome da classe.
-    """
-    executor = DummyExecutor()
-
-    assert repr(executor) == "DummyExecutor()"
+        assert repr(executor) == "DummyExecutor()"

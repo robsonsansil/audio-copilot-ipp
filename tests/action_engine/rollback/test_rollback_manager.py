@@ -1,86 +1,68 @@
 """
-Testes do módulo rollback_manager.py
+Tests — RollbackManager
+
+M2.3 — Rollback
+
+Testes unitários do RollbackManager.
+
+Autor: Audio Copilot IPP
 """
 
-from copy import deepcopy
+from __future__ import annotations
 
 import pytest
 
+from src.action_engine.models.action import Action
+from src.action_engine.models.action_type import ActionType
+from src.action_engine.rollback.rollback import Rollback
 from src.action_engine.rollback.rollback_exception import (
     InvalidSnapshotError,
 )
-from src.action_engine.rollback.rollback_manager import RollbackManager
+from src.action_engine.rollback.rollback_manager import (
+    RollbackManager,
+)
+from src.action_engine.rollback.rollback_result import (
+    RollbackResult,
+)
 
 
-def test_create_rollback_manager():
-    """Deve criar um RollbackManager."""
+class TestRollbackManager:
+    """
+    Testes do RollbackManager.
+    """
 
-    manager = RollbackManager()
+    def test_rollback_returns_success_result(self):
+        """
+        rollback() deve retornar um RollbackResult de sucesso quando
+        recebe um Rollback válido.
+        """
+        manager = RollbackManager()
 
-    assert isinstance(manager, RollbackManager)
+        rollback = Rollback(
+            action=Action(type=ActionType.GAIN),
+            previous_state={"gain": -10.0},
+        )
 
+        result = manager.rollback(rollback)
 
-def test_rollback_success():
-    """Rollback deve retornar True para Snapshot válido."""
+        assert isinstance(result, RollbackResult)
+        assert result.success is True
+        assert result.message == "Rollback executed successfully."
+        assert result.executor == "RollbackManager"
 
-    manager = RollbackManager()
+    def test_rollback_none_raises_invalid_snapshot_error(self):
+        """
+        rollback() deve lançar InvalidSnapshotError quando recebe None.
+        """
+        manager = RollbackManager()
 
-    snapshot = {
-        "channel": 1,
-        "gain": 20,
-        "mute": False,
-    }
+        with pytest.raises(InvalidSnapshotError):
+            manager.rollback(None)
 
-    assert manager.rollback(snapshot) is True
+    def test_repr(self):
+        """
+        __repr__ deve retornar a representação textual correta.
+        """
+        manager = RollbackManager()
 
-
-def test_snapshot_is_preserved():
-    """Rollback não deve modificar o Snapshot."""
-
-    manager = RollbackManager()
-
-    snapshot = {
-        "channel": 1,
-        "gain": 20,
-        "mute": False,
-    }
-
-    original = deepcopy(snapshot)
-
-    manager.rollback(snapshot)
-
-    assert snapshot == original
-
-
-def test_snapshot_reference_is_preserved():
-    """A referência do Snapshot deve permanecer a mesma."""
-
-    manager = RollbackManager()
-
-    snapshot = {
-        "channel": 5,
-        "eq": [0, -2, 3],
-    }
-
-    original_id = id(snapshot)
-
-    manager.rollback(snapshot)
-
-    assert id(snapshot) == original_id
-
-
-def test_none_snapshot_raises_invalid_snapshot_error():
-    """Snapshot None deve gerar InvalidSnapshotError."""
-
-    manager = RollbackManager()
-
-    with pytest.raises(InvalidSnapshotError):
-        manager.rollback(None)
-
-
-def test_repr():
-    """repr() deve conter o nome da classe."""
-
-    manager = RollbackManager()
-
-    assert "RollbackManager" in repr(manager)
+        assert repr(manager) == "RollbackManager()"

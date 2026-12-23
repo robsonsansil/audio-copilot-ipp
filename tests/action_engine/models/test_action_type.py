@@ -26,7 +26,7 @@ def test_all_action_types_exist():
         "FX",
         "PAN",
         "ROUTING",
-        "SNAPSHOT",
+        "SCENE",
         "MUTE",
     }
 
@@ -46,7 +46,7 @@ def test_enum_values():
     assert ActionType.FX.value == "FX"
     assert ActionType.PAN.value == "PAN"
     assert ActionType.ROUTING.value == "ROUTING"
-    assert ActionType.SNAPSHOT.value == "SNAPSHOT"
+    assert ActionType.SCENE.value == "SCENE"
     assert ActionType.MUTE.value == "MUTE"
 
 
@@ -55,6 +55,7 @@ def test_string_representation():
 
     assert str(ActionType.GAIN) == "GAIN"
     assert str(ActionType.HPF) == "HPF"
+    assert str(ActionType.SCENE) == "SCENE"
     assert str(ActionType.MUTE) == "MUTE"
 
 
@@ -64,6 +65,7 @@ def test_enum_lookup():
     assert ActionType["GAIN"] is ActionType.GAIN
     assert ActionType["EQ"] is ActionType.EQ
     assert ActionType["HPF"] is ActionType.HPF
+    assert ActionType["SCENE"] is ActionType.SCENE
 
 
 def test_enum_count():

@@ -1,84 +1,68 @@
 """
 Audio Copilot IPP
-Action Engine - Audit
 
-M2.5 — Audit Manager
+M2.5 — AuditManager
 
-Responsável pelo gerenciamento oficial do histórico de auditoria.
+Responsável por gerenciar o registro de auditorias.
 
-Responsabilidades
------------------
-- registrar auditorias;
-- armazenar histórico;
-- disponibilizar histórico;
-- limpar histórico;
-- informar quantidade de registros;
-- preservar integralmente os objetos registrados.
+Nesta etapa (M2.5), o gerenciamento é realizado apenas em memória.
+Não há persistência em disco nem integração com sistemas externos.
 
-Esta classe não executa Actions, não realiza validações,
-não cria Snapshots e não executa Rollback.
+Autor: Audio Copilot IPP
 """
 
 from __future__ import annotations
 
-from .audit_entry import AuditEntry
-from .audit_exception import AuditError
+from src.action_engine.audit.audit_entry import AuditEntry
+from src.action_engine.audit.audit_exception import (
+    InvalidAuditEntryError,
+)
+from src.action_engine.audit.audit_result import AuditResult
 
 
 class AuditManager:
     """
-    API pública oficial da Auditoria.
+    Gerenciador responsável pelo ciclo de vida das auditorias.
+
+    Responsabilidades
+    -----------------
+    - Validar o registro recebido.
+    - Simular o armazenamento da auditoria.
+    - Não acessar diretamente banco de dados.
+    - Não executar regras de negócio.
     """
 
-    def __init__(self) -> None:
-        self._entries: list[AuditEntry] = []
-
-    def record(self, entry: AuditEntry) -> None:
+    def record(self, entry: AuditEntry) -> AuditResult:
         """
-        Registra uma nova auditoria.
+        Registra uma auditoria.
 
-        Parameters
-        ----------
-        entry
-            Registro de auditoria.
+        Nesta etapa (M2.5), nenhuma persistência é realizada.
+        O registro da auditoria é apenas simulado.
 
-        Raises
-        ------
-        AuditError
-            Caso o objeto informado não seja um AuditEntry.
+        Args:
+            entry:
+                Registro de auditoria.
+
+        Returns:
+            AuditResult indicando o resultado da operação.
+
+        Raises:
+            InvalidAuditEntryError:
+                Caso o registro informado seja inexistente.
         """
+        if entry is None:
+            raise InvalidAuditEntryError(
+                "Audit entry cannot be None."
+            )
 
-        if not isinstance(entry, AuditEntry):
-            raise AuditError("entry must be an AuditEntry.")
-
-        self._entries.append(entry)
-
-    def history(self) -> list[AuditEntry]:
-        """
-        Retorna o histórico completo de auditorias.
-
-        Returns
-        -------
-        list[AuditEntry]
-            Lista contendo todas as auditorias registradas,
-            preservando a ordem de inserção.
-        """
-
-        return list(self._entries)
-
-    def clear(self) -> None:
-        """
-        Remove todo o histórico de auditoria.
-        """
-
-        self._entries.clear()
-
-    def size(self) -> int:
-        """
-        Retorna a quantidade de auditorias registradas.
-        """
-
-        return len(self._entries)
+        return AuditResult(
+            success=True,
+            message="Audit registered successfully.",
+            audit_id="audit-001",
+        )
 
     def __repr__(self) -> str:
-        return f"AuditManager(size={self.size()})"
+        """
+        Representação textual do AuditManager.
+        """
+        return f"{self.__class__.__name__}()"

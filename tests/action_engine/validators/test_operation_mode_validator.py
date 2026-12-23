@@ -1,130 +1,146 @@
 """
-Testes do OperationModeValidator.
-
 Audio Copilot IPP
+Action Engine - OperationModeValidator
 
 M2.7 — Validators
+
+Testes unitários do OperationModeValidator.
+
+Valida exclusivamente o comportamento esperado do Validator
+responsável por verificar a compatibilidade entre o modo
+operacional de um ActionPlan e os modos permitidos.
+
+Nenhum teste realiza integração com o Safety Engine,
+Action Engine ou Drivers.
 """
 
 from __future__ import annotations
 
+from src.action_engine.models.action_plan import ActionPlan
 from src.action_engine.validators.operation_mode_validator import (
     OperationModeValidator,
 )
 from src.action_engine.validators.validation_result import ValidationResult
 
 
-class FakeAction:
+class FakePlan(ActionPlan):
     """
-    Action utilizada nos testes.
+    ActionPlan utilizado para testes.
+
+    Permite adicionar dinamicamente o atributo
+    ``operation_mode``.
     """
 
-    def __init__(self, operation_mode: str | None = None) -> None:
-        self.operation_mode = operation_mode
+    __slots__ = ("operation_mode",)
 
 
-def test_create_operation_mode_validator() -> None:
+def test_supports_returns_true() -> None:
     """
-    Deve criar um OperationModeValidator.
-    """
-    validator = OperationModeValidator()
-
-    assert isinstance(validator, OperationModeValidator)
-
-
-def test_supports_method() -> None:
-    """
-    Deve suportar qualquer Action.
+    O Validator deve suportar qualquer ActionPlan.
     """
     validator = OperationModeValidator()
 
-    assert validator.supports(FakeAction()) is True
+    assert validator.supports(ActionPlan()) is True
 
 
 def test_validate_without_allowed_modes() -> None:
     """
-    Sem modos configurados toda Action é válida.
+    Sem modos configurados toda validação deve ser aprovada.
     """
     validator = OperationModeValidator()
 
-    result = validator.validate(FakeAction(operation_mode="service"))
+    result = validator.validate(ActionPlan())
 
     assert isinstance(result, ValidationResult)
     assert result.success is True
-    assert result.message == "Validation succeeded."
     assert result.validator == "OperationModeValidator"
+    assert result.message == "Operation mode validation succeeded."
+    assert result.code == "OPERATION_MODE_OK"
+    assert result.severity == "INFO"
 
 
 def test_validate_allowed_mode() -> None:
     """
-    Deve aceitar modo operacional permitido.
+    Deve aceitar um modo operacional permitido.
     """
     validator = OperationModeValidator(
-        allowed_modes={
-            "service",
-            "rehearsal",
-            "maintenance",
-        }
+        allowed_modes={"LIVE", "REHEARSAL"},
     )
 
-    result = validator.validate(
-        FakeAction(operation_mode="service")
-    )
+    plan = FakePlan()
+    object.__setattr__(plan, "operation_mode", "LIVE")
+
+    result = validator.validate(plan)
 
     assert result.success is True
-    assert result.message == "Validation succeeded."
     assert result.validator == "OperationModeValidator"
+    assert result.message == "Operation mode validation succeeded."
+    assert result.code == "OPERATION_MODE_OK"
+    assert result.severity == "INFO"
 
 
-def test_validate_disallowed_mode() -> None:
+def test_validate_denied_mode() -> None:
     """
-    Deve rejeitar modo operacional incompatível.
+    Deve rejeitar um modo operacional não permitido.
     """
     validator = OperationModeValidator(
-        allowed_modes={
-            "service",
-            "rehearsal",
-        }
+        allowed_modes={"LIVE", "REHEARSAL"},
     )
 
-    result = validator.validate(
-        FakeAction(operation_mode="maintenance")
-    )
+    plan = FakePlan()
+    object.__setattr__(plan, "operation_mode", "MAINTENANCE")
+
+    result = validator.validate(plan)
 
     assert result.success is False
-    assert (
-        result.message
-        == "Operation mode 'maintenance' is not allowed."
-    )
     assert result.validator == "OperationModeValidator"
+    assert result.code == "INVALID_OPERATION_MODE"
+    assert result.severity == "ERROR"
+    assert "not allowed" in result.message.lower()
 
 
-def test_preserve_action_reference() -> None:
+def test_validate_missing_operation_mode() -> None:
     """
-    Não deve modificar a Action recebida.
+    Quando o plano não possuir atributo operation_mode
+    a validação deve considerar o valor None.
     """
     validator = OperationModeValidator(
-        allowed_modes={"service"}
+        allowed_modes={"LIVE"},
     )
 
-    action = FakeAction(operation_mode="service")
-    original = action
+    result = validator.validate(ActionPlan())
 
-    validator.validate(action)
+    assert result.success is False
+    assert result.code == "INVALID_OPERATION_MODE"
+    assert result.severity == "ERROR"
 
-    assert action is original
+
+def test_preserve_plan_reference() -> None:
+    """
+    O Validator não deve modificar o ActionPlan recebido.
+    """
+    validator = OperationModeValidator(
+        allowed_modes={"LIVE"},
+    )
+
+    plan = FakePlan()
+    object.__setattr__(plan, "operation_mode", "LIVE")
+
+    validator.validate(plan)
+
+    assert plan.operation_mode == "LIVE"
 
 
 def test_repr() -> None:
     """
-    Deve possuir representação textual.
+    O __repr__ deve informar a quantidade de modos permitidos.
     """
     validator = OperationModeValidator(
         allowed_modes={
-            "service",
-            "rehearsal",
-            "maintenance",
-        }
+            "LIVE",
+            "REHEARSAL",
+            "RECORDING",
+        },
     )
 
     representation = repr(validator)

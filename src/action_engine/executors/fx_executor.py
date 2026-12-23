@@ -20,7 +20,9 @@ from src.action_engine.models.action_type import ActionType
 
 
 class FXExecutor(Executor):
-    """Executor responsável por ações de FX."""
+    """
+    Executor responsável por ações de FX.
+    """
 
     def supports(self, action: Action) -> bool:
         """
@@ -55,4 +57,7 @@ class FXExecutor(Executor):
         )
 
     def __repr__(self) -> str:
+        """
+        Representação textual do executor.
+        """
         return f"{self.__class__.__name__}()"

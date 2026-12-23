@@ -1,9 +1,10 @@
 """
-Testes unitários do MuteExecutor.
-
 Audio Copilot IPP
-M2.2 — Executors
+
+Tests — MuteExecutor
 """
+
+from __future__ import annotations
 
 from src.action_engine.executors.mute_executor import MuteExecutor
 from src.action_engine.models.action import Action
@@ -11,55 +12,50 @@ from src.action_engine.models.action_result import ActionResult
 from src.action_engine.models.action_type import ActionType
 
 
-def test_supports_mute_action():
-    """Deve suportar ações do tipo MUTE."""
-    executor = MuteExecutor()
-    action = Action(type=ActionType.MUTE)
+class TestMuteExecutor:
+    """
+    Testes do MuteExecutor.
+    """
 
-    assert executor.supports(action) is True
+    def test_supports_returns_true_for_mute_action(self):
+        """
+        Deve suportar ações do tipo MUTE.
+        """
+        executor = MuteExecutor()
 
+        action = Action(type=ActionType.MUTE)
 
-def test_does_not_support_other_action():
-    """Não deve suportar outros tipos de ação."""
-    executor = MuteExecutor()
-    action = Action(type=ActionType.GAIN)
+        assert executor.supports(action) is True
 
-    assert executor.supports(action) is False
+    def test_supports_returns_false_for_other_action_type(self):
+        """
+        Não deve suportar outros tipos de ação.
+        """
+        executor = MuteExecutor()
 
+        action = Action(type=ActionType.GAIN)
 
-def test_execute_returns_action_result():
-    """A execução deve retornar um ActionResult."""
-    executor = MuteExecutor()
-    action = Action(type=ActionType.MUTE)
+        assert executor.supports(action) is False
 
-    result = executor.execute(action)
+    def test_execute_returns_success_result(self):
+        """
+        execute() deve retornar ActionResult de sucesso.
+        """
+        executor = MuteExecutor()
 
-    assert isinstance(result, ActionResult)
+        action = Action(type=ActionType.MUTE)
 
+        result = executor.execute(action)
 
-def test_execute_success():
-    """A execução simulada deve ser bem-sucedida."""
-    executor = MuteExecutor()
-    action = Action(type=ActionType.MUTE)
+        assert isinstance(result, ActionResult)
+        assert result.success is True
+        assert result.message == "Mute action executed successfully."
+        assert result.executor == "MuteExecutor"
 
-    result = executor.execute(action)
+    def test_repr(self):
+        """
+        __repr__ deve utilizar o nome da classe.
+        """
+        executor = MuteExecutor()
 
-    assert result.success is True
-    assert result.executor == "MuteExecutor"
-
-
-def test_execute_message():
-    """A mensagem retornada deve ser a esperada."""
-    executor = MuteExecutor()
-    action = Action(type=ActionType.MUTE)
-
-    result = executor.execute(action)
-
-    assert result.message == "Mute action executed successfully."
-
-
-def test_repr():
-    """__repr__ deve retornar representação legível."""
-    executor = MuteExecutor()
-
-    assert repr(executor) == "MuteExecutor()"
+        assert repr(executor) == "MuteExecutor()"

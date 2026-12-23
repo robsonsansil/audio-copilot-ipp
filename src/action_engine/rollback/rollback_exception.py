@@ -1,8 +1,14 @@
 """
 Audio Copilot IPP
-M2.4 — Rollback
 
-Exceções oficiais do mecanismo de Rollback.
+M2.3 — Rollback Exceptions
+
+Define as exceções oficiais utilizadas pelo Rollback Engine.
+
+Este módulo concentra todas as exceções relacionadas ao processo de
+restauração de Actions previamente executadas.
+
+Autor: Audio Copilot IPP
 """
 
 from __future__ import annotations
@@ -10,13 +16,11 @@ from __future__ import annotations
 
 class RollbackError(Exception):
     """
-    Exceção base do módulo de Rollback.
+    Exceção base do Rollback Engine.
 
-    Esta exceção representa qualquer falha ocorrida durante o
-    processo de restauração de um estado previamente armazenado.
+    Todas as exceções específicas relacionadas ao processo de
+    rollback devem herdar desta classe.
     """
-
-    pass
 
 
 class InvalidSnapshotError(RollbackError):
@@ -25,4 +29,9 @@ class InvalidSnapshotError(RollbackError):
     inexistente ou incompatível com o processo de rollback.
     """
 
-    pass
+
+class RollbackExecutionError(RollbackError):
+    """
+    Exceção lançada quando ocorre uma falha durante a execução
+    de um Rollback.
+    """

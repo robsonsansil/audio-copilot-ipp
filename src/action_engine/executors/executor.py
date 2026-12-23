@@ -41,7 +41,7 @@ class Executor(ABC):
         bool
             True caso este Executor suporte a Action.
         """
-        raise NotImplementedError
+        raise NotImplementedError()
 
     @abstractmethod
     def execute(self, action: Action) -> ActionResult:
@@ -58,7 +58,7 @@ class Executor(ABC):
         ActionResult
             Resultado da execução.
         """
-        raise NotImplementedError
+        raise NotImplementedError()
 
     def __repr__(self) -> str:
         """

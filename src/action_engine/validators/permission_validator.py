@@ -1,40 +1,55 @@
 """
 Audio Copilot IPP
+Action Engine - PermissionValidator
 
-M2.7 — Permission Validator
+M2.7 — Validators
 
-Responsável por validar se uma Action possui permissão
-para ser executada.
+Implementa o Validator responsável por verificar as permissões
+necessárias para execução de um ActionPlan.
 
-Este Validator não autentica usuários e não altera a Action.
-Sua única responsabilidade é verificar permissões previamente
-informadas.
+Este Validator valida exclusivamente se o plano possui autorização
+para ser executado.
 
-Autor: Audio Copilot
+Ele não autentica usuários, não altera o ActionPlan, não executa
+Actions e não toma decisões finais sobre aprovação.
+
+A decisão final pertence ao Safety Engine.
 """
 
 from __future__ import annotations
 
 from collections.abc import Iterable
-from typing import Any
 
-from .validation_result import ValidationResult
-from .validator import Validator
+from src.action_engine.models.action_plan import ActionPlan
+from src.action_engine.validators.validation_result import ValidationResult
+from src.action_engine.validators.validator import Validator
 
 
 class PermissionValidator(Validator):
     """
-    Validator responsável por validar permissões de execução.
+    Validator responsável pela verificação de permissões.
 
-    Exemplos:
+    Este Validator verifica se o ActionPlan possui uma permissão
+    autorizada para execução.
 
-    - operador autorizado;
-    - perfil permitido;
-    - modo administrador.
+    Exemplos de utilização:
 
-    Não autentica usuários.
+        • operador autorizado;
+        • perfil permitido;
+        • ambiente permitido;
+        • modo administrador.
 
-    Apenas verifica se a permissão informada é válida.
+    Fluxo arquitetural:
+
+        ActionPlan
+             ↓
+     PermissionValidator
+             ↓
+     ValidationResult
+             ↓
+       Safety Engine
+
+    A autenticação dos usuários não faz parte deste Validator.
     """
 
     def __init__(
@@ -42,7 +57,7 @@ class PermissionValidator(Validator):
         allowed_permissions: Iterable[str] | None = None,
     ) -> None:
         """
-        Inicializa o Validator.
+        Inicializa o PermissionValidator.
 
         Parameters
         ----------
@@ -51,47 +66,56 @@ class PermissionValidator(Validator):
         """
         self._allowed_permissions = set(allowed_permissions or [])
 
-    def supports(self, action: Any) -> bool:
+    def supports(self, plan: ActionPlan) -> bool:
         """
-        Este Validator suporta qualquer Action.
+        Este Validator suporta qualquer ActionPlan.
         """
         return True
 
-    def validate(self, action: Any) -> ValidationResult:
+    def validate(
+        self,
+        plan: ActionPlan,
+    ) -> ValidationResult:
         """
-        Valida a permissão da Action.
+        Valida a permissão do ActionPlan.
 
-        Espera que a Action possua o atributo
-        'permission'.
+        Espera que o plano possua um atributo chamado
+        ``permission``.
 
-        Caso nenhuma permissão tenha sido configurada,
-        toda Action será considerada válida.
+        Quando nenhuma permissão estiver configurada,
+        todos os planos serão considerados válidos.
         """
         if not self._allowed_permissions:
             return ValidationResult(
                 success=True,
-                message="Validation succeeded.",
                 validator=self.__class__.__name__,
+                message="Permission validation succeeded.",
+                code="PERMISSION_OK",
+                severity="INFO",
             )
 
-        permission = getattr(action, "permission", None)
+        permission = getattr(plan, "permission", None)
 
         if permission in self._allowed_permissions:
             return ValidationResult(
                 success=True,
-                message="Validation succeeded.",
                 validator=self.__class__.__name__,
+                message="Permission validation succeeded.",
+                code="PERMISSION_OK",
+                severity="INFO",
             )
 
         return ValidationResult(
             success=False,
-            message=f"Permission '{permission}' is not allowed.",
             validator=self.__class__.__name__,
+            message=f"Permission '{permission}' is not allowed.",
+            code="PERMISSION_DENIED",
+            severity="ERROR",
         )
 
     def __repr__(self) -> str:
         """
-        Representação textual do Validator.
+        Retorna uma representação resumida do PermissionValidator.
         """
         return (
             f"{self.__class__.__name__}"

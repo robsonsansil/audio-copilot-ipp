@@ -1,57 +1,67 @@
 """
 Audio Copilot IPP
-M2.4 — Rollback
 
-Implementação oficial do Rollback Manager.
+M2.3 — RollbackManager
+
+Responsável por executar o processo de rollback utilizando um
+Rollback previamente criado.
+
+Nesta etapa (M2.3), a restauração é apenas simulada. O gerenciador
+valida a existência do Rollback e retorna sucesso quando ele é válido.
+
+Autor: Audio Copilot IPP
 """
 
 from __future__ import annotations
 
+from src.action_engine.rollback.rollback import Rollback
 from src.action_engine.rollback.rollback_exception import (
     InvalidSnapshotError,
 )
+from src.action_engine.rollback.rollback_result import RollbackResult
 
 
 class RollbackManager:
     """
-    Gerenciador oficial de rollback do Action Engine.
+    Gerenciador responsável pela execução de Rollbacks.
 
-    Responsável por restaurar um estado previamente armazenado
-    através de um Snapshot fornecido pelo Snapshot Manager.
-
-    Esta implementação não conhece a console de áudio, não cria
-    Snapshots e não executa Actions.
+    Responsabilidades
+    -----------------
+    - Validar o Rollback recebido.
+    - Simular a restauração do estado anterior.
+    - Não acessar diretamente a console.
+    - Não executar regras de negócio.
     """
 
-    def rollback(self, snapshot) -> bool:
+    def rollback(self, rollback: Rollback) -> RollbackResult:
         """
-        Executa o rollback utilizando um Snapshot previamente criado.
+        Executa um Rollback previamente criado.
 
-        Parameters
-        ----------
-        snapshot
-            Snapshot contendo o estado que deverá ser restaurado.
+        Nesta etapa (M2.3), nenhuma comunicação com a console é
+        realizada. A restauração é apenas simulada.
 
-        Returns
-        -------
-        bool
-            True quando o rollback for concluído com sucesso.
+        Args:
+            rollback:
+                Rollback contendo o estado anterior.
 
-        Raises
-        ------
-        InvalidSnapshotError
-            Caso o Snapshot seja inexistente ou inválido.
+        Returns:
+            RollbackResult indicando o resultado da operação.
+
+        Raises:
+            InvalidSnapshotError:
+                Caso o Rollback seja inexistente.
         """
+        if rollback is None:
+            raise InvalidSnapshotError("Rollback cannot be None.")
 
-        if snapshot is None:
-            raise InvalidSnapshotError("Snapshot cannot be None.")
-
-        # Nesta etapa (M2.4) não existe integração com a console,
-        # portanto consideramos que um Snapshot válido pode ser
-        # restaurado com sucesso.
-        return True
+        return RollbackResult(
+            success=True,
+            message="Rollback executed successfully.",
+            executor=self.__class__.__name__,
+        )
 
     def __repr__(self) -> str:
-        """Representação textual do RollbackManager."""
-
+        """
+        Representação textual do RollbackManager.
+        """
         return f"{self.__class__.__name__}()"

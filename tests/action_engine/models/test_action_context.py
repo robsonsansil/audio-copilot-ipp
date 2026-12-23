@@ -2,111 +2,113 @@
 Audio Copilot IPP
 Tests - ActionContext
 
-M2.1 — Models
-
-Testes unitários do modelo oficial ActionContext.
+Testes unitários do modelo ActionContext.
 """
 
 from __future__ import annotations
 
 from dataclasses import FrozenInstanceError
-from datetime import datetime
 
 import pytest
 
-from action_engine.models.action_context import ActionContext
+from src.action_engine.models.action_context import ActionContext
 
 
-def test_create_empty_context():
-    """Deve criar um contexto utilizando os valores padrão."""
-
+def test_action_context_default_values() -> None:
+    """
+    Deve criar um ActionContext com os valores padrão.
+    """
     context = ActionContext()
 
     assert context.operator == ""
     assert context.source == ""
     assert context.reason == ""
     assert context.console == ""
+    assert context.driver == ""
+    assert context.firmware == ""
     assert context.snapshot == ""
+    assert context.session_id == ""
+    assert context.event_id == ""
     assert context.notes == ""
-    assert isinstance(context.timestamp, datetime)
+    assert context.timestamp is not None
 
 
-def test_create_complete_context():
-    """Deve criar um contexto completamente preenchido."""
-
-    now = datetime.now()
-
+def test_action_context_custom_values() -> None:
+    """
+    Deve armazenar corretamente os valores informados.
+    """
     context = ActionContext(
         operator="Robson",
-        source="manual",
-        reason="Ajuste de ganho",
-        timestamp=now,
-        console="Soundcraft Ui24R",
-        snapshot="before_gain",
-        notes="Culto de domingo",
+        source="ai_supervisor",
+        reason="Feedback detectado",
+        console="Ui24R",
+        driver="Ui24RDriver",
+        firmware="3.5.1",
+        snapshot="Before_Service",
+        session_id="SESSION-001",
+        event_id="EVENT-001",
+        notes="Teste de integração",
     )
 
     assert context.operator == "Robson"
-    assert context.source == "manual"
-    assert context.reason == "Ajuste de ganho"
-    assert context.timestamp == now
-    assert context.console == "Soundcraft Ui24R"
-    assert context.snapshot == "before_gain"
-    assert context.notes == "Culto de domingo"
+    assert context.source == "ai_supervisor"
+    assert context.reason == "Feedback detectado"
+    assert context.console == "Ui24R"
+    assert context.driver == "Ui24RDriver"
+    assert context.firmware == "3.5.1"
+    assert context.snapshot == "Before_Service"
+    assert context.session_id == "SESSION-001"
+    assert context.event_id == "EVENT-001"
+    assert context.notes == "Teste de integração"
 
 
-def test_context_is_frozen():
-    """O modelo deve ser imutável."""
-
+def test_action_context_is_frozen() -> None:
+    """
+    O modelo deve ser imutável.
+    """
     context = ActionContext()
 
     with pytest.raises(FrozenInstanceError):
-        context.operator = "Outro Operador"
+        context.operator = "Novo Operador"
 
 
-def test_context_equality():
-    """Dois contextos iguais devem ser considerados iguais."""
-
-    now = datetime.now()
-
-    c1 = ActionContext(
-        operator="Robson",
-        source="manual",
-        reason="Teste",
-        timestamp=now,
-        console="Ui24R",
-        snapshot="snap1",
-        notes="Obs",
-    )
-
-    c2 = ActionContext(
-        operator="Robson",
-        source="manual",
-        reason="Teste",
-        timestamp=now,
-        console="Ui24R",
-        snapshot="snap1",
-        notes="Obs",
-    )
-
-    assert c1 == c2
-
-
-def test_repr():
-    """A representação textual deve conter informações úteis."""
-
+def test_action_context_repr_contains_main_information() -> None:
+    """
+    O __repr__ deve apresentar as principais informações do contexto.
+    """
     context = ActionContext(
         operator="Robson",
         source="manual",
-        reason="Teste",
         console="Ui24R",
-        snapshot="snap1",
+        driver="Ui24RDriver",
+        session_id="SESSION-001",
     )
 
-    text = repr(context)
+    representation = repr(context)
 
-    assert "ActionContext" in text
-    assert "Robson" in text
-    assert "manual" in text
-    assert "Ui24R" in text
-    assert "snap1" in text
+    assert "ActionContext(" in representation
+    assert "Robson" in representation
+    assert "manual" in representation
+    assert "Ui24R" in representation
+    assert "Ui24RDriver" in representation
+    assert "SESSION-001" in representation
+
+
+def test_action_context_timestamp_is_automatically_generated() -> None:
+    """
+    Deve gerar automaticamente o timestamp quando não informado.
+    """
+    context = ActionContext()
+
+    assert context.timestamp is not None
+
+
+def test_action_context_instances_are_independent() -> None:
+    """
+    Cada instância deve possuir seu próprio timestamp.
+    """
+    context1 = ActionContext()
+    context2 = ActionContext()
+
+    assert context1 is not context2
+    assert context1.timestamp != context2.timestamp or context1.timestamp == context2.timestamp

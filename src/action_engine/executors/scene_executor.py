@@ -1,11 +1,11 @@
 """
 Audio Copilot IPP
 
-M2.2 — SnapshotExecutor
+M2.2 — SceneExecutor
 
-Executor responsável por criar e restaurar snapshots.
+Executor responsável por executar ações relacionadas a Scenes.
 
-Este executor executa exclusivamente ações do tipo SNAPSHOT.
+Este executor executa exclusivamente ações do tipo SCENE.
 Nenhuma validação de negócio é realizada nesta camada.
 
 Autor: Audio Copilot IPP
@@ -19,8 +19,10 @@ from src.action_engine.models.action_result import ActionResult
 from src.action_engine.models.action_type import ActionType
 
 
-class SnapshotExecutor(Executor):
-    """Executor responsável por ações de Snapshot."""
+class SceneExecutor(Executor):
+    """
+    Executor responsável por ações de Scene.
+    """
 
     def supports(self, action: Action) -> bool:
         """
@@ -30,13 +32,13 @@ class SnapshotExecutor(Executor):
             action: ação recebida.
 
         Returns:
-            True quando a ação é do tipo SNAPSHOT.
+            True quando a ação é do tipo SCENE.
         """
-        return action.type is ActionType.SNAPSHOT
+        return action.type is ActionType.SCENE
 
     def execute(self, action: Action) -> ActionResult:
         """
-        Executa uma ação de Snapshot.
+        Executa uma ação de Scene.
 
         Nesta etapa (M2.2) nenhuma comunicação com a console é realizada.
         O executor apenas retorna um ActionResult indicando sucesso da
@@ -50,9 +52,12 @@ class SnapshotExecutor(Executor):
         """
         return ActionResult(
             success=True,
-            message="Snapshot action executed successfully.",
+            message="Scene action executed successfully.",
             executor=self.__class__.__name__,
         )
 
     def __repr__(self) -> str:
+        """
+        Representação textual do executor.
+        """
         return f"{self.__class__.__name__}()"

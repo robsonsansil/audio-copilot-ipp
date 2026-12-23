@@ -7,10 +7,16 @@ M2.3 — Queue
 Implementa a fila oficial de execução do Action Engine.
 
 A Action Queue é responsável exclusivamente por armazenar, ordenar e
-gerenciar Actions pendentes de execução.
+gerenciar ActionPlans pendentes de execução.
 
-Este módulo não executa Actions e não possui conhecimento sobre
-Executors, Ui24R ou regras de negócio.
+Cada ActionPlan representa um plano completo produzido pelo Decision
+Engine e aprovado pelo Safety Engine.
+
+A Queue não executa planos, não realiza validações, não conhece
+Executors, Drivers, Consoles ou regras de negócio.
+
+Sua única responsabilidade é controlar a ordem de execução dos
+ActionPlans.
 """
 
 from __future__ import annotations
@@ -19,44 +25,71 @@ import heapq
 from itertools import count
 from threading import RLock
 
-from action_engine.models.action import Action
-from action_engine.queue.queue_exception import QueueEmptyError
+from src.action_engine.models.action_plan import ActionPlan
+from src.action_engine.queue.queue_exception import QueueEmptyError
 
 
 class ActionQueue:
     """
     Fila oficial de execução do Action Engine.
 
-    As Actions são ordenadas por prioridade.
+    A Queue armazena ActionPlans completos.
 
-    Prioridades maiores são executadas primeiro.
+    Os planos são ordenados pela prioridade definida pelo Decision
+    Engine.
 
-    Em prioridades iguais, a ordem de chegada (FIFO) é preservada.
+    Em prioridades iguais é preservada a ordem de chegada (FIFO).
+
+    Fluxo arquitetural:
+
+        Decision Engine
+                ↓
+            ActionPlan
+                ↓
+          Safety Engine
+                ↓
+          SafetyResult
+                ↓
+            ActionQueue
+                ↓
+          Action Engine
+                ↓
+        Console Driver Framework
+                ↓
+            ExecutionResult
     """
 
     def __init__(self) -> None:
-        self._heap: list[tuple[int, int, Action]] = []
+        """
+        Inicializa uma Action Queue vazia.
+        """
+        self._heap: list[tuple[int, int, ActionPlan]] = []
         self._sequence = count()
         self._lock = RLock()
 
-    def push(self, action: Action) -> None:
+    def push(self, plan: ActionPlan) -> None:
         """
-        Insere uma Action na fila.
+        Insere um ActionPlan na fila.
+
+        Parameters
+        ----------
+        plan:
+            Plano de execução.
         """
 
         with self._lock:
             heapq.heappush(
                 self._heap,
                 (
-                    -action.priority,
+                    -plan.priority,
                     next(self._sequence),
-                    action,
+                    plan,
                 ),
             )
 
-    def pop(self) -> Action:
+    def pop(self) -> ActionPlan:
         """
-        Remove e retorna a próxima Action.
+        Remove e retorna o próximo ActionPlan.
 
         Raises
         ------
@@ -70,9 +103,9 @@ class ActionQueue:
 
             return heapq.heappop(self._heap)[2]
 
-    def peek(self) -> Action:
+    def peek(self) -> ActionPlan:
         """
-        Retorna a próxima Action sem removê-la.
+        Retorna o próximo ActionPlan sem removê-lo.
 
         Raises
         ------
@@ -86,20 +119,25 @@ class ActionQueue:
 
             return self._heap[0][2]
 
-    def cancel(self, action_id: str) -> bool:
+    def cancel(self, plan_id: str) -> bool:
         """
-        Remove uma Action da fila utilizando seu identificador.
+        Remove um ActionPlan da fila.
+
+        Parameters
+        ----------
+        plan_id:
+            Identificador do plano.
 
         Returns
         -------
         bool
-            True se a Action foi removida.
-            False caso contrário.
+            True quando o plano for removido.
+            False caso não exista.
         """
 
         with self._lock:
-            for index, (_, _, action) in enumerate(self._heap):
-                if action.id == action_id:
+            for index, (_, _, plan) in enumerate(self._heap):
+                if plan.id == plan_id:
                     del self._heap[index]
                     heapq.heapify(self._heap)
                     return True
@@ -108,7 +146,7 @@ class ActionQueue:
 
     def clear(self) -> None:
         """
-        Remove todas as Actions da fila.
+        Remove todos os ActionPlans da fila.
         """
 
         with self._lock:
@@ -116,7 +154,7 @@ class ActionQueue:
 
     def size(self) -> int:
         """
-        Retorna a quantidade de Actions presentes na fila.
+        Retorna a quantidade de planos presentes na fila.
         """
 
         with self._lock:
@@ -124,14 +162,20 @@ class ActionQueue:
 
     def is_empty(self) -> bool:
         """
-        Informa se a fila está vazia.
+        Indica se a fila está vazia.
         """
 
         return self.size() == 0
 
+    def __len__(self) -> int:
+        """
+        Retorna a quantidade de planos na fila.
+        """
+        return self.size()
+
     def __repr__(self) -> str:
         """
-        Representação textual da fila.
+        Retorna uma representação resumida da fila.
         """
 
         return f"ActionQueue(size={self.size()})"

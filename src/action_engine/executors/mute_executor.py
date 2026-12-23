@@ -20,7 +20,9 @@ from src.action_engine.models.action_type import ActionType
 
 
 class MuteExecutor(Executor):
-    """Executor responsável por ações de Mute."""
+    """
+    Executor responsável por ações de Mute.
+    """
 
     def supports(self, action: Action) -> bool:
         """
@@ -55,4 +57,7 @@ class MuteExecutor(Executor):
         )
 
     def __repr__(self) -> str:
+        """
+        Representação textual do executor.
+        """
         return f"{self.__class__.__name__}()"

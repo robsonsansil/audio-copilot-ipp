@@ -1,9 +1,10 @@
 """
-Testes unitários do RoutingExecutor.
-
 Audio Copilot IPP
-M2.2 — Executors
+
+Tests — RoutingExecutor
 """
+
+from __future__ import annotations
 
 from src.action_engine.executors.routing_executor import RoutingExecutor
 from src.action_engine.models.action import Action
@@ -11,55 +12,50 @@ from src.action_engine.models.action_result import ActionResult
 from src.action_engine.models.action_type import ActionType
 
 
-def test_supports_routing_action():
-    """Deve suportar ações do tipo ROUTING."""
-    executor = RoutingExecutor()
-    action = Action(type=ActionType.ROUTING)
+class TestRoutingExecutor:
+    """
+    Testes do RoutingExecutor.
+    """
 
-    assert executor.supports(action) is True
+    def test_supports_returns_true_for_routing_action(self):
+        """
+        Deve suportar ações do tipo ROUTING.
+        """
+        executor = RoutingExecutor()
 
+        action = Action(type=ActionType.ROUTING)
 
-def test_does_not_support_other_action():
-    """Não deve suportar outros tipos de ação."""
-    executor = RoutingExecutor()
-    action = Action(type=ActionType.GAIN)
+        assert executor.supports(action) is True
 
-    assert executor.supports(action) is False
+    def test_supports_returns_false_for_other_action_type(self):
+        """
+        Não deve suportar outros tipos de ação.
+        """
+        executor = RoutingExecutor()
 
+        action = Action(type=ActionType.GAIN)
 
-def test_execute_returns_action_result():
-    """A execução deve retornar um ActionResult."""
-    executor = RoutingExecutor()
-    action = Action(type=ActionType.ROUTING)
+        assert executor.supports(action) is False
 
-    result = executor.execute(action)
+    def test_execute_returns_success_result(self):
+        """
+        execute() deve retornar ActionResult de sucesso.
+        """
+        executor = RoutingExecutor()
 
-    assert isinstance(result, ActionResult)
+        action = Action(type=ActionType.ROUTING)
 
+        result = executor.execute(action)
 
-def test_execute_success():
-    """A execução simulada deve ser bem-sucedida."""
-    executor = RoutingExecutor()
-    action = Action(type=ActionType.ROUTING)
+        assert isinstance(result, ActionResult)
+        assert result.success is True
+        assert result.message == "Routing action executed successfully."
+        assert result.executor == "RoutingExecutor"
 
-    result = executor.execute(action)
+    def test_repr(self):
+        """
+        __repr__ deve utilizar o nome da classe.
+        """
+        executor = RoutingExecutor()
 
-    assert result.success is True
-    assert result.executor == "RoutingExecutor"
-
-
-def test_execute_message():
-    """A mensagem retornada deve ser a esperada."""
-    executor = RoutingExecutor()
-    action = Action(type=ActionType.ROUTING)
-
-    result = executor.execute(action)
-
-    assert result.message == "Routing action executed successfully."
-
-
-def test_repr():
-    """__repr__ deve retornar representação legível."""
-    executor = RoutingExecutor()
-
-    assert repr(executor) == "RoutingExecutor()"
+        assert repr(executor) == "RoutingExecutor()"

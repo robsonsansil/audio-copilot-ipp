@@ -1,33 +1,41 @@
 """
-Testes do ParameterValidator.
-
 Audio Copilot IPP
+Action Engine - ParameterValidator
 
 M2.7 — Validators
+
+Testes unitários do ParameterValidator.
+
+Valida exclusivamente o comportamento esperado do Validator
+responsável por verificar os parâmetros obrigatórios de um
+ActionPlan.
+
+Nenhum teste realiza integração com o Safety Engine,
+Action Engine ou Drivers.
 """
 
 from __future__ import annotations
 
+from src.action_engine.models.action_plan import ActionPlan
 from src.action_engine.validators.parameter_validator import (
     ParameterValidator,
 )
-from src.action_engine.validators.validation_result import (
-    ValidationResult,
-)
+from src.action_engine.validators.validation_result import ValidationResult
 
 
-class FakeAction:
+class DummyPlan(ActionPlan):
     """
-    Action utilizada nos testes.
+    ActionPlan utilizado para testes.
+
+    Permite adicionar dinamicamente o atributo ``parameters``.
     """
 
-    def __init__(self, parameters: dict | None = None) -> None:
-        self.parameters = parameters
+    __slots__ = ("parameters",)
 
 
 def test_create_parameter_validator() -> None:
     """
-    Deve criar um ParameterValidator.
+    Deve criar corretamente um ParameterValidator.
     """
     validator = ParameterValidator()
 
@@ -36,30 +44,32 @@ def test_create_parameter_validator() -> None:
 
 def test_supports_method() -> None:
     """
-    Deve suportar qualquer Action.
+    O Validator deve suportar qualquer ActionPlan.
     """
     validator = ParameterValidator()
 
-    assert validator.supports(FakeAction()) is True
+    assert validator.supports(ActionPlan()) is True
 
 
 def test_validate_without_required_parameters() -> None:
     """
-    Sem parâmetros obrigatórios toda Action é válida.
+    Sem parâmetros obrigatórios toda validação deve ser aprovada.
     """
     validator = ParameterValidator()
 
-    result = validator.validate(FakeAction(parameters={}))
+    result = validator.validate(ActionPlan())
 
     assert isinstance(result, ValidationResult)
     assert result.success is True
-    assert result.message == "Validation succeeded."
     assert result.validator == "ParameterValidator"
+    assert result.message == "Parameter validation succeeded."
+    assert result.code == "PARAMETERS_OK"
+    assert result.severity == "INFO"
 
 
 def test_validate_valid_parameters() -> None:
     """
-    Deve validar parâmetros corretos.
+    Deve aceitar parâmetros válidos.
     """
     validator = ParameterValidator(
         required_parameters={
@@ -68,23 +78,27 @@ def test_validate_valid_parameters() -> None:
         }
     )
 
-    result = validator.validate(
-        FakeAction(
-            parameters={
-                "gain": 12.5,
-                "mute": False,
-            }
-        )
+    plan = DummyPlan()
+    object.__setattr__(
+        plan,
+        "parameters",
+        {
+            "gain": 12.5,
+            "mute": False,
+        },
     )
 
+    result = validator.validate(plan)
+
     assert result.success is True
-    assert result.message == "Validation succeeded."
-    assert result.validator == "ParameterValidator"
+    assert result.message == "Parameter validation succeeded."
+    assert result.code == "PARAMETERS_OK"
+    assert result.severity == "INFO"
 
 
 def test_validate_missing_required_parameter() -> None:
     """
-    Deve detectar parâmetro obrigatório ausente.
+    Deve rejeitar parâmetros obrigatórios ausentes.
     """
     validator = ParameterValidator(
         required_parameters={
@@ -93,22 +107,26 @@ def test_validate_missing_required_parameter() -> None:
         }
     )
 
-    result = validator.validate(
-        FakeAction(
-            parameters={
-                "gain": 10.0,
-            }
-        )
+    plan = DummyPlan()
+    object.__setattr__(
+        plan,
+        "parameters",
+        {
+            "gain": 5.0,
+        },
     )
 
+    result = validator.validate(plan)
+
     assert result.success is False
-    assert result.message == "Missing required parameter 'mute'."
-    assert result.validator == "ParameterValidator"
+    assert result.code == "MISSING_PARAMETER"
+    assert result.severity == "ERROR"
+    assert "mute" in result.message
 
 
 def test_validate_invalid_parameter_type() -> None:
     """
-    Deve detectar tipo incorreto.
+    Deve rejeitar parâmetros com tipo incorreto.
     """
     validator = ParameterValidator(
         required_parameters={
@@ -116,25 +134,26 @@ def test_validate_invalid_parameter_type() -> None:
         }
     )
 
-    result = validator.validate(
-        FakeAction(
-            parameters={
-                "gain": "10",
-            }
-        )
+    plan = DummyPlan()
+    object.__setattr__(
+        plan,
+        "parameters",
+        {
+            "gain": "12",
+        },
     )
 
+    result = validator.validate(plan)
+
     assert result.success is False
-    assert (
-        result.message
-        == "Parameter 'gain' must be of type float."
-    )
-    assert result.validator == "ParameterValidator"
+    assert result.code == "INVALID_PARAMETER_TYPE"
+    assert result.severity == "ERROR"
+    assert "gain" in result.message
 
 
 def test_validate_parameters_not_dictionary() -> None:
     """
-    Deve rejeitar parâmetros que não sejam um dicionário.
+    Deve rejeitar quando parameters não for um dicionário.
     """
     validator = ParameterValidator(
         required_parameters={
@@ -142,19 +161,19 @@ def test_validate_parameters_not_dictionary() -> None:
         }
     )
 
-    action = FakeAction()
-    action.parameters = ["gain", 10]
+    plan = DummyPlan()
+    object.__setattr__(plan, "parameters", "invalid")
 
-    result = validator.validate(action)
+    result = validator.validate(plan)
 
     assert result.success is False
-    assert result.message == "Parameters must be a dictionary."
-    assert result.validator == "ParameterValidator"
+    assert result.code == "INVALID_PARAMETERS"
+    assert result.severity == "ERROR"
 
 
-def test_preserve_action_reference() -> None:
+def test_preserve_plan_reference() -> None:
     """
-    Não deve modificar a Action recebida.
+    O Validator nunca deve alterar os parâmetros recebidos.
     """
     validator = ParameterValidator(
         required_parameters={
@@ -162,28 +181,25 @@ def test_preserve_action_reference() -> None:
         }
     )
 
-    action = FakeAction(
-        parameters={
-            "gain": 5.0,
-        }
-    )
+    parameters = {"gain": 5.5}
 
-    original = action
+    plan = DummyPlan()
+    object.__setattr__(plan, "parameters", parameters)
 
-    validator.validate(action)
+    validator.validate(plan)
 
-    assert action is original
+    assert plan.parameters is parameters
 
 
 def test_repr() -> None:
     """
-    Deve possuir representação textual.
+    O __repr__ deve informar a quantidade de parâmetros obrigatórios.
     """
     validator = ParameterValidator(
         required_parameters={
             "gain": float,
             "mute": bool,
-            "pan": float,
+            "pan": int,
         }
     )
 

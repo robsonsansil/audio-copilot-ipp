@@ -1,10 +1,10 @@
 """
 Audio Copilot IPP
-Tests - Action
+Tests - Action Engine - Action
 
 M2.1 — Models
 
-Testes unitários do modelo oficial Action.
+Testes unitários do modelo Action.
 """
 
 from __future__ import annotations
@@ -19,127 +19,118 @@ from src.action_engine.models.action_status import ActionStatus
 from src.action_engine.models.action_type import ActionType
 
 
-def test_create_default_action():
-    """Deve criar uma Action utilizando os valores padrão."""
-
+def test_action_default_values() -> None:
+    """
+    Deve criar uma Action utilizando todos os valores padrão.
+    """
     action = Action()
 
-    assert isinstance(action.id, str)
-    assert action.id != ""
-
+    assert action.id
+    assert action.plan_id is None
     assert action.type is ActionType.GAIN
     assert action.channel == 0
     assert action.parameters == {}
     assert isinstance(action.context, ActionContext)
     assert action.priority == 0
+    assert action.order == 0
+    assert action.rollback_allowed is False
+    assert action.audit_enabled is True
     assert action.status is ActionStatus.PENDING
 
 
-def test_create_complete_action():
-    """Deve criar uma Action completamente preenchida."""
-
-    context = ActionContext(
-        operator="Robson",
-        source="manual",
-        reason="Ajuste do HPF",
-        console="Soundcraft Ui24R",
-        snapshot="before_hpf",
-        notes="Culto de domingo",
-    )
+def test_action_custom_values() -> None:
+    """
+    Deve armazenar corretamente todos os valores informados.
+    """
+    context = ActionContext()
 
     action = Action(
-        id="action-001",
-        type=ActionType.HPF,
-        channel=5,
-        parameters={
-            "frequency": 100,
-            "slope": 12,
-        },
+        plan_id="plan-001",
+        type=ActionType.MUTE,
+        channel=12,
+        parameters={"mute": True},
         context=context,
-        priority=10,
-        status=ActionStatus.QUEUED,
+        priority=5,
+        order=2,
+        rollback_allowed=True,
+        audit_enabled=False,
+        status=ActionStatus.RUNNING,
     )
 
-    assert action.id == "action-001"
-    assert action.type is ActionType.HPF
-    assert action.channel == 5
-
-    assert action.parameters == {
-        "frequency": 100,
-        "slope": 12,
-    }
-
+    assert action.plan_id == "plan-001"
+    assert action.type is ActionType.MUTE
+    assert action.channel == 12
+    assert action.parameters == {"mute": True}
     assert action.context is context
-    assert action.priority == 10
-    assert action.status is ActionStatus.QUEUED
+    assert action.priority == 5
+    assert action.order == 2
+    assert action.rollback_allowed is True
+    assert action.audit_enabled is False
+    assert action.status is ActionStatus.RUNNING
 
 
-def test_action_is_frozen():
-    """O modelo deve ser imutável."""
-
-    action = Action()
-
-    with pytest.raises(FrozenInstanceError):
-        action.channel = 10
-
-
-def test_action_equality():
-    """Duas Actions iguais devem ser consideradas iguais."""
-
-    context = ActionContext(
-        operator="Robson",
-        source="manual",
-        reason="Teste",
-    )
-
-    action1 = Action(
-        id="id-001",
-        type=ActionType.EQ,
-        channel=3,
-        parameters={"gain": 2.5},
-        context=context,
-        priority=1,
-        status=ActionStatus.PENDING,
-    )
-
-    action2 = Action(
-        id="id-001",
-        type=ActionType.EQ,
-        channel=3,
-        parameters={"gain": 2.5},
-        context=context,
-        priority=1,
-        status=ActionStatus.PENDING,
-    )
-
-    assert action1 == action2
-
-
-def test_action_has_unique_default_ids():
-    """Actions criadas automaticamente devem possuir IDs diferentes."""
-
+def test_action_generates_unique_ids() -> None:
+    """
+    Cada Action deve possuir um identificador único.
+    """
     action1 = Action()
     action2 = Action()
 
     assert action1.id != action2.id
 
 
-def test_repr():
-    """A representação textual deve conter informações úteis."""
+def test_action_is_frozen() -> None:
+    """
+    A Action deve ser imutável.
+    """
+    action = Action()
 
+    with pytest.raises(FrozenInstanceError):
+        action.channel = 10
+
+
+def test_action_repr_contains_main_information() -> None:
+    """
+    O __repr__ deve conter as principais informações da Action.
+    """
     action = Action(
-        id="action-123",
-        type=ActionType.MUTE,
-        channel=12,
-        priority=5,
-        status=ActionStatus.RUNNING,
+        plan_id="plan-001",
+        type=ActionType.EQ,
+        channel=5,
+        priority=3,
+        order=1,
+        status=ActionStatus.QUEUED,
     )
 
-    text = repr(action)
+    representation = repr(action)
 
-    assert "Action" in text
-    assert "action-123" in text
-    assert "MUTE" in text
-    assert "12" in text
-    assert "5" in text
-    assert "RUNNING" in text
+    assert "Action(" in representation
+    assert "plan-001" in representation
+    assert "EQ" in representation
+    assert "channel=5" in representation
+    assert "priority=3" in representation
+    assert "order=1" in representation
+    assert "QUEUED" in representation
+
+
+def test_action_parameters_are_independent() -> None:
+    """
+    Cada Action deve possuir seu próprio dicionário de parâmetros.
+    """
+    action1 = Action()
+    action2 = Action()
+
+    action1.parameters["gain"] = -3
+
+    assert action1.parameters == {"gain": -3}
+    assert action2.parameters == {}
+
+
+def test_action_context_is_independent() -> None:
+    """
+    Cada Action deve possuir sua própria instância de ActionContext.
+    """
+    action1 = Action()
+    action2 = Action()
+
+    assert action1.context is not action2.context

@@ -1,10 +1,9 @@
 """
 Audio Copilot IPP
-Action Engine - M2.6 Snapshot Manager
 
-test_snapshot_exception.py
+M2.4 — Snapshot Exceptions
 
-Testes unitários da exceção oficial do Snapshot Manager.
+Testes unitários das exceções oficiais utilizadas pelo Snapshot Engine.
 
 Autor: Audio Copilot IPP
 """
@@ -13,43 +12,65 @@ from __future__ import annotations
 
 import pytest
 
-from src.action_engine.snapshot.snapshot_exception import SnapshotError
+from src.action_engine.snapshot.snapshot_exception import (
+    InvalidStateError,
+    SnapshotCreationError,
+    SnapshotError,
+)
 
 
-def test_snapshot_error_inherits_exception() -> None:
+class TestSnapshotError:
     """
-    SnapshotError deve herdar de Exception.
+    Testes da exceção base SnapshotError.
     """
-    assert issubclass(SnapshotError, Exception)
+
+    def test_inherits_from_exception(self):
+        """
+        SnapshotError deve herdar de Exception.
+        """
+        assert issubclass(SnapshotError, Exception)
+
+    def test_can_be_raised(self):
+        """
+        Deve ser possível lançar SnapshotError.
+        """
+        with pytest.raises(SnapshotError):
+            raise SnapshotError("Snapshot failure.")
 
 
-def test_raise_snapshot_error() -> None:
+class TestInvalidStateError:
     """
-    Deve ser possível lançar SnapshotError.
+    Testes da exceção InvalidStateError.
     """
-    with pytest.raises(SnapshotError):
-        raise SnapshotError("Snapshot operation failed.")
+
+    def test_inherits_from_snapshot_error(self):
+        """
+        InvalidStateError deve herdar de SnapshotError.
+        """
+        assert issubclass(InvalidStateError, SnapshotError)
+
+    def test_can_be_raised(self):
+        """
+        Deve ser possível lançar InvalidStateError.
+        """
+        with pytest.raises(InvalidStateError):
+            raise InvalidStateError("Invalid state.")
 
 
-def test_snapshot_error_message() -> None:
+class TestSnapshotCreationError:
     """
-    A mensagem da exceção deve ser preservada.
+    Testes da exceção SnapshotCreationError.
     """
-    message = "Snapshot operation failed."
 
-    with pytest.raises(SnapshotError) as exc:
-        raise SnapshotError(message)
+    def test_inherits_from_snapshot_error(self):
+        """
+        SnapshotCreationError deve herdar de SnapshotError.
+        """
+        assert issubclass(SnapshotCreationError, SnapshotError)
 
-    assert str(exc.value) == message
-
-
-def test_repr() -> None:
-    """
-    Deve possuir representação textual.
-    """
-    error = SnapshotError("Snapshot operation failed.")
-
-    representation = repr(error)
-
-    assert "SnapshotError" in representation
-    assert "Snapshot operation failed." in representation
+    def test_can_be_raised(self):
+        """
+        Deve ser possível lançar SnapshotCreationError.
+        """
+        with pytest.raises(SnapshotCreationError):
+            raise SnapshotCreationError("Snapshot creation failed.")

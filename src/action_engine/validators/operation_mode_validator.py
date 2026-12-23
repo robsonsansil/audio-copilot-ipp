@@ -1,42 +1,57 @@
 """
 Audio Copilot IPP
+Action Engine - OperationModeValidator
 
-M2.7 — Operation Mode Validator
+M2.7 — Validators
 
-Responsável por validar se uma Action pode ser executada
-no modo operacional atual.
+Implementa o Validator responsável por verificar se um
+ActionPlan pode ser executado no modo operacional atual.
 
-Este Validator apenas verifica compatibilidade entre
-Action e modo operacional.
+Este Validator valida exclusivamente a compatibilidade entre
+o modo operacional do plano e os modos permitidos.
 
-Não altera a Action nem modifica o modo operacional.
+Ele não altera o ActionPlan, não modifica o modo operacional,
+não executa Actions e não toma decisões finais sobre
+aprovação.
 
-Autor: Audio Copilot
+A decisão final pertence ao Safety Engine.
 """
 
 from __future__ import annotations
 
 from collections.abc import Iterable
-from typing import Any
 
-from .validation_result import ValidationResult
-from .validator import Validator
+from src.action_engine.models.action_plan import ActionPlan
+from src.action_engine.validators.validation_result import ValidationResult
+from src.action_engine.validators.validator import Validator
 
 
 class OperationModeValidator(Validator):
     """
-    Validator responsável por validar o modo operacional.
+    Validator responsável pela verificação do modo operacional.
 
-    Exemplos:
+    Este Validator verifica se o ActionPlan pode ser executado
+    no modo operacional atual.
 
-    - culto;
-    - ensaio;
-    - manutenção;
-    - gravação;
-    - teste.
+    Exemplos de utilização:
 
-    Apenas verifica compatibilidade entre a Action
-    e o modo operacional atual.
+        • LIVE;
+        • REHEARSAL;
+        • RECORDING;
+        • MAINTENANCE;
+        • TEST.
+
+    Fluxo arquitetural:
+
+        ActionPlan
+             ↓
+    OperationModeValidator
+             ↓
+      ValidationResult
+             ↓
+        Safety Engine
+
+    Este Validator nunca altera o ActionPlan recebido.
     """
 
     def __init__(
@@ -44,7 +59,7 @@ class OperationModeValidator(Validator):
         allowed_modes: Iterable[str] | None = None,
     ) -> None:
         """
-        Inicializa o Validator.
+        Inicializa o OperationModeValidator.
 
         Parameters
         ----------
@@ -54,49 +69,59 @@ class OperationModeValidator(Validator):
         """
         self._allowed_modes = set(allowed_modes or [])
 
-    def supports(self, action: Any) -> bool:
+    def supports(self, plan: ActionPlan) -> bool:
         """
-        Este Validator suporta qualquer Action.
+        Este Validator suporta qualquer ActionPlan.
         """
         return True
 
-    def validate(self, action: Any) -> ValidationResult:
+    def validate(
+        self,
+        plan: ActionPlan,
+    ) -> ValidationResult:
         """
-        Valida o modo operacional da Action.
+        Valida o modo operacional do ActionPlan.
 
-        Espera que a Action possua o atributo
-        'operation_mode'.
+        Espera que o plano possua um atributo chamado
+        ``operation_mode``.
 
-        Caso nenhum modo permitido tenha sido
-        configurado, toda Action será considerada válida.
+        Quando nenhum modo permitido estiver configurado,
+        todos os planos serão considerados válidos.
         """
         if not self._allowed_modes:
             return ValidationResult(
                 success=True,
-                message="Validation succeeded.",
                 validator=self.__class__.__name__,
+                message="Operation mode validation succeeded.",
+                code="OPERATION_MODE_OK",
+                severity="INFO",
             )
 
-        operation_mode = getattr(action, "operation_mode", None)
+        operation_mode = getattr(plan, "operation_mode", None)
 
         if operation_mode in self._allowed_modes:
             return ValidationResult(
                 success=True,
-                message="Validation succeeded.",
                 validator=self.__class__.__name__,
+                message="Operation mode validation succeeded.",
+                code="OPERATION_MODE_OK",
+                severity="INFO",
             )
 
         return ValidationResult(
             success=False,
+            validator=self.__class__.__name__,
             message=(
                 f"Operation mode '{operation_mode}' is not allowed."
             ),
-            validator=self.__class__.__name__,
+            code="INVALID_OPERATION_MODE",
+            severity="ERROR",
         )
 
     def __repr__(self) -> str:
         """
-        Representação textual do Validator.
+        Retorna uma representação resumida do
+        OperationModeValidator.
         """
         return (
             f"{self.__class__.__name__}"

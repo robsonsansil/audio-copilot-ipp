@@ -1,94 +1,114 @@
 """
-Testes do ConflictValidator.
-
 Audio Copilot IPP
+Action Engine - ConflictValidator
 
 M2.7 — Validators
+
+Testes unitários do ConflictValidator.
+
+Valida exclusivamente o comportamento esperado do Validator
+responsável por identificar conflitos previamente detectados
+em um ActionPlan.
+
+Nenhum teste realiza integração com o Safety Engine,
+Action Engine ou Drivers.
 """
 
 from __future__ import annotations
 
-from src.action_engine.validators.conflict_validator import ConflictValidator
+from src.action_engine.models.action_plan import ActionPlan
+from src.action_engine.validators.conflict_validator import (
+    ConflictValidator,
+)
 from src.action_engine.validators.validation_result import ValidationResult
 
 
-class FakeAction:
+class FakePlan(ActionPlan):
     """
-    Action utilizada nos testes.
+    ActionPlan utilizado para testes.
+
+    Permite adicionar dinamicamente o atributo
+    ``has_conflict``.
     """
 
-    def __init__(self, has_conflict: bool = False) -> None:
-        self.has_conflict = has_conflict
-
-
-def test_create_conflict_validator() -> None:
-    """
-    Deve criar um ConflictValidator.
-    """
-    validator = ConflictValidator()
-
-    assert isinstance(validator, ConflictValidator)
+    __slots__ = ("has_conflict",)
 
 
 def test_supports_returns_true() -> None:
     """
-    Deve suportar qualquer Action.
+    O Validator deve suportar qualquer ActionPlan.
     """
     validator = ConflictValidator()
 
-    assert validator.supports(FakeAction()) is True
+    assert validator.supports(ActionPlan()) is True
 
 
 def test_validate_without_conflict() -> None:
     """
-    Deve aprovar uma Action sem conflito.
+    Quando não houver conflito a validação deve ser aprovada.
     """
     validator = ConflictValidator()
 
-    result = validator.validate(
-        FakeAction(has_conflict=False)
-    )
+    result = validator.validate(ActionPlan())
 
     assert isinstance(result, ValidationResult)
     assert result.success is True
     assert result.validator == "ConflictValidator"
+    assert result.message == "Conflict validation succeeded."
+    assert result.code == "NO_CONFLICT"
+    assert result.severity == "INFO"
 
 
 def test_validate_with_conflict() -> None:
     """
-    Deve reprovar uma Action com conflito.
+    Deve reprovar quando houver conflito.
     """
     validator = ConflictValidator()
 
-    result = validator.validate(
-        FakeAction(has_conflict=True)
-    )
+    plan = FakePlan()
+    object.__setattr__(plan, "has_conflict", True)
+
+    result = validator.validate(plan)
 
     assert result.success is False
     assert result.validator == "ConflictValidator"
     assert result.message == "Conflict detected."
+    assert result.code == "CONFLICT_DETECTED"
+    assert result.severity == "ERROR"
 
 
-def test_validate_default_without_conflict() -> None:
+def test_validate_missing_has_conflict_attribute() -> None:
     """
-    Deve assumir ausência de conflito quando não informado.
+    Quando o plano não possuir o atributo has_conflict
+    deve assumir que não existe conflito.
     """
     validator = ConflictValidator()
 
-    action = FakeAction()
-
-    result = validator.validate(action)
+    result = validator.validate(ActionPlan())
 
     assert result.success is True
-    assert result.validator == "ConflictValidator"
+    assert result.code == "NO_CONFLICT"
+    assert result.severity == "INFO"
+
+
+def test_preserve_plan_reference() -> None:
+    """
+    O Validator não deve modificar o ActionPlan recebido.
+    """
+    validator = ConflictValidator()
+
+    plan = FakePlan()
+    object.__setattr__(plan, "has_conflict", False)
+
+    validator.validate(plan)
+
+    assert plan.has_conflict is False
 
 
 def test_repr() -> None:
     """
-    Deve possuir representação textual.
+    O __repr__ deve retornar o nome da classe.
     """
     validator = ConflictValidator()
 
-    representation = repr(validator)
-
-    assert representation == "ConflictValidator()"
+    assert repr(validator) == "ConflictValidator()"

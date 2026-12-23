@@ -1,129 +1,96 @@
 """
 Audio Copilot IPP
-Action Engine - Audit
 
-Testes unitários do AuditEntry.
+M2.5 — Tests - AuditEntry
+
+Testes unitários da estrutura AuditEntry.
+
+Autor: Audio Copilot IPP
 """
 
 from __future__ import annotations
 
-from datetime import datetime
-
 from src.action_engine.audit.audit_entry import AuditEntry
 
 
-def create_entry() -> AuditEntry:
-    """Cria um AuditEntry para testes."""
+class TestAuditEntry:
+    """
+    Testes da classe AuditEntry.
+    """
 
-    return AuditEntry(
-        operator="admin",
-        source="ActionAPI",
-        reason="Aplicação de HPF",
-        old_parameters={"hpf": False},
-        new_parameters={"hpf": True},
-        result="SUCCESS",
-        duration=0.125,
-    )
+    def test_creates_audit_entry(self):
+        """
+        Deve criar corretamente um registro de auditoria.
+        """
+        entry = AuditEntry(
+            action="GAIN",
+            operator="Audio Copilot",
+            source="Decision Engine",
+            reason="Automatic feedback reduction",
+            old_parameters={"gain": -3},
+            new_parameters={"gain": -6},
+            result="SUCCESS",
+            duration=0.018,
+        )
 
+        assert entry.action == "GAIN"
+        assert entry.operator == "Audio Copilot"
+        assert entry.source == "Decision Engine"
+        assert entry.reason == "Automatic feedback reduction"
+        assert entry.old_parameters == {"gain": -3}
+        assert entry.new_parameters == {"gain": -6}
+        assert entry.result == "SUCCESS"
+        assert entry.duration == 0.018
+        assert isinstance(entry.id, str)
+        assert entry.id != ""
+        assert entry.created_at is not None
 
-def test_create_audit_entry():
-    """Deve criar um AuditEntry corretamente."""
+    def test_generates_unique_ids(self):
+        """
+        Cada registro deve possuir um identificador único.
+        """
+        entry1 = AuditEntry(
+            action="GAIN",
+            operator="A",
+            source="Engine",
+            reason="Test",
+            old_parameters={},
+            new_parameters={},
+            result="SUCCESS",
+            duration=0.01,
+        )
 
-    entry = create_entry()
+        entry2 = AuditEntry(
+            action="GAIN",
+            operator="A",
+            source="Engine",
+            reason="Test",
+            old_parameters={},
+            new_parameters={},
+            result="SUCCESS",
+            duration=0.01,
+        )
 
-    assert entry.operator == "admin"
-    assert entry.source == "ActionAPI"
-    assert entry.reason == "Aplicação de HPF"
-    assert entry.old_parameters == {"hpf": False}
-    assert entry.new_parameters == {"hpf": True}
-    assert entry.result == "SUCCESS"
-    assert entry.duration == 0.125
+        assert entry1.id != entry2.id
 
+    def test_repr(self):
+        """
+        A representação textual deve conter o nome da classe,
+        o identificador e a Action.
+        """
+        entry = AuditEntry(
+            action="MUTE",
+            operator="Operator",
+            source="Engine",
+            reason="Test",
+            old_parameters={},
+            new_parameters={},
+            result="SUCCESS",
+            duration=0.05,
+        )
 
-def test_timestamp_is_datetime():
-    """timestamp deve ser um datetime."""
+        representation = repr(entry)
 
-    entry = create_entry()
-
-    assert isinstance(entry.timestamp, datetime)
-
-
-def test_date_property():
-    """date deve retornar uma string."""
-
-    entry = create_entry()
-
-    assert isinstance(entry.date, str)
-    assert len(entry.date) == 10
-
-
-def test_time_property():
-    """time deve retornar uma string."""
-
-    entry = create_entry()
-
-    assert isinstance(entry.time, str)
-    assert len(entry.time) == 8
-
-
-def test_preserve_old_parameters():
-    """Os parâmetros antigos devem ser preservados."""
-
-    old = {"gain": -5}
-
-    entry = AuditEntry(
-        operator="admin",
-        source="Executor",
-        reason="Teste",
-        old_parameters=old,
-        new_parameters={},
-        result="SUCCESS",
-        duration=0.1,
-    )
-
-    assert entry.old_parameters is old
-
-
-def test_preserve_new_parameters():
-    """Os parâmetros novos devem ser preservados."""
-
-    new = {"gain": 3}
-
-    entry = AuditEntry(
-        operator="admin",
-        source="Executor",
-        reason="Teste",
-        old_parameters={},
-        new_parameters=new,
-        result="SUCCESS",
-        duration=0.1,
-    )
-
-    assert entry.new_parameters is new
-
-
-def test_repr():
-    """repr() deve conter informações úteis."""
-
-    entry = create_entry()
-
-    representation = repr(entry)
-
-    assert "AuditEntry" in representation
-    assert "admin" in representation
-    assert "ActionAPI" in representation
-    assert "SUCCESS" in representation
-
-
-def test_dataclass_is_frozen():
-    """AuditEntry deve ser imutável."""
-
-    entry = create_entry()
-
-    try:
-        entry.operator = "user"  # type: ignore[misc]
-        modified = True
-    except Exception:
-        modified = False
-
-    assert modified is False
+        assert "AuditEntry" in representation
+        assert entry.id in representation
+        assert "MUTE" in representation

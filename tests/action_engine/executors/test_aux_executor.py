@@ -1,9 +1,10 @@
 """
-Testes unitários do AuxExecutor.
-
 Audio Copilot IPP
-M2.2 — Executors
+
+Tests — AuxExecutor
 """
+
+from __future__ import annotations
 
 from src.action_engine.executors.aux_executor import AuxExecutor
 from src.action_engine.models.action import Action
@@ -11,55 +12,50 @@ from src.action_engine.models.action_result import ActionResult
 from src.action_engine.models.action_type import ActionType
 
 
-def test_supports_aux_action():
-    """Deve suportar ações do tipo AUX."""
-    executor = AuxExecutor()
-    action = Action(type=ActionType.AUX)
+class TestAuxExecutor:
+    """
+    Testes do AuxExecutor.
+    """
 
-    assert executor.supports(action) is True
+    def test_supports_returns_true_for_aux_action(self):
+        """
+        Deve suportar ações do tipo AUX.
+        """
+        executor = AuxExecutor()
 
+        action = Action(type=ActionType.AUX)
 
-def test_does_not_support_other_action():
-    """Não deve suportar outros tipos de ação."""
-    executor = AuxExecutor()
-    action = Action(type=ActionType.GAIN)
+        assert executor.supports(action) is True
 
-    assert executor.supports(action) is False
+    def test_supports_returns_false_for_other_action_type(self):
+        """
+        Não deve suportar outros tipos de ação.
+        """
+        executor = AuxExecutor()
 
+        action = Action(type=ActionType.GAIN)
 
-def test_execute_returns_action_result():
-    """A execução deve retornar um ActionResult."""
-    executor = AuxExecutor()
-    action = Action(type=ActionType.AUX)
+        assert executor.supports(action) is False
 
-    result = executor.execute(action)
+    def test_execute_returns_success_result(self):
+        """
+        execute() deve retornar ActionResult de sucesso.
+        """
+        executor = AuxExecutor()
 
-    assert isinstance(result, ActionResult)
+        action = Action(type=ActionType.AUX)
 
+        result = executor.execute(action)
 
-def test_execute_success():
-    """A execução simulada deve ser bem-sucedida."""
-    executor = AuxExecutor()
-    action = Action(type=ActionType.AUX)
+        assert isinstance(result, ActionResult)
+        assert result.success is True
+        assert result.message == "AUX action executed successfully."
+        assert result.executor == "AuxExecutor"
 
-    result = executor.execute(action)
+    def test_repr(self):
+        """
+        __repr__ deve utilizar o nome da classe.
+        """
+        executor = AuxExecutor()
 
-    assert result.success is True
-    assert result.executor == "AuxExecutor"
-
-
-def test_execute_message():
-    """A mensagem retornada deve ser a esperada."""
-    executor = AuxExecutor()
-    action = Action(type=ActionType.AUX)
-
-    result = executor.execute(action)
-
-    assert result.message == "AUX action executed successfully."
-
-
-def test_repr():
-    """__repr__ deve retornar representação legível."""
-    executor = AuxExecutor()
-
-    assert repr(executor) == "AuxExecutor()"
+        assert repr(executor) == "AuxExecutor()"

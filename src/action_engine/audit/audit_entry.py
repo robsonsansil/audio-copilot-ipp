@@ -1,28 +1,19 @@
 """
 Audio Copilot IPP
-Action Engine - Audit
 
-M2.5 — Audit Entry
+M2.5 — AuditEntry
 
-Representa um único registro oficial de auditoria.
+Define a estrutura base de um registro de auditoria utilizado pelo
+Audit Engine.
 
-Esta classe é um modelo de dados imutável responsável por armazenar
-as informações referentes à execução de uma Action.
+Um AuditEntry representa um único evento ocorrido durante a execução
+de uma Action, preservando todas as informações necessárias para
+rastreabilidade e diagnóstico.
 
-Responsabilidades
------------------
-- armazenar operador;
-- armazenar data;
-- armazenar horário;
-- armazenar origem;
-- armazenar motivo;
-- armazenar parâmetros antigos;
-- armazenar parâmetros novos;
-- armazenar resultado;
-- armazenar duração da execução;
-- preservar integralmente os dados recebidos.
+Esta classe contém apenas os dados da auditoria e não implementa
+qualquer regra de negócio.
 
-Esta classe não implementa regras de negócio.
+Autor: Audio Copilot IPP
 """
 
 from __future__ import annotations
@@ -30,14 +21,51 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
+from uuid import uuid4
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(slots=True)
 class AuditEntry:
     """
-    Representa um registro oficial de auditoria.
+    Representa um registro de auditoria do Action Engine.
+
+    Cada AuditEntry armazena todas as informações relevantes sobre
+    uma execução realizada pelo Action Engine.
+
+    Attributes
+    ----------
+    id:
+        Identificador único do registro.
+
+    action:
+        Nome ou tipo da Action executada.
+
+    operator:
+        Identificação do operador responsável pela execução.
+
+    source:
+        Origem da solicitação.
+
+    reason:
+        Motivo da execução.
+
+    old_parameters:
+        Estado anterior dos parâmetros.
+
+    new_parameters:
+        Estado após a execução.
+
+    result:
+        Resultado produzido pela operação.
+
+    duration:
+        Tempo de execução em segundos.
+
+    created_at:
+        Data e hora da criação do registro.
     """
 
+    action: str
     operator: str
     source: str
     reason: str
@@ -46,24 +74,14 @@ class AuditEntry:
     result: Any
     duration: float
 
-    timestamp: datetime = field(default_factory=datetime.now)
-
-    @property
-    def date(self) -> str:
-        """Retorna a data da auditoria."""
-        return self.timestamp.strftime("%Y-%m-%d")
-
-    @property
-    def time(self) -> str:
-        """Retorna o horário da auditoria."""
-        return self.timestamp.strftime("%H:%M:%S")
+    id: str = field(default_factory=lambda: str(uuid4()))
+    created_at: datetime = field(default_factory=datetime.now)
 
     def __repr__(self) -> str:
+        """
+        Representação textual do registro de auditoria.
+        """
         return (
-            "AuditEntry("
-            f"operator={self.operator!r}, "
-            f"source={self.source!r}, "
-            f"reason={self.reason!r}, "
-            f"result={self.result!r}, "
-            f"duration={self.duration!r})"
+            f"{self.__class__.__name__}"
+            f"(id='{self.id}', action='{self.action}')"
         )

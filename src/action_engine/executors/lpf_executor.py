@@ -21,7 +21,9 @@ from src.action_engine.models.action_type import ActionType
 
 
 class LPFExecutor(Executor):
-    """Executor responsável por ações de LPF."""
+    """
+    Executor responsável por ações de LPF.
+    """
 
     def supports(self, action: Action) -> bool:
         """
@@ -56,4 +58,7 @@ class LPFExecutor(Executor):
         )
 
     def __repr__(self) -> str:
+        """
+        Representação textual do executor.
+        """
         return f"{self.__class__.__name__}()"

@@ -20,7 +20,9 @@ from src.action_engine.models.action_type import ActionType
 
 
 class RoutingExecutor(Executor):
-    """Executor responsável por ações de Routing."""
+    """
+    Executor responsável por ações de Routing.
+    """
 
     def supports(self, action: Action) -> bool:
         """
@@ -55,4 +57,7 @@ class RoutingExecutor(Executor):
         )
 
     def __repr__(self) -> str:
+        """
+        Representação textual do executor.
+        """
         return f"{self.__class__.__name__}()"

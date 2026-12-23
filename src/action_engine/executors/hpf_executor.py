@@ -21,7 +21,9 @@ from src.action_engine.models.action_type import ActionType
 
 
 class HPFExecutor(Executor):
-    """Executor responsável por ações de HPF."""
+    """
+    Executor responsável por ações de HPF.
+    """
 
     def supports(self, action: Action) -> bool:
         """
@@ -56,4 +58,7 @@ class HPFExecutor(Executor):
         )
 
     def __repr__(self) -> str:
+        """
+        Representação textual do executor.
+        """
         return f"{self.__class__.__name__}()"

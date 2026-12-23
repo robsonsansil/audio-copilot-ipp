@@ -1,29 +1,37 @@
 """
 Audio Copilot IPP
-Action Engine - M2.6 Snapshot Manager
 
-snapshot_exception.py
+M2.4 — Snapshot Exceptions
 
-Define a exceção oficial utilizada pelo Snapshot Manager.
+Define as exceções oficiais utilizadas pelo Snapshot Engine.
 
-Toda falha relacionada ao gerenciamento de Snapshots deverá utilizar
-esta exceção.
+Este módulo concentra todas as exceções relacionadas ao processo de
+criação e gerenciamento de Snapshots.
 
 Autor: Audio Copilot IPP
 """
 
+from __future__ import annotations
+
 
 class SnapshotError(Exception):
     """
-    Exceção base do Snapshot Manager.
+    Exceção base do Snapshot Engine.
 
-    Deve ser utilizada para representar qualquer erro relacionado ao
-    gerenciamento de Snapshots.
-
-    Exemplos
-    --------
-    >>> raise SnapshotError("Snapshot operation failed.")
+    Todas as exceções específicas relacionadas ao processo de
+    Snapshot devem herdar desta classe.
     """
 
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}({self.args!r})"
+
+class InvalidStateError(SnapshotError):
+    """
+    Exceção lançada quando o estado fornecido para criação
+    do Snapshot é inválido ou inexistente.
+    """
+
+
+class SnapshotCreationError(SnapshotError):
+    """
+    Exceção lançada quando ocorre uma falha durante a criação
+    de um Snapshot.
+    """

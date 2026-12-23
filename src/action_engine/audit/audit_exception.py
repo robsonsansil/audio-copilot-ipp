@@ -1,15 +1,14 @@
 """
 Audio Copilot IPP
-M2.5 — Auditoria
 
-Arquivo:
-    audit_exception.py
+M2.5 — Audit Exceptions
 
-Responsabilidade:
-    Define as exceções oficiais do mecanismo de Auditoria.
+Define as exceções oficiais utilizadas pelo Audit Engine.
 
-Este módulo não implementa regras de negócio.
-Ele apenas fornece exceções específicas para o subsistema de auditoria.
+Este módulo concentra todas as exceções relacionadas ao processo de
+registro e gerenciamento de auditorias.
+
+Autor: Audio Copilot IPP
 """
 
 from __future__ import annotations
@@ -17,10 +16,22 @@ from __future__ import annotations
 
 class AuditError(Exception):
     """
-    Exceção base do mecanismo de Auditoria.
+    Exceção base do Audit Engine.
 
-    Todas as exceções relacionadas ao subsistema de auditoria
-    deverão herdar desta classe.
+    Todas as exceções específicas relacionadas ao processo de
+    auditoria devem herdar desta classe.
     """
 
-    pass
+
+class InvalidAuditEntryError(AuditError):
+    """
+    Exceção lançada quando o registro de auditoria informado é
+    inválido ou inexistente.
+    """
+
+
+class AuditRegistrationError(AuditError):
+    """
+    Exceção lançada quando ocorre uma falha durante o registro
+    de uma auditoria.
+    """

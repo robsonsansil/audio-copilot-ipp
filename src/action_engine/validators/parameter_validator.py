@@ -1,40 +1,56 @@
 """
 Audio Copilot IPP
+Action Engine - ParameterValidator
 
-M2.7 — Parameter Validator
+M2.7 — Validators
 
-Responsável por validar a consistência dos parâmetros
-de uma Action.
+Implementa o Validator responsável por verificar a consistência
+dos parâmetros necessários para execução de um ActionPlan.
 
-Este Validator apenas verifica:
+Este Validator valida exclusivamente os parâmetros obrigatórios
+esperados pelo plano.
 
-- parâmetros obrigatórios;
-- tipos corretos;
-- parâmetros incompatíveis;
-- valores ausentes.
+Ele não altera parâmetros, não corrige valores, não executa
+Actions e não toma decisões finais sobre aprovação.
 
-Não modifica a Action e não corrige parâmetros.
-
-Autor: Audio Copilot
+A decisão final pertence ao Safety Engine.
 """
 
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any
 
-from .validation_result import ValidationResult
-from .validator import Validator
+from src.action_engine.models.action_plan import ActionPlan
+from src.action_engine.validators.validation_result import ValidationResult
+from src.action_engine.validators.validator import Validator
 
 
 class ParameterValidator(Validator):
     """
-    Validator responsável por validar a consistência
-    dos parâmetros de uma Action.
+    Validator responsável pela verificação dos parâmetros.
 
-    Não altera parâmetros.
+    Este Validator verifica se o ActionPlan possui todos os
+    parâmetros obrigatórios e se seus respectivos tipos são
+    compatíveis.
 
-    Apenas verifica sua consistência.
+    Exemplos de utilização:
+
+        • parâmetros obrigatórios;
+        • tipos corretos;
+        • parâmetros incompatíveis;
+        • valores ausentes.
+
+    Fluxo arquitetural:
+
+        ActionPlan
+             ↓
+     ParameterValidator
+             ↓
+     ValidationResult
+             ↓
+       Safety Engine
+
+    Este Validator nunca altera os parâmetros recebidos.
     """
 
     def __init__(
@@ -42,53 +58,64 @@ class ParameterValidator(Validator):
         required_parameters: Mapping[str, type] | None = None,
     ) -> None:
         """
-        Inicializa o Validator.
+        Inicializa o ParameterValidator.
 
         Parameters
         ----------
         required_parameters:
-            Mapeamento contendo os parâmetros
-            obrigatórios e seus respectivos tipos.
+            Mapeamento contendo os parâmetros obrigatórios
+            e seus respectivos tipos.
         """
         self._required_parameters = dict(required_parameters or {})
 
-    def supports(self, action: Any) -> bool:
+    def supports(self, plan: ActionPlan) -> bool:
         """
-        Este Validator suporta qualquer Action.
+        Este Validator suporta qualquer ActionPlan.
         """
         return True
 
-    def validate(self, action: Any) -> ValidationResult:
+    def validate(
+        self,
+        plan: ActionPlan,
+    ) -> ValidationResult:
         """
-        Valida os parâmetros obrigatórios da Action.
+        Valida os parâmetros obrigatórios do ActionPlan.
 
-        Espera que a Action possua o atributo
-        'parameters', contendo um dicionário.
+        Espera que o plano possua um atributo chamado
+        ``parameters`` contendo um dicionário.
 
-        Não altera os parâmetros recebidos.
+        Quando nenhum parâmetro obrigatório estiver configurado,
+        todos os planos serão considerados válidos.
         """
         if not self._required_parameters:
             return ValidationResult(
                 success=True,
-                message="Validation succeeded.",
                 validator=self.__class__.__name__,
+                message="Parameter validation succeeded.",
+                code="PARAMETERS_OK",
+                severity="INFO",
             )
 
-        parameters = getattr(action, "parameters", None)
+        parameters = getattr(plan, "parameters", None)
 
         if not isinstance(parameters, dict):
             return ValidationResult(
                 success=False,
-                message="Parameters must be a dictionary.",
                 validator=self.__class__.__name__,
+                message="Parameters must be a dictionary.",
+                code="INVALID_PARAMETERS",
+                severity="ERROR",
             )
 
         for name, expected_type in self._required_parameters.items():
+
             if name not in parameters:
                 return ValidationResult(
                     success=False,
-                    message=f"Missing required parameter '{name}'.",
                     validator=self.__class__.__name__,
+                    message=f"Missing required parameter '{name}'.",
+                    code="MISSING_PARAMETER",
+                    severity="ERROR",
                 )
 
             value = parameters[name]
@@ -96,22 +123,26 @@ class ParameterValidator(Validator):
             if not isinstance(value, expected_type):
                 return ValidationResult(
                     success=False,
+                    validator=self.__class__.__name__,
                     message=(
                         f"Parameter '{name}' must be of type "
                         f"{expected_type.__name__}."
                     ),
-                    validator=self.__class__.__name__,
+                    code="INVALID_PARAMETER_TYPE",
+                    severity="ERROR",
                 )
 
         return ValidationResult(
             success=True,
-            message="Validation succeeded.",
             validator=self.__class__.__name__,
+            message="Parameter validation succeeded.",
+            code="PARAMETERS_OK",
+            severity="INFO",
         )
 
     def __repr__(self) -> str:
         """
-        Representação textual do Validator.
+        Retorna uma representação resumida do ParameterValidator.
         """
         return (
             f"{self.__class__.__name__}"

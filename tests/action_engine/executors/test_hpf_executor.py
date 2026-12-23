@@ -1,9 +1,10 @@
 """
-Testes unitários do HPFExecutor.
-
 Audio Copilot IPP
-M2.2 — Executors
+
+Tests — HPFExecutor
 """
+
+from __future__ import annotations
 
 from src.action_engine.executors.hpf_executor import HPFExecutor
 from src.action_engine.models.action import Action
@@ -11,55 +12,50 @@ from src.action_engine.models.action_result import ActionResult
 from src.action_engine.models.action_type import ActionType
 
 
-def test_supports_hpf_action():
-    """Deve suportar ações do tipo HPF."""
-    executor = HPFExecutor()
-    action = Action(type=ActionType.HPF)
+class TestHPFExecutor:
+    """
+    Testes do HPFExecutor.
+    """
 
-    assert executor.supports(action) is True
+    def test_supports_returns_true_for_hpf_action(self):
+        """
+        Deve suportar ações do tipo HPF.
+        """
+        executor = HPFExecutor()
 
+        action = Action(type=ActionType.HPF)
 
-def test_does_not_support_other_action():
-    """Não deve suportar outros tipos de ação."""
-    executor = HPFExecutor()
-    action = Action(type=ActionType.GAIN)
+        assert executor.supports(action) is True
 
-    assert executor.supports(action) is False
+    def test_supports_returns_false_for_other_action_type(self):
+        """
+        Não deve suportar outros tipos de ação.
+        """
+        executor = HPFExecutor()
 
+        action = Action(type=ActionType.GAIN)
 
-def test_execute_returns_action_result():
-    """A execução deve retornar um ActionResult."""
-    executor = HPFExecutor()
-    action = Action(type=ActionType.HPF)
+        assert executor.supports(action) is False
 
-    result = executor.execute(action)
+    def test_execute_returns_success_result(self):
+        """
+        execute() deve retornar ActionResult de sucesso.
+        """
+        executor = HPFExecutor()
 
-    assert isinstance(result, ActionResult)
+        action = Action(type=ActionType.HPF)
 
+        result = executor.execute(action)
 
-def test_execute_success():
-    """A execução simulada deve ser bem-sucedida."""
-    executor = HPFExecutor()
-    action = Action(type=ActionType.HPF)
+        assert isinstance(result, ActionResult)
+        assert result.success is True
+        assert result.message == "HPF action executed successfully."
+        assert result.executor == "HPFExecutor"
 
-    result = executor.execute(action)
+    def test_repr(self):
+        """
+        __repr__ deve utilizar o nome da classe.
+        """
+        executor = HPFExecutor()
 
-    assert result.success is True
-    assert result.executor == "HPFExecutor"
-
-
-def test_execute_message():
-    """A mensagem retornada deve ser a esperada."""
-    executor = HPFExecutor()
-    action = Action(type=ActionType.HPF)
-
-    result = executor.execute(action)
-
-    assert result.message == "HPF action executed successfully."
-
-
-def test_repr():
-    """__repr__ deve retornar representação legível."""
-    executor = HPFExecutor()
-
-    assert repr(executor) == "HPFExecutor()"
+        assert repr(executor) == "HPFExecutor()"

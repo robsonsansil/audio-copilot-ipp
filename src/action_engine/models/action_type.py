@@ -36,8 +36,11 @@ class ActionType(str, Enum):
     FX = "FX"
     PAN = "PAN"
     ROUTING = "ROUTING"
-    SNAPSHOT = "SNAPSHOT"
+    SCENE = "SCENE"
     MUTE = "MUTE"
 
     def __str__(self) -> str:
+        """
+        Retorna a representação textual do tipo da ação.
+        """
         return self.value

@@ -1,127 +1,130 @@
 """
-Testes do ProtectedChannelValidator.
-
 Audio Copilot IPP
+Action Engine - ProtectedChannelValidator
 
 M2.7 — Validators
+
+Testes unitários do ProtectedChannelValidator.
+
+Valida exclusivamente o comportamento esperado do Validator
+responsável por impedir alterações em canais protegidos.
+
+O Validator apenas verifica se o canal informado pertence à lista de
+canais protegidos.
+
+Nenhum teste realiza integração com o Safety Engine,
+Action Engine, Drivers ou Consoles.
 """
 
 from __future__ import annotations
 
+import pytest
+
+from src.action_engine.models.action_plan import ActionPlan
 from src.action_engine.validators.protected_channel_validator import (
     ProtectedChannelValidator,
 )
-from src.action_engine.validators.validation_result import ValidationResult
 
 
-class FakeAction:
+class DummyPlan(ActionPlan):
     """
-    Action utilizada nos testes.
+    ActionPlan utilizado para testes.
+
+    Permite adicionar dinamicamente o atributo ``channel``.
     """
 
-    def __init__(self, channel: int | str | None = None) -> None:
-        self.channel = channel
+    __slots__ = ("channel",)
 
 
-def test_create_protected_channel_validator() -> None:
+def test_supports_returns_true() -> None:
     """
-    Deve criar um ProtectedChannelValidator.
-    """
-    validator = ProtectedChannelValidator()
-
-    assert isinstance(validator, ProtectedChannelValidator)
-
-
-def test_supports_method() -> None:
-    """
-    Deve suportar qualquer Action.
+    O Validator deve suportar qualquer ActionPlan.
     """
     validator = ProtectedChannelValidator()
 
-    assert validator.supports(FakeAction()) is True
+    assert validator.supports(ActionPlan()) is True
 
 
-def test_validate_without_protected_channels() -> None:
+def test_validate_without_configured_channels() -> None:
     """
-    Sem canais protegidos configurados toda Action é válida.
+    Sem canais protegidos configurados toda validação deve ser aprovada.
     """
     validator = ProtectedChannelValidator()
 
-    result = validator.validate(FakeAction(channel=1))
-
-    assert isinstance(result, ValidationResult)
-    assert result.success is True
-    assert result.message == "Validation succeeded."
-    assert result.validator == "ProtectedChannelValidator"
-
-
-def test_validate_allowed_channel() -> None:
-    """
-    Deve permitir canal não protegido.
-    """
-    validator = ProtectedChannelValidator(
-        protected_channels={
-            1,
-            2,
-            "MASTER",
-        }
-    )
-
-    result = validator.validate(FakeAction(channel=5))
+    result = validator.validate(ActionPlan())
 
     assert result.success is True
-    assert result.message == "Validation succeeded."
     assert result.validator == "ProtectedChannelValidator"
+    assert result.message == "Channel validation succeeded."
+    assert result.code == "CHANNEL_OK"
+    assert result.severity == "INFO"
 
 
 def test_validate_protected_channel() -> None:
     """
-    Deve bloquear canal protegido.
+    Deve rejeitar canais protegidos.
     """
     validator = ProtectedChannelValidator(
-        protected_channels={
-            1,
-            2,
-            "MASTER",
-        }
+        protected_channels={1, 2, 3},
     )
 
-    result = validator.validate(FakeAction(channel="MASTER"))
+    plan = DummyPlan()
+    object.__setattr__(plan, "channel", 2)
+
+    result = validator.validate(plan)
 
     assert result.success is False
-    assert result.message == "Channel 'MASTER' is protected."
     assert result.validator == "ProtectedChannelValidator"
+    assert result.code == "CHANNEL_PROTECTED"
+    assert result.severity == "ERROR"
+    assert "protected" in result.message.lower()
 
 
-def test_preserve_action_reference() -> None:
+def test_validate_allowed_channel() -> None:
     """
-    Não deve modificar a Action recebida.
+    Deve aceitar canais não protegidos.
     """
     validator = ProtectedChannelValidator(
-        protected_channels={1}
+        protected_channels={1, 2, 3},
     )
 
-    action = FakeAction(channel=2)
-    original = action
+    plan = DummyPlan()
+    object.__setattr__(plan, "channel", 10)
 
-    validator.validate(action)
+    result = validator.validate(plan)
 
-    assert action is original
+    assert result.success is True
+    assert result.validator == "ProtectedChannelValidator"
+    assert result.message == "Channel validation succeeded."
+    assert result.code == "CHANNEL_OK"
+    assert result.severity == "INFO"
 
 
-def test_repr() -> None:
+def test_validate_missing_channel() -> None:
     """
-    Deve possuir representação textual.
+    Quando o plano não possuir atributo channel o valor None deve ser
+    considerado, resultando em aprovação.
     """
     validator = ProtectedChannelValidator(
-        protected_channels={
-            1,
-            2,
-            "MASTER",
-        }
+        protected_channels={1, 2},
+    )
+
+    result = validator.validate(ActionPlan())
+
+    assert result.success is True
+    assert result.code == "CHANNEL_OK"
+    assert result.severity == "INFO"
+
+
+def test_repr_contains_number_of_channels() -> None:
+    """
+    O __repr__ deve informar a quantidade de canais protegidos.
+    """
+    validator = ProtectedChannelValidator(
+        protected_channels={1, 2, 3, 4},
     )
 
     representation = repr(validator)
 
     assert "ProtectedChannelValidator" in representation
-    assert "protected_channels=3" in representation
+    assert "protected_channels=4" in representation

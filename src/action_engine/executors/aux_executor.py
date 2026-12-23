@@ -21,7 +21,9 @@ from src.action_engine.models.action_type import ActionType
 
 
 class AuxExecutor(Executor):
-    """Executor responsável por ações de AUX."""
+    """
+    Executor responsável por ações de AUX.
+    """
 
     def supports(self, action: Action) -> bool:
         """
@@ -56,4 +58,7 @@ class AuxExecutor(Executor):
         )
 
     def __repr__(self) -> str:
+        """
+        Representação textual do executor.
+        """
         return f"{self.__class__.__name__}()"

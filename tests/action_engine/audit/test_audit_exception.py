@@ -1,43 +1,86 @@
 """
-Testes unitários do módulo audit_exception.py
+Audio Copilot IPP
 
-M2.5 — Auditoria
+M2.5 — Audit Exceptions
+
+Testes das exceções oficiais utilizadas pelo Audit Engine.
+
+Autor: Audio Copilot IPP
 """
 
 from __future__ import annotations
 
 import pytest
 
-from src.action_engine.audit.audit_exception import AuditError
+from src.action_engine.audit.audit_exception import (
+    AuditError,
+    AuditRegistrationError,
+    InvalidAuditEntryError,
+)
 
 
-def test_audit_error_inherits_exception():
-    """AuditError deve herdar de Exception."""
+class TestAuditError:
+    """
+    Testes da exceção base AuditError.
+    """
 
-    assert issubclass(AuditError, Exception)
+    def test_inherits_from_exception(self):
+        """
+        Deve herdar de Exception.
+        """
+        assert issubclass(AuditError, Exception)
 
-
-def test_raise_audit_error():
-    """AuditError deve poder ser lançada."""
-
-    with pytest.raises(AuditError):
-        raise AuditError()
-
-
-def test_audit_error_message():
-    """AuditError deve preservar a mensagem."""
-
-    message = "Audit operation failed."
-
-    with pytest.raises(AuditError) as exc:
-        raise AuditError(message)
-
-    assert str(exc.value) == message
+    def test_can_be_raised(self):
+        """
+        Deve permitir lançamento da exceção.
+        """
+        with pytest.raises(AuditError):
+            raise AuditError("Audit failed.")
 
 
-def test_repr():
-    """repr() deve conter o nome da exceção."""
+class TestInvalidAuditEntryError:
+    """
+    Testes da exceção InvalidAuditEntryError.
+    """
 
-    error = AuditError("Audit operation failed.")
+    def test_inherits_from_audit_error(self):
+        """
+        Deve herdar de AuditError.
+        """
+        assert issubclass(
+            InvalidAuditEntryError,
+            AuditError,
+        )
 
-    assert "AuditError" in repr(error)
+    def test_can_be_raised(self):
+        """
+        Deve permitir lançamento da exceção.
+        """
+        with pytest.raises(InvalidAuditEntryError):
+            raise InvalidAuditEntryError(
+                "Invalid audit entry."
+            )
+
+
+class TestAuditRegistrationError:
+    """
+    Testes da exceção AuditRegistrationError.
+    """
+
+    def test_inherits_from_audit_error(self):
+        """
+        Deve herdar de AuditError.
+        """
+        assert issubclass(
+            AuditRegistrationError,
+            AuditError,
+        )
+
+    def test_can_be_raised(self):
+        """
+        Deve permitir lançamento da exceção.
+        """
+        with pytest.raises(AuditRegistrationError):
+            raise AuditRegistrationError(
+                "Audit registration failed."
+            )

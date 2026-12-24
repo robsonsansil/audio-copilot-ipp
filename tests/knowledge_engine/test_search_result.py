@@ -67,3 +67,4 @@ def test_repr():
 
     assert "SearchResult" in text
     assert "count=3" in text
+

@@ -126,3 +126,4 @@ def test_public_api_exposes_expected_methods():
     assert callable(api.assist)
     assert callable(api.enable)
     assert callable(api.disable)
+

@@ -1,8 +1,8 @@
-﻿"""
+"""
 Audio Copilot 
 
 Rota de
-áudio.
+�udio.
 """
 
 from dataclasses import (
@@ -20,11 +20,11 @@ class Route:
     """
     Representa um caminho
     completo percorrido
-    pelo áudio.
+    pelo �udio.
 
-    Uma rota é composta por
-    uma sequência ordenada
-    de nós, iniciando na
+    Uma rota � composta por
+    uma sequ�ncia ordenada
+    de n�s, iniciando na
     origem e terminando no
     destino.
 
@@ -32,27 +32,27 @@ class Route:
 
     Microfone
 
-        ↓
+        ?
 
-    Pré
+    Pr�
 
-        ↓
+        ?
 
     HPF
 
-        ↓
+        ?
 
     EQ
 
-        ↓
+        ?
 
     Compressor
 
-        ↓
+        ?
 
     Main LR
 
-        ↓
+        ?
 
     PA
 
@@ -60,17 +60,17 @@ class Route:
 
     Canal
 
-        ↓
+        ?
 
     Aux 3
 
-        ↓
+        ?
 
     Monitor Vocal
 
     As rotas permitem ao
     sistema compreender
-    todo o fluxo de áudio
+    todo o fluxo de �udio
     existente no console.
     """
 
@@ -87,7 +87,7 @@ class Route:
         node: RouteNode,
     ) -> None:
         """
-        Adiciona um nó
+        Adiciona um n�
         ao final da rota.
         """
 
@@ -102,7 +102,7 @@ class Route:
     ]:
         """
         Retorna todos os
-        nós da rota.
+        n�s da rota.
         """
 
         return list(
@@ -115,7 +115,7 @@ class Route:
         """
         Retorna a
         quantidade
-        de nós.
+        de n�s.
         """
 
         return len(
@@ -127,7 +127,7 @@ class Route:
     ) -> None:
         """
         Remove todos
-        os nós da
+        os n�s da
         rota.
         """
 
@@ -140,7 +140,7 @@ class Route:
         | None
     ):
         """
-        Retorna o nó de
+        Retorna o n� de
         origem da rota.
         """
 
@@ -158,7 +158,7 @@ class Route:
         | None
     ):
         """
-        Retorna o nó de
+        Retorna o n� de
         origem da rota.
         """
 
@@ -173,7 +173,7 @@ class Route:
         | None
     ):
         """
-        Retorna o nó de
+        Retorna o n� de
         destino da rota.
         """
 
@@ -191,7 +191,7 @@ class Route:
         | None
     ):
         """
-        Retorna o nó de
+        Retorna o n� de
         destino da rota.
         """
 
@@ -204,7 +204,7 @@ class Route:
     ) -> bool:
         """
         Informa se a
-        rota está
+        rota est�
         vazia.
         """
 
@@ -218,7 +218,7 @@ class Route:
     ) -> bool:
         """
         Informa se a
-        rota está
+        rota est�
         habilitada.
         """
 

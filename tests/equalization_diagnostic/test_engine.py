@@ -68,3 +68,4 @@ def test_engine_delegates_to_analyzer():
     )
 
     assert result.issue_count == 1
+

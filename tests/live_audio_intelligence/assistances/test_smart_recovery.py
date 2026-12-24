@@ -86,3 +86,4 @@ def test_repr() -> None:
     assistance = SmartRecovery()
 
     assert repr(assistance) == "SmartRecovery()"
+

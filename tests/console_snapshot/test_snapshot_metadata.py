@@ -470,3 +470,4 @@ def test_instance() -> None:
         metadata,
         SnapshotMetadata,
     )
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.3 — Intent Detection
 Tests: Operator Intent Detector
@@ -176,3 +176,4 @@ def test_repr():
             "intent_type='operator_activity')"
         )
     )
+

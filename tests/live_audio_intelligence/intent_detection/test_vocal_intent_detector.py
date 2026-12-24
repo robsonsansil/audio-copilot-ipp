@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.3 — Intent Detection
 Tests: Vocal Intent Detector
@@ -170,3 +170,4 @@ def test_repr():
         repr(detector)
         == "VocalIntentDetector(intent_type='vocal_activity')"
     )
+

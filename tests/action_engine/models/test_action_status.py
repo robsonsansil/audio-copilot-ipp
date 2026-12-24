@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Tests - ActionStatus
 
 Testes oficiais do enum ActionStatus.
@@ -91,3 +91,4 @@ def test_action_status_iteration_order() -> None:
         ActionStatus.ROLLED_BACK,
         ActionStatus.CANCELLED,
     ]
+

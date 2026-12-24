@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — RoutingExecutor
 """
@@ -59,3 +59,4 @@ class TestRoutingExecutor:
         executor = RoutingExecutor()
 
         assert repr(executor) == "RoutingExecutor()"
+

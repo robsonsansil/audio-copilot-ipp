@@ -6,3 +6,4 @@
 - Definido uso de Python.
 - Definido GitHub como repositório.
 - Definido uso da Soundcraft Ui24R.
+

@@ -332,3 +332,4 @@ def test_instance() -> None:
         detector,
         ChannelChangeDetector,
     )
+

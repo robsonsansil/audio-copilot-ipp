@@ -384,3 +384,4 @@ def test_instance() -> None:
         snapshot,
         ConsoleSnapshot,
     )
+

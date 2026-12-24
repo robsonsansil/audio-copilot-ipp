@@ -111,3 +111,4 @@ def test_repr():
     assert "Assistance" in representation
     assert "Smart Unmute" in representation
     assert "True" in representation
+

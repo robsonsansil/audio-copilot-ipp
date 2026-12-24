@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Tests - Queue Exceptions
 
 M2.3 — Queue
@@ -72,3 +72,4 @@ def test_repr():
 
     assert "QueueEmptyError" in repr(exception)
     assert "Fila vazia." in repr(exception)
+

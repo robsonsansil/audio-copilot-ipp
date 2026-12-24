@@ -166,3 +166,5 @@ def test_str_minimal():
     assert "Tudo correto." in texto
     assert "Canal:" not in texto
     assert "[" not in texto.split("Tudo correto.")[-1]
+
+

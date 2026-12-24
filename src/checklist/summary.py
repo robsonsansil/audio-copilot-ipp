@@ -112,3 +112,4 @@ class ChecklistSummary:
             f"Informações: {self.info_count} | "
             f"Sucesso: {self.success_rate:.1f}%"
         )
+

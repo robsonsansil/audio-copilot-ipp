@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - M2.9
 
 Knowledge Manager

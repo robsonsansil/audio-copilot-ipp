@@ -43,3 +43,4 @@ class FeedbackEngine:
         """
 
         return self._analyzer.analyze(mixer)
+

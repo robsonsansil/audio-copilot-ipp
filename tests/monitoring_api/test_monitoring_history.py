@@ -385,3 +385,4 @@ def test_default_max_size() -> None:
         history.max_size
         == 100
     )
+

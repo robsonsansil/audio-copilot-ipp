@@ -47,3 +47,4 @@ def test_engine_returns_result():
 
     assert result is not None
     assert result.__class__.__name__ == "CompressionResult"
+

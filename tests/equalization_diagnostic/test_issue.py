@@ -77,3 +77,4 @@ def test_optional_values():
 
     assert issue.current_value is None
     assert issue.expected_value is None
+

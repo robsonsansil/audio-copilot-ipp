@@ -1,11 +1,11 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.2 — ExecutorManager
 
 Testes unitários do ExecutorManager.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -104,3 +104,4 @@ class TestExecutorManager:
         )
 
         assert repr(manager) == "ExecutorManager(executors=1)"
+

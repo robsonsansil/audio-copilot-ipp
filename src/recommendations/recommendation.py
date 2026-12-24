@@ -55,3 +55,4 @@ class Recommendation:
             f"{self.current_value} → "
             f"{self.recommended_value}"
         )
+

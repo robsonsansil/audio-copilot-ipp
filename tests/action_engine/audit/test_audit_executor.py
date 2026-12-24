@@ -1,11 +1,11 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.5 — Tests - AuditResult
 
 Testes unitários da estrutura AuditResult.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -62,3 +62,4 @@ class TestAuditResult:
         assert "AuditResult" in representation
         assert "success=True" in representation
         assert "audit-123" in representation
+

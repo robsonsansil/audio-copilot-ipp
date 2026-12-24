@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Knowledge Engine
 
 Required Fields Validator

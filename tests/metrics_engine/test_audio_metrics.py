@@ -305,3 +305,4 @@ def test_reset(
         metrics.peak.level
         == MetricLevel.NORMAL
     )
+

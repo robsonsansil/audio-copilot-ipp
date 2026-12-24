@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — SceneExecutor
 """
@@ -59,3 +59,4 @@ class TestSceneExecutor:
         executor = SceneExecutor()
 
         assert repr(executor) == "SceneExecutor()"
+

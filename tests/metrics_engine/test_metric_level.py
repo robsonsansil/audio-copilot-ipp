@@ -217,3 +217,4 @@ def test_total_levels() -> None:
         )
         == 5
     )
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 M1.5 - Index Engine
 
 Arquivo:

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - ProtectedChannelValidator
 
 M2.7 — Validators
@@ -128,3 +128,4 @@ def test_repr_contains_number_of_channels() -> None:
 
     assert "ProtectedChannelValidator" in representation
     assert "protected_channels=4" in representation
+

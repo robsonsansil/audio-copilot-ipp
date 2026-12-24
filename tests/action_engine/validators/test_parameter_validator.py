@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - ParameterValidator
 
 M2.7 — Validators
@@ -207,3 +207,4 @@ def test_repr() -> None:
 
     assert "ParameterValidator" in representation
     assert "required_parameters=3" in representation
+

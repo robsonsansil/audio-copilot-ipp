@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.2 — LPFExecutor
 
@@ -9,7 +9,7 @@ Executor responsável por aplicar configurações de LPF
 Este executor executa exclusivamente ações do tipo LPF.
 Nenhuma validação de negócio é realizada nesta camada.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

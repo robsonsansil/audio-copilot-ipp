@@ -210,3 +210,4 @@ class ValidationResult:
         """
 
         return iter(self.issues)
+

@@ -295,3 +295,4 @@ def test_has_changes_true() -> None:
         )
         is True
     )
+

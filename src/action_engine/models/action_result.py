@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - ActionResult
 
 M2.1 — Models

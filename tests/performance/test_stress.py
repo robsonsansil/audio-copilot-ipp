@@ -160,3 +160,5 @@ def test_stress_no_execution_exception():
         raise AssertionError(
             f"Falha durante teste de desempenho: {exc}"
         )
+
+

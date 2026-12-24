@@ -96,3 +96,4 @@ def test_instance() -> None:
         SynchronizationState.IDLE,
         SynchronizationState,
     )
+

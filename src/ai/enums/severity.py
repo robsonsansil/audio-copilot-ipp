@@ -22,3 +22,4 @@ class Severity(Enum):
             Severity.CRITICAL: "Crítica",
         }
         return labels[self]
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.1 — Live Audio Intelligence
 Tests: Context Model
@@ -101,3 +101,4 @@ def test_repr():
         "context_type='prayer', "
         "confidence=0.91)"
     )
+

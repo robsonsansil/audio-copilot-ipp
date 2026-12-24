@@ -109,3 +109,4 @@ class ChecklistResult:
         Remove todos os itens.
         """
         self.items.clear()
+

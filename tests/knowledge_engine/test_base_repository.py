@@ -161,3 +161,4 @@ def test_resolve_returns_absolute_path(tmp_path: Path) -> None:
     resolved = repository._resolve("microphones.json")
 
     assert resolved == tmp_path / "microphones.json"
+

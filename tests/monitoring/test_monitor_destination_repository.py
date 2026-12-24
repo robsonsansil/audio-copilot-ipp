@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do
 MonitorDestinationRepository.
 """
@@ -38,7 +38,7 @@ def create_destination(
 def create_repository(
 ) -> MonitorDestinationRepository:
     """
-    Cria um repositÃ³rio
+    Cria um repositório
     para os testes.
     """
 
@@ -151,7 +151,7 @@ def test_get_by_name_not_found(
 ) -> None:
     """
     Deve retornar None
-    quando nÃ£o encontrar.
+    quando não encontrar.
     """
 
     repository = (
@@ -240,5 +240,7 @@ def test_is_not_empty() -> None:
         repository.is_empty()
         is False
     )
+
+
 
 

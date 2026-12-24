@@ -273,3 +273,4 @@ def test_instance() -> None:
         route_type
         is not None
     )
+

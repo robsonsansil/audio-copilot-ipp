@@ -255,3 +255,4 @@ def test_event_has_changes() -> None:
     assert (
         event.has_changes
     )
+

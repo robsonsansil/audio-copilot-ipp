@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.10 — Final Integration Tests
 
@@ -136,3 +136,4 @@ def test_repr() -> None:
     api = ActionAPI()
 
     assert repr(api) == "ActionAPI()"
+

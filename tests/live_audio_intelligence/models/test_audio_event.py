@@ -109,3 +109,4 @@ def test_channel_number_is_preserved():
     )
 
     assert event.channel == 32
+

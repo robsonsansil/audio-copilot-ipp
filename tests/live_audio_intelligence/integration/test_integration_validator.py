@@ -201,3 +201,4 @@ def test_multiple_validations():
     assert validator.validate() is True
     assert validator.validate() is True
     assert validator.validate() is True
+

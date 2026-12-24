@@ -210,3 +210,4 @@ def test_instance() -> None:
         issue,
         RouteIssue,
     )
+

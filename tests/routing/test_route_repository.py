@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Testes do
@@ -205,3 +205,4 @@ def test_instance() -> None:
         repository,
         RouteRepository,
     )
+

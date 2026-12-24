@@ -139,3 +139,4 @@ def test_repeated_listing_performance():
     elapsed = time.perf_counter() - start
 
     assert elapsed < 1.0
+

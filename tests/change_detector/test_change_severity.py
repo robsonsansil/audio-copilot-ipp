@@ -87,3 +87,4 @@ def test_instance() -> None:
         ChangeSeverity.LOW,
         ChangeSeverity,
     )
+

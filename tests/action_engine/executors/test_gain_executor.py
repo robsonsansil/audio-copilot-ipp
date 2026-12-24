@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — GainExecutor
 """
@@ -59,3 +59,4 @@ class TestGainExecutor:
         executor = GainExecutor()
 
         assert repr(executor) == "GainExecutor()"
+

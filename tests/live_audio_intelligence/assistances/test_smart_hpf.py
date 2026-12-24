@@ -86,3 +86,4 @@ def test_repr() -> None:
     assistance = SmartHPF()
 
     assert repr(assistance) == "SmartHPF()"
+

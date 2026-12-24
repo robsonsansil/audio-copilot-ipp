@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.4 — Context Engine
 Tests: Context Probability Calculator
@@ -109,3 +109,4 @@ def test_repr():
     assert repr(calculator) == (
         "ContextProbabilityCalculator()"
     )
+

@@ -206,3 +206,4 @@ def test_not_equals() -> None:
     assert (
         first != second
     )
+

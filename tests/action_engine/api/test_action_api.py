@@ -121,3 +121,4 @@ def test_repr() -> None:
     api = ActionAPI()
 
     assert repr(api) == "ActionAPI()"
+

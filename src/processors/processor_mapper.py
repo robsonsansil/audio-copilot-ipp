@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Mapper de
@@ -27,16 +27,16 @@ class ProcessorMapper:
     Converte um
     Snapshot do
     console em um
-    repositÃ³rio de
+    repositório de
     processadores.
 
     O objetivo deste
-    mapper Ã© abstrair
-    diferenÃ§as entre
+    mapper é abstrair
+    diferenças entre
     fabricantes,
     produzindo uma
-    representaÃ§Ã£o
-    interna Ãºnica.
+    representação
+    interna única.
     """
 
     def map(
@@ -123,4 +123,5 @@ class ProcessorMapper:
                 bypass=bypass,
             )
         )
+
 

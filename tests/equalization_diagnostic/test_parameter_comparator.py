@@ -305,3 +305,4 @@ def test_lpf_not_ok():
         current=19000.0,
         expected=18000.0,
     )
+

@@ -251,3 +251,4 @@ def test_without_description() -> None:
     assert (
         not rule.has_description
     )
+

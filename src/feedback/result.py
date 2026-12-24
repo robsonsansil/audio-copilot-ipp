@@ -63,3 +63,4 @@ class FeedbackResult:
         self.frequency = None
         self.risk = Risk.LOW
         self.severity = Severity.LOW
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 RepositÃ³rio de
@@ -170,3 +170,4 @@ class AudioBusRepository:
         return (
             self.count() == 0
         )
+

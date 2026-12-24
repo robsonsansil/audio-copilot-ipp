@@ -63,3 +63,4 @@ class PhantomRule(MixerRule):
                     "Phantom Power configurado corretamente."
                 ),
             )
+

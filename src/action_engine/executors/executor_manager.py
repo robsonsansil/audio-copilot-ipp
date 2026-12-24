@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.2 — ExecutorManager
 
@@ -11,7 +11,7 @@ seleciona aquele capaz de executar a Action recebida.
 Nesta etapa (M2.2) o gerenciamento é realizado em memória e não há
 integração com o Console Driver Framework.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

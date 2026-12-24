@@ -144,3 +144,4 @@ class AuxConfig:
             stereo=data.get("stereo", False),
             peak=data.get("peak", -120.0),
         )
+

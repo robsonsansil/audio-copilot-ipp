@@ -298,3 +298,4 @@ def test_multiple_notifications() -> None:
         subscriber.handled
         is True
     )
+

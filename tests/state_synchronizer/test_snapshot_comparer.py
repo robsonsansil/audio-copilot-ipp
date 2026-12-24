@@ -472,3 +472,4 @@ def test_instance() -> None:
         comparer,
         SnapshotComparer,
     )
+

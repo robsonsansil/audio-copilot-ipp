@@ -293,3 +293,4 @@ def test_reset() -> None:
         reconnect.can_retry()
         is True
     )
+

@@ -376,3 +376,4 @@ def test_reset() -> None:
     assert (
         not engine.has_events
     )
+

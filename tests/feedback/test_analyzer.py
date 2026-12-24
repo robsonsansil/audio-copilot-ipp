@@ -123,3 +123,5 @@ def test_analyzer_has_no_recommendations():
     )
 
     assert result.total_recommendations == 0
+
+

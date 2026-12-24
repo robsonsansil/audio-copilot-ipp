@@ -172,3 +172,4 @@ class BaseRule(ChecklistRule):
         Retorna os canais da mesa atual.
         """
         return getattr(self.context, "channels", [])
+

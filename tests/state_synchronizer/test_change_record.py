@@ -270,3 +270,4 @@ def test_instance() -> None:
         record,
         ChangeRecord,
     )
+

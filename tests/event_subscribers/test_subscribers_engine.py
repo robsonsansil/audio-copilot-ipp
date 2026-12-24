@@ -555,3 +555,4 @@ def test_statistics_reference() -> None:
         engine.statistics
         is not None
     )
+

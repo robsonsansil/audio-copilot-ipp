@@ -275,3 +275,4 @@ def test_instance() -> None:
         query,
         GraphQuery,
     )
+

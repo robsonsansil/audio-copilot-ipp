@@ -86,3 +86,4 @@ def test_repr() -> None:
     assistance = SmartEQ()
 
     assert repr(assistance) == "SmartEQ()"
+

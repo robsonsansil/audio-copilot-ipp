@@ -112,3 +112,4 @@ def test_instance() -> None:
         ChangeCategory.CHANNEL,
         ChangeCategory,
     )
+

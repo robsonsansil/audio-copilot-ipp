@@ -105,3 +105,5 @@ def test_many_questions():
         answer = assistant.ask(question)
 
         assert answer.has_content
+
+

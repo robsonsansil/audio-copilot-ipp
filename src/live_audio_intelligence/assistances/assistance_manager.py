@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.5 — Live Audio Intelligence
 Module: Assistance Manager

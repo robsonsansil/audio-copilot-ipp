@@ -463,3 +463,4 @@ def test_instance() -> None:
         engine,
         ConsoleDiscoveryEngine,
     )
+

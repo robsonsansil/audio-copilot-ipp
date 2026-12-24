@@ -1,11 +1,11 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.4 — Snapshot Exceptions
 
 Testes unitários das exceções oficiais utilizadas pelo Snapshot Engine.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -74,3 +74,4 @@ class TestSnapshotCreationError:
         """
         with pytest.raises(SnapshotCreationError):
             raise SnapshotCreationError("Snapshot creation failed.")
+

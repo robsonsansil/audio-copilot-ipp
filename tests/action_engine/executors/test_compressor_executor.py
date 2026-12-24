@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — CompressorExecutor
 """
@@ -59,3 +59,4 @@ class TestCompressorExecutor:
         executor = CompressorExecutor()
 
         assert repr(executor) == "CompressorExecutor()"
+

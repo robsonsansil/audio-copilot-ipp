@@ -272,3 +272,4 @@ def test_from_dict() -> None:
         restored.tags
         == original.tags
     )
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.5 — AuditEntry
 
@@ -13,7 +13,7 @@ rastreabilidade e diagnóstico.
 Esta classe contém apenas os dados da auditoria e não implementa
 qualquer regra de negócio.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do AudioBus.
 """
 
@@ -38,7 +38,7 @@ def create_bus() -> AudioBus:
 
 def test_index() -> None:
     """
-    Deve armazenar o Ã­ndice.
+    Deve armazenar o índice.
     """
 
     bus = create_bus()
@@ -118,7 +118,7 @@ def test_mute() -> None:
 
 def test_level() -> None:
     """
-    Deve armazenar o nÃ­vel.
+    Deve armazenar o nível.
     """
 
     bus = create_bus()
@@ -132,7 +132,7 @@ def test_level() -> None:
 def test_enabled() -> None:
     """
     Deve armazenar o estado
-    de habilitaÃ§Ã£o.
+    de habilitação.
     """
 
     bus = create_bus()
@@ -146,7 +146,7 @@ def test_enabled() -> None:
 def test_stereo() -> None:
     """
     Deve armazenar o modo
-    estÃ©reo.
+    estéreo.
     """
 
     bus = create_bus()
@@ -159,8 +159,8 @@ def test_stereo() -> None:
 
 def test_physical_output() -> None:
     """
-    Deve armazenar a saÃ­da
-    fÃ­sica.
+    Deve armazenar a saída
+    física.
     """
 
     bus = create_bus()
@@ -174,7 +174,7 @@ def test_physical_output() -> None:
 def test_str() -> None:
     """
     Deve retornar uma
-    representaÃ§Ã£o textual.
+    representação textual.
     """
 
     bus = create_bus()
@@ -190,7 +190,7 @@ def test_str() -> None:
 def test_equals() -> None:
     """
     Deve considerar iguais
-    barramentos idÃªnticos.
+    barramentos idênticos.
     """
 
     first = create_bus()
@@ -226,5 +226,7 @@ def test_not_equals() -> None:
     assert (
         first != second
     )
+
+
 
 

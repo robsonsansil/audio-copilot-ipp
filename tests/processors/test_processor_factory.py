@@ -264,3 +264,4 @@ def test_custom_parameters() -> None:
         processor.parameters[0]
         == parameter
     )
+

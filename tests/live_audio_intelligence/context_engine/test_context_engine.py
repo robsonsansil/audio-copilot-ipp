@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.4 — Context Engine
 Tests: Context Engine
@@ -143,3 +143,4 @@ def test_repr():
         "ContextEngine("
         f"detectors={len(engine.detectors)})"
     )
+

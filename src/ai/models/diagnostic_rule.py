@@ -26,3 +26,4 @@ class DiagnosticRule(ABC):
         Deve retornar zero ou mais diagnósticos.
         """
         pass
+

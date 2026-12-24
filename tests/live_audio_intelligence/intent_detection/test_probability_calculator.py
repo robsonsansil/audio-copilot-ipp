@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.3 — Intent Detection
 Tests: Probability Calculator
@@ -96,3 +96,4 @@ def test_repr():
     calculator = ProbabilityCalculator()
 
     assert repr(calculator) == "ProbabilityCalculator()"
+

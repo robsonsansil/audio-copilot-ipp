@@ -76,3 +76,4 @@ class EQComparer:
             # A comparação detalhada das bandas (Low, Mid,
             # High, Gain, Frequency e Q) será implementada
             # em uma Sprint específica.
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.2 — Audio Analysis
 Tests: Handling Noise Detector
@@ -141,3 +141,4 @@ def test_repr():
     detector = HandlingNoiseDetector()
 
     assert repr(detector) == "HandlingNoiseDetector()"
+

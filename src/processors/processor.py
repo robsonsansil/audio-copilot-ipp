@@ -1,8 +1,8 @@
-﻿"""
+"""
 Audio Copilot 
 
 Processador
-de Ã¡udio.
+de áudio.
 """
 
 from dataclasses import (
@@ -28,21 +28,21 @@ class Processor:
     """
     Representa um
     processador de
-    Ã¡udio disponÃ­vel
+    áudio disponível
     em um console.
 
     Um processador
     abstrai qualquer
     recurso de
     processamento de
-    Ã¡udio, como
+    áudio, como
     equalizadores,
     compressores,
     gates, reverbs
     e delays.
 
     Esta classe possui
-    um modelo Ãºnico,
+    um modelo único,
     permitindo
     normalizar
     diferentes
@@ -80,7 +80,7 @@ class Processor:
     ) -> None:
         """
         Adiciona um
-        parÃ¢metro ao
+        parâmetro ao
         processador.
         """
 
@@ -97,7 +97,7 @@ class Processor:
     ):
         """
         Retorna um
-        parÃ¢metro pelo
+        parâmetro pelo
         nome.
         """
 
@@ -124,7 +124,7 @@ class Processor:
         Informa se o
         processador
         possui um
-        parÃ¢metro.
+        parâmetro.
         """
 
         return (
@@ -140,7 +140,7 @@ class Processor:
         """
         Informa se o
         processador
-        estÃ¡ habilitado.
+        está habilitado.
         """
 
         return (
@@ -153,11 +153,12 @@ class Processor:
         """
         Informa se o
         processador
-        estÃ¡ em bypass.
+        está em bypass.
         """
 
         return (
             self.bypass
         )
+
 
 

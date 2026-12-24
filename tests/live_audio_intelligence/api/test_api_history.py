@@ -77,3 +77,4 @@ def test_history_is_immutable():
 
     with pytest.raises(FrozenInstanceError):
         history.operation = "predict"
+

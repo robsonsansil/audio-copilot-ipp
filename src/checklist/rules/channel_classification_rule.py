@@ -62,3 +62,4 @@ class ChannelClassificationRule(BaseRule):
                     "classificados corretamente."
                 ),
             )
+

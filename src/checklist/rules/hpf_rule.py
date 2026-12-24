@@ -94,3 +94,4 @@ class HpfRule(MixerRule):
                     "High Pass Filter configurado corretamente."
                 ),
             )
+

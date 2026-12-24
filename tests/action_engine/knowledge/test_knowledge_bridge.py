@@ -73,3 +73,4 @@ def test_repr() -> None:
     bridge = KnowledgeBridge()
 
     assert repr(bridge) == "KnowledgeBridge()"
+

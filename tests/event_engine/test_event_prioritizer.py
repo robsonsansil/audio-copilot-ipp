@@ -173,3 +173,4 @@ def test_prioritize_single() -> None:
         result[0]
         is event
     )
+

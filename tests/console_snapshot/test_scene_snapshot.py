@@ -500,3 +500,4 @@ def test_instance() -> None:
         scene,
         SceneSnapshot,
     )
+

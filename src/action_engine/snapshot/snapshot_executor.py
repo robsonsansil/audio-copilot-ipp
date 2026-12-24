@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.4 — SnapshotExecutor
 
@@ -9,7 +9,7 @@ Nesta etapa (M2.4), a criação é apenas simulada. O SnapshotExecutor
 delegará a operação ao SnapshotManager e retornará o resultado da
 criação do Snapshot.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

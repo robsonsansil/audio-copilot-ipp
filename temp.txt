@@ -16,3 +16,4 @@ def test_processors() -> None:
         model.processors,
         ProcessorRepository,
     )
+

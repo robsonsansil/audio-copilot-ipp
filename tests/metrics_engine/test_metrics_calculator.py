@@ -473,3 +473,4 @@ def test_update_multiple_metrics(
         snapshot.system.latency.value
         == 15.0
     )
+

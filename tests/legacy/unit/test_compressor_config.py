@@ -157,3 +157,5 @@ class TestCompressorConfig:
         assert compressor.attack == 10.0
         assert compressor.release == 100.0
         assert compressor.makeup_gain == 0.0
+
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - PermissionValidator
 
 M2.7 — Validators
@@ -125,3 +125,4 @@ def test_repr_contains_number_of_permissions() -> None:
 
     assert "PermissionValidator" in representation
     assert "allowed_permissions=3" in representation
+

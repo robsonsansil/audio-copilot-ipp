@@ -110,3 +110,4 @@ class CompressorConfig:
             release=data.get("release", 100.0),
             makeup_gain=data.get("makeup_gain", 0.0),
         )
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.3 — RollbackManager
 
@@ -9,7 +9,7 @@ Rollback previamente criado.
 Nesta etapa (M2.3), a restauração é apenas simulada. O gerenciador
 valida a existência do Rollback e retorna sucesso quando ele é válido.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

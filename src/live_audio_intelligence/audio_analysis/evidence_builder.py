@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.2 — Audio Analysis
 Component: Evidence Builder

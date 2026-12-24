@@ -86,3 +86,4 @@ def test_repr() -> None:
     assistance = SmartFX()
 
     assert repr(assistance) == "SmartFX()"
+

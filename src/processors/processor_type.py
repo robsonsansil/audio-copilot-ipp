@@ -1,9 +1,9 @@
-﻿"""
+"""
 Audio Copilot 
 
 Tipos de
 processadores
-de Ã¡udio.
+de áudio.
 """
 
 from enum import (
@@ -21,19 +21,19 @@ class ProcessorType(
     sistema.
 
     O objetivo deste Enum
-    Ã© representar os
+    é representar os
     processamentos de
-    Ã¡udio disponÃ­veis,
+    áudio disponíveis,
     independentemente
     do fabricante do
     console.
 
-    Estes tipos sÃ£o
+    Estes tipos são
     utilizados pelo
     mecanismo de
-    diagnÃ³stico,
-    recomendaÃ§Ãµes e
-    normalizaÃ§Ã£o entre
+    diagnóstico,
+    recomendações e
+    normalização entre
     diferentes mesas
     digitais.
     """
@@ -82,7 +82,7 @@ def __str__(
     ) -> str:
         """
         Retorna a
-        descriÃ§Ã£o do
+        descrição do
         tipo de
         processador.
         """
@@ -90,4 +90,5 @@ def __str__(
         return (
             self.value
         )
+
 

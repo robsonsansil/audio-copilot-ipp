@@ -264,3 +264,4 @@ def test_reset() -> None:
         status.last_error
         is None
     )
+

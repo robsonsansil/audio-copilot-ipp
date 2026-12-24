@@ -98,3 +98,4 @@ class ValidationIssue:
             texto += f" [{self.parameter}]"
 
         return texto
+

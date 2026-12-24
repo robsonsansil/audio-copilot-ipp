@@ -21,3 +21,4 @@ class Recommendation:
     description: str
 
     action: str | None = None
+

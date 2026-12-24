@@ -500,3 +500,4 @@ def test_dispatch_duration() -> None:
         result.duration
         is not None
     )
+

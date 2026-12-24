@@ -41,3 +41,4 @@ class RecommendationBuilder:
             expected_impact=expected_impact,
             priority=priority,
         )
+

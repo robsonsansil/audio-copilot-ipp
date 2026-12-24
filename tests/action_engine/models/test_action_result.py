@@ -1,7 +1,7 @@
 """
 Testes do ActionResult.
 
-Audio Copilot IPP
+Audio Copilot
 Action Engine - Models
 """
 
@@ -120,3 +120,4 @@ def test_action_result_accepts_skipped_status() -> None:
     result = ActionResult(status=ActionStatus.SKIPPED)
 
     assert result.status is ActionStatus.SKIPPED
+

@@ -86,3 +86,4 @@ def test_instance() -> None:
         exception,
         MonitoringException,
     )
+

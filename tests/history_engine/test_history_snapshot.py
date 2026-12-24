@@ -358,3 +358,4 @@ def test_last_record_empty() -> None:
         snapshot.last_record
         is None
     )
+

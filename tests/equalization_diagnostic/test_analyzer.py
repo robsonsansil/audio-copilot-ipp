@@ -717,3 +717,5 @@ def test_high_band_enabled():
 
     assert result.issue_count == 0
     assert result.has_issues is False
+
+

@@ -264,3 +264,4 @@ def test_instance() -> None:
         model,
         ConsoleModel,
     )
+

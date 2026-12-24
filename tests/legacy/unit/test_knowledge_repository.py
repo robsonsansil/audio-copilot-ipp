@@ -230,3 +230,5 @@ def test_repository_directory_not_exists(tmp_path):
 
     assert repo.count() == 0
     assert repo.all() == []
+
+

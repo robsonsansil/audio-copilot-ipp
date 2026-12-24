@@ -108,3 +108,4 @@ class GateConfig:
             release=data.get("release", 300.0),
             depth=data.get("depth", 80.0),
         )
+

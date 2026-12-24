@@ -8,3 +8,4 @@ Conteúdo:
 - Fluxo de dados
 - Comunicação com a Ui24R
 - Arquitetura da IA
+

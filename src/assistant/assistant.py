@@ -41,3 +41,4 @@ class TechnicalAssistant:
         intent = self._parser.parse(question)
 
         return self._knowledge.answer(intent)
+

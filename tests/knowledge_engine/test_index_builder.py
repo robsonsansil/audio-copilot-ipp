@@ -98,3 +98,4 @@ def test_repr():
     builder = IndexBuilder(engine)
 
     assert "IndexBuilder" in repr(builder)
+

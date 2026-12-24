@@ -229,3 +229,4 @@ def test_count() -> None:
         repository.count()
         == 2
     )
+

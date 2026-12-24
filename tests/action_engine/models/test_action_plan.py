@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - Tests - ActionPlan
 
 M2.1 — Models
@@ -128,3 +128,4 @@ def test_action_plan_instances_are_independent() -> None:
     assert plan1.id != plan2.id
     assert plan1.actions == ()
     assert plan2.actions == ()
+

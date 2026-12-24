@@ -330,3 +330,4 @@ def test_instance() -> None:
         adapter,
         SoundcraftUi24RAdapter,
     )
+

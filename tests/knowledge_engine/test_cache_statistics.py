@@ -46,3 +46,4 @@ def test_repr():
     assert "CacheStatistics" in text
     assert "entry_count=3" in text
     assert "loaded=True" in text
+

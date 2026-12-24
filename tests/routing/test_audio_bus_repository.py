@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do AudioBusRepository.
 """
 
@@ -15,7 +15,7 @@ from routing.main_bus import (
 
 def create_repository() -> AudioBusRepository:
     """
-    Cria um repositÃ³rio para
+    Cria um repositório para
     os testes.
     """
 
@@ -140,7 +140,7 @@ def test_get_by_name() -> None:
 def test_get_unknown_name() -> None:
     """
     Deve retornar None
-    quando o nome nÃ£o
+    quando o nome não
     existir.
     """
 
@@ -159,7 +159,7 @@ def test_get_unknown_name() -> None:
 def test_get_by_index() -> None:
     """
     Deve localizar um
-    barramento pelo Ã­ndice.
+    barramento pelo índice.
     """
 
     repository = (
@@ -185,7 +185,7 @@ def test_get_by_index() -> None:
 def test_get_unknown_index() -> None:
     """
     Deve retornar None
-    quando o Ã­ndice nÃ£o
+    quando o índice não
     existir.
     """
 
@@ -222,7 +222,7 @@ def test_clear() -> None:
 def test_is_empty() -> None:
     """
     Deve informar quando
-    o repositÃ³rio estiver
+    o repositório estiver
     vazio.
     """
 
@@ -251,5 +251,7 @@ def test_is_not_empty() -> None:
         repository.count()
         > 0
     )
+
+
 
 

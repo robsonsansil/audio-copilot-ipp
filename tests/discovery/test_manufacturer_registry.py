@@ -312,3 +312,4 @@ def test_empty_registry() -> None:
         registry.adapters()
         == []
     )
+

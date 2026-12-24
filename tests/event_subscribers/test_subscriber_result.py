@@ -410,3 +410,4 @@ def test_finished_at_after_finish() -> None:
         result.finished_at
         is not None
     )
+

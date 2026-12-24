@@ -136,3 +136,4 @@ def test_repr():
     index = CategoryIndex()
 
     assert "CategoryIndex" in repr(index)
+

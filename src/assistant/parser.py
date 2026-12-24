@@ -62,3 +62,4 @@ class QuestionParser:
             return Intent("high_frequency")
 
         return Intent.unknown()
+

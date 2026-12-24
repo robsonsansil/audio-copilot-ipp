@@ -87,3 +87,4 @@ def test_repr() -> None:
     builder = AssistanceBuilder()
 
     assert repr(builder) == "AssistanceBuilder()"
+

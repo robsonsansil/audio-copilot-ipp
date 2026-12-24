@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.5 — AuditManager
 
@@ -8,7 +8,7 @@ Responsável por gerenciar o registro de auditorias.
 Nesta etapa (M2.5), o gerenciamento é realizado apenas em memória.
 Não há persistência em disco nem integração com sistemas externos.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

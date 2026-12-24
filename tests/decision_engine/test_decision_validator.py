@@ -254,3 +254,4 @@ def test_is_result_valid_returns_false() -> None:
     result = DecisionResult(decision)
 
     assert not validator.is_result_valid(result)
+

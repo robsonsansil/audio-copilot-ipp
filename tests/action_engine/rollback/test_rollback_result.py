@@ -1,11 +1,11 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.3 — RollbackResult
 
 Testes unitários da classe RollbackResult.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -61,3 +61,4 @@ class TestRollbackResult:
         assert "RollbackResult" in representation
         assert "success=True" in representation
         assert "GainRollbackExecutor" in representation
+

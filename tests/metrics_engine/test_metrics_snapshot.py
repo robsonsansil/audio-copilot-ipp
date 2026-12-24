@@ -309,3 +309,4 @@ def test_timestamp_updated(
         snapshot.timestamp
         >= old
     )
+

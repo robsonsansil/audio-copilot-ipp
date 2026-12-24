@@ -530,3 +530,4 @@ def test_default_metadata_type() -> None:
             EventMetadata,
         )
     )
+

@@ -511,3 +511,4 @@ As evidências indicam que:
 - esse modelo permite manter múltiplos clientes sincronizados de forma transparente.
 
 ---
+

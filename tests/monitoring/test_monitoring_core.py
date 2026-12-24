@@ -290,3 +290,4 @@ def test_reset() -> None:
         core.status.reconnect_count
         == 0
     )
+

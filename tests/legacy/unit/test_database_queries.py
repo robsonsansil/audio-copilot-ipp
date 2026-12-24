@@ -14,3 +14,5 @@ for row in rows:
     print(row["name"])
 
 db.disconnect()
+
+

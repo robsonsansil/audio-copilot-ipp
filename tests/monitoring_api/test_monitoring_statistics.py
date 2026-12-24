@@ -405,3 +405,4 @@ def test_created_at_exists() -> None:
         statistics.created_at
         is not None
     )
+

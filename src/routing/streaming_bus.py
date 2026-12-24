@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Modelo de barramento
@@ -28,7 +28,7 @@ class StreamingBus(
 ):
     """
     Representa um barramento
-    destinado Ã  transmissÃ£o
+    destinado à transmissão
     por streaming.
     """
 
@@ -87,7 +87,7 @@ class StreamingBus(
         self,
     ) -> str:
         """
-        Retorna uma representaÃ§Ã£o
+        Retorna uma representação
         textual do barramento.
         """
 
@@ -95,3 +95,4 @@ class StreamingBus(
             f"{self.name} "
             f"(Streaming)"
         )
+

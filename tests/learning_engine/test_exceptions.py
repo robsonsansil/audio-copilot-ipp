@@ -90,3 +90,4 @@ def test_raise_learning_engine_error() -> None:
         raise LearningEngineError(
             "Erro."
         )
+

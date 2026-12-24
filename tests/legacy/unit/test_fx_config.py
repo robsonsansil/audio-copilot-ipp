@@ -233,3 +233,5 @@ class TestFXConfig:
         assert fx.return_level == 0.0
         assert fx.peak == -120.0
         assert fx.send_to_monitor is False
+
+

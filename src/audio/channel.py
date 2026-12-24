@@ -127,3 +127,4 @@ class Channel:
         Adiciona um envio AUX ao canal.
         """
         self.aux_sends.append(aux_send)
+

@@ -86,3 +86,4 @@ def test_repr() -> None:
     assistance = SmartGate()
 
     assert repr(assistance) == "SmartGate()"
+

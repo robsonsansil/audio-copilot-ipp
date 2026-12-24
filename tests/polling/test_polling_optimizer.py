@@ -353,3 +353,4 @@ def test_instance() -> None:
         optimizer,
         PollingOptimizer,
     )
+

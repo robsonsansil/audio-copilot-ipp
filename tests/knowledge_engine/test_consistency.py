@@ -160,3 +160,4 @@ def test_statistics_are_consistent(knowledge):
         knowledge.list_applications()
     )
     assert stats["tag_count"] == len(knowledge.list_tags())
+

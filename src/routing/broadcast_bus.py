@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Modelo de barramento
@@ -28,7 +28,7 @@ class BroadcastBus(
 ):
     """
     Representa um barramento
-    destinado Ã  transmissÃ£o
+    destinado à transmissão
     (Broadcast).
     """
 
@@ -86,7 +86,7 @@ class BroadcastBus(
         self,
     ) -> str:
         """
-        Retorna uma representaÃ§Ã£o
+        Retorna uma representação
         textual do barramento.
         """
 
@@ -94,3 +94,4 @@ class BroadcastBus(
             f"{self.name} "
             f"(Broadcast)"
         )
+

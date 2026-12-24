@@ -117,3 +117,4 @@ def test_instance() -> None:
         heartbeat,
         Heartbeat,
     )
+

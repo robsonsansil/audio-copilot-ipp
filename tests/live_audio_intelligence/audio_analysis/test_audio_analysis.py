@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.2 — Audio Analysis
 Tests: Audio Analysis
@@ -126,3 +126,4 @@ def test_repr():
     analysis = AudioAnalysis()
 
     assert repr(analysis) == "AudioAnalysis(analyzers=12)"
+

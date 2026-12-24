@@ -106,3 +106,4 @@ class ValidationSeverity(str, Enum):
             severities,
             key=lambda severity: severity.level,
         )
+

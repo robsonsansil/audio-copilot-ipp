@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do
 MonitorDestinationType.
 """
@@ -70,7 +70,7 @@ def test_cue_monitor() -> None:
 
 def test_unique_values() -> None:
     """
-    NÃ£o deve possuir
+    Não deve possuir
     valores duplicados.
     """
 
@@ -98,3 +98,5 @@ def test_total_types() -> None:
         )
         == 8
     )
+
+

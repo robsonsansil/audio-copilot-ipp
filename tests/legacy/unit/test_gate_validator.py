@@ -255,3 +255,5 @@ def test_recommended_gate_configuration():
     assert "Hold muito curto." not in problemas
     assert "Release muito curto." not in problemas
     assert "Depth muito elevada." not in problemas
+
+

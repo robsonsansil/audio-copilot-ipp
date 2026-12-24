@@ -186,3 +186,4 @@ def test_detect_is_idempotent() -> None:
         first.count()
         == second.count()
     )
+

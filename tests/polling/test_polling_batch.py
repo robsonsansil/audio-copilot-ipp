@@ -329,3 +329,4 @@ def test_instance() -> None:
         batch,
         PollingBatch,
     )
+

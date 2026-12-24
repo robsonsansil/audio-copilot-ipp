@@ -106,3 +106,4 @@ def test_raise_invalid_safety_result_error() -> None:
         raise InvalidSafetyResultError(
             "Invalid result."
         )
+

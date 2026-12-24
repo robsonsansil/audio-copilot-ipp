@@ -185,3 +185,4 @@ class ChannelConfig:
             "auxes": self.auxes,
             "fxs": self.fxs,
         }
+

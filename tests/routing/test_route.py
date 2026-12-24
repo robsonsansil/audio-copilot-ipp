@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Testes da
@@ -21,7 +21,7 @@ from routing.route_type import (
 def create_route() -> Route:
     """
     Cria uma rota
-    padrÃ£o para os
+    padrão para os
     testes.
     """
 
@@ -98,7 +98,7 @@ def test_enabled() -> None:
 def test_is_enabled() -> None:
     """
     Deve informar quando
-    a rota estÃ¡
+    a rota está
     habilitada.
     """
 
@@ -115,7 +115,7 @@ def test_is_enabled() -> None:
 def test_instance() -> None:
     """
     Deve criar uma
-    instÃ¢ncia vÃ¡lida.
+    instância válida.
     """
 
     route = (
@@ -126,3 +126,5 @@ def test_instance() -> None:
         route,
         Route,
     )
+
+

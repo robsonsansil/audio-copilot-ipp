@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do AudioBusType.
 """
 
@@ -145,3 +145,5 @@ def test_enum_uniqueness() -> None:
         len(values)
         == len(AudioBusType)
     )
+
+

@@ -1,8 +1,8 @@
-﻿"""
+"""
 Audio Copilot 
 
 Modelo de barramento
-de saÃ­da fÃ­sica.
+de saída física.
 """
 
 from dataclasses import (
@@ -27,8 +27,8 @@ class HardwareOutputBus(
     AudioBus,
 ):
     """
-    Representa uma saÃ­da
-    fÃ­sica de Ã¡udio do
+    Representa uma saída
+    física de áudio do
     console.
     """
 
@@ -51,8 +51,8 @@ class HardwareOutputBus(
         ),
     ) -> None:
         """
-        Inicializa uma saÃ­da
-        fÃ­sica de Ã¡udio.
+        Inicializa uma saída
+        física de áudio.
         """
 
         super().__init__(
@@ -73,8 +73,8 @@ class HardwareOutputBus(
     ) -> bool:
         """
         Verifica se o barramento
-        representa uma saÃ­da
-        fÃ­sica.
+        representa uma saída
+        física.
         """
 
         return (
@@ -86,7 +86,7 @@ class HardwareOutputBus(
         self,
     ) -> str:
         """
-        Retorna uma representaÃ§Ã£o
+        Retorna uma representação
         textual do barramento.
         """
 
@@ -94,3 +94,4 @@ class HardwareOutputBus(
             f"{self.name} "
             f"(Hardware Output)"
         )
+

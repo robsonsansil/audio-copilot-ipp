@@ -273,3 +273,5 @@ def test_invalid_group_severity():
     )
 
     assert issue.severity == ValidationSeverity.WARNING
+
+

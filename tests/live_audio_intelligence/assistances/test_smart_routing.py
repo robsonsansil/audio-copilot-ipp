@@ -86,3 +86,4 @@ def test_repr() -> None:
     assistance = SmartRouting()
 
     assert repr(assistance) == "SmartRouting()"
+

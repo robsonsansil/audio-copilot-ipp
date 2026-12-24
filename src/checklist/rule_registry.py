@@ -66,3 +66,4 @@ class RuleRegistry:
         return [
             AuxSendRule(),
         ]
+

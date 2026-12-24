@@ -71,3 +71,4 @@ def test_api_status_is_immutable():
 
     with pytest.raises(FrozenInstanceError):
         status.available = False
+

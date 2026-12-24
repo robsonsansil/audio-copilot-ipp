@@ -233,3 +233,5 @@ class TestAuxConfig:
         assert aux.pre_fader is True
         assert aux.stereo is False
         assert aux.peak == -120.0
+
+

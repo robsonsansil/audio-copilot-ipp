@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Mapeador de
@@ -217,3 +217,4 @@ class AudioBusMapper:
             index=index,
             name=name,
         )
+

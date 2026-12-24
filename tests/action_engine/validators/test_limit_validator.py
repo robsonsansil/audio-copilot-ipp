@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - LimitValidator
 
 M2.7 — Validators
@@ -193,3 +193,4 @@ def test_repr() -> None:
 
     assert "LimitValidator" in representation
     assert "limits=3" in representation
+

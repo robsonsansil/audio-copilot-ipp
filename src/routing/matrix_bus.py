@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Modelo de barramento
@@ -73,7 +73,7 @@ class MatrixBus(
         """
         Verifica se a Matrix
         pertence ao grupo
-        de saÃ­das.
+        de saídas.
         """
 
         return (
@@ -85,7 +85,7 @@ class MatrixBus(
         self,
     ) -> str:
         """
-        Retorna uma representaÃ§Ã£o
+        Retorna uma representação
         textual da Matrix.
         """
 
@@ -93,3 +93,4 @@ class MatrixBus(
             f"{self.name} "
             f"(Matrix)"
         )
+

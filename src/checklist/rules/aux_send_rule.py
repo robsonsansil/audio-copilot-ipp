@@ -168,3 +168,4 @@ class AuxSendRule(MixerRule):
                     "configurados corretamente."
                 ),
             )
+

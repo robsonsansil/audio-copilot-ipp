@@ -52,3 +52,4 @@ class ChecklistRule(ABC):
                 deverão ser adicionados.
         """
         raise NotImplementedError
+

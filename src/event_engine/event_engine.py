@@ -1,6 +1,6 @@
 
 """
-Audio Copilot IPP
+Audio Copilot
 -----------------
 I-101 - Event Engine
 

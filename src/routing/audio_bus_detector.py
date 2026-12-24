@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Detector de
@@ -106,3 +106,4 @@ class AudioBusDetector:
         return (
             repository.count()
         )
+

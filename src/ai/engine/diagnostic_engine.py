@@ -48,3 +48,4 @@ class DiagnosticEngine:
         """
 
         return self._rule_engine.execute(context)
+

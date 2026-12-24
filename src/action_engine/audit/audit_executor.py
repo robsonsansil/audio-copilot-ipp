@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.5 — AuditExecutor
 
@@ -9,7 +9,7 @@ Nesta etapa (M2.5), o registro é apenas simulado. O AuditExecutor
 delegará a operação ao AuditManager e retornará o resultado do
 registro da auditoria.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

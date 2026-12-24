@@ -255,3 +255,4 @@ def test_is_not_empty() -> None:
         repository.is_empty()
         is False
     )
+

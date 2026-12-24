@@ -1,11 +1,11 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.4 — SnapshotExecutor
 
 Testes unitários do SnapshotExecutor.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -45,3 +45,4 @@ class TestSnapshotExecutor:
             repr(executor)
             == "SnapshotExecutor(manager=SnapshotManager)"
         )
+

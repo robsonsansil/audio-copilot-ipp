@@ -99,3 +99,4 @@ class ChannelClassifier:
             for c in text
             if unicodedata.category(c) != "Mn"
         )
+

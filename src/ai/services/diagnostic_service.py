@@ -52,3 +52,4 @@ class DiagnosticService:
         Retorna todos os diagnósticos encontrados.
         """
         return self._engine.run(context)
+

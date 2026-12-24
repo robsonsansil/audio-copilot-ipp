@@ -156,3 +156,4 @@ def test_repr():
     text = repr(index)
 
     assert "DummyIndex" in text
+

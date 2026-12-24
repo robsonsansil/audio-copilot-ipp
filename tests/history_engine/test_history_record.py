@@ -295,3 +295,4 @@ def test_origin_destination() -> None:
         record.destination
         == "Mixer"
     )
+

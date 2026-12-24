@@ -501,3 +501,4 @@ def test_history_order() -> None:
         events[1]
         is event2
     )
+

@@ -388,3 +388,4 @@ def test_default_max_size() -> None:
         events.max_size
         == 200
     )
+

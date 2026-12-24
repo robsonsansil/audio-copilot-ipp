@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do AudioBusGroup.
 """
 
@@ -133,3 +133,5 @@ def test_enum_uniqueness() -> None:
         len(values)
         == len(AudioBusGroup)
     )
+
+

@@ -176,3 +176,4 @@ class KnowledgeItem:
             version=data.get("version", "1.0"),
             priority=data.get("priority", 0),
         )
+

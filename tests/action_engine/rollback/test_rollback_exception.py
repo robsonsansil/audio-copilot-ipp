@@ -1,11 +1,11 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.3 — Rollback Exceptions
 
 Testes unitários das exceções oficiais do Rollback Engine.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -74,3 +74,4 @@ class TestRollbackExecutionError:
         """
         with pytest.raises(RollbackExecutionError):
             raise RollbackExecutionError("Rollback execution failed")
+

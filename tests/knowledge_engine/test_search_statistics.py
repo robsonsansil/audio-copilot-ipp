@@ -46,3 +46,4 @@ def test_repr():
     assert "SearchStatistics" in text
     assert "search_count=3" in text
     assert "last_result_count=7" in text
+

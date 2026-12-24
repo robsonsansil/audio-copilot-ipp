@@ -1,11 +1,11 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.4 — SnapshotManager
 
 Testes unitários do SnapshotManager.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -53,3 +53,4 @@ class TestSnapshotManager:
         manager = SnapshotManager()
 
         assert repr(manager) == "SnapshotManager()"
+

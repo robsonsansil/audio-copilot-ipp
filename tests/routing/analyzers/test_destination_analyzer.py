@@ -179,3 +179,5 @@ def test_instance() -> None:
         analyzer,
         DestinationAnalyzer,
     )
+
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — GateExecutor
 """
@@ -59,3 +59,4 @@ class TestGateExecutor:
         executor = GateExecutor()
 
         assert repr(executor) == "GateExecutor()"
+

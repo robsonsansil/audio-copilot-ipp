@@ -392,3 +392,4 @@ def test_record_return() -> None:
         record.actor
         is HistoryActor.AI
     )
+

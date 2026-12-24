@@ -290,3 +290,4 @@ def test_description() -> None:
         metric.description
         == "Uso atual da CPU"
     )
+

@@ -142,3 +142,4 @@ def test_total_types() -> None:
         )
         == 10
     )
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.2 — Audio Analysis
 Tests: Spectrum Analyzer
@@ -141,3 +141,4 @@ def test_repr():
     analyzer = SpectrumAnalyzer()
 
     assert repr(analyzer) == "SpectrumAnalyzer()"
+

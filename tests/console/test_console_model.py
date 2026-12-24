@@ -133,3 +133,4 @@ def test_is_frozen() -> None:
         AttributeError,
     ):
         model.name = "Ui16"
+

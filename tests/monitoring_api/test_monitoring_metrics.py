@@ -375,3 +375,4 @@ def test_zero_events_per_second_initially() -> None:
         metrics.events_per_second
         == 0.0
     )
+

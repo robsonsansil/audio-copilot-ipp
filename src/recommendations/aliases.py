@@ -150,3 +150,4 @@ class RecommendationAliasRegistry:
             for char in normalized
             if unicodedata.category(char) != "Mn"
         )
+

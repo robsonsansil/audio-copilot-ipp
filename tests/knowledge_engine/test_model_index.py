@@ -136,3 +136,4 @@ def test_repr():
     index = ModelIndex()
 
     assert "ModelIndex" in repr(index)
+

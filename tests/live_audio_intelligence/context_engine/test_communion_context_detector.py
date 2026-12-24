@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.4 — Context Engine
 Tests: Communion Context Detector
@@ -154,3 +154,4 @@ def test_repr():
         "CommunionContextDetector("
         "context_type='communion')"
     )
+

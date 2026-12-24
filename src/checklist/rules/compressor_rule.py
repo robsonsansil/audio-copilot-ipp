@@ -208,3 +208,4 @@ class CompressorRule(MixerRule):
                     "Compressor configurado corretamente."
                 ),
             )
+

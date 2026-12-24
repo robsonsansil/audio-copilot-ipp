@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - Tests
 
 M2.7 — Validators
@@ -142,3 +142,4 @@ def test_validation_result_details_are_independent() -> None:
     )
 
     assert result.details == details
+

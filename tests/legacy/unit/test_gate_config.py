@@ -157,3 +157,5 @@ class TestGateConfig:
         assert gate.hold == 100.0
         assert gate.release == 300.0
         assert gate.depth == 80.0
+
+

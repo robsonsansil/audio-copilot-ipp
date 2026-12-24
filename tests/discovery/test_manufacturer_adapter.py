@@ -348,3 +348,4 @@ def test_cannot_instantiate_abstract_class() -> None:
     ):
 
         ManufacturerAdapter()
+

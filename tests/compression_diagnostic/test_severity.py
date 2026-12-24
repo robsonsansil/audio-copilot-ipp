@@ -61,3 +61,4 @@ def test_string_representation():
     assert str(CompressionSeverity.INFO) == "Info"
     assert str(CompressionSeverity.WARNING) == "Warning"
     assert str(CompressionSeverity.CRITICAL) == "Critical"
+

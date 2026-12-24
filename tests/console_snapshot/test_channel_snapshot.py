@@ -639,3 +639,4 @@ def test_instance() -> None:
         channel,
         ChannelSnapshot,
     )
+

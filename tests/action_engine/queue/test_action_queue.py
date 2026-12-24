@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - Action Queue
 
 M2.3 — Queue
@@ -181,3 +181,4 @@ def test_peek_empty_queue_raises_exception() -> None:
 
     with pytest.raises(QueueEmptyError):
         queue.peek()
+

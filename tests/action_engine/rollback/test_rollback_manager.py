@@ -5,7 +5,7 @@ M2.3 — Rollback
 
 Testes unitários do RollbackManager.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -66,3 +66,4 @@ class TestRollbackManager:
         manager = RollbackManager()
 
         assert repr(manager) == "RollbackManager()"
+

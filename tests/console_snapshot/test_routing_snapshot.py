@@ -452,3 +452,4 @@ def test_instance() -> None:
         routing,
         RoutingSnapshot,
     )
+

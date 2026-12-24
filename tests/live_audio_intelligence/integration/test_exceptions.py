@@ -147,3 +147,4 @@ def test_raise_report_generation_error():
 
     with pytest.raises(ReportGenerationError):
         raise ReportGenerationError("Erro ao gerar relatório")
+

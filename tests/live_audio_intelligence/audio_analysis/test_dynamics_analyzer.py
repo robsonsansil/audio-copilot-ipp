@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.2 — Audio Analysis
 Tests: Dynamics Analyzer
@@ -141,3 +141,4 @@ def test_repr():
     analyzer = DynamicsAnalyzer()
 
     assert repr(analyzer) == "DynamicsAnalyzer()"
+

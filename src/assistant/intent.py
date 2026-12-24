@@ -48,3 +48,4 @@ class Intent:
             name="unknown",
             confidence=0.0,
         )
+

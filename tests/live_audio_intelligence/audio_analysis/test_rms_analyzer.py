@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests for RMSAnalyzer.
 """
@@ -111,3 +111,4 @@ def test_repr():
     analyzer = RMSAnalyzer()
 
     assert repr(analyzer) == "RMSAnalyzer()"
+

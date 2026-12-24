@@ -498,3 +498,4 @@ def test_update_status_is_independent() -> None:
         api.status.is_running
         is True
     )
+

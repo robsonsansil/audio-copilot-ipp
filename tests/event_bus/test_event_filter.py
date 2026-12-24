@@ -510,3 +510,4 @@ def test_filter_not_empty() -> None:
         event_filter.is_empty
         is False
     )
+

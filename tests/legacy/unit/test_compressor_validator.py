@@ -268,3 +268,5 @@ def test_issue_severities():
     assert severidades["Attack muito lento."] == ValidationSeverity.INFO
     assert severidades["Release muito curto."] == ValidationSeverity.WARNING
     assert severidades["Makeup Gain excessivo."] == ValidationSeverity.WARNING
+
+

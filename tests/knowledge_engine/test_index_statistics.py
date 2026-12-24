@@ -86,3 +86,4 @@ def test_repr():
     stats = IndexStatistics(engine)
 
     assert "IndexStatistics" in repr(stats)
+

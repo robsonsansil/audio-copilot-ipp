@@ -185,3 +185,4 @@ def test_repr(api):
     assert "KnowledgeAPI" in text
     assert "loaded=True" in text
     assert "entries=3" in text
+

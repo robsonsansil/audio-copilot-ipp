@@ -86,3 +86,4 @@ def test_repr() -> None:
     assistance = SmartUnmute()
 
     assert repr(assistance) == "SmartUnmute()"
+

@@ -132,3 +132,4 @@ def test_repr():
     text = repr(cache)
 
     assert "CacheEngine" in text
+

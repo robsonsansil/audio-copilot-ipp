@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Modelo de barramento
@@ -86,7 +86,7 @@ class FxBus(
         self,
     ) -> str:
         """
-        Retorna uma representaÃ§Ã£o
+        Retorna uma representação
         textual do barramento.
         """
 
@@ -94,3 +94,4 @@ class FxBus(
             f"{self.name} "
             f"(FX)"
         )
+

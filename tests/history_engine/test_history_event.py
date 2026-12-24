@@ -269,3 +269,4 @@ def test_total_events() -> None:
         )
         >= 30
     )
+

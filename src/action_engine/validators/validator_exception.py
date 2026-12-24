@@ -1,12 +1,12 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - M2.7 Validators
 
 validator_exception.py
 
 Define as exceções oficiais utilizadas pelo módulo Validators.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

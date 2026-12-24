@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Tests - ActionType
 
 M2.1 — Models
@@ -78,3 +78,4 @@ def test_repr():
     """A representação padrão deve conter o nome da enumeração."""
 
     assert "ActionType.GAIN" in repr(ActionType.GAIN)
+

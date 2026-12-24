@@ -49,3 +49,4 @@ class PhantomPower:
         Alterna o estado do Phantom Power.
         """
         self.enabled = not self.enabled
+

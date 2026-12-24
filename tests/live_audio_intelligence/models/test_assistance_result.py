@@ -98,3 +98,4 @@ def test_repr_failure():
     assert "AssistanceResult" in representation
     assert "success=False" in representation
     assert "Execution failed." in representation
+

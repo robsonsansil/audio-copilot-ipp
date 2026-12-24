@@ -210,3 +210,4 @@ def test_reset_total_validations():
     configuration.reset()
 
     assert configuration.total_validations == 8
+

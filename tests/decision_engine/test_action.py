@@ -154,3 +154,4 @@ def test_total_actions() -> None:
     """
 
     assert len(Action) == 25
+

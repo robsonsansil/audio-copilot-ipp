@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.2 — MuteExecutor
 
@@ -8,7 +8,7 @@ Executor responsável por mutar e desmutar canais.
 Este executor executa exclusivamente ações do tipo MUTE.
 Nenhuma validação de negócio é realizada nesta camada.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

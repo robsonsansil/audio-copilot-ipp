@@ -6,3 +6,4 @@ Programa principal.
 
 print("Audio Copilot  iniciado.")
 
+

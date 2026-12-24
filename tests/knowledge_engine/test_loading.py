@@ -153,3 +153,4 @@ def test_loading_preserves_objects():
 
     assert loaded is entries[0]
     assert loaded.entry_id == original.entry_id
+

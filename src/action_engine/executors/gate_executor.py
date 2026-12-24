@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.2 — GateExecutor
 
@@ -8,7 +8,7 @@ Executor responsável por aplicar configurações de Gate.
 Este executor executa exclusivamente ações do tipo GATE.
 Nenhuma validação de negócio é realizada nesta camada.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

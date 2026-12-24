@@ -364,3 +364,4 @@ def test_reset() -> None:
         statistics.ignored_events
         == 0
     )
+

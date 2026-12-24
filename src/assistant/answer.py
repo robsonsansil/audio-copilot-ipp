@@ -38,3 +38,4 @@ class Answer:
         """
 
         return not self.is_empty
+

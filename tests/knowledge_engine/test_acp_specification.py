@@ -221,3 +221,4 @@ def test_schema() -> None:
             "required_fields"
         ]
     )
+

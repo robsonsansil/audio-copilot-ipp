@@ -78,3 +78,5 @@ def test_engine_has_analyzer():
     engine = FeedbackEngine()
 
     assert engine.analyzer is not None
+
+

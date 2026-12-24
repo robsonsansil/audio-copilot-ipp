@@ -160,3 +160,4 @@ def test_instance() -> None:
         report,
         GraphReport,
     )
+

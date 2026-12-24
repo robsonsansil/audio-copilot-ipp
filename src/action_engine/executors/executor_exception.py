@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.2 — Executor Exceptions
 
@@ -8,7 +8,7 @@ Define as exceções oficiais utilizadas pelo Action Engine.
 Este módulo concentra todas as exceções relacionadas ao processo de
 seleção e execução de Actions pelos Executors.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

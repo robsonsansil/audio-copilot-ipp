@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.4 — Context Engine
 Tests: Prayer Context Detector
@@ -151,3 +151,4 @@ def test_repr():
         "PrayerContextDetector("
         "context_type='prayer')"
     )
+

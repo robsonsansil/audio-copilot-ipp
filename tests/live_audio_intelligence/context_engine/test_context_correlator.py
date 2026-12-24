@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.4 — Context Engine
 Tests: Context Correlator
@@ -130,3 +130,4 @@ def test_repr():
     correlator = ContextCorrelator()
 
     assert repr(correlator) == "ContextCorrelator()"
+

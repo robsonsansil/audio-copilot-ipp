@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — Executor Base
 """
@@ -79,3 +79,4 @@ class TestExecutor:
         executor = DummyExecutor()
 
         assert repr(executor) == "DummyExecutor()"
+

@@ -86,3 +86,4 @@ def test_repr() -> None:
     assistance = SmartGain()
 
     assert repr(assistance) == "SmartGain()"
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.3 — Rollback
 
@@ -12,7 +12,7 @@ uma Action previamente executada.
 Esta classe contém apenas os dados do rollback e não implementa
 qualquer regra de negócio.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

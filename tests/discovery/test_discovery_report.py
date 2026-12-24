@@ -239,3 +239,4 @@ def test_instance() -> None:
         report,
         DiscoveryReport,
     )
+

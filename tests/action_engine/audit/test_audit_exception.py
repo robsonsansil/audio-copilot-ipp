@@ -1,11 +1,11 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.5 — Audit Exceptions
 
 Testes das exceções oficiais utilizadas pelo Audit Engine.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -84,3 +84,4 @@ class TestAuditRegistrationError:
             raise AuditRegistrationError(
                 "Audit registration failed."
             )
+

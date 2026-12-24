@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — LPFExecutor
 """
@@ -59,3 +59,4 @@ class TestLPFExecutor:
         executor = LPFExecutor()
 
         assert repr(executor) == "LPFExecutor()"
+

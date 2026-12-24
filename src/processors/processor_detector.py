@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Detector de
@@ -18,13 +18,13 @@ class ProcessorDetector:
     """
     Detecta os
     processadores
-    disponÃ­veis em um
+    disponíveis em um
     Snapshot do console.
 
     Atua como ponto de
     entrada da camada de
-    detecÃ§Ã£o, delegando a
-    interpretaÃ§Ã£o do
+    detecção, delegando a
+    interpretação do
     Snapshot ao Mapper.
     """
 
@@ -49,7 +49,7 @@ class ProcessorDetector:
         """
         Detecta todos os
         processadores
-        disponÃ­veis.
+        disponíveis.
 
         Parameters
         ----------
@@ -60,7 +60,7 @@ class ProcessorDetector:
         Returns
         -------
         ProcessorRepository
-            RepositÃ³rio com
+            Repositório com
             todos os
             processadores
             encontrados.
@@ -77,3 +77,4 @@ class ProcessorDetector:
                 snapshot,
             )
         )
+

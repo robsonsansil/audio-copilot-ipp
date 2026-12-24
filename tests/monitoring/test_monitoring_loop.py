@@ -185,3 +185,4 @@ def test_instance() -> None:
         loop,
         MonitoringLoop,
     )
+

@@ -56,3 +56,5 @@ def test_names():
     assert Risk.MEDIUM.name == "MEDIUM"
     assert Risk.HIGH.name == "HIGH"
     assert Risk.CRITICAL.name == "CRITICAL"
+
+

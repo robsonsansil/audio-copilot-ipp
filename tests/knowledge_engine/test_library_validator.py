@@ -276,3 +276,4 @@ def test_count_invalid() -> None:
         )
         == 1
     )
+

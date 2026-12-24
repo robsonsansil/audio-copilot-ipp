@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.2 — Audio Analysis
 Tests: Evidence Builder
@@ -166,3 +166,4 @@ def test_repr():
     builder = EvidenceBuilder()
 
     assert repr(builder) == "EvidenceBuilder()"
+

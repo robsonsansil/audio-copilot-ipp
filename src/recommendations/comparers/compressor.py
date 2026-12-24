@@ -77,3 +77,4 @@ class CompressorComparer:
             # A comparação detalhada de Threshold, Ratio,
             # Attack, Release, Knee e Makeup Gain será
             # implementada em uma Sprint específica.
+

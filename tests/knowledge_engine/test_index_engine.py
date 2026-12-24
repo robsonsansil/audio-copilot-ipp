@@ -47,3 +47,4 @@ def test_repr():
     text = repr(engine)
 
     assert "IndexEngine" in text
+

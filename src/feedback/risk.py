@@ -20,3 +20,4 @@ class Risk(str, Enum):
     HIGH = "high"
 
     CRITICAL = "critical"
+

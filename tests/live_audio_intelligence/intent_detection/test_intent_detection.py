@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.3 — Intent Detection
 Tests: Intent Detection
@@ -159,3 +159,4 @@ def test_repr():
     detector = IntentDetection()
 
     assert repr(detector) == "IntentDetection()"
+

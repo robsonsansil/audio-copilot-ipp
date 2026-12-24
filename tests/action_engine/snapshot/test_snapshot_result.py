@@ -1,11 +1,11 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.4 — SnapshotResult
 
 Testes unitários da classe SnapshotResult.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -61,3 +61,4 @@ class TestSnapshotResult:
         assert "SnapshotResult" in representation
         assert "success=True" in representation
         assert "snapshot-123" in representation
+

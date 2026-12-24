@@ -316,3 +316,4 @@ def test_clear() -> None:
         manager.all()
         == []
     )
+

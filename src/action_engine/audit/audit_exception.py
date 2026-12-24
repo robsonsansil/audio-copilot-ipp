@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.5 — Audit Exceptions
 
@@ -8,7 +8,7 @@ Define as exceções oficiais utilizadas pelo Audit Engine.
 Este módulo concentra todas as exceções relacionadas ao processo de
 registro e gerenciamento de auditorias.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

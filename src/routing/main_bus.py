@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Modelo de barramento
@@ -28,7 +28,7 @@ class MainBus(
 ):
     """
     Representa o barramento
-    principal de saÃ­da do
+    principal de saída do
     console (Main LR).
     """
 
@@ -85,7 +85,7 @@ class MainBus(
         self,
     ) -> str:
         """
-        Retorna uma representaÃ§Ã£o
+        Retorna uma representação
         textual do barramento.
         """
 
@@ -93,3 +93,4 @@ class MainBus(
             f"{self.name} "
             f"(Main)"
         )
+

@@ -53,3 +53,4 @@ class ChannelNameRule(BaseRule):
                     "Todos os canais possuem nome."
                 ),
             )
+

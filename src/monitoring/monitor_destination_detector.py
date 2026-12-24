@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Detector de
@@ -53,3 +53,4 @@ class MonitorDestinationDetector:
                 snapshot,
             )
         )
+

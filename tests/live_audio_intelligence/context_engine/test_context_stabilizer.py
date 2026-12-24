@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.4 — Context Engine
 Tests: Context Stabilizer
@@ -127,3 +127,4 @@ def test_repr():
     stabilizer = ContextStabilizer()
 
     assert repr(stabilizer) == "ContextStabilizer()"
+

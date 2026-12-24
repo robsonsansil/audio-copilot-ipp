@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.4 — Snapshot Exceptions
 
@@ -8,7 +8,7 @@ Define as exceções oficiais utilizadas pelo Snapshot Engine.
 Este módulo concentra todas as exceções relacionadas ao processo de
 criação e gerenciamento de Snapshots.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

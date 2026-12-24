@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 M2.8 — Action API
 
 Exceções oficiais da Action API.

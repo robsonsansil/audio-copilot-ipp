@@ -442,3 +442,4 @@ def test_size_after_clear() -> None:
         queue.size
         == 0
     )
+

@@ -223,3 +223,4 @@ def test_instance() -> None:
         processor,
         Processor,
     )
+

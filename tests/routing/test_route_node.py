@@ -147,3 +147,4 @@ def test_immutable() -> None:
         AttributeError,
     ):
         node.name = "Aux 3"
+

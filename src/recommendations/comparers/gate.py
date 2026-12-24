@@ -77,3 +77,4 @@ class GateComparer:
             # A comparação detalhada de Threshold, Attack,
             # Hold e Release será implementada em uma
             # Sprint específica.
+

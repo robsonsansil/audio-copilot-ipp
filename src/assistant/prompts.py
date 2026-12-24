@@ -110,3 +110,4 @@ Os agudos adicionam brilho e definição.
 Em excesso, podem tornar o som agressivo
 ou cansativo.
 """
+

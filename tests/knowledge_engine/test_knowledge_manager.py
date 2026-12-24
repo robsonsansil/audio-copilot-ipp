@@ -113,3 +113,4 @@ def test_repr(manager):
     assert "KnowledgeManager" in text
     assert "loaded=False" in text
     assert "entries=0" in text
+

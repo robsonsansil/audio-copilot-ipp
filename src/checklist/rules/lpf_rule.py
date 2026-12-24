@@ -90,3 +90,4 @@ class LpfRule(MixerRule):
                     "configurado corretamente."
                 ),
             )
+

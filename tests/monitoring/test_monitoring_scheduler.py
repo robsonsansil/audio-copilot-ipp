@@ -158,3 +158,4 @@ def test_instance() -> None:
         scheduler,
         MonitoringScheduler,
     )
+

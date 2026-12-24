@@ -290,3 +290,4 @@ def test_reset() -> None:
         api.diagnostics
         .is_healthy
     )
+

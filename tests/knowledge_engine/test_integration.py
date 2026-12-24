@@ -221,3 +221,4 @@ def test_everything_is_accessed_only_through_api(knowledge):
 
 def test_repr(knowledge):
     assert "KnowledgeAPI" in repr(knowledge)
+

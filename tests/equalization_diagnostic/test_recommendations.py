@@ -179,3 +179,4 @@ def test_review_equalization():
         result
         == "Revise toda a configuração da equalização."
     )
+

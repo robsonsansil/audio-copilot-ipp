@@ -267,3 +267,4 @@ def test_clear() -> None:
     assert (
         not metrics.has_errors
     )
+

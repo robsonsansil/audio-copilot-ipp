@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.4 — Snapshot
 
@@ -12,7 +12,7 @@ recurso da console em determinado momento.
 Esta classe contém apenas os dados do Snapshot e não
 implementa qualquer regra de negócio.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

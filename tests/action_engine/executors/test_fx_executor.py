@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — FXExecutor
 """
@@ -59,3 +59,4 @@ class TestFXExecutor:
         executor = FXExecutor()
 
         assert repr(executor) == "FXExecutor()"
+

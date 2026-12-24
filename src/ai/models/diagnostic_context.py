@@ -25,3 +25,4 @@ class DiagnosticContext:
     presets: list = field(default_factory=list)
 
     metadata: dict = field(default_factory=dict)
+

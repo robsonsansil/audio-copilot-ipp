@@ -462,3 +462,4 @@ def test_clear() -> None:
         registry.total_subscribers
         == 0
     )
+

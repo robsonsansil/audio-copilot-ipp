@@ -136,3 +136,4 @@ def test_repr():
     index = ApplicationIndex()
 
     assert "ApplicationIndex" in repr(index)
+

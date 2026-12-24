@@ -145,3 +145,4 @@ def test_detect_none_snapshot() -> None:
     assert (
         console is None
     )
+

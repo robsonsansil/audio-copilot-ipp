@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.1 — Live Audio Intelligence
 Model: ConfidenceScore

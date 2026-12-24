@@ -119,3 +119,4 @@ def test_instance() -> None:
         exception,
         DiscoveryException,
     )
+

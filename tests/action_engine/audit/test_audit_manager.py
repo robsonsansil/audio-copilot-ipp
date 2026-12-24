@@ -1,11 +1,11 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.5 — AuditManager
 
 Testes do gerenciador de auditorias.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -67,3 +67,4 @@ class TestAuditManager:
         manager = AuditManager()
 
         assert repr(manager) == "AuditManager()"
+

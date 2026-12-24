@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - ProtectedChannelValidator
 
 M2.7 — Validators

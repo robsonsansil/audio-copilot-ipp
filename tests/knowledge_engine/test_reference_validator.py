@@ -288,3 +288,4 @@ def test_multiple_validations_are_independent() -> None:
 
     assert result2.is_valid
     assert result2.error_count == 0
+

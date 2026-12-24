@@ -110,3 +110,4 @@ def test_repr():
     assert "ConfidenceScore" in representation
     assert "92.50" in representation
     assert "2" in representation
+

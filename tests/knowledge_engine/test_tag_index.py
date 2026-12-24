@@ -138,3 +138,4 @@ def test_repr():
     index = TagIndex()
 
     assert "TagIndex" in repr(index)
+

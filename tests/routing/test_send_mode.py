@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do SendMode.
 """
 
@@ -84,7 +84,7 @@ def test_enum_quantity() -> None:
 def test_enum_uniqueness() -> None:
     """
     Todos os valores do enum
-    devem ser Ãºnicos.
+    devem ser únicos.
     """
 
     values = {
@@ -99,3 +99,5 @@ def test_enum_uniqueness() -> None:
             SendMode,
         )
     )
+
+

@@ -160,3 +160,4 @@ class TemplateRepository:
             return datetime.fromisoformat(value)
         except ValueError:
             return None
+

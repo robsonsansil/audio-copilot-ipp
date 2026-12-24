@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.2 — PlanExecutor
 
@@ -10,7 +10,7 @@ Nesta etapa (M2.2), a execução é apenas simulada. Cada Action é
 encaminhada ao Executor correspondente e o resultado da última
 execução é retornado.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

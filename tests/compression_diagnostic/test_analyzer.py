@@ -135,3 +135,4 @@ def test_valid_configuration():
 
     assert not result.has_issues
     assert result.issue_count == 0
+

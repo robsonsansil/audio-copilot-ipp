@@ -196,3 +196,4 @@ def test_schema_disallows_unknown_properties():
     schema = load_schema()
 
     assert schema["additionalProperties"] is False
+

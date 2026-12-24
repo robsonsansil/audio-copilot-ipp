@@ -264,3 +264,5 @@ def test_input_type_is_case_insensitive():
     issue = resultado[0]
 
     assert issue.severity == ValidationSeverity.WARNING
+
+

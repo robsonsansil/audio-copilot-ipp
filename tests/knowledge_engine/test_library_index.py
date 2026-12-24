@@ -340,3 +340,4 @@ def test_clear() -> None:
         index.total_items
         == 0
     )
+

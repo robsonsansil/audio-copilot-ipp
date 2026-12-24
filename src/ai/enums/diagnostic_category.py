@@ -60,3 +60,4 @@ class DiagnosticCategory(Enum):
         }
 
         return labels[self]
+

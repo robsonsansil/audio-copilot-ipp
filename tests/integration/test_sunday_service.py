@@ -136,3 +136,5 @@ def test_sunday_service_all_channels_have_names():
         channel.has_name
         for channel in mixer.channels
     )
+
+

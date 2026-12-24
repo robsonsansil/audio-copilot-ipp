@@ -194,3 +194,4 @@ def test_summary_not_empty():
 
     assert len(result) > 0
     
+

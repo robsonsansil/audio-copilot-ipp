@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — PanExecutor
 """
@@ -59,3 +59,4 @@ class TestPanExecutor:
         executor = PanExecutor()
 
         assert repr(executor) == "PanExecutor()"
+

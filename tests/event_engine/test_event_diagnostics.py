@@ -264,3 +264,4 @@ def test_report_metrics() -> None:
         ]
         == 1
     )
+

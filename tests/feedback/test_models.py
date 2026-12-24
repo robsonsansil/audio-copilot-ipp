@@ -142,3 +142,5 @@ def test_multiple_recommendations():
     )
 
     assert result.total_recommendations == 2
+
+

@@ -35,3 +35,4 @@ class Question:
         """
 
         return self.normalized == ""
+

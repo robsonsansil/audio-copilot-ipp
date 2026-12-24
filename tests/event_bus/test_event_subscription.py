@@ -405,3 +405,4 @@ def test_multiple_severities() -> None:
         )
         == 2
     )
+

@@ -139,3 +139,4 @@ def test_string_representation_invalid() -> None:
     result.add(_error())
 
     assert str(result) == "ValidationResult(valid=False, errors=1)"
+

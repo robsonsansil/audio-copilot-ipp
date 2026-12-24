@@ -86,3 +86,4 @@ def test_repr() -> None:
     assistance = SmartAux()
 
     assert repr(assistance) == "SmartAux()"
+

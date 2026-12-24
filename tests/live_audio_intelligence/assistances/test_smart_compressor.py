@@ -86,3 +86,4 @@ def test_repr() -> None:
     assistance = SmartCompressor()
 
     assert repr(assistance) == "SmartCompressor()"
+

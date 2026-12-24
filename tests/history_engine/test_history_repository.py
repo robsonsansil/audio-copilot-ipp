@@ -451,3 +451,4 @@ def test_last_empty() -> None:
         repository.last
         is None
     )
+

@@ -98,3 +98,5 @@ def test_stress_mixer():
     result = RecommendationEngine().execute(mixer)
 
     assert result is not None
+
+

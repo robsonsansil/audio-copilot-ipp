@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Tipos de

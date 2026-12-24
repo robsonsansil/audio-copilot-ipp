@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.4 — Context Engine
 Tests: Announcement Context Detector
@@ -157,3 +157,4 @@ def test_repr():
         "AnnouncementContextDetector("
         "context_type='announcement')"
     )
+

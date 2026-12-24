@@ -266,3 +266,4 @@ def test_clear() -> None:
         context.target
         == ""
     )
+

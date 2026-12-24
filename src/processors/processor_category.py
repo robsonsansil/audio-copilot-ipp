@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Categorias de

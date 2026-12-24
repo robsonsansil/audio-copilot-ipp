@@ -56,3 +56,5 @@ def test_names():
     assert Severity.MODERATE.name == "MODERATE"
     assert Severity.SEVERE.name == "SEVERE"
     assert Severity.EXTREME.name == "EXTREME"
+
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 -----------------
 I-102 - Knowledge Engine
 

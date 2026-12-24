@@ -112,3 +112,4 @@ def test_status_type() -> None:
         watchdog.status,
         MonitoringStatus,
     )
+

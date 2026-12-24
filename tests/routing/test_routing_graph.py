@@ -195,3 +195,4 @@ def test_is_not_empty() -> None:
         graph.is_empty()
         is False
     )
+

@@ -89,3 +89,4 @@ def test_repr() -> None:
     calculator = AssistanceProbabilityCalculator()
 
     assert repr(calculator) == "AssistanceProbabilityCalculator()"
+

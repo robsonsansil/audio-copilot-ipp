@@ -106,3 +106,5 @@ def test_engine_returns_result():
     result = ChecklistEngine().execute(mixer)
 
     assert result is not None
+
+

@@ -49,3 +49,4 @@ class HighPassFilter:
         """
         self.enabled = False
         self.frequency = 0.0
+

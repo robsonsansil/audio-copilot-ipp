@@ -188,3 +188,4 @@ def test_map_without_buses_key() -> None:
         repository.count()
         == 0
     )
+

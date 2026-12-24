@@ -297,3 +297,4 @@ def test_reset() -> None:
         metrics.communication_loss.value
         is False
     )
+

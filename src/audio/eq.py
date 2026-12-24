@@ -61,3 +61,4 @@ class Equalizer:
         Desabilita o equalizador.
         """
         self.enabled = False
+

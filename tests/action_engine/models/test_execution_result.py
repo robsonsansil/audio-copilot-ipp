@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - ExecutionResult
 
 Testes unitários do modelo ExecutionResult.
@@ -134,3 +134,4 @@ def test_execution_result_accepts_action_results() -> None:
     assert len(result.action_results) == 2
     assert result.action_results[0].success is True
     assert result.action_results[1].success is False
+

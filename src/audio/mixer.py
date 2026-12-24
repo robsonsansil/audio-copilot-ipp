@@ -101,3 +101,4 @@ class Mixer:
         Retorna a quantidade de canais.
         """
         return len(self.channels)
+

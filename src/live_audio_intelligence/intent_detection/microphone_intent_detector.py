@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.3 — Intent Detection
 Component: Microphone Intent Detector

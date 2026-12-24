@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Mapeador de
@@ -21,13 +21,13 @@ from monitoring.monitor_destination_type import (
 
 class MonitorDestinationMapper:
     """
-    ResponsÃ¡vel por converter
-    informaÃ§Ãµes provenientes
+    Responsável por converter
+    informações provenientes
     do console em objetos
     MonitorDestination.
 
     Nesta Sprint o mapeamento
-    ainda Ã© simplificado e
+    ainda é simplificado e
     independente do fabricante.
     """
 
@@ -38,7 +38,7 @@ class MonitorDestinationMapper:
         """
         Converte um snapshot
         do console para um
-        repositÃ³rio de destinos
+        repositório de destinos
         de monitoramento.
         """
 
@@ -145,3 +145,4 @@ class MonitorDestinationMapper:
                 priority=priority,
             )
         )
+

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.4 — SnapshotResult
 
@@ -10,7 +10,7 @@ a tentativa de capturar o estado atual da console ou de um recurso.
 
 Nenhuma regra de negócio é implementada neste módulo.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

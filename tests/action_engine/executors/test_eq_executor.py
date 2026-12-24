@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — EQExecutor
 """
@@ -59,3 +59,4 @@ class TestEQExecutor:
         executor = EQExecutor()
 
         assert repr(executor) == "EQExecutor()"
+

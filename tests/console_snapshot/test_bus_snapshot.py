@@ -474,3 +474,4 @@ def test_instance() -> None:
         bus,
         BusSnapshot,
     )
+

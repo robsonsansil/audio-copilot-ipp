@@ -195,3 +195,4 @@ def test_decision_result_inequality() -> None:
     )
 
     assert r1 != r2
+

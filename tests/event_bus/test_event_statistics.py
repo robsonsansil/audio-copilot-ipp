@@ -432,3 +432,4 @@ def test_empty_counts() -> None:
         statistics.total_critical
         == 0
     )
+

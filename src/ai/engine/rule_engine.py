@@ -56,3 +56,4 @@ class RuleEngine:
                 results.extend(diagnostics)
 
         return results
+

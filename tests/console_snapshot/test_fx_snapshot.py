@@ -412,3 +412,4 @@ def test_instance() -> None:
         fx,
         FxSnapshot,
     )
+

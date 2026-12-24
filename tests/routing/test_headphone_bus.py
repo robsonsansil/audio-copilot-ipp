@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do HeadphoneBus.
 """
 
@@ -30,7 +30,7 @@ def create_bus() -> HeadphoneBus:
 
 def test_index() -> None:
     """
-    Deve armazenar o Ã­ndice.
+    Deve armazenar o índice.
     """
 
     bus = create_bus()
@@ -125,7 +125,7 @@ def test_mute() -> None:
 def test_stereo() -> None:
     """
     Deve iniciar em modo
-    estÃ©reo.
+    estéreo.
     """
 
     bus = create_bus()
@@ -139,7 +139,7 @@ def test_stereo() -> None:
 def test_is_headphone() -> None:
     """
     Deve identificar que
-    Ã© um HeadphoneBus.
+    é um HeadphoneBus.
     """
 
     bus = create_bus()
@@ -153,7 +153,7 @@ def test_is_headphone() -> None:
 def test_str() -> None:
     """
     Deve retornar uma
-    representaÃ§Ã£o textual.
+    representação textual.
     """
 
     bus = create_bus()
@@ -169,7 +169,7 @@ def test_str() -> None:
 def test_equals() -> None:
     """
     Deve considerar iguais
-    barramentos idÃªnticos.
+    barramentos idênticos.
     """
 
     first = create_bus()
@@ -197,3 +197,5 @@ def test_not_equals() -> None:
     assert (
         first != second
     )
+
+

@@ -31,3 +31,4 @@ class DiagnosticResult:
     @property
     def has_recommendations(self) -> bool:
         return len(self.recommendations) > 0
+

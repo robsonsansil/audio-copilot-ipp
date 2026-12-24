@@ -233,3 +233,4 @@ def test_instance() -> None:
         synchronizer,
         ModelSynchronizer,
     )
+

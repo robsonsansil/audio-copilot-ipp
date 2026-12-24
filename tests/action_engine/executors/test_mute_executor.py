@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — MuteExecutor
 """
@@ -59,3 +59,4 @@ class TestMuteExecutor:
         executor = MuteExecutor()
 
         assert repr(executor) == "MuteExecutor()"
+

@@ -354,3 +354,4 @@ def test_copy_is_independent() -> None:
         copied.total_channels
         == 2
     )
+

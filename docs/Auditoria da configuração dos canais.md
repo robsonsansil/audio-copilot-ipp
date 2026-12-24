@@ -348,3 +348,4 @@ As principais questões não são de identidade dos canais, mas de **estado oper
 - auxiliares parcialmente sem identificação.
 
 A configuração pode ser considerada uma boa base para o culto, desde que estes pontos sejam confirmados com a mesa ligada, observando os medidores de entrada e testando cada canal no local.
+

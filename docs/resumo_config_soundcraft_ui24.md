@@ -183,3 +183,4 @@ Ele define principalmente:
 5. **Como os sinais podem ser enviados para gravação ou transmissão.**
 
 > **Nota:** o documento não permite avaliar a qualidade real do som nem confirmar se todos os ajustes estão adequados ao espaço físico. Para isso seria necessário conhecer a aparelhagem ligada, a disposição das colunas, o local e, idealmente, ouvir ou medir o sistema em funcionamento.
+

@@ -127,3 +127,4 @@ def test_total_number_of_recommendations():
     """
 
     assert len(CompressionRecommendation) == 9
+

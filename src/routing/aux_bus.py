@@ -93,3 +93,4 @@ class AuxBus(
             f"{self.name} "
             f"(Aux)"
         )
+

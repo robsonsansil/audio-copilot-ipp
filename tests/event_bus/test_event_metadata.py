@@ -305,3 +305,4 @@ def test_is_empty_false() -> None:
         metadata.is_empty
         is False
     )
+

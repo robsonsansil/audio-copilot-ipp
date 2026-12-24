@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — PlanExecutor
 
@@ -130,3 +130,4 @@ class TestPlanExecutor:
         executor = PlanExecutor(manager)
 
         assert repr(executor) == "PlanExecutor(executors=2)"
+

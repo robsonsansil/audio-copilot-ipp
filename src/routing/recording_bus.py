@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Modelo de barramento
@@ -28,8 +28,8 @@ class RecordingBus(
 ):
     """
     Representa um barramento
-    destinado Ã  gravaÃ§Ã£o
-    de Ã¡udio.
+    destinado à gravação
+    de áudio.
     """
 
     def __init__(
@@ -53,7 +53,7 @@ class RecordingBus(
         """
         Inicializa um
         barramento de
-        gravaÃ§Ã£o.
+        gravação.
         """
 
         super().__init__(
@@ -75,7 +75,7 @@ class RecordingBus(
         """
         Verifica se o barramento
         pertence ao grupo de
-        gravaÃ§Ã£o.
+        gravação.
         """
 
         return (
@@ -87,7 +87,7 @@ class RecordingBus(
         self,
     ) -> str:
         """
-        Retorna uma representaÃ§Ã£o
+        Retorna uma representação
         textual do barramento.
         """
 
@@ -95,3 +95,4 @@ class RecordingBus(
             f"{self.name} "
             f"(Recording)"
         )
+

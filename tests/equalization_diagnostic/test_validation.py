@@ -116,3 +116,4 @@ def test_validate_has_issues():
     )
 
     assert result.has_issues is True
+

@@ -114,3 +114,4 @@ def test_channel_number_is_preserved():
     )
 
     assert evidence.channel == 32
+

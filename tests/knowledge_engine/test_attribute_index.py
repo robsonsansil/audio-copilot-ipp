@@ -147,3 +147,4 @@ def test_repr():
     index = AttributeIndex()
 
     assert "AttributeIndex" in repr(index)
+

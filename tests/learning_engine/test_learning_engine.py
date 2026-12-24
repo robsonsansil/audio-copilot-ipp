@@ -113,3 +113,4 @@ def test_len_returns_number_of_records() -> None:
     engine.add(create_record())
 
     assert len(engine) == 2
+

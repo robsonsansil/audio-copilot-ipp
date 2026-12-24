@@ -251,3 +251,4 @@ def test_clear() -> None:
         cache.total_items
         == 0
     )
+

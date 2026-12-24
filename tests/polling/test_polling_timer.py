@@ -232,3 +232,4 @@ def test_instance() -> None:
         timer,
         PollingTimer,
     )
+

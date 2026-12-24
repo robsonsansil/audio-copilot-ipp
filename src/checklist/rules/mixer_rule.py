@@ -44,3 +44,4 @@ class MixerRule(BaseRule):
         Implementa a validação da regra.
         """
         raise NotImplementedError
+

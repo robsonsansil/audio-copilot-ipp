@@ -153,3 +153,5 @@ def test_full_report_all_items_have_rule_name():
         item.rule is not None
         for item in result.items
     )
+
+

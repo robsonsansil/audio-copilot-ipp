@@ -92,3 +92,4 @@ def test_repr() -> None:
     manager = KnowledgeManager()
 
     assert repr(manager) == "KnowledgeManager()"
+

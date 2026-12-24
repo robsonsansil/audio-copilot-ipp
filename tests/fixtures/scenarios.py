@@ -241,3 +241,5 @@ class ScenarioFactory:
             )
 
         return mixer
+
+

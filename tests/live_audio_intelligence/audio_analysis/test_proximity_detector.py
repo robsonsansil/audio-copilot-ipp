@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.2 — Audio Analysis
 Tests: Proximity Detector
@@ -141,3 +141,4 @@ def test_repr():
     detector = ProximityDetector()
 
     assert repr(detector) == "ProximityDetector()"
+

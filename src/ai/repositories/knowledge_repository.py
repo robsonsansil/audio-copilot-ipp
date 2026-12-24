@@ -159,3 +159,4 @@ class KnowledgeRepository:
             for item in self._items
             if item.contains(text)
         ]
+

@@ -365,3 +365,4 @@ def test_instance() -> None:
         synchronizer,
         StateSynchronizer,
     )
+

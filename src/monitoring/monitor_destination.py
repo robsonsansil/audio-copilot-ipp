@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Destino de
@@ -23,14 +23,14 @@ class MonitorDestination:
 
     Um destino de monitoramento
     utiliza um barramento de
-    Ã¡udio para enviar sinal a um
-    mÃºsico, operador ou sistema.
+    áudio para enviar sinal a um
+    músico, operador ou sistema.
 
     Esta classe abstrai a forma
     como diferentes fabricantes
     representam monitores,
     in-ears e demais destinos
-    de monitoraÃ§Ã£o.
+    de monitoração.
     """
 
     name: str
@@ -65,10 +65,11 @@ class MonitorDestination:
     ) -> bool:
         """
         Informa se o destino
-        estÃ¡ habilitado.
+        está habilitado.
         """
 
         return (
             self.enabled
         )
+
 

@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.3 — Intent Detection
 Tests: Intent Builder
@@ -163,3 +163,4 @@ def test_repr():
     builder = IntentBuilder()
 
     assert repr(builder) == "IntentBuilder()"
+

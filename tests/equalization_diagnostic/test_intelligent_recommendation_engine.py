@@ -251,3 +251,4 @@ def test_none_when_only_none_exists():
         result[0]
         == EqualizationRecommendation.NONE
     )
+

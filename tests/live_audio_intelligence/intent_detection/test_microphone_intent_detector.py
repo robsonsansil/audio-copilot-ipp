@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.3 — Intent Detection
 Tests: Microphone Intent Detector
@@ -176,3 +176,4 @@ def test_repr():
             "intent_type='microphone_activity')"
         )
     )
+

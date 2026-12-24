@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot 
 
 Modelo de barramento
@@ -28,7 +28,7 @@ class HeadphoneBus(
 ):
     """
     Representa um barramento
-    destinado Ã  saÃ­da para
+    destinado à saída para
     fones de ouvido.
     """
 
@@ -74,7 +74,7 @@ class HeadphoneBus(
     ) -> bool:
         """
         Verifica se o barramento
-        pertence Ã  saÃ­da de
+        pertence à saída de
         fones de ouvido.
         """
 
@@ -87,7 +87,7 @@ class HeadphoneBus(
         self,
     ) -> str:
         """
-        Retorna uma representaÃ§Ã£o
+        Retorna uma representação
         textual do barramento.
         """
 
@@ -95,3 +95,4 @@ class HeadphoneBus(
             f"{self.name} "
             f"(Headphones)"
         )
+

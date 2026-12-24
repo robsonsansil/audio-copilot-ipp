@@ -411,3 +411,4 @@ def test_event_reference() -> None:
         context.event
         is event
     )
+

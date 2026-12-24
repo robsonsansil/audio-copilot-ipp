@@ -167,3 +167,4 @@ def test_is_allowed_returns_false() -> None:
     assert not engine.is_allowed(
         create_decision(0.20),
     )
+

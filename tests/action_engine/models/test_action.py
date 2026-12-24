@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Tests - Action Engine - Action
 
 M2.1 — Models
@@ -134,3 +134,4 @@ def test_action_context_is_independent() -> None:
     action2 = Action()
 
     assert action1.context is not action2.context
+

@@ -283,3 +283,4 @@ class GainValidator(BaseValidator):
             ]
 
         return []
+

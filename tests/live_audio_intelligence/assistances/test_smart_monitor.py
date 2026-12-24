@@ -86,3 +86,4 @@ def test_repr() -> None:
     assistance = SmartMonitor()
 
     assert repr(assistance) == "SmartMonitor()"
+

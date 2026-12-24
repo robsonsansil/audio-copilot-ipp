@@ -340,3 +340,4 @@ def test_instance() -> None:
         capabilities,
         ConsoleCapabilities,
     )
+

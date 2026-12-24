@@ -155,3 +155,4 @@ def test_compare_invalid_profile():
     )
 
     assert result == {}
+

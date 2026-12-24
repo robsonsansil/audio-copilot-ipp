@@ -84,3 +84,4 @@ def test_total_number_of_modes() -> None:
     Deve possuir exatamente cinco modos oficiais.
     """
     assert len(SafetyMode) == 5
+

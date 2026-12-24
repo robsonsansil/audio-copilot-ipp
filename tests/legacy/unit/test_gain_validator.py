@@ -252,3 +252,5 @@ def test_healthy_channel_generates_no_issues():
     resultado = validator.validate(channel)
 
     assert resultado == []
+
+

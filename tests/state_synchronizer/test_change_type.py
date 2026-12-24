@@ -96,3 +96,4 @@ def test_instance() -> None:
         ChangeType.CREATED,
         ChangeType,
     )
+

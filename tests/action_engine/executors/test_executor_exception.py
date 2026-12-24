@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 Tests — Executor Exceptions
 
@@ -56,3 +56,4 @@ class TestExecutorExecutionError:
         """A exceção deve poder ser lançada."""
         with pytest.raises(ExecutorExecutionError):
             raise ExecutorExecutionError("Execution failed")
+

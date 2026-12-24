@@ -1168,3 +1168,4 @@ Esta versão **1.0** constitui a primeira edição oficial da especificação co
 | ACK de Store/Delete é resposta de aplicação | I13/I14 indicam pendência | Não confirmado |
 
 Esta matriz deve ser atualizada sempre que uma nova captura resolver uma das pendências acima.
+

@@ -395,3 +395,4 @@ def test_instance() -> None:
         configuration,
         PollingConfiguration,
     )
+

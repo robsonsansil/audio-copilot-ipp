@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do MonitorDestination.
 """
 
@@ -12,7 +12,7 @@ from monitoring.monitor_destination_type import (
 
 def create_destination() -> MonitorDestination:
     """
-    Cria um destino padrÃ£o
+    Cria um destino padrão
     para os testes.
     """
 
@@ -98,7 +98,7 @@ def test_recommendation_profile() -> None:
 def test_physical_output() -> None:
     """
     Deve armazenar a
-    saÃ­da fÃ­sica.
+    saída física.
     """
 
     destination = (
@@ -114,7 +114,7 @@ def test_physical_output() -> None:
 def test_output_name() -> None:
     """
     Deve armazenar o
-    nome da saÃ­da.
+    nome da saída.
     """
 
     destination = (
@@ -146,7 +146,7 @@ def test_bus_name() -> None:
 def test_instance() -> None:
     """
     Deve criar uma
-    instÃ¢ncia vÃ¡lida.
+    instância válida.
     """
 
     destination = (
@@ -157,3 +157,5 @@ def test_instance() -> None:
         destination
         is not None
     )
+
+

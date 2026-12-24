@@ -66,3 +66,4 @@ class Compressor:
         self.attack = 0.0
         self.release = 0.0
         self.makeup_gain = 0.0
+

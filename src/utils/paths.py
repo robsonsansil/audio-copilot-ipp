@@ -24,3 +24,4 @@ ICONS_DIR = RESOURCES_DIR / "icons"
 IMAGES_DIR = RESOURCES_DIR / "images"
 
 THEMES_DIR = RESOURCES_DIR / "themes"
+

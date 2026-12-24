@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.1 — Live Audio Intelligence
 Tests: Intent Model
@@ -120,3 +120,4 @@ def test_repr():
         "channel=7, "
         "confidence=0.91)"
     )
+

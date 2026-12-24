@@ -171,3 +171,4 @@ def test_statistics(engine):
 
 def test_repr(engine):
     assert "SearchEngine" in repr(engine)
+

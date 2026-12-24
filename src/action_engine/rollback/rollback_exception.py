@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.3 — Rollback Exceptions
 
@@ -8,7 +8,7 @@ Define as exceções oficiais utilizadas pelo Rollback Engine.
 Este módulo concentra todas as exceções relacionadas ao processo de
 restauração de Actions previamente executadas.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

@@ -637,3 +637,4 @@ def test_clear() -> None:
         bus.pending_events
         == 0
     )
+

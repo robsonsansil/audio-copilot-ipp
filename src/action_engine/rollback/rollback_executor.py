@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.3 — RollbackExecutor
 
@@ -9,7 +9,7 @@ Nesta etapa (M2.3), a execução é apenas simulada. O RollbackExecutor
 delegará a restauração ao RollbackManager e retornará o resultado da
 operação.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

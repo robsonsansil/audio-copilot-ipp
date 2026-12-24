@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 I-105.3 — Intent Detection
 Tests: Evidence Correlator
@@ -106,3 +106,4 @@ def test_repr():
     correlator = EvidenceCorrelator()
 
     assert repr(correlator) == "EvidenceCorrelator()"
+

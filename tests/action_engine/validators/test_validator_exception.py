@@ -1,12 +1,12 @@
 """
-Audio Copilot IPP
+Audio Copilot
 Action Engine - M2.7 Validators
 
 test_validator_exception.py
 
 Testes unitários para ValidatorError.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations
@@ -55,3 +55,4 @@ def test_repr() -> None:
 
     assert "ValidatorError" in representation
     assert "Validation failed." in representation
+

@@ -114,3 +114,4 @@ def test_exception_repr_contains_message() -> None:
     exception = InvalidDecisionError("falha")
 
     assert "falha" in repr(exception)
+

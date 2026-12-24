@@ -179,3 +179,4 @@ class GateRule(MixerRule):
                     "Gate configurado corretamente."
                 ),
             )
+

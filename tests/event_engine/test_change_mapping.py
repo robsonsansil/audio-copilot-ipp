@@ -205,3 +205,4 @@ def test_to_dict() -> None:
         data["description"]
         == "Mudança de ganho."
     )
+

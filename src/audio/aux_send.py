@@ -83,3 +83,4 @@ class AuxSend:
         Define o nível do envio AUX.
         """
         self.level = level
+

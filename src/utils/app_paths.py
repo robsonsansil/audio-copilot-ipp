@@ -110,3 +110,4 @@ class AppPaths:
             cls.TEMP,
             cls.WORKSPACE,
         ]
+

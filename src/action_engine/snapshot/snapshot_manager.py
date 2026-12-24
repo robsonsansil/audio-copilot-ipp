@@ -1,5 +1,5 @@
 """
-Audio Copilot IPP
+Audio Copilot
 
 M2.4 — SnapshotManager
 
@@ -8,7 +8,7 @@ Responsável por gerenciar a criação e o armazenamento de Snapshots.
 Nesta etapa (M2.4), o gerenciamento é realizado apenas em memória.
 Não há integração com a console nem persistência em disco.
 
-Autor: Audio Copilot IPP
+Autor: Audio Copilot
 """
 
 from __future__ import annotations

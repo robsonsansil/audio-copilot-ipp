@@ -3702,6 +3702,8 @@ Cada Plugin Oficial deverá possuir:
 
 # I-111 — Soundcraft Official Driver Plugin
 
+**Status:** ✅ Concluído
+
 Implementação completa do Plugin Oficial da Soundcraft.
 
 Ao término deste item, todas as famílias e modelos Soundcraft previstos
@@ -3734,6 +3736,8 @@ estarão suportados pelo Console Driver Framework.
 ---
 
 # I-112 — Behringer Official Driver Plugin
+
+**Status:** ✅ Concluído
 
 Implementação completa do Plugin Oficial da Behringer.
 
@@ -3978,7 +3982,294 @@ Implementação completa do Plugin Oficial da Mackie.
 - DL16S
 - DL32S
 
+---
 
+# I-124 — Device Discovery Engine
+
+Implementação do mecanismo responsável por localizar, identificar e gerenciar automaticamente consoles de áudio compatíveis com o Audio Copilot.
+
+O Device Discovery Engine atua como a camada responsável por descobrir dispositivos na rede, identificar fabricante e modelo, carregar automaticamente o Official Driver correspondente e manter o ciclo de vida das conexões.
+
+Este componente funciona em conjunto com o **Console Driver Framework** e com os **Official Drivers**, oferecendo ao restante da plataforma uma interface única para acesso às consoles disponíveis.
+
+---
+
+# Objetivos
+
+- Descobrir automaticamente consoles na rede.
+- Identificar fabricante, família e modelo.
+- Carregar automaticamente o Official Driver correspondente.
+- Gerenciar múltiplas consoles simultaneamente.
+- Monitorar o estado das conexões.
+- Realizar reconexões automáticas.
+- Publicar eventos para toda a plataforma.
+- Fornecer uma API única para acesso às consoles descobertas.
+
+---
+
+# Responsabilidades
+
+## Descoberta automática
+
+O mecanismo deverá localizar automaticamente consoles compatíveis utilizando os protocolos suportados por cada fabricante.
+
+Exemplos:
+
+- Broadcast UDP
+- Multicast
+- mDNS
+- SSDP
+- Protocolos proprietários
+- Descoberta manual por IP
+
+---
+
+## Identificação
+
+Após localizar um equipamento, o sistema deverá identificar:
+
+- fabricante
+- família
+- modelo
+- endereço IP
+- porta
+- versão de firmware (quando disponível)
+- número de série (quando disponível)
+- protocolo utilizado
+
+---
+
+## Seleção automática do Driver
+
+Após identificar a console, o Device Discovery Engine deverá solicitar ao Console Driver Framework o carregamento do driver adequado.
+
+Exemplo:
+
+```
+Soundcraft UI24R
+        ↓
+Soundcraft Official Driver
+```
+
+```
+Yamaha DM7
+        ↓
+Yamaha Official Driver
+```
+
+```
+Mackie DL32S
+        ↓
+Mackie Official Driver
+```
+
+---
+
+## Gerenciamento de Conexões
+
+O mecanismo deverá manter todas as conexões ativas.
+
+Responsabilidades:
+
+- conectar
+- desconectar
+- reconectar
+- monitorar disponibilidade
+- detectar perda de comunicação
+- detectar retorno da console
+
+---
+
+## Gerenciamento de múltiplas consoles
+
+O sistema deverá permitir que várias consoles estejam conectadas simultaneamente.
+
+Exemplo:
+
+```
+Console 01
+Soundcraft UI24R
+
+Console 02
+Yamaha DM7
+
+Console 03
+Mackie DL32S
+```
+
+Cada console deverá possuir seu próprio Driver Oficial e seu próprio estado de conexão.
+
+---
+
+## Publicação de eventos
+
+O Device Discovery Engine deverá publicar eventos para toda a plataforma.
+
+Exemplos:
+
+- ConsoleFoundEvent
+- ConsoleLostEvent
+- ConnectionEvent
+- ReconnectEvent
+- HeartbeatTimeoutEvent
+
+Outros componentes poderão apenas assinar esses eventos.
+
+---
+
+# Funcionalidades
+
+## Scan de rede
+
+- scan manual
+- scan automático
+- scan periódico
+- scan sob demanda
+
+---
+
+## Registro de consoles
+
+Manter uma lista das consoles descobertas.
+
+Exemplo:
+
+```
+[
+    UI24R,
+    DM7,
+    DL32S
+]
+```
+
+---
+
+## Estado das consoles
+
+Cada console deverá possuir estados como:
+
+- Offline
+- Descoberta
+- Conectando
+- Conectada
+- Reconectando
+- Desconectada
+- Erro
+
+---
+
+## Reconexão automática
+
+Caso uma console seja desligada temporariamente, o sistema deverá tentar restabelecer automaticamente a comunicação.
+
+A política de reconexão deverá ser configurável.
+
+---
+
+## Atualização automática
+
+Caso uma console altere:
+
+- endereço IP
+- firmware
+- estado da conexão
+
+o Device Discovery Engine deverá atualizar automaticamente as informações.
+
+---
+
+# Integração
+
+O Device Discovery Engine deverá integrar-se diretamente com:
+
+- Console Driver Framework
+- Official Drivers
+- Event Bus
+- Health Monitor
+- Audio Copilot Core
+
+---
+
+# API pública
+
+Exemplos de operações:
+
+- iniciar descoberta
+- interromper descoberta
+- descobrir consoles
+- listar consoles
+- localizar console por ID
+- localizar console por IP
+- conectar console
+- desconectar console
+- remover console
+- registrar listeners
+- remover listeners
+
+---
+
+# Arquitetura
+
+```
+                    Audio Copilot
+
+                           │
+
+                           ▼
+
+                Device Discovery Engine
+
+                           │
+
+          ┌────────────────┼────────────────┐
+
+          ▼                ▼                ▼
+
+ Console Driver     Console Driver    Console Driver
+    Framework          Framework         Framework
+
+          │                │                │
+
+          ▼                ▼                ▼
+
+ Soundcraft Driver   Yamaha Driver    Mackie Driver
+
+          │                │                │
+
+          ▼                ▼                ▼
+
+     UI24R            DM7            DL32S
+```
+
+---
+
+# Requisitos
+
+- arquitetura desacoplada
+- suporte a múltiplos fabricantes
+- suporte a múltiplos protocolos
+- carregamento automático de drivers
+- extensível para novos fabricantes
+- baixo consumo de recursos
+- thread-safe
+- orientado a eventos
+
+---
+
+# Critérios de conclusão
+
+O item será considerado concluído quando:
+
+- descoberta automática estiver funcional;
+- identificação automática estiver implementada;
+- carregamento automático de drivers estiver funcionando;
+- múltiplas consoles forem suportadas;
+- eventos forem publicados corretamente;
+- reconexão automática estiver implementada;
+- API pública estiver estável;
+- integração com o Console Driver Framework estiver concluída;
+- documentação completa;
+- cobertura de testes conforme padrão do projeto.
 
 
 
@@ -4016,7 +4307,7 @@ Implementação completa do Plugin Oficial da Mackie.
 
 ---
 
-# Parte 4 — Plataforma
+# Parte 5 — Plataforma
 
 Esta parte reúne os módulos responsáveis pela infraestrutura de execução, interação com o usuário, gerenciamento da instalação e preparação do ambiente operacional do Audio Copilot.
 

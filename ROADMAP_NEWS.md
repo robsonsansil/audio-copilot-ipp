@@ -3758,6 +3758,8 @@ estarão suportados.
 
 # I-113 — Midas Official Driver Plugin
 
+**Status:** ✅ Concluído
+
 Implementação completa do Plugin Oficial da Midas.
 
 Ao término deste item, todas as famílias e modelos Midas previstos
@@ -3776,9 +3778,16 @@ estarão suportados.
 - Heritage-D
 - Heritage 3000
 
+### MR Series
+
+- MR12
+- MR18
+
 ---
 
 # I-114 — Allen & Heath Official Driver Plugin
+
+**Status:** ✅ Concluído
 
 Implementação completa do Plugin Oficial da Allen & Heath.
 
@@ -3823,6 +3832,8 @@ previstos estarão suportados.
 
 # I-115 — Yamaha Official Driver Plugin
 
+**Status:** ✅ Concluído
+
 Implementação completa do Plugin Oficial da Yamaha.
 
 Ao término deste item, todas as famílias e modelos Yamaha previstos
@@ -3864,6 +3875,8 @@ estarão suportados.
 
 # I-116 — Roland Official Driver Plugin
 
+**Status:** ✅ Concluído
+
 Implementação completa do Plugin Oficial da Roland.
 
 ## Famílias
@@ -3879,17 +3892,31 @@ Implementação completa do Plugin Oficial da Roland.
 
 # I-117 — Duonn Official Driver Plugin
 
+**Status:** ✅ Concluído
+
 Implementação completa do Plugin Oficial da Duonn.
 
 ## Famílias
 
 ### Atrium Series
 
-- Atrium
+- Atrium 12
+- Atrium 20
+- Atrium 32
+
+### Axios Series
+
+- Axios 12
+- Axios 16
+- Axios 24
+- Axios 32
+
 
 ---
 
 # I-118 — DiGiCo Official Driver Plugin
+
+**Status:** ✅ Concluído
 
 Implementação completa do Plugin Oficial da DiGiCo.
 
@@ -3918,6 +3945,8 @@ Implementação completa do Plugin Oficial da DiGiCo.
 
 # I-119 — Avid Official Driver Plugin
 
+**Status:** ✅ Concluído
+
 Implementação completa do Plugin Oficial da Avid.
 
 ## Famílias
@@ -3931,6 +3960,8 @@ Implementação completa do Plugin Oficial da Avid.
 ---
 
 # I-120 — SSL Official Driver Plugin
+
+**Status:** ✅ Concluído
 
 Implementação completa do Plugin Oficial da
 Solid State Logic.
@@ -3948,6 +3979,8 @@ Solid State Logic.
 
 # I-121 — Waves Official Driver Plugin
 
+**Status:** ✅ Concluído
+
 Implementação completa do Plugin Oficial da Waves.
 
 ## Famílias
@@ -3959,6 +3992,8 @@ Implementação completa do Plugin Oficial da Waves.
 ---
 
 # I-122 — PreSonus Official Driver Plugin
+
+**Status:** ✅ Concluído
 
 Implementação completa do Plugin Oficial da PreSonus.
 
@@ -3972,6 +4007,8 @@ Implementação completa do Plugin Oficial da PreSonus.
 ---
 
 # I-123 — Mackie Official Driver Plugin
+
+**Status:** ✅ Concluído
 
 Implementação completa do Plugin Oficial da Mackie.
 
@@ -3988,138 +4025,229 @@ Implementação completa do Plugin Oficial da Mackie.
 
 Implementação do mecanismo responsável por localizar, identificar e gerenciar automaticamente consoles de áudio compatíveis com o Audio Copilot.
 
-O Device Discovery Engine atua como a camada responsável por descobrir dispositivos na rede, identificar fabricante e modelo, carregar automaticamente o Official Driver correspondente e manter o ciclo de vida das conexões.
+---
 
-Este componente funciona em conjunto com o **Console Driver Framework** e com os **Official Drivers**, oferecendo ao restante da plataforma uma interface única para acesso às consoles disponíveis.
+# M1 — Estrutura do Projeto
+
+## Objetivo
+
+Criar toda a estrutura inicial do módulo.
+
+## Implementar
+
+- estrutura de diretórios
+- arquivos `__init__.py`
+- organização do pacote
+- constantes iniciais
+- documentação inicial
 
 ---
 
-# Objetivos
+# M2 — Enums
 
-- Descobrir automaticamente consoles na rede.
-- Identificar fabricante, família e modelo.
-- Carregar automaticamente o Official Driver correspondente.
-- Gerenciar múltiplas consoles simultaneamente.
-- Monitorar o estado das conexões.
-- Realizar reconexões automáticas.
-- Publicar eventos para toda a plataforma.
-- Fornecer uma API única para acesso às consoles descobertas.
+## Objetivo
+
+Definir todos os estados utilizados pelo Device Discovery Engine.
+
+## Implementar
+
+- `ConsoleState`
+- `DiscoveryState`
+- `ConnectionState`
+- `ProtocolType`
+- `ScanMode`
 
 ---
 
-# Responsabilidades
+# M3 — Models
 
-## Descoberta automática
+## Objetivo
 
-O mecanismo deverá localizar automaticamente consoles compatíveis utilizando os protocolos suportados por cada fabricante.
+Criar todos os modelos utilizados pelo Device Discovery Engine.
 
-Exemplos:
+## Implementar
 
-- Broadcast UDP
+- `DiscoveredDevice`
+- `DeviceIdentity`
+- `ConnectionInfo`
+- `DeviceStatus`
+- `DiscoveryResult`
+- `DiscoveryStatistics`
+
+### Observação
+
+Nesta etapa não haverá regras de negócio.
+
+Apenas modelos de dados.
+
+---
+
+# M4 — Registry
+
+## Objetivo
+
+Manter o registro de todas as consoles descobertas.
+
+## Implementar
+
+- registrar console
+- remover console
+- localizar por ID
+- localizar por IP
+- listar consoles
+- atualizar console
+- limpar registro
+
+### Observação
+
+Nesta etapa não haverá comunicação de rede.
+
+---
+
+# M5 — Scanner
+
+## Objetivo
+
+Criar a infraestrutura responsável pela descoberta de dispositivos.
+
+## Implementar
+
+Scanner abstrato.
+
+### Responsabilidades
+
+- iniciar scan
+- interromper scan
+- coordenar protocolos de descoberta
+- consolidar resultados
+
+### Observação
+
+Nesta etapa poderão ser utilizados Scanners Fake para permitir os testes.
+
+---
+
+# M6 — Protocols
+
+## Objetivo
+
+Implementar os protocolos de descoberta suportados pelo Device Discovery Engine.
+
+## Protocolos previstos
+
+- UDP Broadcast
+- UDP Unicast
 - Multicast
 - mDNS
 - SSDP
+- Manual Discovery
 - Protocolos proprietários
-- Descoberta manual por IP
+
+### Observação
+
+Cada protocolo deverá ser totalmente desacoplado e poderá ser reutilizado por outros componentes da plataforma.
 
 ---
 
-## Identificação
+# M7 — Identifier
 
-Após localizar um equipamento, o sistema deverá identificar:
+## Objetivo
+
+Identificar automaticamente cada console descoberta.
+
+## Responsável por identificar
 
 - fabricante
 - família
 - modelo
 - endereço IP
 - porta
-- versão de firmware (quando disponível)
-- número de série (quando disponível)
+- versão de firmware
+- número de série
 - protocolo utilizado
+
+Recebe as informações coletadas pelos protocolos de descoberta e retorna um objeto `DeviceIdentity`.
+
+### Observação
+
+O Identifier não realiza comunicação de rede.
+
+Sua única responsabilidade é interpretar os dados recebidos.
 
 ---
 
-## Seleção automática do Driver
+# M8 — Driver Resolver
 
-Após identificar a console, o Device Discovery Engine deverá solicitar ao Console Driver Framework o carregamento do driver adequado.
+## Objetivo
 
-Exemplo:
+Determinar qual Official Driver deverá ser utilizado.
 
-```
-Soundcraft UI24R
-        ↓
-Soundcraft Official Driver
-```
+### Exemplos
 
-```
+```text
 Yamaha DM7
         ↓
 Yamaha Official Driver
 ```
 
+```text
+Soundcraft UI24R
+        ↓
+Soundcraft Official Driver
 ```
+
+```text
 Mackie DL32S
         ↓
 Mackie Official Driver
 ```
 
+### Observação
+
+Nesta etapa ainda não haverá conexão com a console.
+
 ---
 
-## Gerenciamento de Conexões
+# M9 — Driver Loader
 
-O mecanismo deverá manter todas as conexões ativas.
+## Objetivo
 
-Responsabilidades:
+Carregar automaticamente o Official Driver correspondente.
+
+## Responsabilidades
+
+- localizar plugin
+- instanciar plugin
+- validar plugin
+- devolver driver carregado
+
+---
+
+# M10 — Connection Manager
+
+## Objetivo
+
+Gerenciar todas as conexões das consoles.
+
+## Implementar
 
 - conectar
 - desconectar
 - reconectar
-- monitorar disponibilidade
+- monitorar conexões
 - detectar perda de comunicação
 - detectar retorno da console
+- controlar ciclo de vida das conexões
 
 ---
 
-## Gerenciamento de múltiplas consoles
+# M11 — Discovery Scheduler
 
-O sistema deverá permitir que várias consoles estejam conectadas simultaneamente.
+## Objetivo
 
-Exemplo:
+Automatizar o processo de descoberta.
 
-```
-Console 01
-Soundcraft UI24R
-
-Console 02
-Yamaha DM7
-
-Console 03
-Mackie DL32S
-```
-
-Cada console deverá possuir seu próprio Driver Oficial e seu próprio estado de conexão.
-
----
-
-## Publicação de eventos
-
-O Device Discovery Engine deverá publicar eventos para toda a plataforma.
-
-Exemplos:
-
-- ConsoleFoundEvent
-- ConsoleLostEvent
-- ConnectionEvent
-- ReconnectEvent
-- HeartbeatTimeoutEvent
-
-Outros componentes poderão apenas assinar esses eventos.
-
----
-
-# Funcionalidades
-
-## Scan de rede
+## Implementar
 
 - scan manual
 - scan automático
@@ -4128,59 +4256,82 @@ Outros componentes poderão apenas assinar esses eventos.
 
 ---
 
-## Registro de consoles
+# M12 — Health Monitor
 
-Manter uma lista das consoles descobertas.
+## Objetivo
 
-Exemplo:
+Monitorar continuamente o estado de cada console.
 
+## Responsabilidades
+
+- heartbeat
+- timeout
+- perda de comunicação
+- recuperação automática
+- atualização automática do estado
+- monitoramento contínuo
+
+---
+
+# M13 — Event Publisher
+
+## Objetivo
+
+Publicar eventos para toda a plataforma.
+
+## Eventos previstos
+
+- `ConsoleFoundEvent`
+- `ConsoleLostEvent`
+- `ConsoleUpdatedEvent`
+- `ConnectionEvent`
+- `DisconnectEvent`
+- `ReconnectEvent`
+- `HeartbeatTimeoutEvent`
+
+---
+
+# M14 — Device Discovery Engine
+
+## Objetivo
+
+Implementar a fachada principal do módulo.
+
+## API Pública
+
+```python
+start()
+
+stop()
+
+scan()
+
+list_devices()
+
+find_by_ip()
+
+find_by_id()
+
+connect()
+
+disconnect()
+
+remove()
+
+register_listener()
+
+remove_listener()
 ```
-[
-    UI24R,
-    DM7,
-    DL32S
-]
-```
 
 ---
 
-## Estado das consoles
+# M15 — Integração
 
-Cada console deverá possuir estados como:
+## Objetivo
 
-- Offline
-- Descoberta
-- Conectando
-- Conectada
-- Reconectando
-- Desconectada
-- Erro
+Integrar o Device Discovery Engine aos demais módulos da plataforma.
 
----
-
-## Reconexão automática
-
-Caso uma console seja desligada temporariamente, o sistema deverá tentar restabelecer automaticamente a comunicação.
-
-A política de reconexão deverá ser configurável.
-
----
-
-## Atualização automática
-
-Caso uma console altere:
-
-- endereço IP
-- firmware
-- estado da conexão
-
-o Device Discovery Engine deverá atualizar automaticamente as informações.
-
----
-
-# Integração
-
-O Device Discovery Engine deverá integrar-se diretamente com:
+## Integrações
 
 - Console Driver Framework
 - Official Drivers
@@ -4190,94 +4341,563 @@ O Device Discovery Engine deverá integrar-se diretamente com:
 
 ---
 
-# API pública
+# M16 — Testes
 
-Exemplos de operações:
+## Objetivo
 
-- iniciar descoberta
-- interromper descoberta
-- descobrir consoles
-- listar consoles
-- localizar console por ID
-- localizar console por IP
-- conectar console
-- desconectar console
-- remover console
-- registrar listeners
-- remover listeners
+Criar toda a suíte de testes do Device Discovery Engine.
+
+### Meta
+
+- cobertura completa seguindo o padrão do projeto;
+- testes unitários;
+- testes de integração;
+- testes com múltiplas consoles;
+- testes de reconexão;
+- testes dos protocolos de descoberta.
 
 ---
 
-# Arquitetura
+# Fluxo Final Esperado
 
+```text
+Scan
+        │
+        ▼
+Scanner
+        │
+        ▼
+Protocols
+        │
+        ▼
+Identifier
+        │
+        ▼
+Registry
+        │
+        ▼
+Driver Resolver
+        │
+        ▼
+Driver Loader
+        │
+        ▼
+Connection Manager
+        │
+        ▼
+Health Monitor
+        │
+        ▼
+Event Publisher
+        │
+        ▼
+Device Discovery Engine (API Pública)
 ```
-                    Audio Copilot
 
-                           │
+---
 
-                           ▼
+# Arquitetura Interna
 
-                Device Discovery Engine
+O `DeviceDiscoveryEngine` será apenas o orquestrador do sistema.
 
-                           │
+Cada responsabilidade ficará isolada em seu próprio componente.
 
-          ┌────────────────┼────────────────┐
-
-          ▼                ▼                ▼
-
- Console Driver     Console Driver    Console Driver
-    Framework          Framework         Framework
-
-          │                │                │
-
-          ▼                ▼                ▼
-
- Soundcraft Driver   Yamaha Driver    Mackie Driver
-
-          │                │                │
-
-          ▼                ▼                ▼
-
-     UI24R            DM7            DL32S
+```text
+Device Discovery Engine
+│
+├── Scanner
+├── Protocols
+├── Identifier
+├── Registry
+├── Driver Resolver
+├── Driver Loader
+├── Connection Manager
+├── Discovery Scheduler
+├── Health Monitor
+├── Event Publisher
+└── Public API
 ```
 
 ---
 
-# Requisitos
+# Resultado Esperado
 
-- arquitetura desacoplada
-- suporte a múltiplos fabricantes
-- suporte a múltiplos protocolos
-- carregamento automático de drivers
-- extensível para novos fabricantes
-- baixo consumo de recursos
-- thread-safe
-- orientado a eventos
+Ao final do **I-124**, o Device Discovery Engine deverá ser capaz de:
+
+- descobrir consoles automaticamente;
+- identificar fabricante, família e modelo;
+- identificar firmware, endereço IP e protocolo;
+- registrar consoles descobertas;
+- carregar automaticamente o Official Driver adequado;
+- gerenciar múltiplas consoles simultaneamente;
+- conectar e desconectar consoles;
+- monitorar continuamente o estado das conexões;
+- realizar reconexões automáticas;
+- publicar eventos para toda a plataforma;
+- disponibilizar uma API única para acesso às consoles;
+- integrar-se completamente ao Console Driver Framework e aos Official Drivers.
 
 ---
 
-# Critérios de conclusão
+# I-125 — Audio System Engine
 
-O item será considerado concluído quando:
+Implementação do mecanismo responsável por gerenciar múltiplas consoles de áudio e demais fontes de áudio simultaneamente, independentemente do fabricante ou tecnologia utilizada, apresentando uma interface unificada para toda a plataforma.
 
-- descoberta automática estiver funcional;
-- identificação automática estiver implementada;
-- carregamento automático de drivers estiver funcionando;
-- múltiplas consoles forem suportadas;
-- eventos forem publicados corretamente;
-- reconexão automática estiver implementada;
-- API pública estiver estável;
-- integração com o Console Driver Framework estiver concluída;
-- documentação completa;
-- cobertura de testes conforme padrão do projeto.
+O **Multi Console & Audio Sources Engine** utiliza os dispositivos descobertos pelo **Device Discovery Engine**, mantendo uma visão lógica única do sistema de áudio, permitindo operações distribuídas entre consoles distintas e integração com equipamentos auxiliares.
 
+O objetivo deste módulo é transformar toda a infraestrutura de áudio em um único sistema lógico para o Audio Copilot.
 
+---
 
+# Objetivos
 
+- Gerenciar múltiplas consoles simultaneamente.
+- Trabalhar com consoles de fabricantes diferentes.
+- Integrar fontes externas de áudio.
+- Criar uma visão unificada do sistema de áudio.
+- Gerenciar o ciclo de vida das consoles conectadas.
+- Executar operações distribuídas.
+- Manter sincronização entre consoles.
+- Fornecer uma API única para toda a plataforma.
 
+---
 
+# Conceito Fundamental
 
+O Audio Copilot não deverá enxergar apenas consoles digitais.
 
+Ele deverá enxergar **Fontes de Áudio (Audio Sources)**.
+
+Uma fonte de áudio poderá representar qualquer equipamento que participe do fluxo de áudio.
+
+Exemplos:
+
+- Console Digital
+- Mesa Analógica
+- Stagebox
+- Interface USB
+- Computador de Playback
+- Processador de Áudio
+- Sistema Dante
+- Sistema AES50
+- Receptor de Microfone sem Fio
+- Stream Return
+- Outros dispositivos suportados futuramente
+
+---
+
+# M1 — Estrutura do Projeto
+
+## Objetivo
+
+Criar toda a estrutura inicial do módulo.
+
+## Implementar
+
+- estrutura de diretórios
+- arquivos `__init__.py`
+- organização do pacote
+- documentação inicial
+
+---
+
+# M2 — Source Manager
+
+## Objetivo
+
+Gerenciar todas as fontes de áudio disponíveis.
+
+## Implementar
+
+- adicionar fonte
+- remover fonte
+- localizar fonte
+- listar fontes
+- atualizar informações
+- consultar estado
+- validar unicidade
+
+### Observação
+
+Nesta etapa não haverá comunicação direta com os dispositivos.
+
+---
+
+# M3 — Unified Audio System
+
+## Objetivo
+
+Criar uma representação lógica única de todo o sistema de áudio.
+
+### Exemplo
+
+```text
+Console 01
+Soundcraft UI24R
+
+Console 02
+Midas MR18
+
+Mesa Analógica
+
+Playback
+
+Stagebox
+```
+
+↓
+
+```text
+Sistema de Áudio
+
+Entradas
+Saídas
+Auxiliares
+Buses
+Matrizes
+DCAs
+```
+
+Os demais componentes da plataforma trabalharão apenas com o sistema lógico.
+
+---
+
+# M4 — Channel Mapping
+
+## Objetivo
+
+Criar o mapeamento entre canais lógicos e canais físicos.
+
+### Exemplo
+
+```text
+Input 01
+
+↓
+
+UI24R
+Canal 1
+```
+
+```text
+Input 25
+
+↓
+
+MR18
+Canal 1
+```
+
+```text
+Input 41
+
+↓
+
+Mesa Analógica
+Submix da Bateria
+```
+
+## Implementar
+
+- mapeamento de entradas
+- mapeamento de saídas
+- mapeamento de auxiliares
+- mapeamento de buses
+- mapeamento de matrizes
+- mapeamento de DCAs
+
+---
+
+# M5 — Audio Source Types
+
+## Objetivo
+
+Representar diferentes tipos de fontes de áudio.
+
+## Tipos previstos
+
+- Digital Console
+- Analog Mixer
+- Stagebox
+- USB Interface
+- Playback Computer
+- Audio Processor
+- Dante Device
+- AES50 Device
+- Wireless Receiver
+- Stream Return
+
+Cada tipo poderá possuir capacidades diferentes.
+
+---
+
+# M6 — Distributed Routing
+
+## Objetivo
+
+Permitir o roteamento transparente entre múltiplas fontes.
+
+## Exemplos
+
+- enviar comandos para uma console específica
+- enviar comandos para várias consoles
+- encaminhar operações automaticamente
+- abstrair diferenças entre fabricantes
+
+---
+
+# M7 — Group Operations
+
+## Objetivo
+
+Executar operações distribuídas em múltiplas consoles.
+
+## Operações previstas
+
+- mute
+- unmute
+- solo
+- gain
+- phantom
+- pan
+- EQ
+- compressor
+- gate
+- envios auxiliares
+
+Cada operação deverá respeitar as capacidades da fonte de áudio.
+
+---
+
+# M8 — Distributed Snapshots
+
+## Objetivo
+
+Permitir snapshots distribuídos entre múltiplas consoles.
+
+### Exemplo
+
+```text
+Snapshot
+
+↓
+
+UI24R
+
+↓
+
+MR18
+```
+
+## Implementar
+
+- salvar snapshot
+- carregar snapshot
+- sincronizar snapshot
+- restaurar snapshot
+
+---
+
+# M9 — Synchronization
+
+## Objetivo
+
+Sincronizar parâmetros entre consoles quando necessário.
+
+## Exemplos
+
+- ganho
+- mute
+- phantom
+- roteamento
+- estado dos canais
+- cenas
+
+---
+
+# M10 — Health Monitor
+
+## Objetivo
+
+Monitorar continuamente todas as fontes de áudio.
+
+## Responsabilidades
+
+- heartbeat
+- timeout
+- latência
+- perda de comunicação
+- reconexão
+- atualização automática do estado
+
+---
+
+# M11 — API Pública
+
+## Objetivo
+
+Disponibilizar uma API única para toda a plataforma.
+
+## API Pública
+
+```python
+add_source()
+
+remove_source()
+
+list_sources()
+
+find_source()
+
+find_channel()
+
+map_channel()
+
+route_command()
+
+broadcast()
+
+save_snapshot()
+
+load_snapshot()
+
+synchronize()
+
+health()
+
+status()
+```
+
+---
+
+# M12 — Integração
+
+## Objetivo
+
+Integrar o Multi Console & Audio Sources Engine aos demais módulos.
+
+## Integrações
+
+- Device Discovery Engine
+- Console Driver Framework
+- Official Drivers
+- Event Bus
+- Health Monitor
+- Audio Copilot Core
+
+---
+
+# M13 — Testes
+
+## Objetivo
+
+Criar toda a suíte de testes.
+
+### Meta
+
+Cobertura completa seguindo o padrão do projeto.
+
+---
+
+# Fluxo Esperado
+
+```text
+Device Discovery Engine
+        │
+        ▼
+Console Registry
+        │
+        ▼
+Multi Console & Audio Sources Engine
+        │
+        ▼
+Unified Audio System
+        │
+        ▼
+Channel Mapping
+        │
+        ▼
+Distributed Routing
+        │
+        ▼
+Audio Copilot Core
+```
+
+---
+
+# Arquitetura Interna
+
+O `MultiConsoleEngine` será o responsável por coordenar todas as fontes de áudio da plataforma.
+
+Cada responsabilidade ficará isolada em seu próprio componente.
+
+```text
+Multi Console & Audio Sources Engine
+│
+├── Source Manager
+├── Unified Audio System
+├── Audio Source Types
+├── Channel Mapping
+├── Distributed Routing
+├── Group Operations
+├── Distributed Snapshots
+├── Synchronization
+├── Health Monitor
+└── Public API
+```
+
+---
+
+# Limitações Conhecidas
+
+Algumas fontes de áudio poderão oferecer apenas informações parciais.
+
+Exemplo:
+
+Uma mesa analógica conectada à entrada de uma console digital será representada como uma única fonte de áudio (Submix), não sendo possível controlar individualmente os canais internos dessa mesa.
+
+Exemplo:
+
+```text
+Mesa Analógica
+
+├── Bumbo
+├── Caixa
+├── Tom 1
+├── Tom 2
+├── Over L
+├── Over R
+└── Hi-Hat
+
+↓
+
+Submix
+
+↓
+
+UI24R
+Canal 23-24
+```
+
+Nesse cenário, o Audio Copilot poderá controlar apenas o submix recebido pela console digital.
+
+---
+
+# Resultado Esperado
+
+Ao final do **I-125**, o Audio Copilot deverá ser capaz de:
+
+- gerenciar múltiplas consoles simultaneamente;
+- suportar consoles de fabricantes diferentes;
+- integrar diferentes fontes de áudio;
+- apresentar uma visão lógica única do sistema;
+- mapear canais lógicos para canais físicos;
+- executar operações distribuídas;
+- sincronizar parâmetros entre consoles;
+- gerenciar snapshots distribuídos;
+- monitorar continuamente todas as fontes de áudio;
+- abstrair as diferenças entre equipamentos;
+- fornecer uma API única para toda a plataforma.
 
 
 

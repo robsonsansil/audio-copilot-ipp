@@ -7,27 +7,20 @@ Midas
 Plugin loader.
 """
 
-from dataclasses import dataclass
-
 from src.official_drivers.midas.plugin import (
     MidasPlugin,
 )
 
 
-@dataclass(slots=True)
 class MidasPluginLoader:
     """
     Responsável pelo carregamento do Plugin Oficial Midas.
-
-    Nesta implementação inicial o carregador apenas instancia
-    e controla o ciclo de vida básico do plugin. Futuramente
-    será integrado ao Console Driver Framework para descoberta
-    automática, validação e carregamento dinâmico.
     """
 
     def load(self) -> MidasPlugin:
         """
-        Cria e carrega uma nova instância do plugin.
+        Cria uma nova instância do plugin, realiza seu
+        carregamento e a retorna.
         """
 
         plugin = MidasPlugin()
@@ -40,7 +33,7 @@ class MidasPluginLoader:
         plugin: MidasPlugin,
     ) -> None:
         """
-        Descarrega um plugin.
+        Descarrega uma instância do plugin.
         """
 
         plugin.unload()
@@ -50,7 +43,8 @@ class MidasPluginLoader:
         plugin: MidasPlugin,
     ) -> MidasPlugin:
         """
-        Recarrega um plugin.
+        Descarrega a instância atual e cria uma nova
+        instância carregada.
         """
 
         plugin.unload()
@@ -65,12 +59,14 @@ class MidasPluginLoader:
         plugin: MidasPlugin,
     ) -> bool:
         """
-        Indica se o plugin encontra-se carregado.
+        Retorna True quando o plugin estiver carregado.
         """
 
         return plugin.is_loaded
 
     def __repr__(self) -> str:
-        return (
-            f"{self.__class__.__name__}()"
-        )
+        """
+        Representação textual do loader.
+        """
+
+        return f"{self.__class__.__name__}()"

@@ -18,19 +18,11 @@ from src.official_drivers.midas.plugin import (
 class MidasPluginValidator:
     """
     Responsável por validar um Plugin Oficial Midas.
-
-    Nesta implementação inicial são realizadas apenas
-    validações básicas da estrutura do plugin. Futuramente
-    serão adicionadas verificações de compatibilidade,
-    assinatura digital, dependências e versão da API.
     """
 
-    minimum_api_version: str = "1.0"
+    minimum_api_version: str = "1.0.0"
 
-    def validate(
-        self,
-        plugin: MidasPlugin,
-    ) -> bool:
+    def validate(self, plugin: MidasPlugin) -> bool:
         """
         Executa todas as validações do plugin.
         """
@@ -46,18 +38,20 @@ class MidasPluginValidator:
         plugin: MidasPlugin,
     ) -> bool:
         """
-        Verifica se os metadados obrigatórios estão
-        preenchidos.
+        Valida os metadados obrigatórios.
         """
 
         metadata = plugin.metadata
 
         return all(
             (
-                metadata.name,
-                metadata.manufacturer,
-                metadata.version,
-                metadata.api_version,
+                bool(metadata.plugin_id),
+                bool(metadata.plugin_name),
+                bool(metadata.manufacturer),
+                bool(metadata.version),
+                bool(metadata.framework_version),
+                bool(metadata.author),
+                bool(metadata.license),
             )
         )
 
@@ -66,11 +60,11 @@ class MidasPluginValidator:
         plugin: MidasPlugin,
     ) -> bool:
         """
-        Verifica se a versão da API é compatível.
+        Valida a versão mínima do framework.
         """
 
         return (
-            plugin.metadata.api_version
+            plugin.metadata.framework_version
             >= self.minimum_api_version
         )
 
@@ -82,7 +76,7 @@ class MidasPluginValidator:
         Verifica se o plugin está habilitado.
         """
 
-        return plugin.metadata.is_enabled()
+        return plugin.metadata.enabled
 
     def __repr__(self) -> str:
         return (

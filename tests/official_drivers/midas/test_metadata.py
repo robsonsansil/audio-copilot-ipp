@@ -8,7 +8,8 @@ Tests for plugin metadata.
 """
 
 from src.official_drivers.midas.metadata import (
-    MidasPluginMetadata,
+    MIDAS_METADATA,
+    MidasMetadata,
 )
 
 
@@ -17,64 +18,71 @@ def test_default_values() -> None:
     Deve criar os metadados com os valores padrão.
     """
 
-    metadata = MidasPluginMetadata()
+    metadata = MidasMetadata()
 
-    assert metadata.name == "Midas Official Driver"
+    assert metadata.plugin_id == "midas"
     assert metadata.manufacturer == "Midas"
+    assert metadata.plugin_name == "Midas Official Driver Plugin"
     assert metadata.version == "1.0.0"
-    assert metadata.api_version == "1.0"
-    assert metadata.author == "Audio Copilot"
-    assert metadata.license == "MIT"
+    assert metadata.framework_version == "1.0.0"
+    assert metadata.contract_version == 1
     assert (
         metadata.description
-        == "Official Driver Plugin for Midas digital consoles."
+        == "Official Audio Copilot plugin for Midas digital consoles."
     )
     assert (
         metadata.website
         == "https://www.midasconsoles.com"
     )
+    assert metadata.author == "Audio Copilot"
+    assert metadata.license == "MIT"
+    assert metadata.official is True
     assert metadata.enabled is True
-    assert metadata.supports_hot_reload is True
 
 
-def test_is_enabled() -> None:
+def test_supported_families() -> None:
     """
-    Deve informar corretamente se o plugin está habilitado.
+    Valida as famílias suportadas.
     """
 
-    enabled = MidasPluginMetadata()
-
-    disabled = MidasPluginMetadata(
-        enabled=False,
+    expected = (
+        "M32",
+        "Heritage",
     )
 
-    assert enabled.is_enabled() is True
-    assert disabled.is_enabled() is False
+    assert MIDAS_METADATA.supported_families == expected
 
 
-def test_identifier() -> None:
+def test_supported_models() -> None:
     """
-    Deve gerar o identificador único do plugin.
+    Valida os modelos suportados.
     """
 
-    metadata = MidasPluginMetadata()
-
-    assert (
-        metadata.identifier()
-        == "Midas:Midas Official Driver:1.0.0"
+    expected = (
+        "M32",
+        "M32R",
+        "M32C",
+        "Heritage-D",
+        "Heritage 3000",
     )
 
+    assert MIDAS_METADATA.supported_models == expected
 
-def test_repr_contains_main_information() -> None:
+
+def test_metadata_instance() -> None:
     """
-    O __repr__ deve conter as principais informações.
+    Deve expor uma instância singleton dos metadados.
     """
 
-    metadata = MidasPluginMetadata()
+    assert isinstance(MIDAS_METADATA, MidasMetadata)
 
-    representation = repr(metadata)
 
-    assert "MidasPluginMetadata" in representation
-    assert "Midas Official Driver" in representation
-    assert "1.0.0" in representation
-    assert "enabled=True" in representation
+def test_metadata_is_frozen() -> None:
+    """
+    Os metadados devem ser imutáveis.
+    """
+
+    import pytest
+
+    with pytest.raises(AttributeError):
+        MIDAS_METADATA.version = "2.0.0"

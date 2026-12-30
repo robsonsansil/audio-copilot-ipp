@@ -26,7 +26,7 @@ def test_load() -> None:
 
     assert isinstance(plugin, MidasPlugin)
     assert plugin.is_loaded is True
-    assert plugin.loaded is True
+    assert plugin.is_started is False
 
 
 def test_unload() -> None:
@@ -37,11 +37,12 @@ def test_unload() -> None:
     loader = MidasPluginLoader()
 
     plugin = loader.load()
+    plugin.start()
 
     loader.unload(plugin)
 
     assert plugin.is_loaded is False
-    assert plugin.started is False
+    assert plugin.is_started is False
 
 
 def test_reload() -> None:

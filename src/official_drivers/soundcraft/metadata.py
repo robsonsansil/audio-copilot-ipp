@@ -27,6 +27,8 @@ class SoundcraftMetadata:
 
     framework_version: str = "1.0.0"
 
+    contract_version: int = 1
+
     description: str = (
         "Official Audio Copilot plugin for Soundcraft digital consoles."
     )

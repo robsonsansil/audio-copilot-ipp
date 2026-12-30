@@ -7,27 +7,32 @@ Midas
 Plugin registry.
 """
 
-from dataclasses import dataclass, field
-
 from src.official_drivers.midas.plugin import (
     MidasPlugin,
 )
 
 
-@dataclass(slots=True)
 class MidasPluginRegistry:
     """
     Registro de plugins oficiais da Midas.
-
-    Nesta implementação inicial o registro mantém apenas os
-    plugins carregados em memória. Futuramente será integrado
-    ao Console Driver Framework para descoberta e
-    gerenciamento automático de plugins.
     """
 
-    plugins: dict[str, MidasPlugin] = field(
-        default_factory=dict,
-    )
+    def __init__(self) -> None:
+        self._plugins: dict[str, MidasPlugin] = {}
+
+    @property
+    def plugins(self) -> dict[str, MidasPlugin]:
+        """
+        Retorna os plugins registrados.
+        """
+        return self._plugins
+
+    @property
+    def count(self) -> int:
+        """
+        Quantidade de plugins registrados.
+        """
+        return len(self._plugins)
 
     def register(
         self,
@@ -36,8 +41,7 @@ class MidasPluginRegistry:
         """
         Registra um plugin.
         """
-
-        self.plugins[plugin.name] = plugin
+        self._plugins[plugin.name] = plugin
 
     def unregister(
         self,
@@ -46,18 +50,16 @@ class MidasPluginRegistry:
         """
         Remove um plugin do registro.
         """
-
-        self.plugins.pop(name, None)
+        self._plugins.pop(name, None)
 
     def get(
         self,
         name: str,
     ) -> MidasPlugin | None:
         """
-        Retorna um plugin pelo nome.
+        Obtém um plugin pelo nome.
         """
-
-        return self.plugins.get(name)
+        return self._plugins.get(name)
 
     def contains(
         self,
@@ -66,23 +68,13 @@ class MidasPluginRegistry:
         """
         Verifica se um plugin está registrado.
         """
-
-        return name in self.plugins
+        return name in self._plugins
 
     def clear(self) -> None:
         """
         Remove todos os plugins registrados.
         """
-
-        self.plugins.clear()
-
-    @property
-    def count(self) -> int:
-        """
-        Retorna a quantidade de plugins registrados.
-        """
-
-        return len(self.plugins)
+        self._plugins.clear()
 
     def __repr__(self) -> str:
         return (

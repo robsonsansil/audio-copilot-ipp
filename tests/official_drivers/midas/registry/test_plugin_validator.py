@@ -8,7 +8,7 @@ Tests for plugin validator.
 """
 
 from src.official_drivers.midas.metadata import (
-    MidasPluginMetadata,
+    MidasMetadata,
 )
 from src.official_drivers.midas.plugin import (
     MidasPlugin,
@@ -25,7 +25,7 @@ def test_default_values() -> None:
 
     validator = MidasPluginValidator()
 
-    assert validator.minimum_api_version == "1.0"
+    assert validator.minimum_api_version == "1.0.0"
 
 
 def test_validate_valid_plugin() -> None:
@@ -58,8 +58,8 @@ def test_validate_metadata_failure() -> None:
     validator = MidasPluginValidator()
 
     plugin = MidasPlugin(
-        metadata=MidasPluginMetadata(
-            name="",
+        metadata=MidasMetadata(
+            plugin_name="",
         ),
     )
 
@@ -68,7 +68,7 @@ def test_validate_metadata_failure() -> None:
 
 def test_validate_api_success() -> None:
     """
-    Deve aceitar versões compatíveis da API.
+    Deve aceitar versões compatíveis do framework.
     """
 
     validator = MidasPluginValidator()
@@ -79,11 +79,11 @@ def test_validate_api_success() -> None:
 
 def test_validate_api_failure() -> None:
     """
-    Deve rejeitar versões incompatíveis da API.
+    Deve rejeitar versões incompatíveis do framework.
     """
 
     validator = MidasPluginValidator(
-        minimum_api_version="2.0",
+        minimum_api_version="2.0.0",
     )
 
     plugin = MidasPlugin()
@@ -110,7 +110,7 @@ def test_validate_enabled_failure() -> None:
     validator = MidasPluginValidator()
 
     plugin = MidasPlugin(
-        metadata=MidasPluginMetadata(
+        metadata=MidasMetadata(
             enabled=False,
         ),
     )
@@ -127,7 +127,7 @@ def test_validate_failure_when_disabled() -> None:
     validator = MidasPluginValidator()
 
     plugin = MidasPlugin(
-        metadata=MidasPluginMetadata(
+        metadata=MidasMetadata(
             enabled=False,
         ),
     )
@@ -145,4 +145,4 @@ def test_repr_contains_main_information() -> None:
     representation = repr(validator)
 
     assert "MidasPluginValidator" in representation
-    assert "minimum_api_version='1.0'" in representation
+    assert "minimum_api_version='1.0.0'" in representation

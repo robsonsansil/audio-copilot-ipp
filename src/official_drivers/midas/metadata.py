@@ -8,62 +8,53 @@ Plugin metadata.
 """
 
 from dataclasses import dataclass
+from typing import Tuple
 
 
-@dataclass(slots=True, frozen=True)
-class MidasPluginMetadata:
+@dataclass(frozen=True, slots=True)
+class MidasMetadata:
     """
-    Metadados do Plugin Oficial Midas.
-
-    Esta classe descreve as principais informações do plugin,
-    permitindo sua identificação pelo Console Driver
-    Framework.
+    Metadata do Plugin Oficial Midas.
     """
 
-    name: str = "Midas Official Driver"
+    plugin_id: str = "midas"
 
     manufacturer: str = "Midas"
 
+    plugin_name: str = "Midas Official Driver Plugin"
+
     version: str = "1.0.0"
 
-    api_version: str = "1.0"
+    framework_version: str = "1.0.0"
+
+    contract_version: int = 1
+
+    description: str = (
+        "Official Audio Copilot plugin for Midas digital consoles."
+    )
+
+    website: str = "https://www.midasconsoles.com"
 
     author: str = "Audio Copilot"
 
     license: str = "MIT"
 
-    description: str = (
-        "Official Driver Plugin for Midas digital consoles."
+    supported_families: Tuple[str, ...] = (
+        "M32",
+        "Heritage",
     )
 
-    website: str = "https://www.midasconsoles.com"
+    supported_models: Tuple[str, ...] = (
+        "M32",
+        "M32R",
+        "M32C",
+        "Heritage-D",
+        "Heritage 3000",
+    )
+
+    official: bool = True
 
     enabled: bool = True
 
-    supports_hot_reload: bool = True
 
-    def is_enabled(self) -> bool:
-        """
-        Indica se o plugin está habilitado.
-        """
-
-        return self.enabled
-
-    def identifier(self) -> str:
-        """
-        Retorna um identificador único do plugin.
-        """
-
-        return (
-            f"{self.manufacturer}:"
-            f"{self.name}:"
-            f"{self.version}"
-        )
-
-    def __repr__(self) -> str:
-        return (
-            f"{self.__class__.__name__}("
-            f"name='{self.name}', "
-            f"version='{self.version}', "
-            f"enabled={self.enabled})"
-        )
+MIDAS_METADATA = MidasMetadata()

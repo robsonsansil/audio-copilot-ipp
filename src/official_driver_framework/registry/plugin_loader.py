@@ -19,7 +19,7 @@ from .plugin_registry import PluginRegistry
 
 class PluginLoader:
     """
-    Responsável por instanciar e registrar
+    Responsável por instanciar, carregar e registrar
     Official Driver Plugins.
     """
 
@@ -37,37 +37,34 @@ class PluginLoader:
         Parameters
         ----------
         registry
-            Registro onde os plugins serão
-            armazenados.
+            Registro de plugins.
 
         plugin_factory
-            Função responsável por criar uma
-            nova instância do plugin.
+            Factory responsável por criar novas
+            instâncias de plugins.
         """
         self._registry = registry
         self._plugin_factory = plugin_factory
 
     @property
-    def registry(
-        self,
-    ) -> PluginRegistry:
+    def registry(self) -> PluginRegistry:
         """
         Retorna o registro de plugins.
         """
         return self._registry
 
-    def load(
-        self,
-    ) -> OfficialDriverPlugin:
+    def load(self) -> OfficialDriverPlugin:
         """
-        Instancia e registra um plugin.
+        Cria, carrega e registra um plugin.
 
         Returns
         -------
         OfficialDriverPlugin
-            Plugin criado e registrado.
+            Plugin carregado.
         """
         plugin = self._plugin_factory()
+
+        plugin.load()
 
         self._registry.register(plugin)
 
@@ -75,34 +72,52 @@ class PluginLoader:
 
     def unload(
         self,
-        plugin_id: str,
+        plugin: OfficialDriverPlugin,
     ) -> None:
         """
-        Remove um plugin do registro.
-
-        Parameters
-        ----------
-        plugin_id
-            Identificador do plugin.
+        Descarrega um plugin e o remove do registro.
         """
+        plugin.unload()
+
         self._registry.unregister(
-            plugin_id,
+            plugin.plugin_id,
         )
 
     def reload(
         self,
+        plugin: OfficialDriverPlugin,
     ) -> OfficialDriverPlugin:
         """
-        Recarrega o plugin.
+        Recarrega um plugin.
+
+        Parameters
+        ----------
+        plugin
+            Plugin atualmente carregado.
 
         Returns
         -------
         OfficialDriverPlugin
-            Nova instância registrada.
+            Nova instância carregada.
         """
-        self._registry.clear()
+        self.unload(plugin)
 
         return self.load()
+
+    def is_loaded(
+        self,
+        plugin: OfficialDriverPlugin,
+    ) -> bool:
+        """
+        Indica se um plugin está carregado.
+        """
+        return plugin.loaded
+
+    def __repr__(self) -> str:
+        return (
+            f"{self.__class__.__name__}("
+            f"plugins={self.registry.count})"
+        )
 
 
 __all__ = [

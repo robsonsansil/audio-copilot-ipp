@@ -1,5 +1,5 @@
 ﻿"""
-Testes para AllenHeathDiscoveryProtocol.
+Tests for Allen & Heath discovery protocol.
 """
 
 from src.official_drivers.allen_heath.discovery.discovery_protocol import (
@@ -10,43 +10,132 @@ from src.official_drivers.allen_heath.metadata import (
 )
 
 
-def test_should_create_protocol() -> None:
+def test_default_values() -> None:
+    """
+    Deve criar o protocolo com os valores padrão.
+    """
+
     protocol = AllenHeathDiscoveryProtocol()
 
-    assert protocol is not None
+    assert protocol.metadata is ALLEN_HEATH_METADATA
+
+    assert (
+        protocol.protocol_name
+        == "Allen & Heath Discovery"
+    )
+    assert protocol.version == "1.0"
 
 
-def test_should_return_plugin_name() -> None:
+def test_manufacturer() -> None:
+    """
+    Deve retornar o fabricante corretamente.
+    """
+
     protocol = AllenHeathDiscoveryProtocol()
 
-    assert protocol.plugin_name == ALLEN_HEATH_METADATA.plugin_name
+    assert protocol.manufacturer == "Allen & Heath"
 
 
-def test_should_return_manufacturer() -> None:
+def test_plugin_name() -> None:
+    """
+    Deve retornar o nome do plugin.
+    """
+
     protocol = AllenHeathDiscoveryProtocol()
 
-    assert protocol.manufacturer == ALLEN_HEATH_METADATA.manufacturer
-
-
-def test_should_return_supported_families() -> None:
-    protocol = AllenHeathDiscoveryProtocol()
-
-    assert protocol.supported_families == (
-        ALLEN_HEATH_METADATA.supported_families
+    assert (
+        protocol.plugin_name
+        == "Allen & Heath Official Driver Plugin"
     )
 
 
-def test_should_return_supported_models() -> None:
+def test_plugin_version() -> None:
+    """
+    Deve retornar a versão do plugin.
+    """
+
     protocol = AllenHeathDiscoveryProtocol()
 
-    assert protocol.supported_models == (
-        ALLEN_HEATH_METADATA.supported_models
+    assert (
+        protocol.plugin_version
+        == ALLEN_HEATH_METADATA.version
     )
 
 
-def test_should_have_repr() -> None:
+def test_supported_families() -> None:
+    """
+    Deve retornar as famílias suportadas.
+    """
+
     protocol = AllenHeathDiscoveryProtocol()
 
-    text = repr(protocol)
+    assert (
+        protocol.supported_families
+        == ALLEN_HEATH_METADATA.supported_families
+    )
 
-    assert protocol.__class__.__name__ in text
+
+def test_supported_models() -> None:
+    """
+    Deve retornar os modelos suportados.
+    """
+
+    protocol = AllenHeathDiscoveryProtocol()
+
+    assert (
+        protocol.supported_models
+        == ALLEN_HEATH_METADATA.supported_models
+    )
+
+
+def test_protocol() -> None:
+    """
+    Deve retornar o nome do protocolo.
+    """
+
+    protocol = AllenHeathDiscoveryProtocol()
+
+    assert (
+        protocol.protocol
+        == "Allen & Heath Discovery"
+    )
+
+
+def test_protocol_version() -> None:
+    """
+    Deve retornar a versão do protocolo.
+    """
+
+    protocol = AllenHeathDiscoveryProtocol()
+
+    assert protocol.protocol_version == "1.0"
+
+
+def test_supports_broadcast() -> None:
+    """
+    Deve suportar broadcast.
+    """
+
+    protocol = AllenHeathDiscoveryProtocol()
+
+    assert protocol.supports_broadcast is True
+
+
+def test_repr_contains_main_information() -> None:
+    """
+    O __repr__ deve conter as principais informações.
+    """
+
+    protocol = AllenHeathDiscoveryProtocol()
+
+    representation = repr(protocol)
+
+    assert (
+        "AllenHeathDiscoveryProtocol"
+        in representation
+    )
+    assert (
+        "Allen & Heath Discovery"
+        in representation
+    )
+    assert "1.0" in representation

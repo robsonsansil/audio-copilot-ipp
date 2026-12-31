@@ -4,48 +4,39 @@ Audio Copilot
 Official Driver Plugin
 Soundcraft
 
-Plugin Loader.
+Plugin loader.
 """
 
-from ..plugin import SoundcraftPlugin
-from .plugin_registry import PluginRegistry
+from official_driver_framework.registry.plugin_loader import (
+    PluginLoader,
+)
+from official_driver_framework.registry.plugin_registry import (
+    PluginRegistry,
+)
+
+from ..plugin import (
+    SoundcraftPlugin,
+)
 
 
-class PluginLoader:
+class SoundcraftPluginLoader(PluginLoader):
     """
-    Responsável por carregar Plugins Oficiais.
+    Loader do Plugin Oficial da Soundcraft.
 
-    Nesta primeira implementação, apenas instancia
-    o Plugin Oficial da Soundcraft e o registra.
+    Especialização do PluginLoader do
+    Official Driver Framework.
     """
 
-    def __init__(self, registry: PluginRegistry) -> None:
-        self._registry = registry
+    def __init__(
+        self,
+        registry: PluginRegistry | None = None,
+    ) -> None:
+        super().__init__(
+            registry=registry or PluginRegistry(),
+            plugin_factory=SoundcraftPlugin,
+        )
 
-    @property
-    def registry(self) -> PluginRegistry:
-        """
-        Retorna o registro de plugins.
-        """
-        return self._registry
 
-    def load(self) -> SoundcraftPlugin:
-        """
-        Carrega o Plugin Oficial da Soundcraft.
-        """
-        plugin = SoundcraftPlugin()
-        self._registry.register(plugin)
-        return plugin
-
-    def unload(self, plugin_id: str) -> None:
-        """
-        Remove um plugin do registro.
-        """
-        self._registry.unregister(plugin_id)
-
-    def reload(self) -> SoundcraftPlugin:
-        """
-        Recarrega o Plugin Oficial da Soundcraft.
-        """
-        self._registry.clear()
-        return self.load()
+__all__ = [
+    "SoundcraftPluginLoader",
+]

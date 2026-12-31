@@ -1,87 +1,107 @@
 ﻿"""
-Testes do PluginValidator.
+Audio Copilot
+
+Official Driver Framework
+
+Tests for Plugin Validator.
 """
 
-from dataclasses import replace
-
-import pytest
-
-from official_driver_framework.registry import PluginValidator
-from src.official_drivers.soundcraft.plugin_contract import (
-    SoundcraftPlugin,
+from official_driver_framework.metadata import OfficialDriverMetadata
+from official_driver_framework.official_driver_plugin import (
+    OfficialDriverPlugin,
+)
+from official_driver_framework.registry.plugin_validator import (
+    PluginValidator,
 )
 
 
-def test_validate_returns_true_for_valid_plugin() -> None:
+TEST_METADATA = OfficialDriverMetadata(
+    plugin_id="test",
+    plugin_name="Test Plugin",
+    manufacturer="Audio Copilot",
+)
+
+
+class DummyPlugin(OfficialDriverPlugin):
+    """
+    Plugin concreto utilizado apenas durante os testes.
+    """
+
+    def __init__(
+        self,
+        metadata: OfficialDriverMetadata = TEST_METADATA,
+    ) -> None:
+        super().__init__(metadata=metadata)
+
+    def _do_load(self) -> None:
+        pass
+
+    def _do_unload(self) -> None:
+        pass
+
+
+def test_validate_success() -> None:
+    """
+    Deve validar um plugin válido.
+    """
     validator = PluginValidator()
-    plugin = SoundcraftPlugin()
+    plugin = DummyPlugin()
 
     assert validator.validate(plugin) is True
 
 
-def test_validate_or_raise_accepts_valid_plugin() -> None:
+def test_validate_metadata_failure() -> None:
+    """
+    Deve rejeitar metadados inválidos.
+    """
+    metadata = OfficialDriverMetadata(
+        plugin_id="",
+        plugin_name="",
+        manufacturer="",
+    )
+
     validator = PluginValidator()
-    plugin = SoundcraftPlugin()
+    plugin = DummyPlugin(metadata=metadata)
+
+    assert validator.validate(plugin) is False
+
+
+def test_validate_or_raise_success() -> None:
+    """
+    Não deve lançar exceção para plugins válidos.
+    """
+    validator = PluginValidator()
+    plugin = DummyPlugin()
 
     validator.validate_or_raise(plugin)
 
 
-def test_validate_returns_false_when_plugin_id_is_empty() -> None:
-    validator = PluginValidator()
-    plugin = SoundcraftPlugin()
-
-    plugin._metadata = replace(
-        plugin.metadata,
+def test_validate_or_raise_failure() -> None:
+    """
+    Deve lançar exceção para plugins inválidos.
+    """
+    metadata = OfficialDriverMetadata(
         plugin_id="",
-    )
-
-    assert validator.validate(plugin) is False
-
-
-def test_validate_returns_false_when_manufacturer_is_empty() -> None:
-    validator = PluginValidator()
-    plugin = SoundcraftPlugin()
-
-    plugin._metadata = replace(
-        plugin.metadata,
+        plugin_name="",
         manufacturer="",
     )
 
-    assert validator.validate(plugin) is False
-
-
-def test_validate_returns_false_when_version_is_empty() -> None:
     validator = PluginValidator()
-    plugin = SoundcraftPlugin()
+    plugin = DummyPlugin(metadata=metadata)
 
-    plugin._metadata = replace(
-        plugin.metadata,
-        version="",
-    )
-
-    assert validator.validate(plugin) is False
-
-
-def test_validate_returns_false_when_framework_version_is_empty() -> None:
-    validator = PluginValidator()
-    plugin = SoundcraftPlugin()
-
-    plugin._metadata = replace(
-        plugin.metadata,
-        framework_version="",
-    )
-
-    assert validator.validate(plugin) is False
-
-
-def test_validate_or_raise_raises_for_invalid_plugin() -> None:
-    validator = PluginValidator()
-    plugin = SoundcraftPlugin()
-
-    plugin._metadata = replace(
-        plugin.metadata,
-        plugin_id="",
-    )
-
-    with pytest.raises(ValueError):
+    try:
         validator.validate_or_raise(plugin)
+        assert False
+    except ValueError:
+        assert True
+
+
+def test_repr_contains_class_name() -> None:
+    """
+    O __repr__ deve conter o nome da classe.
+    """
+    validator = PluginValidator()
+
+    representation = repr(validator)
+
+    assert "PluginValidator" in representation

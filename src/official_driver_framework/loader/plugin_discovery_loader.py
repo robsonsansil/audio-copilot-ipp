@@ -23,14 +23,6 @@ class PluginLoader:
     """
     Localiza, importa e instancia todos os
     Plugins Oficiais disponíveis.
-
-    O PluginLoader possui apenas uma
-    responsabilidade: descobrir os plugins
-    existentes e criar suas respectivas
-    instâncias.
-
-    Nenhuma validação é realizada nesta
-    etapa.
     """
 
     def load_plugins(
@@ -38,13 +30,8 @@ class PluginLoader:
     ) -> list[OfficialDriverPlugin]:
         """
         Carrega todos os Plugins Oficiais.
-
-        Returns
-        -------
-        list[OfficialDriverPlugin]
-            Lista contendo todas as
-            instâncias encontradas.
         """
+
         plugins: list[OfficialDriverPlugin] = []
 
         package = src.official_drivers
@@ -55,13 +42,14 @@ class PluginLoader:
             module_name = (
                 f"{package.__name__}."
                 f"{manufacturer.name}."
-                "plugin_contract"
+                "plugin"
             )
 
             try:
                 module = importlib.import_module(
                     module_name,
                 )
+
             except ModuleNotFoundError:
                 continue
 

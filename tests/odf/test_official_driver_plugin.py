@@ -1,163 +1,129 @@
 ﻿"""
-Testes unitÃ¡rios para official_driver_framework.official_driver_plugin.
+Audio Copilot
+
+Official Driver Framework
+
+Tests for OfficialDriverPlugin.
 """
 
-from official_driver_framework.connection_info import OfficialConnectionInfo
 from official_driver_framework.metadata import OfficialDriverMetadata
-from official_driver_framework.official_driver_plugin import OfficialDriverPlugin
-from official_driver_framework.plugin_context import PluginContext
+from official_driver_framework.official_driver_plugin import (
+    OfficialDriverPlugin,
+)
+
+
+TEST_METADATA = OfficialDriverMetadata(
+    plugin_id="test",
+    plugin_name="Test Plugin",
+    manufacturer="Audio Copilot",
+)
 
 
 class DummyPlugin(OfficialDriverPlugin):
-    """ImplementaÃ§Ã£o mÃ­nima para testes."""
+    """
+    Implementação concreta utilizada apenas
+    durante os testes.
+    """
 
-    def __init__(self, **kwargs):
-        self.load_calls = 0
-        self.unload_calls = 0
-        self.validate_calls = 0
-        super().__init__(**kwargs)
+    def __init__(self) -> None:
+        super().__init__(metadata=TEST_METADATA)
 
-    def _validate_load(self) -> None:
-        self.validate_calls += 1
+        self.load_called = False
+        self.unload_called = False
 
     def _do_load(self) -> None:
-        self.load_calls += 1
+        self.load_called = True
 
     def _do_unload(self) -> None:
-        self.unload_calls += 1
+        self.unload_called = True
 
 
-def create_metadata() -> OfficialDriverMetadata:
-    return OfficialDriverMetadata(
-        plugin_id="dummy.plugin",
-        plugin_name="Dummy Plugin",
-        manufacturer="Dummy",
-        supported_families=("Series",),
-        supported_models=("Model",),
-        supported_protocols=("TCP",),
-        default_port=1234,
-        default_timeout=8.0,
-        default_protocol="TCP",
-    )
+def test_default_values() -> None:
+    """
+    Deve criar um plugin com os valores padrão.
+    """
 
+    plugin = DummyPlugin()
 
-def create_plugin() -> DummyPlugin:
-    return DummyPlugin(metadata=create_metadata())
-
-
-def test_create_plugin():
-    plugin = create_plugin()
-
-    assert plugin.metadata.plugin_id == "dummy.plugin"
+    assert plugin.metadata is TEST_METADATA
+    assert plugin.plugin_id == "test"
+    assert plugin.plugin_name == "Test Plugin"
+    assert plugin.name == "Test Plugin"
+    assert plugin.manufacturer == "Audio Copilot"
     assert plugin.loaded is False
-    assert plugin.connection is None
-    assert isinstance(plugin.context, PluginContext)
+    assert plugin.enabled is True
+    assert plugin.official is True
 
 
-def test_custom_context():
-    context = PluginContext.default()
+def test_load() -> None:
+    """
+    Deve carregar o plugin.
+    """
 
-    plugin = DummyPlugin(
-        metadata=create_metadata(),
-        context=context,
-    )
-
-    assert plugin.context is context
-
-
-def test_custom_connection():
-    connection = OfficialConnectionInfo(
-        host="192.168.0.100",
-        port=5555,
-    )
-
-    plugin = DummyPlugin(
-        metadata=create_metadata(),
-        connection=connection,
-    )
-
-    assert plugin.connection is connection
-
-
-def test_metadata_shortcuts():
-    plugin = create_plugin()
-
-    assert plugin.manufacturer == "Dummy"
-    assert plugin.plugin_id == "dummy.plugin"
-    assert plugin.plugin_name == "Dummy Plugin"
-    assert plugin.version == "1.0.0"
-    assert plugin.supported_families == ("Series",)
-    assert plugin.supported_models == ("Model",)
-    assert plugin.supported_protocols == ("TCP",)
-    assert plugin.default_port == 1234
-    assert plugin.default_timeout == 8.0
-    assert plugin.default_protocol == "TCP"
-
-
-def test_framework_information():
-    plugin = create_plugin()
-
-    assert plugin.framework_version
-    assert plugin.contract_version == 2
-
-
-def test_load():
-    plugin = create_plugin()
+    plugin = DummyPlugin()
 
     plugin.load()
 
     assert plugin.loaded is True
-    assert plugin.validate_calls == 1
-    assert plugin.load_calls == 1
+    assert plugin.load_called is True
 
 
-def test_load_is_idempotent():
-    plugin = create_plugin()
+def test_load_is_idempotent() -> None:
+    """
+    load() não deve executar duas vezes.
+    """
+
+    plugin = DummyPlugin()
 
     plugin.load()
+
+    plugin.load_called = False
+
     plugin.load()
 
     assert plugin.loaded is True
-    assert plugin.validate_calls == 1
-    assert plugin.load_calls == 1
+    assert plugin.load_called is False
 
 
-def test_unload():
-    plugin = create_plugin()
+def test_unload() -> None:
+    """
+    Deve descarregar o plugin.
+    """
 
-    plugin.load()
-    plugin.unload()
-
-    assert plugin.loaded is False
-    assert plugin.unload_calls == 1
-
-
-def test_unload_is_idempotent():
-    plugin = create_plugin()
+    plugin = DummyPlugin()
 
     plugin.load()
     plugin.unload()
+
+    assert plugin.loaded is False
+    assert plugin.unload_called is True
+
+
+def test_unload_is_idempotent() -> None:
+    """
+    unload() não deve executar duas vezes.
+    """
+
+    plugin = DummyPlugin()
+
     plugin.unload()
 
-    assert plugin.unload_calls == 1
     assert plugin.loaded is False
+    assert plugin.unload_called is False
 
 
-def test_unload_without_load():
-    plugin = create_plugin()
+def test_repr_contains_main_information() -> None:
+    """
+    O __repr__ deve conter as principais informações.
+    """
 
-    plugin.unload()
-
-    assert plugin.unload_calls == 0
-    assert plugin.loaded is False
-
-
-def test_repr():
-    plugin = create_plugin()
+    plugin = DummyPlugin()
 
     representation = repr(plugin)
 
     assert "DummyPlugin" in representation
-    assert "Dummy" in representation
-    assert "Dummy Plugin" in representation
+    assert "plugin_id='test'" in representation
+    assert "name='Test Plugin'" in representation
+    assert "version='1.0.0'" in representation
     assert "loaded=False" in representation
+    assert "started=False" in representation

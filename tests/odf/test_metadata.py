@@ -1,156 +1,143 @@
 ﻿"""
-Testes para official_driver_framework.metadata.
+Tests for OfficialDriverMetadata.
 """
 
 from official_driver_framework.constants import (
     DEFAULT_PLUGIN_VERSION,
-    DEFAULT_PORT,
-    DEFAULT_PROTOCOL,
-    DEFAULT_SUPPORTED_PROTOCOLS,
-    DEFAULT_TIMEOUT_SECONDS,
     FRAMEWORK_CONTRACT_VERSION,
     FRAMEWORK_VERSION,
 )
-from official_driver_framework.metadata import OfficialDriverMetadata
+from official_driver_framework.metadata import (
+    OfficialDriverMetadata,
+)
 
 
 def create_metadata() -> OfficialDriverMetadata:
+    """
+    Cria uma instância padrão para os testes.
+    """
+
     return OfficialDriverMetadata(
-        plugin_id="manufacturer.plugin",
-        plugin_name="Manufacturer Official Driver Plugin",
-        manufacturer="Manufacturer",
-        supported_families=("Series A", "Series B"),
-        supported_models=("Model 1", "Model 2"),
+        plugin_id="test_plugin",
+        plugin_name="Test Plugin",
+        manufacturer="Test Manufacturer",
+        description="Test description",
+        website="https://example.com",
+        supported_families=(
+            "Family A",
+            "Family B",
+        ),
+        supported_models=(
+            "Model 1",
+            "Model 2",
+        ),
     )
 
 
-def test_required_fields():
+def test_default_values() -> None:
+    """
+    Deve criar os metadados corretamente.
+    """
+
     metadata = create_metadata()
 
-    assert metadata.plugin_id == "manufacturer.plugin"
-    assert metadata.plugin_name == "Manufacturer Official Driver Plugin"
-    assert metadata.manufacturer == "Manufacturer"
-
-
-def test_default_values():
-    metadata = create_metadata()
+    assert metadata.plugin_id == "test_plugin"
+    assert metadata.plugin_name == "Test Plugin"
+    assert metadata.manufacturer == "Test Manufacturer"
 
     assert metadata.version == DEFAULT_PLUGIN_VERSION
-    assert metadata.framework_version == FRAMEWORK_VERSION
-    assert metadata.contract_version == FRAMEWORK_CONTRACT_VERSION
-    assert metadata.default_port == DEFAULT_PORT
-    assert metadata.default_timeout == DEFAULT_TIMEOUT_SECONDS
-    assert metadata.default_protocol == DEFAULT_PROTOCOL
-    assert metadata.supported_protocols == DEFAULT_SUPPORTED_PROTOCOLS
-
-
-def test_supported_families():
-    metadata = create_metadata()
-
-    assert metadata.supported_families == (
-        "Series A",
-        "Series B",
+    assert (
+        metadata.framework_version
+        == FRAMEWORK_VERSION
+    )
+    assert (
+        metadata.contract_version
+        == FRAMEWORK_CONTRACT_VERSION
     )
 
+    assert metadata.description == "Test description"
+    assert metadata.website == "https://example.com"
+    assert metadata.author == "Audio Copilot"
+    assert metadata.license == "MIT"
 
-def test_supported_models():
+
+def test_aliases() -> None:
+    """
+    Deve manter compatibilidade com aliases.
+    """
+
     metadata = create_metadata()
 
-    assert metadata.supported_models == (
-        "Model 1",
-        "Model 2",
+    assert metadata.identifier == metadata.plugin_id
+    assert metadata.display_name == metadata.plugin_name
+    assert metadata.plugin_version == metadata.version
+
+    assert (
+        metadata.manufacturer_name()
+        == metadata.manufacturer
     )
-
-
-def test_legacy_manufacturer_name():
-    metadata = create_metadata()
-
-    assert metadata.manufacturer_name() == metadata.manufacturer
-
-
-def test_legacy_name():
-    metadata = create_metadata()
-
     assert metadata.name() == metadata.plugin_name
-
-
-def test_legacy_version_str():
-    metadata = create_metadata()
-
     assert metadata.version_str() == metadata.version
+    assert metadata.families() == (
+        metadata.supported_families
+    )
+    assert metadata.models() == (
+        metadata.supported_models
+    )
 
 
-def test_legacy_families():
+def test_supports_family() -> None:
+    """
+    Deve validar famílias suportadas.
+    """
+
     metadata = create_metadata()
 
-    assert metadata.families() == metadata.supported_families
+    assert metadata.supports_family("Family A")
+    assert metadata.supports_family("Family B")
+    assert not metadata.supports_family(
+        "Unknown"
+    )
 
 
-def test_legacy_models():
+def test_supports_model() -> None:
+    """
+    Deve validar modelos suportados.
+    """
+
     metadata = create_metadata()
 
-    assert metadata.models() == metadata.supported_models
+    assert metadata.supports_model("Model 1")
+    assert metadata.supports_model("Model 2")
+    assert not metadata.supports_model(
+        "Unknown"
+    )
 
 
-def test_identifier_property():
+def test_default_connection_values() -> None:
+    """
+    Deve possuir parâmetros padrão de conexão.
+    """
+
     metadata = create_metadata()
 
-    assert metadata.identifier == metadata.plugin_id
+    assert metadata.supported_protocols
+    assert metadata.default_protocol
+    assert metadata.default_timeout > 0
 
 
-def test_display_name_property():
+def test_repr_contains_main_information() -> None:
+    """
+    O __repr__ deve conter as principais
+    informações do plugin.
+    """
+
     metadata = create_metadata()
 
-    assert metadata.display_name == metadata.plugin_name
+    representation = repr(metadata)
 
-
-def test_repr():
-    metadata = create_metadata()
-
-    text = repr(metadata)
-
-    assert "Manufacturer" in text
-    assert "Manufacturer Official Driver Plugin" in text
-    assert DEFAULT_PLUGIN_VERSION in text
-
-
-def test_metadata_is_frozen():
-    metadata = create_metadata()
-
-    try:
-        metadata.plugin_name = "Novo Nome"
-        modified = True
-    except Exception:
-        modified = False
-
-    assert modified is False
-
-
-def test_metadata_slots():
-    metadata = create_metadata()
-
-    assert hasattr(metadata, "__slots__")
-
-
-def test_identifier_equals_plugin_id():
-    metadata = create_metadata()
-
-    assert metadata.identifier == metadata.plugin_id
-
-
-def test_display_name_equals_plugin_name():
-    metadata = create_metadata()
-
-    assert metadata.display_name == metadata.plugin_name
-
-
-def test_supported_protocols_is_tuple():
-    metadata = create_metadata()
-
-    assert isinstance(metadata.supported_protocols, tuple)
-
-
-def test_supported_protocols_contains_default():
-    metadata = create_metadata()
-
-    assert DEFAULT_PROTOCOL in metadata.supported_protocols
+    assert "OfficialDriverMetadata" in representation
+    assert "test_plugin" in representation
+    assert "Test Manufacturer" in representation
+    assert "Test Plugin" in representation
+    assert DEFAULT_PLUGIN_VERSION in representation

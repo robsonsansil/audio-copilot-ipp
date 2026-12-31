@@ -4,72 +4,26 @@ Audio Copilot
 Official Driver Plugin
 Soundcraft
 
-Plugin Validator.
+Plugin validator.
 """
 
-from ..plugin import SoundcraftPlugin
+from official_driver_framework.registry.plugin_validator import (
+    PluginValidator,
+)
 
 
-class PluginValidator:
+class SoundcraftPluginValidator(PluginValidator):
     """
-    Responsável por validar Plugins Oficiais.
+    Validador do Plugin Oficial da Soundcraft.
 
-    Nesta primeira implementação são verificadas
-    apenas as informações essenciais do plugin.
+    Especialização do PluginValidator do
+    Official Driver Framework.
     """
 
-    REQUIRED_ATTRIBUTES = (
-        "plugin_id",
-        "manufacturer",
-        "version",
-        "framework_version",
-        "supported_families",
-        "supported_models",
-        "enabled",
-        "official",
-    )
+    def __init__(self) -> None:
+        super().__init__()
 
-    def validate(self, plugin: SoundcraftPlugin) -> bool:
-        """
-        Valida um Plugin Oficial.
 
-        Returns
-        -------
-        bool
-            True se o plugin for considerado válido.
-        """
-        for attribute in self.REQUIRED_ATTRIBUTES:
-            if not hasattr(plugin, attribute):
-                return False
-
-        if not plugin.plugin_id:
-            return False
-
-        if not plugin.manufacturer:
-            return False
-
-        if not plugin.version:
-            return False
-
-        if not plugin.framework_version:
-            return False
-
-        if not isinstance(plugin.supported_families, tuple):
-            return False
-
-        if not isinstance(plugin.supported_models, tuple):
-            return False
-
-        return True
-
-    def validate_or_raise(self, plugin: SoundcraftPlugin) -> None:
-        """
-        Valida o plugin.
-
-        Raises
-        ------
-        ValueError
-            Caso o plugin seja inválido.
-        """
-        if not self.validate(plugin):
-            raise ValueError("Invalid Soundcraft Official Driver Plugin.")
+__all__ = [
+    "SoundcraftPluginValidator",
+]

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -9,8 +9,12 @@ Discovery protocol.
 
 from dataclasses import dataclass, field
 
+from official_driver_framework.metadata import (
+    OfficialDriverMetadata,
+)
+
 from src.official_drivers.allen_heath.metadata import (
-    AllenHeathMetadata,
+    ALLEN_HEATH_METADATA,
 )
 
 
@@ -21,15 +25,16 @@ class AllenHeathDiscoveryProtocol:
 
     Nesta implementação inicial a classe apenas representa
     o protocolo utilizado pelo mecanismo de descoberta.
-    Futuramente será integrada ao Console Driver Framework
+
+    Futuramente será integrada ao Official Driver Framework
     para implementar os protocolos oficiais de descoberta,
     comunicação em rede, identificação automática das
     consoles e troca de informações durante o processo
     de conexão.
     """
 
-    metadata: AllenHeathMetadata = field(
-        default_factory=AllenHeathMetadata,
+    metadata: OfficialDriverMetadata = field(
+        default_factory=lambda: ALLEN_HEATH_METADATA,
     )
 
     protocol_name: str = "Allen & Heath Discovery"
@@ -103,4 +108,3 @@ class AllenHeathDiscoveryProtocol:
 __all__ = [
     "AllenHeathDiscoveryProtocol",
 ]
-

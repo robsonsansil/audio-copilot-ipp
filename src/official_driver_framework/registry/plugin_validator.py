@@ -6,6 +6,8 @@ Official Driver Framework
 Plugin Validator.
 """
 
+from __future__ import annotations
+
 from official_driver_framework.official_driver_plugin import (
     OfficialDriverPlugin,
 )
@@ -13,7 +15,7 @@ from official_driver_framework.official_driver_plugin import (
 
 class PluginValidator:
     """
-    ResponsÃ¡vel por validar Plugins Oficiais.
+    Responsável por validar Official Driver Plugins.
     """
 
     REQUIRED_ATTRIBUTES = (
@@ -24,6 +26,8 @@ class PluginValidator:
         "framework_version",
         "supported_families",
         "supported_models",
+        "enabled",
+        "official",
     )
 
     def validate(
@@ -31,7 +35,7 @@ class PluginValidator:
         plugin: OfficialDriverPlugin,
     ) -> bool:
         """
-        Valida um Plugin Oficial.
+        Valida um Official Driver Plugin.
         """
 
         for attribute in self.REQUIRED_ATTRIBUTES:
@@ -53,10 +57,16 @@ class PluginValidator:
         if not plugin.framework_version:
             return False
 
-        if not isinstance(plugin.supported_families, tuple):
+        if not isinstance(
+            plugin.supported_families,
+            tuple,
+        ):
             return False
 
-        if not isinstance(plugin.supported_models, tuple):
+        if not isinstance(
+            plugin.supported_models,
+            tuple,
+        ):
             return False
 
         return True
@@ -66,12 +76,12 @@ class PluginValidator:
         plugin: OfficialDriverPlugin,
     ) -> None:
         """
-        Valida um Plugin Oficial.
+        Valida um Official Driver Plugin.
 
         Raises
         ------
         ValueError
-            Caso o plugin seja invÃ¡lido.
+            Caso o plugin seja inválido.
         """
 
         if not self.validate(plugin):
@@ -79,8 +89,12 @@ class PluginValidator:
                 "Invalid Official Driver Plugin."
             )
 
+    def __repr__(self) -> str:
+        return (
+            f"{self.__class__.__name__}()"
+        )
+
 
 __all__ = [
     "PluginValidator",
 ]
-

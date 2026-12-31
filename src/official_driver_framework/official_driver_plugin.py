@@ -1,8 +1,9 @@
 ﻿"""
-Classe base canônica para todos os Official Driver Plugins.
+Audio Copilot
 
-Todos os plugins oficiais (MinimalDriverPlugin, NetworkDriverPlugin e
-especializações de fabricantes) devem herdar desta classe.
+Official Driver Framework
+
+Classe base para todos os Official Driver Plugins.
 """
 
 from __future__ import annotations
@@ -17,9 +18,6 @@ from .plugin_context import PluginContext
 class OfficialDriverPlugin(ABC):
     """
     Classe base para todos os Official Driver Plugins.
-
-    Ela encapsula metadados, contexto de execução e
-    (opcionalmente) informações de conexão.
     """
 
     def __init__(
@@ -34,69 +32,44 @@ class OfficialDriverPlugin(ABC):
         self._connection = connection
 
         self._loaded = False
+        self._started = False
 
     # ------------------------------------------------------------------
-    # Propriedades canônicas
+    # Objetos internos
     # ------------------------------------------------------------------
 
     @property
     def metadata(self) -> OfficialDriverMetadata:
-        """Metadados do plugin."""
+        """
+        Retorna os metadados do plugin.
+        """
         return self._metadata
 
     @property
     def context(self) -> PluginContext:
-        """Contexto de execução."""
+        """
+        Retorna o contexto do plugin.
+        """
         return self._context
 
     @property
     def connection(self) -> OfficialConnectionInfo | None:
-        """Informações de conexão."""
+        """
+        Retorna as informações de conexão.
+        """
         return self._connection
 
-    @property
-    def loaded(self) -> bool:
-        """Indica se o plugin está carregado."""
-        return self._loaded
-
-    @property
-    def enabled(self) -> bool:
-        """
-        Indica se o plugin está habilitado.
-
-        Atualmente todos os Official Driver Plugins
-        descobertos pelo framework são considerados
-        habilitados.
-        """
-        return True
-
-    @property
-    def official(self) -> bool:
-        """
-        Indica que este plugin pertence ao
-        Official Driver Framework.
-        """
-        return True
-
     # ------------------------------------------------------------------
-    # Atalhos para Metadata
+    # Metadata
     # ------------------------------------------------------------------
-
-    @property
-    def manufacturer(self) -> str:
-        return self._metadata.manufacturer
 
     @property
     def plugin_id(self) -> str:
-        return self._metadata.plugin_id
+        return self.metadata.plugin_id
 
     @property
     def plugin_name(self) -> str:
-        return self._metadata.plugin_name
-
-    # ------------------------------------------------------------------
-    # Aliases legados
-    # ------------------------------------------------------------------
+        return self.metadata.plugin_name
 
     @property
     def name(self) -> str:
@@ -106,40 +79,100 @@ class OfficialDriverPlugin(ABC):
         return self.plugin_name
 
     @property
+    def manufacturer(self) -> str:
+        return self.metadata.manufacturer
+
+    @property
     def version(self) -> str:
-        return self._metadata.version
+        return self.metadata.version
 
     @property
     def framework_version(self) -> str:
-        return self._metadata.framework_version
+        return self.metadata.framework_version
 
     @property
     def contract_version(self) -> int:
-        return self._metadata.contract_version
+        return self.metadata.contract_version
+
+    @property
+    def description(self) -> str:
+        return self.metadata.description
+
+    @property
+    def website(self) -> str:
+        return self.metadata.website
+
+    @property
+    def author(self) -> str:
+        return self.metadata.author
+
+    @property
+    def license(self) -> str:
+        return self.metadata.license
 
     @property
     def supported_families(self) -> tuple[str, ...]:
-        return self._metadata.supported_families
+        return self.metadata.supported_families
 
     @property
     def supported_models(self) -> tuple[str, ...]:
-        return self._metadata.supported_models
+        return self.metadata.supported_models
 
     @property
     def supported_protocols(self) -> tuple[str, ...]:
-        return self._metadata.supported_protocols
+        return self.metadata.supported_protocols
 
     @property
     def default_port(self) -> int | None:
-        return self._metadata.default_port
+        return self.metadata.default_port
 
     @property
     def default_timeout(self) -> float:
-        return self._metadata.default_timeout
+        return self.metadata.default_timeout
 
     @property
     def default_protocol(self) -> str | None:
-        return self._metadata.default_protocol
+        return self.metadata.default_protocol
+
+    @property
+    def enabled(self) -> bool:
+        return self.metadata.enabled
+
+    @property
+    def official(self) -> bool:
+        return self.metadata.official
+
+    # ------------------------------------------------------------------
+    # Estado
+    # ------------------------------------------------------------------
+
+    @property
+    def loaded(self) -> bool:
+        """
+        Indica se o plugin está carregado.
+        """
+        return self._loaded
+
+    @property
+    def started(self) -> bool:
+        """
+        Indica se o plugin está iniciado.
+        """
+        return self._started
+
+    @property
+    def is_loaded(self) -> bool:
+        """
+        Alias legado para loaded.
+        """
+        return self.loaded
+
+    @property
+    def is_started(self) -> bool:
+        """
+        Alias legado para started.
+        """
+        return self.started
 
     # ------------------------------------------------------------------
     # Ciclo de vida
@@ -148,10 +181,8 @@ class OfficialDriverPlugin(ABC):
     def load(self) -> None:
         """
         Carrega o plugin.
-
-        Este método é idempotente.
         """
-        if self._loaded:
+        if self.loaded:
             return
 
         self._validate_load()
@@ -162,15 +193,41 @@ class OfficialDriverPlugin(ABC):
     def unload(self) -> None:
         """
         Descarrega o plugin.
-
-        Este método é idempotente.
         """
-        if not self._loaded:
+        if not self.loaded:
             return
 
+        self.stop()
         self._do_unload()
 
         self._loaded = False
+
+    def start(self) -> None:
+        """
+        Inicia o plugin.
+        """
+        if not self.loaded:
+            return
+
+        self._started = True
+
+    def stop(self) -> None:
+        """
+        Interrompe o plugin.
+        """
+        self._started = False
+
+    def initialize(self) -> None:
+        """
+        Alias para load().
+        """
+        self.load()
+
+    def shutdown(self) -> None:
+        """
+        Alias para unload().
+        """
+        self.unload()
 
     # ------------------------------------------------------------------
     # Hooks
@@ -179,8 +236,6 @@ class OfficialDriverPlugin(ABC):
     def _validate_load(self) -> None:
         """
         Validação opcional executada antes do carregamento.
-
-        As subclasses podem sobrescrever este método.
         """
 
     @abstractmethod
@@ -196,16 +251,18 @@ class OfficialDriverPlugin(ABC):
         """
 
     # ------------------------------------------------------------------
-    # Utilidades
+    # Representação
     # ------------------------------------------------------------------
 
     def __repr__(self) -> str:
         return (
             f"{self.__class__.__name__}("
+            f"plugin_id={self.plugin_id!r}, "
+            f"plugin_name={self.plugin_name!r}, "
             f"manufacturer={self.manufacturer!r}, "
-            f"plugin={self.plugin_name!r}, "
             f"version={self.version!r}, "
-            f"loaded={self.loaded!r})"
+            f"loaded={self.loaded!r}, "
+            f"started={self.started!r})"
         )
 
 

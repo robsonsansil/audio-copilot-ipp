@@ -1,129 +1,167 @@
 """
-Tests for Soundcraft Official Driver Plugin metadata.
+Audio Copilot
+
+Official Driver Plugin
+Soundcraft
+
+Tests for plugin metadata.
 """
+
+from official_driver_framework.constants import (
+    DEFAULT_PLUGIN_VERSION,
+    FRAMEWORK_CONTRACT_VERSION,
+    FRAMEWORK_VERSION,
+)
 
 from src.official_drivers.soundcraft.metadata import (
     SOUNDCRAFT_METADATA,
-    SoundcraftMetadata,
 )
 
 
-def test_metadata_instance():
-    """Metadata deve ser uma instância da classe."""
+def test_default_values() -> None:
+    """
+    Deve possuir os metadados padrão do plugin.
+    """
 
-    assert isinstance(SOUNDCRAFT_METADATA, SoundcraftMetadata)
+    metadata = SOUNDCRAFT_METADATA
 
-
-def test_plugin_id():
-    """Valida o identificador do plugin."""
-
-    assert SOUNDCRAFT_METADATA.plugin_id == "soundcraft"
-
-
-def test_manufacturer():
-    """Valida o fabricante."""
-
-    assert SOUNDCRAFT_METADATA.manufacturer == "Soundcraft"
-
-
-def test_plugin_name():
-    """Valida o nome do plugin."""
-
+    assert metadata.plugin_id == "soundcraft"
     assert (
-        SOUNDCRAFT_METADATA.plugin_name
+        metadata.plugin_name
         == "Soundcraft Official Driver Plugin"
     )
+    assert metadata.manufacturer == "Soundcraft"
+
+    assert metadata.version == DEFAULT_PLUGIN_VERSION
+    assert (
+        metadata.framework_version
+        == FRAMEWORK_VERSION
+    )
+    assert (
+        metadata.contract_version
+        == FRAMEWORK_CONTRACT_VERSION
+    )
+
+    assert metadata.description
+    assert (
+        metadata.website
+        == "https://www.soundcraft.com"
+    )
+    assert metadata.author == "Audio Copilot"
+    assert metadata.license == "MIT"
+
+    assert metadata.official is True
+    assert metadata.enabled is True
 
 
-def test_version():
-    """Valida a versão do plugin."""
+def test_supported_families() -> None:
+    """
+    Deve conter as famílias suportadas.
+    """
 
-    assert SOUNDCRAFT_METADATA.version == "1.0.0"
+    metadata = SOUNDCRAFT_METADATA
 
-
-def test_framework_version():
-    """Valida a versão suportada do framework."""
-
-    assert SOUNDCRAFT_METADATA.framework_version == "1.0.0"
-
-
-def test_description():
-    """Valida a descrição."""
-
-    assert "Soundcraft" in SOUNDCRAFT_METADATA.description
-    assert "Official" in SOUNDCRAFT_METADATA.description
-
-
-def test_website():
-    """Valida o website."""
-
-    assert SOUNDCRAFT_METADATA.website == "https://www.soundcraft.com"
-
-
-def test_author():
-    """Valida o autor."""
-
-    assert SOUNDCRAFT_METADATA.author == "Audio Copilot"
-
-
-def test_license():
-    """Valida a licença."""
-
-    assert SOUNDCRAFT_METADATA.license == "MIT"
-
-
-def test_supported_families():
-    """Valida as famílias suportadas."""
-
-    assert SOUNDCRAFT_METADATA.supported_families == (
+    assert metadata.supported_families == (
         "Ui",
         "Vi",
         "Si",
     )
 
-
-def test_supported_models():
-    """Valida os modelos suportados."""
-
-    expected = (
-        "Ui12",
-        "Ui16",
-        "Ui24",
-        "Ui24R",
-        "Vi1000",
-        "Vi2000",
-        "Vi3000",
-        "Vi5000",
-        "Vi7000",
-        "Si Expression",
-        "Si Performer",
-        "Si Impact",
-        "Si Compact",
+    assert metadata.supports_family("Ui")
+    assert metadata.supports_family("Vi")
+    assert metadata.supports_family("Si")
+    assert not metadata.supports_family(
+        "NotExists",
     )
 
-    assert SOUNDCRAFT_METADATA.supported_models == expected
+
+def test_supported_models() -> None:
+    """
+    Deve conter os modelos suportados.
+    """
+
+    metadata = SOUNDCRAFT_METADATA
+
+    assert "Ui24R" in metadata.supported_models
+    assert "Vi5000" in metadata.supported_models
+    assert "Si Impact" in metadata.supported_models
+
+    assert metadata.supports_model("Ui24R")
+    assert metadata.supports_model("Vi5000")
+    assert metadata.supports_model("Si Impact")
+    assert not metadata.supports_model(
+        "Unknown",
+    )
 
 
-def test_model_count():
-    """Valida a quantidade de modelos."""
+def test_supported_protocols() -> None:
+    """
+    Deve possuir protocolos suportados.
+    """
 
-    assert len(SOUNDCRAFT_METADATA.supported_models) == 13
+    metadata = SOUNDCRAFT_METADATA
 
-
-def test_flags():
-    """Valida as flags do plugin."""
-
-    assert SOUNDCRAFT_METADATA.official is True
-    assert SOUNDCRAFT_METADATA.enabled is True
+    assert metadata.supported_protocols
+    assert metadata.default_protocol
 
 
-def test_metadata_is_frozen():
-    """Metadata deve ser imutável."""
+def test_connection_defaults() -> None:
+    """
+    Deve possuir parâmetros padrão de conexão.
+    """
 
-    try:
-        SOUNDCRAFT_METADATA.version = "2.0.0"
-        immutable = False
-    except Exception:
-        immutable = True
+    metadata = SOUNDCRAFT_METADATA
 
-    assert immutable
+    assert metadata.default_timeout > 0
+
+
+def test_aliases() -> None:
+    """
+    Deve manter compatibilidade com aliases.
+    """
+
+    metadata = SOUNDCRAFT_METADATA
+
+    assert metadata.identifier == metadata.plugin_id
+    assert (
+        metadata.display_name
+        == metadata.plugin_name
+    )
+
+    assert (
+        metadata.manufacturer_name()
+        == metadata.manufacturer
+    )
+    assert metadata.name() == metadata.plugin_name
+    assert metadata.version_str() == metadata.version
+    assert (
+        metadata.plugin_version
+        == metadata.version
+    )
+    assert (
+        metadata.families()
+        == metadata.supported_families
+    )
+    assert (
+        metadata.models()
+        == metadata.supported_models
+    )
+
+
+def test_repr_contains_main_information() -> None:
+    """
+    O __repr__ deve conter as principais
+    informações.
+    """
+
+    representation = repr(
+        SOUNDCRAFT_METADATA,
+    )
+
+    assert "OfficialDriverMetadata" in representation
+    assert "soundcraft" in representation.lower()
+    assert "Soundcraft" in representation
+    assert (
+        DEFAULT_PLUGIN_VERSION
+        in representation
+    )

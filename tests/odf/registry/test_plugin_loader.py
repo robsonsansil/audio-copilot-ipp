@@ -1,7 +1,15 @@
 ﻿"""
-Testes do PluginLoader.
+Audio Copilot
+
+Official Driver Framework
+
+Tests for Plugin Loader.
 """
 
+from official_driver_framework.metadata import OfficialDriverMetadata
+from official_driver_framework.official_driver_plugin import (
+    OfficialDriverPlugin,
+)
 from official_driver_framework.registry.plugin_loader import (
     PluginLoader,
 )
@@ -9,84 +17,142 @@ from official_driver_framework.registry.plugin_registry import (
     PluginRegistry,
 )
 
-from src.official_drivers.soundcraft.plugin_contract import (
-    SoundcraftPlugin,
+
+TEST_METADATA = OfficialDriverMetadata(
+    plugin_id="test",
+    plugin_name="Test Plugin",
+    manufacturer="Audio Copilot",
 )
 
 
-def plugin_factory() -> SoundcraftPlugin:
+class DummyPlugin(OfficialDriverPlugin):
     """
-    Factory utilizada pelos testes.
+    Plugin concreto utilizado apenas durante os testes.
     """
-    return SoundcraftPlugin()
+
+    def __init__(self) -> None:
+        super().__init__(metadata=TEST_METADATA)
+
+    def _do_load(self) -> None:
+        pass
+
+    def _do_unload(self) -> None:
+        pass
 
 
-def test_loader_stores_registry() -> None:
+def create_plugin() -> OfficialDriverPlugin:
+    """
+    Factory utilizada pelo PluginLoader.
+    """
+    return DummyPlugin()
+
+
+def test_default_values() -> None:
+    """
+    Deve criar o loader corretamente.
+    """
     registry = PluginRegistry()
 
     loader = PluginLoader(
         registry=registry,
-        plugin_factory=plugin_factory,
+        plugin_factory=create_plugin,
     )
 
     assert loader.registry is registry
 
 
-def test_load_returns_soundcraft_plugin() -> None:
+def test_load_plugin() -> None:
+    """
+    Deve instanciar, carregar e registrar um plugin.
+    """
     registry = PluginRegistry()
 
     loader = PluginLoader(
         registry=registry,
-        plugin_factory=plugin_factory,
+        plugin_factory=create_plugin,
     )
 
     plugin = loader.load()
 
-    assert isinstance(plugin, SoundcraftPlugin)
+    assert isinstance(plugin, DummyPlugin)
+    assert plugin.loaded is True
 
-
-def test_load_registers_plugin() -> None:
-    registry = PluginRegistry()
-
-    loader = PluginLoader(
-        registry=registry,
-        plugin_factory=plugin_factory,
-    )
-
-    plugin = loader.load()
-
+    assert registry.count == 1
     assert registry.exists(plugin.plugin_id)
+    assert registry.get(plugin.plugin_id) is plugin
 
 
-def test_unload_unregisters_plugin() -> None:
+def test_unload_plugin() -> None:
+    """
+    Deve descarregar e remover um plugin.
+    """
     registry = PluginRegistry()
 
     loader = PluginLoader(
         registry=registry,
-        plugin_factory=plugin_factory,
+        plugin_factory=create_plugin,
     )
 
     plugin = loader.load()
 
-    assert registry.exists(plugin.plugin_id)
+    loader.unload(plugin)
 
-    loader.unload(plugin.plugin_id)
-
+    assert plugin.loaded is False
+    assert registry.count == 0
     assert not registry.exists(plugin.plugin_id)
 
 
-def test_reload_recreates_plugin() -> None:
+def test_reload_plugin() -> None:
+    """
+    Deve recriar um plugin.
+    """
     registry = PluginRegistry()
 
     loader = PluginLoader(
         registry=registry,
-        plugin_factory=plugin_factory,
+        plugin_factory=create_plugin,
     )
 
     first = loader.load()
-    second = loader.reload()
+    second = loader.reload(first)
 
-    assert isinstance(second, SoundcraftPlugin)
-    assert registry.count() == 1
-    assert registry.exists(second.plugin_id)
     assert first is not second
+    assert first.loaded is False
+    assert second.loaded is True
+
+    assert registry.count == 1
+    assert registry.get(second.plugin_id) is second
+
+
+def test_is_loaded() -> None:
+    """
+    Deve informar se um plugin está carregado.
+    """
+    registry = PluginRegistry()
+
+    loader = PluginLoader(
+        registry=registry,
+        plugin_factory=create_plugin,
+    )
+
+    plugin = loader.load()
+
+    assert loader.is_loaded(plugin) is True
+
+    loader.unload(plugin)
+
+    assert loader.is_loaded(plugin) is False
+
+
+def test_repr_contains_class_name() -> None:
+    """
+    O __repr__ deve conter o nome da classe.
+    """
+    registry = PluginRegistry()
+
+    loader = PluginLoader(
+        registry=registry,
+        plugin_factory=create_plugin,
+    )
+
+    assert "PluginLoader" in repr(loader)

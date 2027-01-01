@@ -80,3 +80,4 @@ class TestExecutor:
 
         assert repr(executor) == "DummyExecutor()"
 
+

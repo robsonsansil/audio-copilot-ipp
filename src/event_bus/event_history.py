@@ -196,3 +196,4 @@ class EventHistory:
         return iter(
             self.events
         )
+

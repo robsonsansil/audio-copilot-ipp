@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -195,6 +195,7 @@ class DiscoveryIntegration:
             f"integrated={self.integrated})"
 
         )
+
 
 
 

@@ -41,3 +41,4 @@ class SnapshotState(
     INVALID = (
         "invalid"
     )
+

@@ -220,3 +220,4 @@ class LibraryManager:
         self.cache.clear()
 
         self.index.clear()
+

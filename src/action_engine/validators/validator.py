@@ -98,3 +98,4 @@ class Validator(ABC):
         Retorna uma representação resumida do Validator.
         """
         return f"{self.__class__.__name__}()"
+

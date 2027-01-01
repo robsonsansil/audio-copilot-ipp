@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Testes da console Allen & Heath CQ-12T.
 
@@ -199,4 +199,5 @@ def test_should_have_expected_repr():
         "outputs=8)"
 
     )
+
 

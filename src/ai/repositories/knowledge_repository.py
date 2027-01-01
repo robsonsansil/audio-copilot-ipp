@@ -160,3 +160,4 @@ class KnowledgeRepository:
             if item.contains(text)
         ]
 
+

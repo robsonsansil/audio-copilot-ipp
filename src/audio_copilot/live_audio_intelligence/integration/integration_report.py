@@ -108,3 +108,4 @@ class IntegrationReportBuilder:
         }
 
         return report
+

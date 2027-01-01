@@ -164,3 +164,4 @@ class MetricLevel(
             self.priority
             < other.priority
         )
+

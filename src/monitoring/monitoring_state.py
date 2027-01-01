@@ -47,3 +47,4 @@ class MonitoringState(
     ERROR = (
         "error"
     )
+

@@ -76,3 +76,4 @@ class ConsoleCapabilities:
     supports_auto_discovery: bool = (
         True
     )
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -91,4 +91,5 @@ __all__ = [
     "SUPPORTED_PROTOCOLS",
     "TIMEOUT_SECONDS",
 ]
+
 

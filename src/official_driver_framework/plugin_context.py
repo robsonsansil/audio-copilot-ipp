@@ -1,4 +1,4 @@
-﻿"""
+"""
 Contexto compartilhado dos Official Driver Plugins.
 
 O PluginContext concentra dependências comuns utilizadas pelos plugins
@@ -114,4 +114,5 @@ class PluginContext:
             f"configuration={len(self.configuration)} itens, "
             f"services={len(self.services)} serviços)"
         )
+
 

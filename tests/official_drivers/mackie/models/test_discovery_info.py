@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.mackie.models.discovery_info import (
 
 def test_default_values() -> None:
     """
-    Deve inicializar os valores padrÃ£o corretamente.
+    Deve inicializar os valores padrão corretamente.
     """
 
     info = DiscoveryInfo()
@@ -28,7 +28,7 @@ def test_default_values() -> None:
 
 def test_address() -> None:
     """
-    Deve retornar o endereÃ§o IP.
+    Deve retornar o endereço IP.
     """
 
     info = DiscoveryInfo(ip_address="192.168.1.100")
@@ -58,7 +58,7 @@ def test_manufacturer_name() -> None:
 
 def test_family_name() -> None:
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     info = DiscoveryInfo(family="DL Series")
@@ -78,7 +78,7 @@ def test_model_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar a representaÃ§Ã£o textual corretamente.
+    Deve gerar a representação textual corretamente.
     """
 
     info = DiscoveryInfo(
@@ -97,3 +97,4 @@ def test_repr() -> None:
         "family='DL Series', "
         "model='DL32S')"
     )
+

@@ -53,3 +53,4 @@ class ChecklistRule(ABC):
         """
         raise NotImplementedError
 
+

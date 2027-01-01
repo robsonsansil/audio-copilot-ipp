@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Official Driver Plugin
 Solid State Logic
 
@@ -12,7 +12,7 @@ from src.official_drivers.ssl.models.discovery_info import (
 
 def test_default_values():
     """
-    Deve criar a classe com os valores padrÃ£o.
+    Deve criar a classe com os valores padrão.
     """
 
     info = DiscoveryInfo()
@@ -26,7 +26,7 @@ def test_default_values():
 
 def test_address():
     """
-    Deve retornar o endereÃ§o IP.
+    Deve retornar o endereço IP.
     """
 
     info = DiscoveryInfo(ip_address="192.168.0.100")
@@ -56,7 +56,7 @@ def test_manufacturer_name():
 
 def test_family_name():
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     info = DiscoveryInfo(family="Live Series")
@@ -76,7 +76,7 @@ def test_model_name():
 
 def test_repr():
     """
-    Deve gerar uma representaÃ§Ã£o textual vÃ¡lida.
+    Deve gerar uma representação textual válida.
     """
 
     info = DiscoveryInfo(
@@ -109,9 +109,10 @@ def test_slots():
 
 def test_instance():
     """
-    Deve ser possÃ­vel instanciar a classe.
+    Deve ser possível instanciar a classe.
     """
 
     info = DiscoveryInfo()
 
     assert isinstance(info, DiscoveryInfo)
+

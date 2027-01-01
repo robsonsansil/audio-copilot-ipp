@@ -73,3 +73,4 @@ class TestPluginResult:
             == "PluginResult(success=True, "
             "plugin_id='plugin-123')"
         )
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -115,6 +115,7 @@ class S3L(VenueBase):
             f"model='{self.model}')"
 
         )
+
 
 
 

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -113,3 +113,4 @@ def test_repr_contains_class_name() -> None:
     assert "AllenHeathDiscoveryService" in representation
     assert "Allen & Heath Official Driver Plugin" in representation
     assert "running=False" in representation
+

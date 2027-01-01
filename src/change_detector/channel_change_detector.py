@@ -220,3 +220,4 @@ class ChannelChangeDetector:
         )
 
         return record
+

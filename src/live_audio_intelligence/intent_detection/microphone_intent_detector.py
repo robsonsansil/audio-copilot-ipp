@@ -87,3 +87,4 @@ class MicrophoneIntentDetector:
             "MicrophoneIntentDetector("
             f"intent_type={self.INTENT_TYPE!r})"
         )
+

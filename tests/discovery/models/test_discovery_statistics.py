@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Device Discovery Engine
@@ -66,3 +66,4 @@ def test_repr():
         "connected_devices=18, "
         "failed_devices=6)"
     )
+

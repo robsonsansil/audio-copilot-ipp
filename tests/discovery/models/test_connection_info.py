@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Device Discovery Engine
@@ -76,3 +76,4 @@ def test_repr():
         "protocol='proprietary', "
         "state='connected')"
     )
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Device Discovery Engine
@@ -85,3 +85,4 @@ def test_repr():
         "serial_number='SN123456', "
         "protocol='proprietary')"
     )
+

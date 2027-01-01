@@ -94,3 +94,4 @@ class ConflictValidator(Validator):
         ConflictValidator.
         """
         return f"{self.__class__.__name__}()"
+

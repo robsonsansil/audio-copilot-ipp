@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Allen & Heath Official Driver Plugin metadata.
 """
 
@@ -201,3 +201,4 @@ def test_repr_contains_main_information() -> None:
     assert "allen_heath" in representation.lower()
     assert "Allen & Heath" in representation
     assert DEFAULT_PLUGIN_VERSION in representation
+

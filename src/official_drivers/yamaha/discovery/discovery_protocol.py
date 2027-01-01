@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -91,5 +91,6 @@ class DiscoveryProtocol:
             f"protocol='{self.protocol_name}', "
             f"version='{self.protocol_version}')"
         )
+
 
 

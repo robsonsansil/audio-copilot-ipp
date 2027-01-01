@@ -178,3 +178,4 @@ class ValidatorManager:
             "ValidatorManager("
             f"validators={len(self._validators)})"
         )
+

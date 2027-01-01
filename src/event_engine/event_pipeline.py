@@ -151,3 +151,4 @@ class EventPipeline:
         """
 
         self.events.clear()
+

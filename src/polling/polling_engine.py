@@ -292,3 +292,4 @@ class PollingEngine:
         self._reconnect.reset()
 
         self._snapshot.clear()
+

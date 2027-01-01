@@ -56,3 +56,4 @@ class Recommendation:
             f"{self.recommended_value}"
         )
 
+

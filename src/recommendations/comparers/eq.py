@@ -77,3 +77,4 @@ class EQComparer:
             # High, Gain, Frequency e Q) será implementada
             # em uma Sprint específica.
 
+

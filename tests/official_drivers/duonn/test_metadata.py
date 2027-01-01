@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do Metadata da Duonn.
 """
 
@@ -116,3 +116,4 @@ def test_repr() -> None:
     assert "Duonn" in text
     assert "Official Driver Plugin" in text
     assert "1.0.0" in text
+

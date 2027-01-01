@@ -77,3 +77,4 @@ class TestConnectionManager:
         manager = ConnectionManager()
 
         assert repr(manager) == "ConnectionManager()"
+

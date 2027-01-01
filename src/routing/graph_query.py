@@ -157,3 +157,4 @@ class GraphQuery:
             for connection
             in self._graph.get_connections()
         ]
+

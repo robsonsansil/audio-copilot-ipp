@@ -162,3 +162,4 @@ def test_resolve_returns_absolute_path(tmp_path: Path) -> None:
 
     assert resolved == tmp_path / "microphones.json"
 
+

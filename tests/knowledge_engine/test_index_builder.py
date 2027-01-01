@@ -99,3 +99,4 @@ def test_repr():
 
     assert "IndexBuilder" in repr(builder)
 
+

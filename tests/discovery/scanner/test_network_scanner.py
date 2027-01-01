@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -317,4 +317,5 @@ def test_repr():
         "results=1)"
 
     )
+
 

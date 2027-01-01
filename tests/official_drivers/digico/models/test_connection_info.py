@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.digico.models.connection_info import (
 
 def test_default_values() -> None:
     """
-    Deve criar o objeto com os valores padrÃ£o.
+    Deve criar o objeto com os valores padrão.
     """
 
     info = ConnectionInfo()
@@ -26,7 +26,7 @@ def test_default_values() -> None:
 
 def test_address() -> None:
     """
-    Deve retornar o endereÃ§o IP.
+    Deve retornar o endereço IP.
     """
 
     info = ConnectionInfo(ip_address="192.168.1.100")
@@ -36,7 +36,7 @@ def test_address() -> None:
 
 def test_connection_port() -> None:
     """
-    Deve retornar a porta de comunicaÃ§Ã£o.
+    Deve retornar a porta de comunicação.
     """
 
     info = ConnectionInfo(port=8000)
@@ -56,7 +56,7 @@ def test_protocol_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar uma representaÃ§Ã£o textual vÃ¡lida.
+    Deve gerar uma representação textual válida.
     """
 
     info = ConnectionInfo(
@@ -105,7 +105,7 @@ def test_protocol_type() -> None:
 
 def test_methods_return_expected_values() -> None:
     """
-    Os mÃ©todos devem retornar os mesmos valores dos atributos.
+    Os métodos devem retornar os mesmos valores dos atributos.
     """
 
     info = ConnectionInfo(
@@ -187,3 +187,4 @@ def test_protocol_name_return_type() -> None:
     info = ConnectionInfo()
 
     assert isinstance(info.protocol_name(), str)
+

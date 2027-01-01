@@ -499,3 +499,4 @@ def test_update_status_is_independent() -> None:
         is True
     )
 
+

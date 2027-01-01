@@ -54,3 +54,4 @@ class LoaderResult:
             f"success={self.success}, "
             f"loader_id='{self.loader_id}')"
         )
+

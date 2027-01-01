@@ -1,5 +1,5 @@
-﻿"""
-Testes unitÃ¡rios para official_driver_framework.templates.minimal_plugin.
+"""
+Testes unitários para official_driver_framework.templates.minimal_plugin.
 """
 
 from official_driver_framework.metadata import OfficialDriverMetadata
@@ -10,7 +10,7 @@ from official_driver_framework.templates.minimal_plugin import (
 
 
 class DummyMinimalPlugin(MinimalDriverPlugin):
-    """ImplementaÃ§Ã£o concreta para testes."""
+    """Implementação concreta para testes."""
 
     def __init__(self, **kwargs):
         self.load_calls = 0
@@ -129,3 +129,4 @@ def test_repr():
     assert "Dummy" in representation
     assert "Dummy Minimal Plugin" in representation
     assert "1.0.0" in representation
+

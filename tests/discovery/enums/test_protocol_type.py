@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Audio Copilot
@@ -54,3 +54,4 @@ def test_str_returns_value() -> None:
 
     assert str(ProtocolType.UDP_BROADCAST) == "udp_broadcast"
     assert str(ProtocolType.PROPRIETARY) == "proprietary"
+

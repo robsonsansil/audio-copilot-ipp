@@ -1,4 +1,4 @@
-﻿"""
+"""
 Metadados canônicos do Official Driver Framework.
 
 Este módulo define o modelo base utilizado por todos os
@@ -144,3 +144,4 @@ class OfficialDriverMetadata:
             f"plugin_name='{self.plugin_name}', "
             f"version='{self.version}')"
         )
+

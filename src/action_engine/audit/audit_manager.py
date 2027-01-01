@@ -66,3 +66,4 @@ class AuditManager:
         Representação textual do AuditManager.
         """
         return f"{self.__class__.__name__}()"
+

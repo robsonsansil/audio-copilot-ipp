@@ -24,3 +24,4 @@ class CompressionSeverity(IntEnum):
         """
 
         return self.name.title()
+

@@ -84,3 +84,4 @@ class TestRegistryExecutor:
             repr(executor)
             == "RegistryExecutor(manager=RegistryManager)"
         )
+

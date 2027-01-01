@@ -148,3 +148,4 @@ def test_repr() -> None:
     assert "OperationModeValidator" in representation
     assert "allowed_modes=3" in representation
 
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,12 +17,12 @@ from src.official_drivers.yamaha.constants import (
 @dataclass(slots=True)
 class TFBase:
     """
-    Classe base para todas as consoles da famÃ­lia Yamaha TF.
+    Classe base para todas as consoles da família Yamaha TF.
 
-    Esta implementaÃ§Ã£o inicial fornece apenas informaÃ§Ãµes
-    institucionais da famÃ­lia.
+    Esta implementação inicial fornece apenas informações
+    institucionais da família.
 
-    Futuramente esta classe serÃ¡ responsÃ¡vel por compartilhar
+    Futuramente esta classe será responsável por compartilhar
     funcionalidades comuns entre os modelos TF1, TF3, TF5 e
     TF-Rack, incluindo:
 
@@ -30,9 +30,9 @@ class TFBase:
     - controle de ganho;
     - roteamento;
     - cenas;
-    - automaÃ§Ã£o;
-    - comunicaÃ§Ã£o com a console;
-    - integraÃ§Ã£o com o Console Driver Framework.
+    - automação;
+    - comunicação com a console;
+    - integração com o Console Driver Framework.
     """
 
     manufacturer: str = MANUFACTURER
@@ -40,16 +40,16 @@ class TFBase:
 
     def family_name(self) -> str:
         """
-        Retorna o nome da famÃ­lia.
+        Retorna o nome da família.
         """
 
         return self.family
 
     def supports_dante(self) -> bool:
         """
-        Indica suporte Ã  tecnologia Dante.
+        Indica suporte à tecnologia Dante.
 
-        Nesta implementaÃ§Ã£o inicial retorna False.
+        Nesta implementação inicial retorna False.
         """
 
         return False
@@ -58,7 +58,7 @@ class TFBase:
         """
         Indica suporte ao controle remoto.
 
-        Nesta implementaÃ§Ã£o inicial retorna False.
+        Nesta implementação inicial retorna False.
         """
 
         return False
@@ -69,5 +69,6 @@ class TFBase:
             f"manufacturer='{self.manufacturer}', "
             f"family='{self.family}')"
         )
+
 
 

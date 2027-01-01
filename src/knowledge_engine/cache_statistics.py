@@ -22,3 +22,4 @@ class CacheStatistics:
 
     entry_count: int
     loaded: bool
+

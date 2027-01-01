@@ -60,3 +60,4 @@ class HandlingNoiseDetector:
 
     def __repr__(self) -> str:
         return "HandlingNoiseDetector()"
+

@@ -56,3 +56,4 @@ class ReportGenerationError(IntegrationError):
     """
     Erro durante a geração do relatório final da integração.
     """
+

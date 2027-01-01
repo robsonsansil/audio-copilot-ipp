@@ -25,3 +25,4 @@ class TagIndex(BaseIndex):
         Retorna todas as tags da entrada.
         """
         return entry.tags
+

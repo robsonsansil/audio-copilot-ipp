@@ -39,3 +39,4 @@ class TemplateCategory(str, Enum):
 
         raise ValueError(f"Categoria de template inválida: '{value}'")
 
+

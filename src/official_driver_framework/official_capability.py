@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Modelo canônico de uma capability suportada por um Official Driver Plugin.
 
@@ -145,6 +145,7 @@ class OfficialCapability:
             f"supported={self._supported!r})"
 
         )
+
 
 
 

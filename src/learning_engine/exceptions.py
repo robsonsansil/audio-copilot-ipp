@@ -27,3 +27,4 @@ class InvalidLearningEngineError(LearningEngineError):
     """
     Learning Engine inválido ou inconsistente.
     """
+

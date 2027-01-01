@@ -376,3 +376,4 @@ def test_zero_events_per_second_initially() -> None:
         == 0.0
     )
 
+

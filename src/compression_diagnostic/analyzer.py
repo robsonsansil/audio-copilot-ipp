@@ -102,3 +102,4 @@ class CompressionAnalyzer:
             )
 
         return result
+

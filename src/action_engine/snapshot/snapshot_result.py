@@ -48,3 +48,4 @@ class SnapshotResult:
             f"success={self.success}, "
             f"snapshot_id='{self.snapshot_id}')"
         )
+

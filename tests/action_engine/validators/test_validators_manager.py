@@ -215,3 +215,4 @@ def test_repr_contains_number_of_validators() -> None:
     assert "ValidatorManager" in representation
     assert "validators=2" in representation
 
+

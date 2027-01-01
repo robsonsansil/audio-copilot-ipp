@@ -68,3 +68,4 @@ class TestAuditManager:
 
         assert repr(manager) == "AuditManager()"
 
+

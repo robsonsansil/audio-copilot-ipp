@@ -26,3 +26,4 @@ class RecommendationEngine:
         """
 
         return recommendation.value
+

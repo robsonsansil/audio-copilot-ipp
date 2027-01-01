@@ -154,3 +154,4 @@ class EventMetadata:
                 self.values,
             ),
         )
+

@@ -159,3 +159,4 @@ def test_safety_result_repr() -> None:
     assert "allowed=True" in representation
     assert "Approved." in representation
 
+

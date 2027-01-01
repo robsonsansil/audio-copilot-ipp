@@ -49,3 +49,4 @@ class RecommendationRegistry:
 
         return DEFAULT_PROFILES.copy()
 
+

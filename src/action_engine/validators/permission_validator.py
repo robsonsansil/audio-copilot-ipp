@@ -121,3 +121,4 @@ class PermissionValidator(Validator):
             f"{self.__class__.__name__}"
             f"(allowed_permissions={len(self._allowed_permissions)})"
         )
+

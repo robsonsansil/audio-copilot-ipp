@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -78,3 +78,4 @@ def test_dataclass_is_frozen():
         assert False
     except AttributeError:
         assert True
+

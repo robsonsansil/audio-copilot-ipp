@@ -135,3 +135,4 @@ def test_repr():
 
     assert "BrandIndex" in repr(index)
 
+

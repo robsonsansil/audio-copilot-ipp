@@ -205,3 +205,4 @@ class SubscriberStatistics:
         self.failed_deliveries = 0
 
         self.ignored_events = 0
+

@@ -25,3 +25,4 @@ class SearchResult:
 
     entries: list[IndexEntry]
     count: int
+

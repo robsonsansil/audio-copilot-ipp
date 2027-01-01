@@ -121,3 +121,4 @@ def test_action_result_accepts_skipped_status() -> None:
 
     assert result.status is ActionStatus.SKIPPED
 
+

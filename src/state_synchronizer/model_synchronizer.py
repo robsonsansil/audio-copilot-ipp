@@ -125,3 +125,4 @@ class ModelSynchronizer:
             self._model
             is not None
         )
+

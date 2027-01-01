@@ -78,3 +78,4 @@ class CompressorComparer:
             # Attack, Release, Knee e Makeup Gain será
             # implementada em uma Sprint específica.
 
+

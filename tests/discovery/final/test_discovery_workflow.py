@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for Discovery Workflow.
 
@@ -253,4 +253,5 @@ def test_workflow_repr() -> None:
         "results=1)"
 
     )
+
 

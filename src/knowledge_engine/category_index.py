@@ -25,3 +25,4 @@ class CategoryIndex(BaseIndex):
         Retorna a categoria da entrada.
         """
         return [entry.category]
+

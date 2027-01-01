@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -65,6 +65,7 @@ class ScanMode(str, Enum):
 
 
         return self.value
+
 
 
 

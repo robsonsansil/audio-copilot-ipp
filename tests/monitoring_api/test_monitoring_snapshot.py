@@ -399,3 +399,4 @@ def test_clear_updates_timestamp() -> None:
         >= old
     )
 
+

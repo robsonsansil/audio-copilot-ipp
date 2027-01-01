@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do Metadata da Avid.
 """
 
@@ -113,3 +113,4 @@ def test_repr() -> None:
     assert "Avid" in text
     assert "Official Driver Plugin" in text
     assert "1.0.0" in text
+

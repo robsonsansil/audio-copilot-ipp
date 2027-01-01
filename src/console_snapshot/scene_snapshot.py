@@ -153,3 +153,4 @@ class SceneSnapshot:
         self.routing.clear()
 
         self.metadata.clear()
+

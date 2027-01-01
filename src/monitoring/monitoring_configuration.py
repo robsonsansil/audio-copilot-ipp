@@ -40,3 +40,4 @@ class MonitoringConfiguration:
     enabled: bool = (
         True
     )
+

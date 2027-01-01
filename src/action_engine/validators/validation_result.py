@@ -106,3 +106,4 @@ class ValidationResult:
             f"code={self.code!r}, "
             f"severity={self.severity!r})"
         )
+

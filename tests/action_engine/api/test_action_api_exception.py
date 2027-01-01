@@ -36,3 +36,4 @@ def test_repr() -> None:
 
     assert repr(error) == "ActionAPIError(('Failure',))"
 
+

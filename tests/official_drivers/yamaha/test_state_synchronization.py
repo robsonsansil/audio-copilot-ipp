@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Yamaha State Synchronization.
 """
 
@@ -98,3 +98,4 @@ def test_should_repr_contain_running_status():
     text = repr(synchronization)
 
     assert "running=True" in text
+

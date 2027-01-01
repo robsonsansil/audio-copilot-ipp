@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Official Driver Plugin
@@ -27,7 +27,7 @@ def test_should_create_heartbeat() -> None:
 
 def test_should_create_session() -> None:
     """
-    Deve criar uma sessÃ£o automaticamente.
+    Deve criar uma sessão automaticamente.
     """
 
     heartbeat = YamahaHeartbeat()
@@ -86,7 +86,7 @@ def test_should_return_plugin_name() -> None:
 
 def test_should_return_version() -> None:
     """
-    Deve retornar a versÃ£o do plugin.
+    Deve retornar a versão do plugin.
     """
 
     heartbeat = YamahaHeartbeat()
@@ -96,7 +96,7 @@ def test_should_return_version() -> None:
 
 def test_should_have_string_representation() -> None:
     """
-    Deve possuir representaÃ§Ã£o textual.
+    Deve possuir representação textual.
     """
 
     heartbeat = YamahaHeartbeat()
@@ -106,3 +106,4 @@ def test_should_have_string_representation() -> None:
     assert "YamahaHeartbeat" in representation
     assert "manufacturer='Yamaha'" in representation
     assert "running=False" in representation
+

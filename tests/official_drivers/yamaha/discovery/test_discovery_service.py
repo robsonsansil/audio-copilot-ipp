@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Yamaha Discovery Service.
 """
 
@@ -27,7 +27,7 @@ def test_initial_state() -> None:
 
 def test_start() -> None:
     """
-    Deve iniciar o serviÃ§o.
+    Deve iniciar o serviço.
     """
 
     service = YamahaDiscoveryService()
@@ -39,7 +39,7 @@ def test_start() -> None:
 
 def test_stop() -> None:
     """
-    Deve interromper o serviÃ§o.
+    Deve interromper o serviço.
     """
 
     service = YamahaDiscoveryService()
@@ -52,7 +52,7 @@ def test_stop() -> None:
 
 def test_discover_returns_empty_list() -> None:
     """
-    Nesta implementaÃ§Ã£o inicial nenhuma console Ã© encontrada.
+    Nesta implementação inicial nenhuma console é encontrada.
     """
 
     service = YamahaDiscoveryService()
@@ -97,7 +97,7 @@ def test_plugin_name() -> None:
 
 def test_version() -> None:
     """
-    Deve retornar a versÃ£o.
+    Deve retornar a versão.
     """
 
     service = YamahaDiscoveryService()
@@ -107,7 +107,7 @@ def test_version() -> None:
 
 def test_repr() -> None:
     """
-    Deve possuir representaÃ§Ã£o textual.
+    Deve possuir representação textual.
     """
 
     service = YamahaDiscoveryService()
@@ -116,3 +116,4 @@ def test_repr() -> None:
 
     assert "YamahaDiscoveryService" in representation
     assert MANUFACTURER in representation
+

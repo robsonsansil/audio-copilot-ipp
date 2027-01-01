@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Official Driver Plugin
 Solid State Logic
 
@@ -12,7 +12,7 @@ from src.official_drivers.ssl.models.connection_info import (
 
 def test_default_values():
     """
-    Deve criar a classe com os valores padrÃ£o.
+    Deve criar a classe com os valores padrão.
     """
 
     info = ConnectionInfo()
@@ -24,7 +24,7 @@ def test_default_values():
 
 def test_address():
     """
-    Deve retornar o endereÃ§o IP.
+    Deve retornar o endereço IP.
     """
 
     info = ConnectionInfo(ip_address="192.168.0.100")
@@ -34,7 +34,7 @@ def test_address():
 
 def test_connection_port():
     """
-    Deve retornar a porta de comunicaÃ§Ã£o.
+    Deve retornar a porta de comunicação.
     """
 
     info = ConnectionInfo(port=10023)
@@ -54,7 +54,7 @@ def test_protocol_name():
 
 def test_repr():
     """
-    Deve gerar uma representaÃ§Ã£o textual vÃ¡lida.
+    Deve gerar uma representação textual válida.
     """
 
     info = ConnectionInfo(
@@ -83,9 +83,10 @@ def test_slots():
 
 def test_instance():
     """
-    Deve ser possÃ­vel instanciar a classe.
+    Deve ser possível instanciar a classe.
     """
 
     info = ConnectionInfo()
 
     assert isinstance(info, ConnectionInfo)
+

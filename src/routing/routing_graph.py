@@ -111,3 +111,4 @@ class RoutingGraph:
             self.count()
             == 0
         )
+

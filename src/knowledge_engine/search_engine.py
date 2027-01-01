@@ -214,3 +214,4 @@ class SearchEngine:
             f"search_count={self._search_count}, "
             f"last_result_count={self._last_result_count})"
         )
+

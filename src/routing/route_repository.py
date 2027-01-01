@@ -135,3 +135,4 @@ class RouteRepository:
             self.count()
             == 0
         )
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -46,5 +46,6 @@ SUPPORTED_MODELS = (
     "PM7",
     "PM10",
 )
+
 
 

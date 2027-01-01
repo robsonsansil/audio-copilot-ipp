@@ -117,3 +117,4 @@ class PublicAPI:
         Implementação prevista para fases futuras.
         """
         raise NotImplementedError
+

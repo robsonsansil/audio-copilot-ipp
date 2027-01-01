@@ -20,7 +20,7 @@ class AllenHeathPlugin(OfficialDriverPlugin):
     """
     Plugin Oficial da Allen & Heath.
 
-    EspecializaÃ§Ã£o do OfficialDriverPlugin
+    Especialização do OfficialDriverPlugin
     para os equipamentos Allen & Heath.
     """
 
@@ -33,19 +33,20 @@ class AllenHeathPlugin(OfficialDriverPlugin):
         """
         Executa o carregamento do plugin.
 
-        Nesta etapa nÃ£o hÃ¡ inicializaÃ§Ãµes
-        especÃ­ficas do fabricante.
+        Nesta etapa não há inicializações
+        específicas do fabricante.
         """
 
     def _do_unload(self) -> None:
         """
         Executa o descarregamento do plugin.
 
-        Nesta etapa nÃ£o hÃ¡ finalizaÃ§Ãµes
-        especÃ­ficas do fabricante.
+        Nesta etapa não há finalizações
+        específicas do fabricante.
         """
 
 
 __all__ = [
     "AllenHeathPlugin",
 ]
+

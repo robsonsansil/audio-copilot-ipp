@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for LoaderStatistics.
 
@@ -227,4 +227,5 @@ def test_repr():
 
 
     assert repr(statistics) == expected
+
 

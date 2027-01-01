@@ -77,3 +77,4 @@ class ChannelAliases:
 
         return list(cls._aliases.items())
 
+

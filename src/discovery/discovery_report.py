@@ -142,3 +142,4 @@ class DiscoveryReport:
         return (
             self.success
         )
+

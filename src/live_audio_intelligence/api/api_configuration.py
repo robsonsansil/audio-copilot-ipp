@@ -48,3 +48,4 @@ class APIConfiguration:
         Indicates whether assistance operations are enabled.
         """
         return self.assistance_enabled
+

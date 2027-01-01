@@ -89,3 +89,4 @@ class TestLoaderInitializationError:
             raise LoaderInitializationError(
                 "Loader initialization failed."
             )
+

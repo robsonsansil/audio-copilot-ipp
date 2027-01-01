@@ -220,3 +220,4 @@ class ConsoleDetector:
                 supports_remote_control=True,
             ),
         )
+

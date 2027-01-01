@@ -104,3 +104,4 @@ class EqualizationRecommendation(Enum):
         """
 
         return self.value
+

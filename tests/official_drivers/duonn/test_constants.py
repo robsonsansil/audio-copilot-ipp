@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -33,7 +33,7 @@ def test_plugin_name():
 
 def test_plugin_version():
     """
-    Verifica a versÃ£o do plugin.
+    Verifica a versão do plugin.
     """
 
     assert PLUGIN_VERSION == "1.0.0"
@@ -41,7 +41,7 @@ def test_plugin_version():
 
 def test_supported_families_type():
     """
-    Verifica se as famÃ­lias suportadas sÃ£o uma tupla.
+    Verifica se as famílias suportadas são uma tupla.
     """
 
     assert isinstance(SUPPORTED_FAMILIES, tuple)
@@ -49,7 +49,7 @@ def test_supported_families_type():
 
 def test_supported_families_length():
     """
-    Verifica a quantidade de famÃ­lias suportadas.
+    Verifica a quantidade de famílias suportadas.
     """
 
     assert len(SUPPORTED_FAMILIES) == 2
@@ -57,7 +57,7 @@ def test_supported_families_length():
 
 def test_contains_atrium_series():
     """
-    Verifica suporte Ã  famÃ­lia Atrium Series.
+    Verifica suporte à família Atrium Series.
     """
 
     assert "Atrium Series" in SUPPORTED_FAMILIES
@@ -65,7 +65,8 @@ def test_contains_atrium_series():
 
 def test_contains_axios_series():
     """
-    Verifica suporte Ã  famÃ­lia Axios Series.
+    Verifica suporte à família Axios Series.
     """
 
     assert "Axios Series" in SUPPORTED_FAMILIES
+

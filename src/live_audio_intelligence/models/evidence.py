@@ -37,3 +37,4 @@ class Evidence:
     confidence: float = 0.0
     timestamp: datetime = field(default_factory=lambda: datetime.now(UTC))
     metadata: dict[str, Any] = field(default_factory=dict)
+

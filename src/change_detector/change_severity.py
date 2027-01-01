@@ -37,3 +37,4 @@ class ChangeSeverity(
     CRITICAL = (
         "critical"
     )
+

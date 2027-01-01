@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,20 +17,20 @@ from src.official_drivers.yamaha.plugin_contract import (
 @dataclass(slots=True)
 class YamahaConnection:
     """
-    Gerencia a conexÃ£o com consoles Yamaha.
+    Gerencia a conexão com consoles Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial a conexÃ£o apenas mantÃ©m
+    Nesta implementação inicial a conexão apenas mantém
     o estado conectado/desconectado.
 
-    Futuramente este componente serÃ¡ responsÃ¡vel por:
+    Futuramente este componente será responsável por:
 
-    - conexÃ£o TCP/UDP;
-    - autenticaÃ§Ã£o;
-    - reconexÃ£o automÃ¡tica;
-    - monitoramento da conexÃ£o;
+    - conexão TCP/UDP;
+    - autenticação;
+    - reconexão automática;
+    - monitoramento da conexão;
     - timeout;
     - failover;
-    - integraÃ§Ã£o com o Transport Layer.
+    - integração com o Transport Layer.
     """
 
     plugin: YamahaPlugin = field(default_factory=YamahaPlugin)
@@ -39,21 +39,21 @@ class YamahaConnection:
 
     def connect(self) -> None:
         """
-        Estabelece uma conexÃ£o.
+        Estabelece uma conexão.
         """
 
         self._connected = True
 
     def disconnect(self) -> None:
         """
-        Encerra a conexÃ£o.
+        Encerra a conexão.
         """
 
         self._connected = False
 
     def is_connected(self) -> bool:
         """
-        Indica se existe uma conexÃ£o ativa.
+        Indica se existe uma conexão ativa.
         """
 
         return self._connected
@@ -74,7 +74,7 @@ class YamahaConnection:
 
     def version(self) -> str:
         """
-        Retorna a versÃ£o do plugin.
+        Retorna a versão do plugin.
         """
 
         return self.plugin.version
@@ -85,5 +85,6 @@ class YamahaConnection:
             f"connected={self._connected}, "
             f"manufacturer='{self.manufacturer()}')"
         )
+
 
 

@@ -56,3 +56,4 @@ class RecommendationResult:
 
         self.items.clear()
 
+

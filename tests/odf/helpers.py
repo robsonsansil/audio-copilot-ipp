@@ -1,4 +1,4 @@
-﻿"""
+"""
 Helpers utilizados pelos testes do Official Driver Framework.
 """
 
@@ -15,7 +15,7 @@ def validate_plugin_contract(
     expected_template: type |None = None,
 ) -> None:
     """
-    Valida o contrato mÃ­nimo exigido por um Official Driver Plugin.
+    Valida o contrato mínimo exigido por um Official Driver Plugin.
     """
 
     assert isinstance(plugin, OfficialDriverPlugin)
@@ -70,3 +70,4 @@ def validate_plugin_contract(
     assert plugin.manufacturer in text
     assert plugin.plugin_name in text
     assert plugin.version in text
+

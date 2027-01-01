@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for Discovery Integration.
 
@@ -259,4 +259,5 @@ def test_repr() -> None:
         "integrated=False)"
 
     )
+
 

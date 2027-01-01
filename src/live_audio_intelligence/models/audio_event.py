@@ -45,3 +45,4 @@ class AudioEvent:
             f"channel={self.channel}, "
             f"intensity={self.intensity})"
         )
+

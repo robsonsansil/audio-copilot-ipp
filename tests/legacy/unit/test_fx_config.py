@@ -235,3 +235,4 @@ class TestFXConfig:
         assert fx.send_to_monitor is False
 
 
+

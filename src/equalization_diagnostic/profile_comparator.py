@@ -59,3 +59,4 @@ class ProfileComparator:
         return self.repository.get_profile(
             profile,
         )
+

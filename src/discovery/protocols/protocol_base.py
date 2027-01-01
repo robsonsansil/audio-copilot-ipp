@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -169,6 +169,7 @@ class ProtocolBase:
             f"enabled={self.enabled})"
 
         )
+
 
 
 

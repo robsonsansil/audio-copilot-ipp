@@ -212,3 +212,4 @@ def test_report_returns_dictionary():
         dict,
     )
 
+

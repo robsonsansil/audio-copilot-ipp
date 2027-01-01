@@ -73,3 +73,4 @@ class FrameworkManager:
         Representação textual do FrameworkManager.
         """
         return f"{self.__class__.__name__}()"
+

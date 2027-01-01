@@ -74,3 +74,4 @@ class TestFrameworkResult:
         assert "success=True" in representation
         assert "framework-001" in representation
 
+

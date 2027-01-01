@@ -89,3 +89,4 @@ class FeedbackIntentDetector:
             "FeedbackIntentDetector("
             f"intent_type={self.INTENT_TYPE!r})"
         )
+

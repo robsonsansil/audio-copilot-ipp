@@ -385,3 +385,4 @@ class EqualizationAnalyzer:
             return result
 
         return result
+

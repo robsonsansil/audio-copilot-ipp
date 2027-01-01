@@ -57,3 +57,4 @@ class TestExecutorExecutionError:
         with pytest.raises(ExecutorExecutionError):
             raise ExecutorExecutionError("Execution failed")
 
+

@@ -16,7 +16,7 @@ class AllenHeathPluginRegistry(PluginRegistry):
     """
     Registro do Plugin Oficial da Allen & Heath.
 
-    EspecializaÃ§Ã£o do PluginRegistry do
+    Especialização do PluginRegistry do
     Official Driver Framework.
     """
 
@@ -26,3 +26,4 @@ class AllenHeathPluginRegistry(PluginRegistry):
 __all__ = [
     "AllenHeathPluginRegistry",
 ]
+

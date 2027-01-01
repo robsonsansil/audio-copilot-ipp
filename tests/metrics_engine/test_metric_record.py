@@ -291,3 +291,4 @@ def test_description() -> None:
         == "Uso atual da CPU"
     )
 
+

@@ -70,3 +70,4 @@ def test_total_status() -> None:
 
     assert len(DecisionStatus) == 2
 
+

@@ -250,3 +250,4 @@ class ConsoleSnapshot:
                 self.metadata,
             ),
         )
+

@@ -25,3 +25,4 @@ class ModelIndex(BaseIndex):
         Retorna o modelo da entrada.
         """
         return [entry.model]
+

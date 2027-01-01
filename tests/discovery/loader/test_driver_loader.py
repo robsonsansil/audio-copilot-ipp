@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for DriverLoader.
 
@@ -153,4 +153,5 @@ def test_repr() -> None:
 
 
     assert repr(loader) == "DriverLoader(loaded=False)"
+
 

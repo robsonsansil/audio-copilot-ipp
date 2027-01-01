@@ -85,3 +85,4 @@ class ManufacturerRegistry:
         return (
             self._adapters[0]
         )
+

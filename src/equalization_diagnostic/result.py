@@ -118,3 +118,4 @@ class EqualizationResult:
         self._issues.append(
             issue
         )
+

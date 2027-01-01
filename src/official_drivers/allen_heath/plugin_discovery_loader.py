@@ -7,7 +7,7 @@ Allen & Heath
 Plugin Discovery Loader.
 """
 
-from official_driver_framework.loader.plugin_discovery_loader import (
+from official_driver_framework.discovery.plugin_discovery_loader import (
     OfficialDriverPluginDiscoveryLoader,
 )
 
@@ -23,7 +23,7 @@ class AllenHeathPluginDiscoveryLoader(
     Discovery Loader do Plugin Oficial da
     Allen & Heath.
 
-    EspecializaÃ§Ã£o do OfficialDriverPluginDiscoveryLoader
+    Especialização do OfficialDriverPluginDiscoveryLoader
     do Official Driver Framework.
     """
 
@@ -36,3 +36,4 @@ class AllenHeathPluginDiscoveryLoader(
 __all__ = [
     "AllenHeathPluginDiscoveryLoader",
 ]
+

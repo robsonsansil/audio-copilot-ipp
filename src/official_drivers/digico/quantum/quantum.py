@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -119,6 +119,7 @@ class Quantum(QuantumBase):
             f"model='{self.model}')"
 
         )
+
 
 
 

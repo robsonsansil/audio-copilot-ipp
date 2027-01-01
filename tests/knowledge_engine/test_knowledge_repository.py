@@ -224,3 +224,4 @@ def test_list_categories(tmp_path: Path) -> None:
         "speakers.json",
     ]
 
+

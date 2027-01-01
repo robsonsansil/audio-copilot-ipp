@@ -474,3 +474,4 @@ def test_update_multiple_metrics(
         == 15.0
     )
 
+

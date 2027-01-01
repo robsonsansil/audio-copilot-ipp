@@ -117,3 +117,4 @@ class ReportFormatter:
 
         return "•"
 
+

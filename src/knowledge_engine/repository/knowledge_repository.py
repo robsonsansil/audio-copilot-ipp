@@ -123,3 +123,4 @@ class KnowledgeRepository(BaseRepository):
         Lista todos os arquivos JSON existentes na biblioteca.
         """
         return self.list_files()
+

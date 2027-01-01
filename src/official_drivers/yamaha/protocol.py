@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -20,17 +20,17 @@ class YamahaProtocol:
     """
     Representa o protocolo oficial utilizado pelas consoles Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial a classe fornece apenas informaÃ§Ãµes
+    Nesta implementação inicial a classe fornece apenas informações
     institucionais do protocolo.
 
-    Futuramente serÃ¡ responsÃ¡vel por:
+    Futuramente será responsável por:
 
-    - serializaÃ§Ã£o de mensagens;
-    - desserializaÃ§Ã£o de respostas;
+    - serialização de mensagens;
+    - desserialização de respostas;
     - gerenciamento de comandos;
-    - validaÃ§Ã£o de pacotes;
+    - validação de pacotes;
     - versionamento do protocolo;
-    - integraÃ§Ã£o com a camada de transporte.
+    - integração com a camada de transporte.
     """
 
     manufacturer: str = MANUFACTURER
@@ -46,14 +46,14 @@ class YamahaProtocol:
 
     def protocol_version(self) -> str:
         """
-        Retorna a versÃ£o do protocolo.
+        Retorna a versão do protocolo.
         """
 
         return self.version
 
     def is_supported(self) -> bool:
         """
-        Indica que o protocolo Ã© suportado pelo plugin.
+        Indica que o protocolo é suportado pelo plugin.
         """
 
         return True
@@ -65,5 +65,6 @@ class YamahaProtocol:
             f"protocol='{self.name}', "
             f"version='{self.version}')"
         )
+
 
 

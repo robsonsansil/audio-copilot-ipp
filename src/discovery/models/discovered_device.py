@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -183,6 +183,7 @@ class DiscoveredDevice:
             f"connection_state='{self.status.connection_state.value}')"
 
         )
+
 
 
 

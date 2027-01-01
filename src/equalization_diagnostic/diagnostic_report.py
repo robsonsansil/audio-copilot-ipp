@@ -73,3 +73,4 @@ class DiagnosticReport:
             "priorities": priorities,
             "recommendations": recommendations,
         }
+

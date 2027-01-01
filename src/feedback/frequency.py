@@ -39,3 +39,4 @@ class Frequency:
 
         return self.label
 
+

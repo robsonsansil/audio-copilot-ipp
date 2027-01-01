@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,7 +17,7 @@ from src.official_drivers.mackie.common.dl_base import (
 
 def test_inheritance() -> None:
     """
-    Deve herdar da classe base da famÃ­lia.
+    Deve herdar da classe base da família.
     """
 
     console = DL()
@@ -27,7 +27,7 @@ def test_inheritance() -> None:
 
 def test_default_values() -> None:
     """
-    Deve inicializar os valores padrÃ£o corretamente.
+    Deve inicializar os valores padrão corretamente.
     """
 
     console = DL()
@@ -49,7 +49,7 @@ def test_model_name() -> None:
 
 def test_supports_model() -> None:
     """
-    Deve indicar que o modelo Ã© suportado.
+    Deve indicar que o modelo é suportado.
     """
 
     console = DL()
@@ -59,7 +59,7 @@ def test_supports_model() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar a representaÃ§Ã£o textual corretamente.
+    Deve gerar a representação textual corretamente.
     """
 
     console = DL()
@@ -70,3 +70,4 @@ def test_repr() -> None:
         "family='DL Series', "
         "model='DL')"
     )
+

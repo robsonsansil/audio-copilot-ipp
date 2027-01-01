@@ -35,3 +35,4 @@ class RollbackExecutionError(RollbackError):
     Exceção lançada quando ocorre uma falha durante a execução
     de um Rollback.
     """
+

@@ -156,3 +156,4 @@ class EventSubscriber(
             f"enabled={self.enabled}"
             f")"
         )
+

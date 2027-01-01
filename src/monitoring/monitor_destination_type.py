@@ -69,3 +69,4 @@ class MonitorDestinationType(
         return (
             self.value
         )
+

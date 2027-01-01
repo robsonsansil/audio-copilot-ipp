@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -76,3 +76,4 @@ def test_repr() -> None:
         "manufacturer='Avid', "
         "family='VENUE Series')"
     )
+

@@ -20,3 +20,4 @@ class KnowledgeError(Exception):
     def __repr__(self) -> str:
         """Representação textual."""
         return f"KnowledgeError({self.args!r})"
+

@@ -42,3 +42,4 @@ class TechnicalAssistant:
 
         return self._knowledge.answer(intent)
 
+

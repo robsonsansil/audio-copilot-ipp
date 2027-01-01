@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do Metadata da Waves.
 """
 
@@ -108,3 +108,4 @@ def test_repr() -> None:
     assert "manufacturer='Waves'" in text
     assert "plugin_name='Waves Official Driver Plugin'" in text
     assert "version='1.0.0'" in text
+

@@ -195,3 +195,4 @@ def test_repr_contains_class_name() -> None:
 
     assert "AllenHeathPluginRegistry" in representation
     assert "count=0" in representation
+

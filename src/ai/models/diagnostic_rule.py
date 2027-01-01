@@ -27,3 +27,4 @@ class DiagnosticRule(ABC):
         """
         pass
 
+

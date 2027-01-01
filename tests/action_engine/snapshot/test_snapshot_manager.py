@@ -54,3 +54,4 @@ class TestSnapshotManager:
 
         assert repr(manager) == "SnapshotManager()"
 
+

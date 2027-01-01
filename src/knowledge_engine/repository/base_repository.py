@@ -186,3 +186,4 @@ class BaseRepository:
         Resolve um caminho relativo para absoluto.
         """
         return self.library_path / relative_path
+

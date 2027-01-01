@@ -186,3 +186,4 @@ class MonitoringEvents:
                 self.max_size
             ),
         )
+

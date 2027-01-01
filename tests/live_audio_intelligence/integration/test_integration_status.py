@@ -255,3 +255,4 @@ def test_multiple_messages():
     for i in range(10):
         assert status.messages[i] == f"Mensagem {i}"
 
+

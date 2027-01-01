@@ -412,3 +412,4 @@ def test_event_reference() -> None:
         is event
     )
 
+

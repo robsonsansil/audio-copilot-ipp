@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -73,6 +73,7 @@ class ProtocolType(str, Enum):
 
 
         return self.value
+
 
 
 

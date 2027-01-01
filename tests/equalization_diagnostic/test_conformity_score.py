@@ -165,3 +165,4 @@ def test_score_never_above_100():
 
     assert result <= 100.0
 
+

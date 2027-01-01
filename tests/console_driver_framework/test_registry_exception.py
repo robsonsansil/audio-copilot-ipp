@@ -89,3 +89,4 @@ class TestRegistryInitializationError:
             raise RegistryInitializationError(
                 "Registry initialization failed."
             )
+

@@ -200,3 +200,4 @@ class SnapshotMetadata:
         )
 
         self.metadata.clear()
+

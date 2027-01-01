@@ -29,3 +29,4 @@ def test_string_representation():
     assert str(EqualizationSeverity.WARNING) == "Warning"
     assert str(EqualizationSeverity.CRITICAL) == "Critical"
 
+

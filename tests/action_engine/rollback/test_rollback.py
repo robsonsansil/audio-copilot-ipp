@@ -71,3 +71,4 @@ class TestRollback:
         assert rollback.id in representation
         assert "GAIN" in representation
 
+

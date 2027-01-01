@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -33,7 +33,7 @@ def test_plugin_name() -> None:
 
 def test_plugin_version() -> None:
     """
-    Deve possuir a versÃ£o inicial.
+    Deve possuir a versão inicial.
     """
 
     assert PLUGIN_VERSION == "1.0.0"
@@ -41,7 +41,7 @@ def test_plugin_version() -> None:
 
 def test_supported_families() -> None:
     """
-    Deve possuir todas as famÃ­lias suportadas.
+    Deve possuir todas as famílias suportadas.
     """
 
     assert SUPPORTED_FAMILIES == (
@@ -53,7 +53,7 @@ def test_supported_families() -> None:
 
 def test_supported_families_length() -> None:
     """
-    Deve possuir exatamente trÃªs famÃ­lias.
+    Deve possuir exatamente três famílias.
     """
 
     assert len(SUPPORTED_FAMILIES) == 3
@@ -61,7 +61,7 @@ def test_supported_families_length() -> None:
 
 def test_supported_families_contains_m32() -> None:
     """
-    Deve suportar a famÃ­lia M32 Series.
+    Deve suportar a família M32 Series.
     """
 
     assert "M32 Series" in SUPPORTED_FAMILIES
@@ -69,7 +69,7 @@ def test_supported_families_contains_m32() -> None:
 
 def test_supported_families_contains_heritage() -> None:
     """
-    Deve suportar a famÃ­lia Heritage Series.
+    Deve suportar a família Heritage Series.
     """
 
     assert "Heritage Series" in SUPPORTED_FAMILIES
@@ -77,7 +77,8 @@ def test_supported_families_contains_heritage() -> None:
 
 def test_supported_families_contains_mr() -> None:
     """
-    Deve suportar a famÃ­lia MR Series.
+    Deve suportar a família MR Series.
     """
 
     assert "MR Series" in SUPPORTED_FAMILIES
+

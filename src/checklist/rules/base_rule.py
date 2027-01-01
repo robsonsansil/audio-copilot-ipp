@@ -173,3 +173,4 @@ class BaseRule(ChecklistRule):
         """
         return getattr(self.context, "channels", [])
 
+

@@ -68,3 +68,4 @@ class GraphReport:
                 self.is_empty()
             ),
         }
+

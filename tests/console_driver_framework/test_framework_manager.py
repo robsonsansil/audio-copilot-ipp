@@ -74,3 +74,4 @@ class TestFrameworkManager:
 
         assert repr(manager) == "FrameworkManager()"
 
+

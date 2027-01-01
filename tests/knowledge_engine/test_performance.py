@@ -140,3 +140,4 @@ def test_repeated_listing_performance():
 
     assert elapsed < 1.0
 
+

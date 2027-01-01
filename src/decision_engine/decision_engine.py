@@ -102,3 +102,4 @@ class DecisionEngine:
         self._validator.validate(decision)
 
         return DecisionResult(decision=decision)
+

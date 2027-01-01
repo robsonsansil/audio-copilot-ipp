@@ -229,3 +229,4 @@ class HistoryEngine:
         return iter(
             self.repository,
         )
+

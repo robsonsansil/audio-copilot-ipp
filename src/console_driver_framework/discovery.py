@@ -57,3 +57,4 @@ class Discovery:
             f"network='{self.network}', "
             f"protocol='{self.protocol}')"
         )
+

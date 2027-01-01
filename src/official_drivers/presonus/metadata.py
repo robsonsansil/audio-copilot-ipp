@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -53,4 +53,5 @@ __all__ = [
     "PreSonusMetadata",
     "PRESONUS_METADATA",
 ]
+
 

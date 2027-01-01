@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Allen & Heath discovery protocol.
 """
 
@@ -139,3 +139,4 @@ def test_repr_contains_main_information() -> None:
         in representation
     )
     assert "1.0" in representation
+

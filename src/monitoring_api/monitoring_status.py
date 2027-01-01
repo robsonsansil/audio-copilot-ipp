@@ -259,3 +259,4 @@ class MonitoringStatus:
                 self.updated_at
             ),
         )
+

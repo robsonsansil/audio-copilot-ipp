@@ -196,3 +196,4 @@ class PollingReconnect:
         self._last_attempt = (
             None
         )
+

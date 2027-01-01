@@ -246,3 +246,4 @@ class MonitoringResponse:
             ),
             message=self.message,
         )
+

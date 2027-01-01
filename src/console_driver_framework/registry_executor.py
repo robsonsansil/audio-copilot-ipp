@@ -88,3 +88,4 @@ class RegistryExecutor:
             f"(manager="
             f"{self._registry_manager.__class__.__name__})"
         )
+

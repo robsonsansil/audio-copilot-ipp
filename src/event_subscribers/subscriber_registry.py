@@ -202,3 +202,4 @@ class SubscriberRegistry:
         return iter(
             self.subscribers
         )
+

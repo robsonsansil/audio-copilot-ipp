@@ -134,3 +134,4 @@ class UUIDValidator(BaseValidator):
                         value=value,
                     )
                 )
+

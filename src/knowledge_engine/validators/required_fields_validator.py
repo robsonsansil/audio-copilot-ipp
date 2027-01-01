@@ -101,3 +101,4 @@ class RequiredFieldsValidator(BaseValidator):
                         message="Campo obrigatório ausente.",
                     )
                 )
+

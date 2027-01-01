@@ -118,3 +118,4 @@ class ValidationResult:
             f"valid=False, "
             f"errors={self.error_count})"
         )
+

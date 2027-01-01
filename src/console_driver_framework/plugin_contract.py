@@ -100,3 +100,4 @@ class PluginContract(ABC):
 
         Nesta etapa (I-110.2), apenas define o contrato da operação.
         """
+

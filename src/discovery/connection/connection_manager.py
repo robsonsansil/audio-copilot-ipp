@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -147,6 +147,7 @@ class ConnectionManager:
             f"connected={self.connected})"
 
         )
+
 
 
 

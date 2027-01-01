@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -119,6 +119,7 @@ class EMotionLV1(EMotionLV1Base):
             f"model='{self.model}')"
 
         )
+
 
 
 

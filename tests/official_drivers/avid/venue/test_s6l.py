@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -27,7 +27,7 @@ def test_inherits_from_venue_base() -> None:
 
 def test_default_manufacturer() -> None:
     """
-    Deve utilizar o fabricante padrÃ£o.
+    Deve utilizar o fabricante padrão.
     """
 
     console = S6L()
@@ -37,7 +37,7 @@ def test_default_manufacturer() -> None:
 
 def test_default_family() -> None:
     """
-    Deve utilizar a famÃ­lia padrÃ£o.
+    Deve utilizar a família padrão.
     """
 
     console = S6L()
@@ -47,7 +47,7 @@ def test_default_family() -> None:
 
 def test_default_model() -> None:
     """
-    Deve utilizar o modelo padrÃ£o.
+    Deve utilizar o modelo padrão.
     """
 
     console = S6L()
@@ -67,7 +67,7 @@ def test_model_name() -> None:
 
 def test_supports_model() -> None:
     """
-    Deve indicar que o modelo Ã© suportado.
+    Deve indicar que o modelo é suportado.
     """
 
     console = S6L()
@@ -77,7 +77,7 @@ def test_supports_model() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar a representaÃ§Ã£o textual correta.
+    Deve gerar a representação textual correta.
     """
 
     console = S6L()
@@ -88,3 +88,4 @@ def test_repr() -> None:
         "family='VENUE Series', "
         "model='S6L')"
     )
+

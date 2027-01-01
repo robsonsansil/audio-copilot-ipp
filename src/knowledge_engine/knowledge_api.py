@@ -137,3 +137,4 @@ class KnowledgeAPI:
             f"(loaded={self.is_loaded()}, "
             f"entries={self.size()})"
         )
+

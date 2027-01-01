@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Audio Copilot
@@ -58,3 +58,4 @@ def test_str_returns_value() -> None:
 
     assert str(ConsoleState.CONNECTED) == "connected"
     assert str(ConsoleState.LOST) == "lost"
+

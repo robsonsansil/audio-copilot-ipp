@@ -112,3 +112,4 @@ def test_repr():
     assert "Smart Unmute" in representation
     assert "True" in representation
 
+

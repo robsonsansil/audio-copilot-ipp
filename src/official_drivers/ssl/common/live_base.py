@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -143,6 +143,7 @@ class LiveBase:
             f"family='{self.family}')"
 
         )
+
 
 
 

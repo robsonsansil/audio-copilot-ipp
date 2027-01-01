@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,14 +17,14 @@ from src.official_drivers.yamaha.constants import (
 @dataclass(slots=True, frozen=True)
 class ConsoleInfo:
     """
-    Modelo contendo informaÃ§Ãµes bÃ¡sicas de uma console Yamaha.
+    Modelo contendo informações básicas de uma console Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial esta classe atua apenas como
-    um contÃªiner de informaÃ§Ãµes da console.
+    Nesta implementação inicial esta classe atua apenas como
+    um contêiner de informações da console.
 
-    Futuramente poderÃ¡ armazenar informaÃ§Ãµes adicionais,
-    como nÃºmero de sÃ©rie, firmware, capacidades, protocolos,
-    licenÃ§as, estado operacional e demais metadados.
+    Futuramente poderá armazenar informações adicionais,
+    como número de série, firmware, capacidades, protocolos,
+    licenças, estado operacional e demais metadados.
     """
 
     manufacturer: str = MANUFACTURER
@@ -50,5 +50,6 @@ class ConsoleInfo:
             f"family='{self.family}', "
             f"model='{self.model}')"
         )
+
 
 

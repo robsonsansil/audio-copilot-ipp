@@ -129,3 +129,4 @@ class FxSnapshot:
         self.routing.clear()
 
         self.metadata.clear()
+

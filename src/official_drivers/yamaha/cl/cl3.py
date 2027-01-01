@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -19,19 +19,19 @@ class CL3(CLBase):
     """
     Representa a console Yamaha CL3.
 
-    Nesta implementaÃ§Ã£o inicial a classe fornece apenas
-    informaÃ§Ãµes institucionais do modelo.
+    Nesta implementação inicial a classe fornece apenas
+    informações institucionais do modelo.
 
-    Futuramente serÃ¡ responsÃ¡vel por implementar todas as
-    funcionalidades especÃ­ficas da CL3, incluindo:
+    Futuramente será responsável por implementar todas as
+    funcionalidades específicas da CL3, incluindo:
 
     - mapeamento de canais;
     - controle de ganho;
     - roteamento;
     - gerenciamento de cenas;
-    - sincronizaÃ§Ã£o de parÃ¢metros;
+    - sincronização de parâmetros;
     - monitoramento em tempo real;
-    - integraÃ§Ã£o com o Console Driver Framework.
+    - integração com o Console Driver Framework.
     """
 
     model: str = "CL3"
@@ -45,7 +45,7 @@ class CL3(CLBase):
 
     def supports_model(self) -> bool:
         """
-        Indica que o modelo Ã© suportado.
+        Indica que o modelo é suportado.
         """
 
         return True
@@ -57,5 +57,6 @@ class CL3(CLBase):
             f"family='{self.family}', "
             f"model='{self.model}')"
         )
+
 
 

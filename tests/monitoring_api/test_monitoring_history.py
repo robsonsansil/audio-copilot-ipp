@@ -386,3 +386,4 @@ def test_default_max_size() -> None:
         == 100
     )
 
+

@@ -90,3 +90,4 @@ class SafetyEngine:
         Indica se uma decisão pode ser executada.
         """
         return self.validate(decision).allowed
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -163,6 +163,7 @@ class HealthStatistics:
             f"checks_performed={self.checks_performed})"
 
         )
+
 
 
 

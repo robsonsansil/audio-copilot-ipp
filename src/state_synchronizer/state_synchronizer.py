@@ -212,3 +212,4 @@ class StateSynchronizer:
             self._last_changes
             .has_changes
         )
+

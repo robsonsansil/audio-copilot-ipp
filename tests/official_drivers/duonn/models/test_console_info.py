@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.duonn.models.console_info import (
 
 def test_default_values():
     """
-    Verifica os valores padrÃ£o.
+    Verifica os valores padrão.
     """
 
     console = ConsoleInfo()
@@ -26,7 +26,7 @@ def test_default_values():
 
 def test_manufacturer_name():
     """
-    Verifica o mÃ©todo manufacturer_name().
+    Verifica o método manufacturer_name().
     """
 
     console = ConsoleInfo(
@@ -38,7 +38,7 @@ def test_manufacturer_name():
 
 def test_family_name():
     """
-    Verifica o mÃ©todo family_name().
+    Verifica o método family_name().
     """
 
     console = ConsoleInfo(
@@ -50,7 +50,7 @@ def test_family_name():
 
 def test_model_name():
     """
-    Verifica o mÃ©todo model_name().
+    Verifica o método model_name().
     """
 
     console = ConsoleInfo(
@@ -62,7 +62,7 @@ def test_model_name():
 
 def test_repr():
     """
-    Verifica a representaÃ§Ã£o textual.
+    Verifica a representação textual.
     """
 
     console = ConsoleInfo(
@@ -79,3 +79,4 @@ def test_repr():
     )
 
     assert repr(console) == expected
+

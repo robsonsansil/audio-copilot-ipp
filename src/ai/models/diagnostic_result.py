@@ -32,3 +32,4 @@ class DiagnosticResult:
     def has_recommendations(self) -> bool:
         return len(self.recommendations) > 0
 
+

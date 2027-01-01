@@ -29,3 +29,4 @@ class MonitoringException(
         super().__init__(
             message,
         )
+

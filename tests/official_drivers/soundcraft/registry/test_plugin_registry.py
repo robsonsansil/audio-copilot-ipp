@@ -198,3 +198,4 @@ def test_repr_contains_main_information() -> None:
 
     assert "SoundcraftPluginRegistry" in representation
     assert "count=0" in representation
+

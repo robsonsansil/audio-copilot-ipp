@@ -52,3 +52,4 @@ def test_repr():
     assert "brand='Shure'" in text
     assert "category='Microfone'" in text
 
+

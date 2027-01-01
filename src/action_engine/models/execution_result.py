@@ -145,3 +145,4 @@ class ExecutionResult:
             f"failed_actions={self.failed_actions}, "
             f"rollback_executed={self.rollback_executed})"
         )
+

@@ -71,3 +71,4 @@ class DecisionReport:
             f"created_at={self.created_at.isoformat()}"
             ")"
         )
+

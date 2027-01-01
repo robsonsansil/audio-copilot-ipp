@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -70,3 +70,4 @@ def test_repr() -> None:
         "manufacturer='Mackie', "
         "family='DL Series')"
     )
+

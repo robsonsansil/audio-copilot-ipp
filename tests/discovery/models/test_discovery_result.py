@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -201,4 +201,5 @@ def test_repr():
     assert "devices=0" in representation
 
     assert "statistics=DiscoveryStatistics(" in representation
+
 

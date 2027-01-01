@@ -167,3 +167,4 @@ def test_keep_multiple_events() -> None:
         == 3
     )
 
+

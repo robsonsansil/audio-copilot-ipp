@@ -105,3 +105,4 @@ class TestExecutorManager:
 
         assert repr(manager) == "ExecutorManager(executors=1)"
 
+

@@ -35,3 +35,4 @@ class AuditRegistrationError(AuditError):
     Exceção lançada quando ocorre uma falha durante o registro
     de uma auditoria.
     """
+

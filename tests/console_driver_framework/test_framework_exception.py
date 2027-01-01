@@ -91,3 +91,4 @@ class TestFrameworkInitializationError:
                 "Framework initialization failed."
             )
 
+

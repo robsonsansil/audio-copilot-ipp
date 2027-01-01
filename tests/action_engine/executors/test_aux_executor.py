@@ -60,3 +60,4 @@ class TestAuxExecutor:
 
         assert repr(executor) == "AuxExecutor()"
 
+

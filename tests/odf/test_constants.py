@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes para official_driver_framework.constants.
 """
 
@@ -90,3 +90,4 @@ def test_supported_protocols_are_unique():
     assert len(DEFAULT_SUPPORTED_PROTOCOLS) == len(
         set(DEFAULT_SUPPORTED_PROTOCOLS)
     )
+

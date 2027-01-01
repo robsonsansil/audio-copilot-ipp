@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -76,4 +76,5 @@ __all__ = [
     "YamahaMetadata",
     "YAMAHA_METADATA",
 ]
+
 

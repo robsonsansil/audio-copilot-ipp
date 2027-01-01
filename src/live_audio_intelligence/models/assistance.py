@@ -53,3 +53,4 @@ class Assistance:
             f"name={self.name!r}, "
             f"enabled={self.enabled})"
         )
+

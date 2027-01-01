@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -68,3 +68,4 @@ def test_repr() -> None:
         f"manufacturer='{MANUFACTURER}', "
         "family='MR Series')"
     )
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -163,6 +163,7 @@ class SchedulerStatistics:
             f"cancelled_jobs={self.cancelled_jobs})"
 
         )
+
 
 
 

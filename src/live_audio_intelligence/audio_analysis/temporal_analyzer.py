@@ -59,3 +59,4 @@ class TemporalAnalyzer:
 
     def __repr__(self) -> str:
         return "TemporalAnalyzer()"
+

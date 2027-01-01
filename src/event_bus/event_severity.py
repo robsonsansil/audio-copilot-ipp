@@ -129,3 +129,4 @@ class EventSeverity(
                 EventSeverity.TRACE,
             )
         )
+

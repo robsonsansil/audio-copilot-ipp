@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for EngineResult.
 
@@ -239,4 +239,5 @@ def test_repr():
         "successful=True)"
 
     )
+
 

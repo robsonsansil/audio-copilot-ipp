@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Testes da console Allen & Heath Qu-SB.
 
@@ -185,4 +185,5 @@ def test_should_have_expected_repr() -> None:
         "outputs=24)"
 
     )
+
 

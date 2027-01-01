@@ -61,3 +61,4 @@ class SmartRouting:
 
     def __repr__(self) -> str:
         return "SmartRouting()"
+

@@ -50,3 +50,4 @@ class PhantomPower:
         """
         self.enabled = not self.enabled
 
+

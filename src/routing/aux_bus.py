@@ -85,7 +85,7 @@ class AuxBus(
         self,
     ) -> str:
         """
-        Retorna uma representaÃ§Ã£o
+        Retorna uma representação
         textual do barramento.
         """
 
@@ -93,4 +93,5 @@ class AuxBus(
             f"{self.name} "
             f"(Aux)"
         )
+
 

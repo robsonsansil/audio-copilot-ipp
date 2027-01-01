@@ -146,3 +146,4 @@ def test_church_default_all_channels_have_names():
     )
 
 
+

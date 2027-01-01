@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.avid.models.connection_info import (
 
 def test_default_ip_address() -> None:
     """
-    Deve iniciar com endereÃ§o IP vazio.
+    Deve iniciar com endereço IP vazio.
     """
 
     info = ConnectionInfo()
@@ -44,7 +44,7 @@ def test_default_protocol() -> None:
 
 def test_address() -> None:
     """
-    Deve retornar o endereÃ§o IP informado.
+    Deve retornar o endereço IP informado.
     """
 
     info = ConnectionInfo(
@@ -80,7 +80,7 @@ def test_protocol_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar a representaÃ§Ã£o textual correta.
+    Deve gerar a representação textual correta.
     """
 
     info = ConnectionInfo(
@@ -95,3 +95,4 @@ def test_repr() -> None:
         "port=5000, "
         "protocol='TCP')"
     )
+

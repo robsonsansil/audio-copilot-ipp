@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.digico.models.discovery_info import (
 
 def test_default_values() -> None:
     """
-    Deve criar o objeto com os valores padrÃ£o.
+    Deve criar o objeto com os valores padrão.
     """
 
     info = DiscoveryInfo()
@@ -28,7 +28,7 @@ def test_default_values() -> None:
 
 def test_address() -> None:
     """
-    Deve retornar o endereÃ§o IP.
+    Deve retornar o endereço IP.
     """
 
     info = DiscoveryInfo(ip_address="192.168.1.100")
@@ -58,7 +58,7 @@ def test_manufacturer_name() -> None:
 
 def test_family_name() -> None:
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     info = DiscoveryInfo(family="Quantum Series")
@@ -78,7 +78,7 @@ def test_model_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar uma representaÃ§Ã£o textual vÃ¡lida.
+    Deve gerar uma representação textual válida.
     """
 
     info = DiscoveryInfo(
@@ -151,7 +151,7 @@ def test_model_type() -> None:
 
 def test_methods_return_expected_values() -> None:
     """
-    Os mÃ©todos devem retornar os mesmos valores dos atributos.
+    Os métodos devem retornar os mesmos valores dos atributos.
     """
 
     info = DiscoveryInfo(
@@ -215,3 +215,4 @@ def test_custom_discovery_info() -> None:
     assert info.manufacturer_name() == "DiGiCo"
     assert info.family_name() == "Quantum Series"
     assert info.model_name() == "Quantum852"
+

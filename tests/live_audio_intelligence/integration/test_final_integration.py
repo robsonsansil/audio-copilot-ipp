@@ -323,3 +323,4 @@ def test_register_multiple_modules():
     assert integration.ready is True
     assert integration.registry.total_modules == 10
 
+

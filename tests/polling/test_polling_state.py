@@ -133,3 +133,4 @@ def test_enum_type() -> None:
         PollingState,
     )
 
+

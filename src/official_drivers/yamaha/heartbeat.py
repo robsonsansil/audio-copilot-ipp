@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,19 +17,19 @@ from src.official_drivers.yamaha.session import (
 @dataclass(slots=True)
 class YamahaHeartbeat:
     """
-    Gerencia o heartbeat entre a aplicaÃ§Ã£o e uma console Yamaha.
+    Gerencia o heartbeat entre a aplicação e uma console Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial o heartbeat apenas mantÃ©m
-    seu estado de execuÃ§Ã£o.
+    Nesta implementação inicial o heartbeat apenas mantém
+    seu estado de execução.
 
-    Futuramente este componente serÃ¡ responsÃ¡vel por:
+    Futuramente este componente será responsável por:
 
-    - envio periÃ³dico de heartbeat;
-    - monitoramento da conexÃ£o;
-    - detecÃ§Ã£o de timeout;
-    - reconexÃ£o automÃ¡tica;
-    - estatÃ­sticas de latÃªncia;
-    - integraÃ§Ã£o com Session Manager.
+    - envio periódico de heartbeat;
+    - monitoramento da conexão;
+    - detecção de timeout;
+    - reconexão automática;
+    - estatísticas de latência;
+    - integração com Session Manager.
     """
 
     session: YamahaSession = field(
@@ -57,7 +57,7 @@ class YamahaHeartbeat:
 
     def is_running(self) -> bool:
         """
-        Indica se o heartbeat estÃ¡ em execuÃ§Ã£o.
+        Indica se o heartbeat está em execução.
         """
 
         return self._running
@@ -78,7 +78,7 @@ class YamahaHeartbeat:
 
     def version(self) -> str:
         """
-        Retorna a versÃ£o do plugin.
+        Retorna a versão do plugin.
         """
 
         return self.session.version()
@@ -89,5 +89,6 @@ class YamahaHeartbeat:
             f"running={self._running}, "
             f"manufacturer='{self.manufacturer()}')"
         )
+
 
 

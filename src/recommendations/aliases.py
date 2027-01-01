@@ -151,3 +151,4 @@ class RecommendationAliasRegistry:
             if unicodedata.category(char) != "Mn"
         )
 
+

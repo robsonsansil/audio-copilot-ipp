@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -231,4 +231,5 @@ def test_repr():
 
 
     assert repr(statistics) == expected
+
 

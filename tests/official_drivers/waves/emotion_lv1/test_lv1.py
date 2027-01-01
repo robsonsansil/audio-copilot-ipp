@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.waves.emotion_lv1.lv1 import (
 
 def test_default_values() -> None:
     """
-    Deve criar o modelo com os valores padrÃ£o.
+    Deve criar o modelo com os valores padrão.
     """
 
     console = LV1()
@@ -36,7 +36,7 @@ def test_model_name() -> None:
 
 def test_supports_model() -> None:
     """
-    Deve indicar que o modelo Ã© suportado.
+    Deve indicar que o modelo é suportado.
     """
 
     console = LV1()
@@ -46,7 +46,7 @@ def test_supports_model() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar representaÃ§Ã£o textual.
+    Deve gerar representação textual.
     """
 
     console = LV1()
@@ -57,3 +57,4 @@ def test_repr() -> None:
         "family='eMotion LV1', "
         "model='LV1')"
     )
+

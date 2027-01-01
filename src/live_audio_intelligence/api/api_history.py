@@ -39,3 +39,4 @@ class APIHistory:
         Returns whether a message is available.
         """
         return bool(self.message)
+

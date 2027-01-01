@@ -39,3 +39,4 @@ class DiscoveryInitializationError(DiscoveryError):
     Exceção lançada quando ocorre uma falha durante a
     inicialização de uma operação de Discovery.
     """
+

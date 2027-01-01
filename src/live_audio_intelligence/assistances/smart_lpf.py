@@ -62,3 +62,4 @@ class SmartLPF:
 
     def __repr__(self) -> str:
         return "SmartLPF()"
+

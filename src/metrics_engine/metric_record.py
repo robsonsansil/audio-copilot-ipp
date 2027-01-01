@@ -180,3 +180,4 @@ class MetricRecord:
         self.timestamp = (
             datetime.now()
         )
+

@@ -34,3 +34,4 @@ class ExecutorExecutionError(ExecutorError):
     Exceção lançada quando ocorre uma falha durante a execução de uma
     Action por um Executor.
     """
+

@@ -33,3 +33,4 @@ class IndexEntry:
     application: str
     tags: list[str]
     attributes: dict[str, Any]
+

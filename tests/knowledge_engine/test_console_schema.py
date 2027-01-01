@@ -215,3 +215,4 @@ def test_schema_disallows_unknown_properties():
 
     assert schema["additionalProperties"] is False
 
+

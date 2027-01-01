@@ -39,3 +39,4 @@ class RegistryInitializationError(RegistryError):
     Exceção lançada quando ocorre uma falha durante a
     inicialização do Plugin Registry.
     """
+

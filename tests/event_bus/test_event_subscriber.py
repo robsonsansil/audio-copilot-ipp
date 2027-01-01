@@ -299,3 +299,4 @@ def test_multiple_notifications() -> None:
         is True
     )
 
+

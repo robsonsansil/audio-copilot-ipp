@@ -35,3 +35,4 @@ class AssistanceMode(str, Enum):
 
     def __repr__(self) -> str:
         return f"AssistanceMode.{self.name}"
+

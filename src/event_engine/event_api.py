@@ -129,3 +129,4 @@ class EventAPI:
         """
 
         self.engine.reset()
+

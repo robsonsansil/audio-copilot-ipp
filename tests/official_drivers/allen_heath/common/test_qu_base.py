@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Testes da classe base Qu Series do Plugin Oficial
 
@@ -191,4 +191,5 @@ def test_should_have_expected_repr():
         "family='Qu Series')"
 
     )
+
 

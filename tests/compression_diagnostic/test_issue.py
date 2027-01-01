@@ -106,3 +106,4 @@ def test_issue_dataclass_fields():
         is CompressionRecommendation.ADJUST_ATTACK
     )
 
+

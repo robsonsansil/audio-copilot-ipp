@@ -44,3 +44,4 @@ class ActionType(str, Enum):
         Retorna a representação textual do tipo da ação.
         """
         return self.value
+

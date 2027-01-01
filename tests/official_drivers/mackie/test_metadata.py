@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do Metadata da Mackie.
 """
 
@@ -111,3 +111,4 @@ def test_repr() -> None:
     assert "Mackie" in text
     assert "Official Driver Plugin" in text
     assert "1.0.0" in text
+

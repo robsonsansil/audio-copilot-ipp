@@ -168,3 +168,4 @@ class ConsoleDiscoveryEngine:
         return (
             report
         )
+

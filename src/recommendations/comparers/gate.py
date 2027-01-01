@@ -78,3 +78,4 @@ class GateComparer:
             # Hold e Release será implementada em uma
             # Sprint específica.
 
+

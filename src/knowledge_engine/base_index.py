@@ -116,3 +116,4 @@ class BaseIndex(ABC):
             f"(keys={self.count_keys()}, "
             f"entries={self.count_entries()})"
         )
+

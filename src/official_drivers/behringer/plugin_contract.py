@@ -1,4 +1,4 @@
-﻿from official_driver_framework.metadata import OfficialDriverMetadata
+from official_driver_framework.metadata import OfficialDriverMetadata
 from official_driver_framework.templates.manufacturer_plugin import (
     ManufacturerPlugin,
 )
@@ -17,5 +17,6 @@ class BehringerPlugin(ManufacturerPlugin):
 __all__ = [
     "BehringerPlugin",
 ]
+
 
 

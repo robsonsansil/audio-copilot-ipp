@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Testes da classe base da série CQ do Plugin Oficial
 
@@ -189,4 +189,5 @@ def test_should_have_expected_repr() -> None:
         "family='CQ Series')"
 
     )
+
 

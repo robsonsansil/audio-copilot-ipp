@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -73,6 +73,7 @@ class ConsoleState(str, Enum):
 
 
         return self.value
+
 
 
 

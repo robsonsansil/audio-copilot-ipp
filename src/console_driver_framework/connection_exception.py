@@ -39,3 +39,4 @@ class ConnectionInitializationError(ConnectionError):
     Exceção lançada quando ocorre uma falha durante a
     inicialização de uma Connection.
     """
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for DiscoveryEngine.
 
@@ -343,4 +343,5 @@ def test_repr():
         "results=1)"
 
     )
+
 

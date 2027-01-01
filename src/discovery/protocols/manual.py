@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -157,6 +157,7 @@ class ManualProtocol(ProtocolBase):
             f"enabled={self.enabled})"
 
         )
+
 
 
 

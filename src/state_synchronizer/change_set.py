@@ -141,3 +141,4 @@ class ChangeSet:
         return (
             self.has_changes
         )
+

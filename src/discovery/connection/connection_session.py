@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -177,6 +177,7 @@ class ConnectionSession:
             f"state='{self.state.value}')"
 
         )
+
 
 
 

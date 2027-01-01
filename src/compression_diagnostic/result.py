@@ -61,3 +61,4 @@ class CompressionResult:
         Adiciona uma inconsistência ao resultado.
         """
         self._issues.append(issue)
+

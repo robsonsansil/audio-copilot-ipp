@@ -194,3 +194,4 @@ class ChannelSnapshot:
         self.inserts.clear()
 
         self.metadata.clear()
+

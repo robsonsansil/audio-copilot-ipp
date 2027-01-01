@@ -134,3 +134,4 @@ def test_rating_definition():
         "very_high",
     ]
 
+

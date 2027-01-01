@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Testes do modelo ConsoleInfo do Plugin Oficial Allen & Heath.
 
@@ -205,4 +205,5 @@ def test_should_have_expected_repr():
         "model='S7000')"
 
     )
+
 

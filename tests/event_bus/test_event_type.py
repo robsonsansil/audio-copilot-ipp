@@ -391,3 +391,4 @@ def test_total_event_types() -> None:
         == 29
     )
 
+

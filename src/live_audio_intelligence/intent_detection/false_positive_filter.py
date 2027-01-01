@@ -75,3 +75,4 @@ class FalsePositiveFilter:
             "FalsePositiveFilter("
             f"threshold={self.DEFAULT_THRESHOLD:.2f})"
         )
+

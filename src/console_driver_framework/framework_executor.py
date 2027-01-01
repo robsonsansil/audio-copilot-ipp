@@ -79,3 +79,4 @@ class FrameworkExecutor:
             f"(manager="
             f"{self._framework_manager.__class__.__name__})"
         )
+

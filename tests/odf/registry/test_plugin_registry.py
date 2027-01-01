@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Framework
@@ -202,3 +202,4 @@ def test_repr_contains_main_information() -> None:
 
     assert "PluginRegistry" in representation
     assert "count=0" in representation
+

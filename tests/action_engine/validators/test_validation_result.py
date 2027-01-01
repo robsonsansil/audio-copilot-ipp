@@ -143,3 +143,4 @@ def test_validation_result_details_are_independent() -> None:
 
     assert result.details == details
 
+

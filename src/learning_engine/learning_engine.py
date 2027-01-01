@@ -54,3 +54,4 @@ class LearningEngine:
         Retorna a quantidade de registros armazenados.
         """
         return len(self._records)
+

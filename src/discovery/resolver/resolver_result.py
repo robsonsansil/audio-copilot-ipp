@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -133,6 +133,7 @@ class ResolverResult:
             f"compatible={self.compatible})"
 
         )
+
 
 
 

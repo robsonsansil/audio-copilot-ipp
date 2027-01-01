@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Testes da classe base dLive do Plugin Oficial
 
@@ -283,4 +283,5 @@ def test_should_have_expected_repr():
         "firmware='1.0.0')"
 
     )
+
 

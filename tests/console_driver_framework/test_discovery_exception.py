@@ -97,3 +97,4 @@ class TestDiscoveryInitializationError:
             raise DiscoveryInitializationError(
                 "Initialization failed."
             )
+

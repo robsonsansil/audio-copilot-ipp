@@ -74,3 +74,4 @@ class TestConnection:
         )
 
         assert repr(connection) == expected
+

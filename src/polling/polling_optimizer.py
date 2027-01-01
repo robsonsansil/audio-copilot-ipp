@@ -187,3 +187,4 @@ class PollingOptimizer:
         self._duplicates_removed = (
             0
         )
+

@@ -48,3 +48,4 @@ class DecisionConfiguration:
             f"enable_validation={self.enable_validation}"
             ")"
         )
+

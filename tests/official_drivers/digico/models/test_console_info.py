@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.digico.models.console_info import (
 
 def test_default_values() -> None:
     """
-    Deve criar o objeto com os valores padrÃ£o.
+    Deve criar o objeto com os valores padrão.
     """
 
     info = ConsoleInfo()
@@ -36,7 +36,7 @@ def test_manufacturer_name() -> None:
 
 def test_family_name() -> None:
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     info = ConsoleInfo(family="Quantum Series")
@@ -56,7 +56,7 @@ def test_model_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar uma representaÃ§Ã£o textual vÃ¡lida.
+    Deve gerar uma representação textual válida.
     """
 
     info = ConsoleInfo(
@@ -105,7 +105,7 @@ def test_model_type() -> None:
 
 def test_methods_return_expected_values() -> None:
     """
-    Os mÃ©todos devem retornar os mesmos valores dos atributos.
+    Os métodos devem retornar os mesmos valores dos atributos.
     """
 
     info = ConsoleInfo(
@@ -187,3 +187,4 @@ def test_model_name_return_type() -> None:
     info = ConsoleInfo()
 
     assert isinstance(info.model_name(), str)
+

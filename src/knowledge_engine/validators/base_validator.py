@@ -75,3 +75,4 @@ class BaseValidator(ABC):
         Representação textual do validador.
         """
         return self.name
+

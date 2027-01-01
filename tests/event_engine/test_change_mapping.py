@@ -206,3 +206,4 @@ def test_to_dict() -> None:
         == "Mudança de ganho."
     )
 
+

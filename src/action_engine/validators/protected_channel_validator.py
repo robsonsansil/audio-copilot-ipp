@@ -122,3 +122,4 @@ class ProtectedChannelValidator(Validator):
             f"{self.__class__.__name__}"
             f"(protected_channels={len(self._protected_channels)})"
         )
+

@@ -71,3 +71,4 @@ class TestDiscovery:
         assert "Discovery" in representation
         assert "192.168.1.0/24" in representation
         assert "UDP" in representation
+

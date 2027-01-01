@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Device Discovery Engine
@@ -43,6 +43,7 @@ SUPPORTED_SCAN_MODES = (
     "periodic",
     "on_demand",
 )
+
 
 
 

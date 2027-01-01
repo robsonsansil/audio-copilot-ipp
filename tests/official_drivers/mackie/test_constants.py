@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -33,7 +33,7 @@ def test_plugin_name() -> None:
 
 def test_plugin_version() -> None:
     """
-    Deve possuir a versÃ£o inicial correta.
+    Deve possuir a versão inicial correta.
     """
 
     assert PLUGIN_VERSION == "1.0.0"
@@ -41,7 +41,7 @@ def test_plugin_version() -> None:
 
 def test_supported_families() -> None:
     """
-    Deve possuir a famÃ­lia suportada.
+    Deve possuir a família suportada.
     """
 
     assert SUPPORTED_FAMILIES == (
@@ -51,7 +51,8 @@ def test_supported_families() -> None:
 
 def test_supported_families_type() -> None:
     """
-    A lista de famÃ­lias deve ser uma tupla.
+    A lista de famílias deve ser uma tupla.
     """
 
     assert isinstance(SUPPORTED_FAMILIES, tuple)
+

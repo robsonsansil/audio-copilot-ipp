@@ -76,3 +76,4 @@ class ConsoleFamily(Enum):
         """
 
         return self.value
+

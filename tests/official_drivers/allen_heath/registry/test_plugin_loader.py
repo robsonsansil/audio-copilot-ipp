@@ -111,3 +111,4 @@ def test_repr_contains_class_name() -> None:
     representation = repr(loader)
 
     assert "AllenHeathPluginLoader" in representation
+

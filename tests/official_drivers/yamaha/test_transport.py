@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for YamahaTransport.
 """
 
@@ -63,3 +63,4 @@ def test_repr():
     )
 
     assert repr(transport) == expected
+

@@ -35,3 +35,4 @@ class CompressionIssue:
             f"{self.title}: "
             f"{self.description}"
         )
+

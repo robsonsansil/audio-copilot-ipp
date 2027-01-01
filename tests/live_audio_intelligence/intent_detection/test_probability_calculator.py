@@ -97,3 +97,4 @@ def test_repr():
 
     assert repr(calculator) == "ProbabilityCalculator()"
 
+

@@ -29,3 +29,4 @@ class QueueEmptyError(QueueError):
     Exceção lançada quando uma operação exige uma Action disponível,
     mas a fila encontra-se vazia.
     """
+

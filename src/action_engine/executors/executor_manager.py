@@ -84,3 +84,4 @@ class ExecutorManager:
             f"{self.__class__.__name__}"
             f"(executors={len(self._executors)})"
         )
+

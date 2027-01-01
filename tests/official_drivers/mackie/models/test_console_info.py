@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.mackie.models.console_info import (
 
 def test_default_values() -> None:
     """
-    Deve inicializar os valores padrÃ£o corretamente.
+    Deve inicializar os valores padrão corretamente.
     """
 
     info = ConsoleInfo()
@@ -36,7 +36,7 @@ def test_manufacturer_name() -> None:
 
 def test_family_name() -> None:
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     info = ConsoleInfo(family="DL Series")
@@ -56,7 +56,7 @@ def test_model_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar a representaÃ§Ã£o textual corretamente.
+    Deve gerar a representação textual corretamente.
     """
 
     info = ConsoleInfo(
@@ -71,3 +71,4 @@ def test_repr() -> None:
         "family='DL Series', "
         "model='DL32S')"
     )
+

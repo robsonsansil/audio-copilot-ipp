@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Coleção canônica de capabilities suportadas por um Official Driver Plugin.
 
@@ -213,6 +213,7 @@ class OfficialCapabilities:
             f"items=[{names}])"
 
         )
+
 
 
 

@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for IntegrationStatistics.
 
@@ -207,4 +207,5 @@ def test_repr() -> None:
         "cancelled=0)"
 
     )
+
 

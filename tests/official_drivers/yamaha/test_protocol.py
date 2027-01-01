@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -18,7 +18,7 @@ from src.official_drivers.yamaha.protocol import (
 
 def test_default_values() -> None:
     """
-    Deve criar o protocolo com os valores padrÃ£o.
+    Deve criar o protocolo com os valores padrão.
     """
 
     protocol = YamahaProtocol()
@@ -40,7 +40,7 @@ def test_protocol_name() -> None:
 
 def test_protocol_version() -> None:
     """
-    Deve retornar a versÃ£o do protocolo.
+    Deve retornar a versão do protocolo.
     """
 
     protocol = YamahaProtocol()
@@ -50,7 +50,7 @@ def test_protocol_version() -> None:
 
 def test_is_supported() -> None:
     """
-    Deve indicar que o protocolo Ã© suportado.
+    Deve indicar que o protocolo é suportado.
     """
 
     protocol = YamahaProtocol()
@@ -60,7 +60,7 @@ def test_is_supported() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar a representaÃ§Ã£o textual correta.
+    Deve gerar a representação textual correta.
     """
 
     protocol = YamahaProtocol()
@@ -71,3 +71,4 @@ def test_repr() -> None:
         f"protocol='{DEFAULT_PROTOCOL}', "
         "version='1.0')"
     )
+

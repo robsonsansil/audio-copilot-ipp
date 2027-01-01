@@ -38,3 +38,4 @@ class PluginInitializationError(PluginError):
     Exceção lançada quando ocorre uma falha durante a
     inicialização de um Console Driver Plugin.
     """
+

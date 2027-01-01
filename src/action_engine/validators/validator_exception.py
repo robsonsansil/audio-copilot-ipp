@@ -27,3 +27,4 @@ class ValidatorError(Exception):
         Retorna uma representação textual da exceção.
         """
         return f"{self.__class__.__name__}({self.args!r})"
+

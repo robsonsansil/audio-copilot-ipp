@@ -50,3 +50,4 @@ class LowPassFilter:
         self.enabled = False
         self.frequency = 22000.0
 
+

@@ -89,3 +89,4 @@ class KnowledgeManager:
     def __repr__(self) -> str:
         """Representação textual."""
         return "KnowledgeManager()"
+

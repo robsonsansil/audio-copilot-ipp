@@ -54,3 +54,4 @@ class EqualizationEngine:
         """
 
         return self._analyzer.analyze(channel)
+

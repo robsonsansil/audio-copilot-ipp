@@ -172,3 +172,4 @@ class EqRule(MixerRule):
                 channel=channel.index,
             )
 
+

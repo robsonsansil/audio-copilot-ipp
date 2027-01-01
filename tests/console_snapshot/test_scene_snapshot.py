@@ -501,3 +501,4 @@ def test_instance() -> None:
         SceneSnapshot,
     )
 
+

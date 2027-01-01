@@ -55,3 +55,4 @@ class DiscoveryResult:
             f"success={self.success}, "
             f"discovery_id='{self.discovery_id}')"
         )
+

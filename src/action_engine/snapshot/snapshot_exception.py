@@ -35,3 +35,4 @@ class SnapshotCreationError(SnapshotError):
     Exceção lançada quando ocorre uma falha durante a criação
     de um Snapshot.
     """
+

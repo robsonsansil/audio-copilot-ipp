@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -225,4 +225,5 @@ def test_repr():
     assert "failed_jobs=1" in representation
 
     assert "cancelled_jobs=1" in representation
+
 

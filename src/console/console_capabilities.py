@@ -77,3 +77,4 @@ class ConsoleCapabilities:
             self.supports_websocket
             or self.supports_remote_control
         )
+

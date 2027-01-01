@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -46,5 +46,6 @@ class Capabilities:
             f"aes67={self.supports_aes67}, "
             f"usb_recording={self.supports_usb_recording})"
         )
+
 
 

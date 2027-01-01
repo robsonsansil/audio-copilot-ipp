@@ -74,3 +74,4 @@ class ConnectionManager:
         Representação textual do ConnectionManager.
         """
         return f"{self.__class__.__name__}()"
+

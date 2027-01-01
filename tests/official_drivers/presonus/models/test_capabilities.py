@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -106,3 +106,4 @@ def test_repr() -> None:
         "supports_recording=False, "
         "supports_remote_control=False)"
     )
+

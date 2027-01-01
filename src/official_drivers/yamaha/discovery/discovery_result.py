@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -19,13 +19,13 @@ class DiscoveryResult:
     """
     Resultado da descoberta de uma console Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial esta classe atua apenas como
-    um contÃªiner de informaÃ§Ãµes bÃ¡sicas da console
+    Nesta implementação inicial esta classe atua apenas como
+    um contêiner de informações básicas da console
     descoberta.
 
-    Futuramente poderÃ¡ armazenar informaÃ§Ãµes adicionais,
-    como capacidades, versÃ£o de firmware, protocolo,
-    latÃªncia, estado da conexÃ£o e demais metadados.
+    Futuramente poderá armazenar informações adicionais,
+    como capacidades, versão de firmware, protocolo,
+    latência, estado da conexão e demais metadados.
     """
 
     manufacturer: str = MANUFACTURER
@@ -50,5 +50,6 @@ class DiscoveryResult:
             f"model='{self.model}', "
             f"ip='{self.ip_address}')"
         )
+
 
 

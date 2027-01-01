@@ -123,3 +123,4 @@ def test_multiple_validations_are_independent() -> None:
     assert validator.result.is_valid is True
     assert validator.result.error_count == 0
 
+

@@ -73,3 +73,4 @@ class TestConnectionResult:
             "success=True, "
             "connection_id='abc-123')"
         )
+

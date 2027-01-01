@@ -36,3 +36,4 @@ class DecisionReason:
         if self.has_description:
             return f"{self.title}: {self.description}"
         return self.title
+

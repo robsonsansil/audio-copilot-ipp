@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -119,6 +119,7 @@ class SD(SDBase):
             f"model='{self.model}')"
 
         )
+
 
 
 

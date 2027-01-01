@@ -100,3 +100,4 @@ class ChannelClassifier:
             if unicodedata.category(c) != "Mn"
         )
 
+

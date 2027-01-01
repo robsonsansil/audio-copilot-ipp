@@ -62,3 +62,4 @@ class HPFExecutor(Executor):
         Representação textual do executor.
         """
         return f"{self.__class__.__name__}()"
+

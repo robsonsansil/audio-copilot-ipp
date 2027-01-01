@@ -121,3 +121,4 @@ def test_instance() -> None:
         ConsoleInfo,
     )
 
+

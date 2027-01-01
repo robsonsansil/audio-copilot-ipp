@@ -245,3 +245,4 @@ class MonitoringAPI:
         return (
             self.history.size
         )
+

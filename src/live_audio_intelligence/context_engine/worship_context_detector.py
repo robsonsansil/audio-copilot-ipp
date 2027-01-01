@@ -80,3 +80,4 @@ class WorshipContextDetector:
             "WorshipContextDetector("
             f"context_type='{self.CONTEXT_TYPE}')"
         )
+

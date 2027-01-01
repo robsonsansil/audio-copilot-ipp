@@ -409,3 +409,4 @@ def test_default_message() -> None:
         == ""
     )
 
+

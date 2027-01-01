@@ -83,3 +83,4 @@ class ExecutiveSummary:
         )
 
         return "\n".join(lines)
+

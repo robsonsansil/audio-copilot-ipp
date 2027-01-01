@@ -62,3 +62,4 @@ class SafetyResult:
             f"(rule={self.rule.name}, "
             f"message={self.message})"
         )
+

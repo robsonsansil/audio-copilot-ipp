@@ -85,3 +85,4 @@ class ConformityScore:
         return self._calculate_score(
             checks,
         )
+

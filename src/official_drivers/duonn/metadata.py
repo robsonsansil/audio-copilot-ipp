@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -57,4 +57,5 @@ __all__ = [
     "DuonnMetadata",
     "DUONN_METADATA",
 ]
+
 

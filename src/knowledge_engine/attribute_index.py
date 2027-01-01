@@ -28,3 +28,4 @@ class AttributeIndex(BaseIndex):
         Retorna as chaves dos atributos da entrada.
         """
         return list(entry.attributes.keys())
+

@@ -180,3 +180,4 @@ def test_review_equalization():
         == "Revise toda a configuração da equalização."
     )
 
+

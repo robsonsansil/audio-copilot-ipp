@@ -217,3 +217,4 @@ class HistoryRepository:
         return iter(
             self.records
         )
+

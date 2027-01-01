@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -127,6 +127,7 @@ class ConsoleInfo:
             f"model='{self.model}')"
 
         )
+
 
 
 

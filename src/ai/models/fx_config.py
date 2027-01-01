@@ -153,3 +153,4 @@ class FXConfig:
             peak=data.get("peak", -120.0),
         )
 
+

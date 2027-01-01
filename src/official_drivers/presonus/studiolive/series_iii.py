@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -115,6 +115,7 @@ class SeriesIII(StudioLiveBase):
             f"model='{self.model}')"
 
         )
+
 
 
 

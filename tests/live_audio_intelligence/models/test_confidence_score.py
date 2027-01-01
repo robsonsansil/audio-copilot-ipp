@@ -111,3 +111,4 @@ def test_repr():
     assert "92.50" in representation
     assert "2" in representation
 
+

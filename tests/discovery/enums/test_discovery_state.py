@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Audio Copilot
@@ -54,3 +54,4 @@ def test_str_returns_value() -> None:
 
     assert str(DiscoveryState.SCANNING) == "scanning"
     assert str(DiscoveryState.COMPLETED) == "completed"
+

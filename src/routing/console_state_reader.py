@@ -132,3 +132,4 @@ class ConsoleStateReader:
             console.capabilities
             .supports_remote_control
         )
+

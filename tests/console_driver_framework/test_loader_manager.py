@@ -75,3 +75,4 @@ class TestLoaderManager:
         manager = LoaderManager()
 
         assert repr(manager) == "LoaderManager()"
+

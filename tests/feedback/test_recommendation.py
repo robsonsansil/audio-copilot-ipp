@@ -100,3 +100,4 @@ def test_two_recommendations_are_equal():
     assert recommendation1 == recommendation2
 
 
+

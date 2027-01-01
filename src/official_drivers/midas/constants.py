@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -18,5 +18,6 @@ SUPPORTED_FAMILIES = (
     "Heritage Series",
     "MR Series",
 )
+
 
 

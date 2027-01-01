@@ -146,3 +146,4 @@ def test_detect_none_snapshot() -> None:
         console is None
     )
 
+

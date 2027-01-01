@@ -126,3 +126,4 @@ class MonitoringLoop:
         self._scheduler.next_cycle(
             now,
         )
+

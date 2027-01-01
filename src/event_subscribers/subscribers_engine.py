@@ -204,3 +204,4 @@ class SubscribersEngine:
         self.dispatcher.clear()
 
         self.statistics.reset()
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,7 +17,7 @@ from src.official_drivers.duonn.constants import (
 
 def test_default_values():
     """
-    Verifica os valores padrÃ£o.
+    Verifica os valores padrão.
     """
 
     base = AtriumBase()
@@ -28,7 +28,7 @@ def test_default_values():
 
 def test_family_name():
     """
-    Verifica o mÃ©todo family_name().
+    Verifica o método family_name().
     """
 
     base = AtriumBase()
@@ -38,7 +38,7 @@ def test_family_name():
 
 def test_supports_remote_control():
     """
-    Verifica o mÃ©todo supports_remote_control().
+    Verifica o método supports_remote_control().
     """
 
     base = AtriumBase()
@@ -48,7 +48,7 @@ def test_supports_remote_control():
 
 def test_supports_usb_recording():
     """
-    Verifica o mÃ©todo supports_usb_recording().
+    Verifica o método supports_usb_recording().
     """
 
     base = AtriumBase()
@@ -58,7 +58,7 @@ def test_supports_usb_recording():
 
 def test_repr():
     """
-    Verifica a representaÃ§Ã£o textual.
+    Verifica a representação textual.
     """
 
     base = AtriumBase()
@@ -70,3 +70,4 @@ def test_repr():
     )
 
     assert repr(base) == expected
+

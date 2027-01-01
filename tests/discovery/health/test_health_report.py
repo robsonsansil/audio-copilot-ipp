@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -241,4 +241,5 @@ def test_repr() -> None:
     assert "healthy=True" in representation
 
     assert "Healthy" in representation
+
 

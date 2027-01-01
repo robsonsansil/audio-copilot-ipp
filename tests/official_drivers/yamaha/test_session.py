@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Official Driver Plugin
@@ -17,7 +17,7 @@ from src.official_drivers.yamaha.session import (
 
 def test_default_connection_instance() -> None:
     """
-    Deve criar automaticamente uma conexÃ£o.
+    Deve criar automaticamente uma conexão.
     """
 
     session = YamahaSession()
@@ -27,7 +27,7 @@ def test_default_connection_instance() -> None:
 
 def test_initial_state() -> None:
     """
-    Deve iniciar com a sessÃ£o inativa.
+    Deve iniciar com a sessão inativa.
     """
 
     session = YamahaSession()
@@ -37,7 +37,7 @@ def test_initial_state() -> None:
 
 def test_open_session() -> None:
     """
-    open() deve ativar a sessÃ£o.
+    open() deve ativar a sessão.
     """
 
     session = YamahaSession()
@@ -49,7 +49,7 @@ def test_open_session() -> None:
 
 def test_open_session_connects_automatically() -> None:
     """
-    open() deve conectar automaticamente caso necessÃ¡rio.
+    open() deve conectar automaticamente caso necessário.
     """
 
     session = YamahaSession()
@@ -64,7 +64,7 @@ def test_open_session_connects_automatically() -> None:
 
 def test_close_session() -> None:
     """
-    close() deve encerrar a sessÃ£o.
+    close() deve encerrar a sessão.
     """
 
     session = YamahaSession()
@@ -97,7 +97,7 @@ def test_plugin_name() -> None:
 
 def test_version() -> None:
     """
-    Deve retornar a versÃ£o do plugin.
+    Deve retornar a versão do plugin.
     """
 
     session = YamahaSession()
@@ -107,7 +107,7 @@ def test_version() -> None:
 
 def test_repr() -> None:
     """
-    __repr__ deve conter informaÃ§Ãµes bÃ¡sicas.
+    __repr__ deve conter informações básicas.
     """
 
     session = YamahaSession()
@@ -117,3 +117,4 @@ def test_repr() -> None:
     assert "YamahaSession" in text
     assert "active=False" in text
     assert "Yamaha" in text
+

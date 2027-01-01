@@ -5,12 +5,12 @@
 Implementar o Plugin Oficial do fabricante **Avid** para o
 Audio Copilot.
 
-Este Plugin deverÃ¡ seguir integralmente os contratos definidos pelo
+Este Plugin deverá seguir integralmente os contratos definidos pelo
 Console Driver Framework.
 
 ---
 
-## FamÃ­lias suportadas
+## Famílias suportadas
 
 - VENUE Series
 

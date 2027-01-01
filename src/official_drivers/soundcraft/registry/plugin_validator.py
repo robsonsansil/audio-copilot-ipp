@@ -27,3 +27,4 @@ class SoundcraftPluginValidator(PluginValidator):
 __all__ = [
     "SoundcraftPluginValidator",
 ]
+

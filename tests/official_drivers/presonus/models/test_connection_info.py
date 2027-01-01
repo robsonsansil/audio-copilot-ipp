@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.presonus.models.connection_info import (
 
 def test_default_ip_address() -> None:
     """
-    Deve iniciar com endereÃ§o IP vazio.
+    Deve iniciar com endereço IP vazio.
     """
 
     connection = ConnectionInfo()
@@ -44,7 +44,7 @@ def test_default_protocol() -> None:
 
 def test_address() -> None:
     """
-    Deve retornar o endereÃ§o IP.
+    Deve retornar o endereço IP.
     """
 
     connection = ConnectionInfo(ip_address="192.168.1.100")
@@ -54,7 +54,7 @@ def test_address() -> None:
 
 def test_connection_port() -> None:
     """
-    Deve retornar a porta de comunicaÃ§Ã£o.
+    Deve retornar a porta de comunicação.
     """
 
     connection = ConnectionInfo(port=53000)
@@ -74,7 +74,7 @@ def test_protocol_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar representaÃ§Ã£o textual da classe.
+    Deve gerar representação textual da classe.
     """
 
     connection = ConnectionInfo()
@@ -85,3 +85,4 @@ def test_repr() -> None:
         "port=0, "
         "protocol='')"
     )
+

@@ -20,3 +20,4 @@ from event_engine.change_rule import (
 ChangeMapping = (
     ChangeRule
 )
+

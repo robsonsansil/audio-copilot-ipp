@@ -247,3 +247,4 @@ def test_clear() -> None:
         not pipeline.has_events
     )
 
+

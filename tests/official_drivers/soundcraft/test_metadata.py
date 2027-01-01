@@ -165,3 +165,4 @@ def test_repr_contains_main_information() -> None:
         DEFAULT_PLUGIN_VERSION
         in representation
     )
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.duonn.models.connection_info import (
 
 def test_default_values():
     """
-    Verifica os valores padrÃ£o.
+    Verifica os valores padrão.
     """
 
     connection = ConnectionInfo()
@@ -26,7 +26,7 @@ def test_default_values():
 
 def test_address():
     """
-    Verifica o mÃ©todo address().
+    Verifica o método address().
     """
 
     connection = ConnectionInfo(
@@ -38,7 +38,7 @@ def test_address():
 
 def test_connection_port():
     """
-    Verifica o mÃ©todo connection_port().
+    Verifica o método connection_port().
     """
 
     connection = ConnectionInfo(
@@ -50,7 +50,7 @@ def test_connection_port():
 
 def test_protocol_name():
     """
-    Verifica o mÃ©todo protocol_name().
+    Verifica o método protocol_name().
     """
 
     connection = ConnectionInfo(
@@ -62,7 +62,7 @@ def test_protocol_name():
 
 def test_repr():
     """
-    Verifica a representaÃ§Ã£o textual.
+    Verifica a representação textual.
     """
 
     connection = ConnectionInfo(
@@ -79,3 +79,4 @@ def test_repr():
     )
 
     assert repr(connection) == expected
+

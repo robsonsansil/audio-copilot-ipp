@@ -67,3 +67,4 @@ class SnapshotManager:
         Representação textual do SnapshotManager.
         """
         return f"{self.__class__.__name__}()"
+

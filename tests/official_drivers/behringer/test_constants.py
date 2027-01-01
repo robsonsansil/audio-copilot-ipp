@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Behringer constants.
 """
 
@@ -98,3 +98,4 @@ def test_exports() -> None:
     }
 
     assert set(constants.__all__) == expected
+

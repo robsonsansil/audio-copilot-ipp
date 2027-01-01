@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -47,4 +47,5 @@ __all__ = [
     "SSLMetadata",
     "SSL_METADATA",
 ]
+
 

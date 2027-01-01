@@ -1,5 +1,5 @@
-﻿"""
-Testes para os exports pÃºblicos do Official Driver Framework.
+"""
+Testes para os exports públicos do Official Driver Framework.
 """
 
 from official_driver_framework import (
@@ -67,7 +67,7 @@ def test_capabilities_export():
 
 
 def test_imported_classes_are_instantiable():
-    """As classes exportadas devem ser utilizÃ¡veis."""
+    """As classes exportadas devem ser utilizáveis."""
 
     metadata = OfficialDriverMetadata(
         plugin_id="test.plugin",
@@ -96,7 +96,7 @@ def test_imported_classes_are_instantiable():
 
 
 def test_all_exports_exist():
-    """Todos os sÃ­mbolos pÃºblicos devem existir."""
+    """Todos os símbolos públicos devem existir."""
 
     import official_driver_framework as odf
 
@@ -114,3 +114,4 @@ def test_all_exports_exist():
     }
 
     assert expected.issubset(set(odf.__all__))
+

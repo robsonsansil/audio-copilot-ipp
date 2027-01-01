@@ -95,3 +95,4 @@ class TestAuditEntry:
         assert entry.id in representation
         assert "MUTE" in representation
 
+

@@ -112,3 +112,4 @@ class AudioBusDiscovery:
             self.total_buses()
             == 0
         )
+

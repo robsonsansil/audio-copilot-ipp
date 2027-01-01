@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Helpers utilizados pelos testes do Official Driver Framework.
 
@@ -141,6 +141,7 @@ def validate_plugin_contract(
     assert plugin.plugin_name in text
 
     assert plugin.version in text
+
 
 
 

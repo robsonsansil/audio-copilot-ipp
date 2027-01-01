@@ -55,3 +55,4 @@ class DetectionError(LiveAudioIntelligenceError):
 
 class APIUnavailableError(LiveAudioIntelligenceError):
     """Raised when the API is unavailable."""
+

@@ -86,3 +86,4 @@ class KnowledgeBridge:
     def __repr__(self) -> str:
         """Representação textual."""
         return "KnowledgeBridge()"
+

@@ -57,3 +57,4 @@ class Framework:
             f"name='{self.name}', "
             f"version='{self.version}')"
         )
+

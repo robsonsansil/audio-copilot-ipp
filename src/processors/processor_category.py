@@ -74,3 +74,4 @@ class ProcessorCategory(
         return (
             self.value
         )
+

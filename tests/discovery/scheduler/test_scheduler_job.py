@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for SchedulerJob.
 
@@ -267,4 +267,5 @@ def test_repr() -> None:
     assert "mode='periodic'" in text
 
     assert "enabled=True" in text
+
 

@@ -168,3 +168,4 @@ class AliasValidator(BaseValidator):
                 continue
 
             normalized.add(normalized_value)
+

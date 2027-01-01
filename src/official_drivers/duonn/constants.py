@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,5 +17,6 @@ SUPPORTED_FAMILIES = (
     "Atrium Series",
     "Axios Series",
 )
+
 
 

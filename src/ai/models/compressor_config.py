@@ -111,3 +111,4 @@ class CompressorConfig:
             makeup_gain=data.get("makeup_gain", 0.0),
         )
 
+

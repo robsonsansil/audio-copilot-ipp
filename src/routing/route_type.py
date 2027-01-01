@@ -146,3 +146,4 @@ class RouteType:
             value
             in cls.values()
         )
+

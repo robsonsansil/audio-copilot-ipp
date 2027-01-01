@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for LoaderResult.
 
@@ -197,4 +197,5 @@ def test_repr():
 
 
     assert repr(result) == expected
+
 

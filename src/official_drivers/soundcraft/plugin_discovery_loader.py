@@ -7,7 +7,7 @@ Soundcraft
 Plugin Discovery Loader.
 """
 
-from official_driver_framework.loader.plugin_discovery_loader import (
+from official_driver_framework.discovery.plugin_discovery_loader import (
     PluginDiscoveryLoader,
 )
 
@@ -33,3 +33,4 @@ class SoundcraftPluginDiscoveryLoader(
 __all__ = [
     "SoundcraftPluginDiscoveryLoader",
 ]
+

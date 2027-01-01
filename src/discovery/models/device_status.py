@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -141,6 +141,7 @@ class DeviceStatus:
             f"connection_state='{self.connection_state.value}')"
 
         )
+
 
 
 

@@ -171,3 +171,4 @@ def test_repr():
         == "VocalIntentDetector(intent_type='vocal_activity')"
     )
 
+

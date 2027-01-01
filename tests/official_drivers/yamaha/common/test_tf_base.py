@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -50,3 +50,4 @@ def test_repr():
     )
 
     assert repr(tf) == expected
+

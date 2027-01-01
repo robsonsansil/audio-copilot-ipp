@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -139,6 +139,7 @@ class DriverLoader:
             f"loaded={self.loaded})"
 
         )
+
 
 
 

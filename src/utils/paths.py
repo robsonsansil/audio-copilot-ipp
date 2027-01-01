@@ -25,3 +25,4 @@ IMAGES_DIR = RESOURCES_DIR / "images"
 
 THEMES_DIR = RESOURCES_DIR / "themes"
 
+

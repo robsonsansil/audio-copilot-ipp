@@ -270,3 +270,4 @@ def test_issue_severities():
     assert severidades["Makeup Gain excessivo."] == ValidationSeverity.WARNING
 
 
+

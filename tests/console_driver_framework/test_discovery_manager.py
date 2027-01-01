@@ -80,3 +80,4 @@ class TestDiscoveryManager:
         manager = DiscoveryManager()
 
         assert repr(manager) == "DiscoveryManager()"
+

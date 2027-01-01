@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Roland constants.
 """
 
@@ -28,7 +28,7 @@ def test_plugin_name() -> None:
 
 def test_plugin_version() -> None:
     """
-    Deve possuir a versÃ£o inicial correta.
+    Deve possuir a versão inicial correta.
     """
 
     assert PLUGIN_VERSION == "1.0.0"
@@ -44,7 +44,7 @@ def test_supported_families_type() -> None:
 
 def test_supported_families_count() -> None:
     """
-    Deve existir apenas uma famÃ­lia suportada inicialmente.
+    Deve existir apenas uma família suportada inicialmente.
     """
 
     assert len(SUPPORTED_FAMILIES) == 1
@@ -52,9 +52,10 @@ def test_supported_families_count() -> None:
 
 def test_supported_families_content() -> None:
     """
-    Deve conter a famÃ­lia V-Mixing Series.
+    Deve conter a família V-Mixing Series.
     """
 
     assert SUPPORTED_FAMILIES == (
         "V-Mixing Series",
     )
+

@@ -66,3 +66,4 @@ ALLEN_HEATH_METADATA = OfficialDriverMetadata(
 __all__ = [
     "ALLEN_HEATH_METADATA",
 ]
+

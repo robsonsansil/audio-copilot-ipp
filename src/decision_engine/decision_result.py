@@ -70,3 +70,4 @@ class DecisionResult:
             f"confidence={self.confidence:.2f}"
             ")"
         )
+

@@ -22,3 +22,4 @@ class Recommendation:
 
     action: str | None = None
 
+

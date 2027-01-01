@@ -72,3 +72,4 @@ def test_total_categories() -> None:
     )
 
 
+

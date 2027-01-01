@@ -65,3 +65,4 @@ class AuditExecutor:
             f"{self.__class__.__name__}"
             f"(manager={self._audit_manager.__class__.__name__})"
         )
+

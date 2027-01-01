@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Framework
@@ -156,3 +156,4 @@ def test_repr_contains_class_name() -> None:
     )
 
     assert "PluginLoader" in repr(loader)
+

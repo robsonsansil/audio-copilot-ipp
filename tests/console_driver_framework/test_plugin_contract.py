@@ -119,3 +119,4 @@ class TestPluginContract:
 
         assert plugin.connect() is None
         assert plugin.disconnect() is None
+

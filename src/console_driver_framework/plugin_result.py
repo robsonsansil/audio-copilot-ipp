@@ -54,3 +54,4 @@ class PluginResult:
             f"success={self.success}, "
             f"plugin_id='{self.plugin_id}')"
         )
+

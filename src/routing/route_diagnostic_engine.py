@@ -115,3 +115,4 @@ class RouteDiagnosticEngine:
         return len(
             self._analyzers,
         )
+

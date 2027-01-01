@@ -60,3 +60,4 @@ class TestMuteExecutor:
 
         assert repr(executor) == "MuteExecutor()"
 
+

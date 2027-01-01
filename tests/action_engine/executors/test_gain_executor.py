@@ -60,3 +60,4 @@ class TestGainExecutor:
 
         assert repr(executor) == "GainExecutor()"
 
+

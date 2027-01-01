@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -171,6 +171,7 @@ class HealthMonitor:
             f"reports={len(self.reports)})"
 
         )
+
 
 
 

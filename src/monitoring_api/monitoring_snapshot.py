@@ -149,3 +149,4 @@ class MonitoringSnapshot:
                 self.metadata
             ),
         )
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -165,6 +165,7 @@ class EngineStatistics:
             f"cancelled={self.cancelled})"
 
         )
+
 
 
 

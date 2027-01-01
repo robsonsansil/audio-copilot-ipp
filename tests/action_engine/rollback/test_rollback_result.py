@@ -62,3 +62,4 @@ class TestRollbackResult:
         assert "success=True" in representation
         assert "GainRollbackExecutor" in representation
 
+

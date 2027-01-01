@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -191,4 +191,5 @@ def test_should_have_expected_repr() -> None:
         "outputs=42)"
 
     )
+
 

@@ -135,3 +135,4 @@ class ConsoleModel:
             )
             == 0
         )
+

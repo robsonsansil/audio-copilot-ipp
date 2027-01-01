@@ -59,3 +59,4 @@ class SpectrumAnalyzer:
 
     def __repr__(self) -> str:
         return "SpectrumAnalyzer()"
+

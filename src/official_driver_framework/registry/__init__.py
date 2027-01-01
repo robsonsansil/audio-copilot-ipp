@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Framework
@@ -15,3 +15,4 @@ __all__ = [
     "PluginRegistry",
     "PluginValidator",
 ]
+

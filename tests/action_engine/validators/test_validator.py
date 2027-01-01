@@ -71,3 +71,4 @@ def test_validator_is_abstract() -> None:
     with pytest.raises(TypeError):
         Validator()
 
+

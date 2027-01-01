@@ -56,3 +56,4 @@ def test_repr() -> None:
     assert "ValidatorError" in representation
     assert "Validation failed." in representation
 
+

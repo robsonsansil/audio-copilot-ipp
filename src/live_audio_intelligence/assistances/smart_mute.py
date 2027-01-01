@@ -61,3 +61,4 @@ class SmartMute:
 
     def __repr__(self) -> str:
         return "SmartMute()"
+

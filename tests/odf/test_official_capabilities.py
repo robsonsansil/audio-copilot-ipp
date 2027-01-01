@@ -1,5 +1,5 @@
-﻿"""
-Testes unitÃ¡rios para official_driver_framework.official_capabilities.
+"""
+Testes unitários para official_driver_framework.official_capabilities.
 """
 
 from official_driver_framework.official_capabilities import OfficialCapabilities
@@ -189,3 +189,4 @@ def test_repr():
     assert "dca" in representation
     assert "groups" in representation
     assert "recording" in representation
+

@@ -129,3 +129,4 @@ def test_action_plan_instances_are_independent() -> None:
     assert plan1.actions == ()
     assert plan2.actions == ()
 
+

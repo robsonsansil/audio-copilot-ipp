@@ -91,3 +91,4 @@ def test_exception_message_is_preserved(exception_class):
 
     assert str(exception) == message
 
+

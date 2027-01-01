@@ -7,7 +7,7 @@ Soundcraft
 Tests for Plugin Discovery Loader.
 """
 
-from official_driver_framework.loader.plugin_discovery_loader import (
+from official_driver_framework.discovery.plugin_discovery_loader import (
     PluginDiscoveryLoader,
 )
 
@@ -69,3 +69,4 @@ def test_repr_contains_class_name() -> None:
         "SoundcraftPluginDiscoveryLoader"
         in representation
     )
+

@@ -156,3 +156,4 @@ class MetricsSnapshot:
         self.timestamp = (
             datetime.now()
         )
+

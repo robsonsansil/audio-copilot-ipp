@@ -62,3 +62,4 @@ class Equalizer:
         """
         self.enabled = False
 
+

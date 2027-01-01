@@ -120,3 +120,4 @@ class HardwareProfile:
         return (
             self.midi_ports > 0
         )
+

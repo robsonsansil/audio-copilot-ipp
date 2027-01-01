@@ -157,3 +157,4 @@ class SubscriberResult:
         self.finished_at = (
             datetime.now()
         )
+

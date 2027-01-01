@@ -256,3 +256,4 @@ def test_event_has_changes() -> None:
         event.has_changes
     )
 
+

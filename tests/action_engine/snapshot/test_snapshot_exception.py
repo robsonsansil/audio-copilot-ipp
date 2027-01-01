@@ -75,3 +75,4 @@ class TestSnapshotCreationError:
         with pytest.raises(SnapshotCreationError):
             raise SnapshotCreationError("Snapshot creation failed.")
 
+

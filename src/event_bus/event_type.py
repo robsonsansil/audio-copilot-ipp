@@ -159,3 +159,4 @@ class EventType(
     SUBSCRIBER_REMOVED = (
         "subscriber_removed"
     )
+

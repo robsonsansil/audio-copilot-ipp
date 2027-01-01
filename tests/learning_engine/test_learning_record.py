@@ -137,3 +137,4 @@ def test_learning_record_repr() -> None:
     assert "preferred_gain" in representation
     assert "-3 dB" in representation
 
+

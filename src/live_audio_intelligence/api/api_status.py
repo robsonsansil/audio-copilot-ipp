@@ -49,3 +49,4 @@ class APIStatus:
         Returns whether intelligent assistances are active.
         """
         return self.assisting
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -275,4 +275,5 @@ def test_repr() -> None:
     assert "monitoring=False" in representation
 
     assert "reports=1" in representation
+
 

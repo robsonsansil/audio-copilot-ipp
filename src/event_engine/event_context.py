@@ -92,3 +92,4 @@ class EventContext:
         self.destination = ""
 
         self.target = ""
+

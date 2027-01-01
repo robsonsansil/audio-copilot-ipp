@@ -48,3 +48,4 @@ class EventAggregator:
         return list(
             events
         )
+

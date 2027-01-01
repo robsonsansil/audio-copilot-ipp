@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Official Driver Plugin
@@ -85,7 +85,7 @@ def test_should_return_plugin_name() -> None:
 
 def test_should_return_version() -> None:
     """
-    Deve retornar a versÃ£o do plugin.
+    Deve retornar a versão do plugin.
     """
 
     events = YamahaEvents()
@@ -95,7 +95,7 @@ def test_should_return_version() -> None:
 
 def test_should_have_string_representation() -> None:
     """
-    Deve possuir representaÃ§Ã£o textual.
+    Deve possuir representação textual.
     """
 
     events = YamahaEvents()
@@ -105,3 +105,4 @@ def test_should_have_string_representation() -> None:
     assert "YamahaEvents" in representation
     assert "manufacturer='Yamaha'" in representation
     assert "running=False" in representation
+

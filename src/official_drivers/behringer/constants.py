@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -41,7 +41,7 @@ PORT: Final[int | None] = DEFAULT_PORT
 TIMEOUT_SECONDS: Final[float] = DEFAULT_TIMEOUT_SECONDS
 
 # =============================================================================
-# FamÃ­lias
+# Famílias
 # =============================================================================
 
 SUPPORTED_FAMILIES: Final[tuple[str, ...]] = (
@@ -61,7 +61,7 @@ SUPPORTED_MODELS: Final[tuple[str, ...]] = (
 )
 
 # =============================================================================
-# Exports pÃºblicos
+# Exports públicos
 # =============================================================================
 
 __all__ = [
@@ -76,4 +76,5 @@ __all__ = [
     "SUPPORTED_PROTOCOLS",
     "TIMEOUT_SECONDS",
 ]
+
 

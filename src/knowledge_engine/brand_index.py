@@ -25,3 +25,4 @@ class BrandIndex(BaseIndex):
         Retorna o fabricante da entrada.
         """
         return [entry.brand]
+

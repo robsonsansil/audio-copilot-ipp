@@ -204,3 +204,4 @@ class GeneralDiagnostic:
             "priorities": priorities,
             "report": report,
         }
+

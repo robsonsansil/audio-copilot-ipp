@@ -257,3 +257,4 @@ def test_recommended_gate_configuration():
     assert "Depth muito elevada." not in problemas
 
 
+

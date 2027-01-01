@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -227,6 +227,7 @@ class DeviceRegistry:
             f"devices={len(self.devices)})"
 
         )
+
 
 
 

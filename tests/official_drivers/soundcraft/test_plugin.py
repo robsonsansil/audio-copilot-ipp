@@ -254,3 +254,4 @@ def test_repr() -> None:
     assert plugin.plugin_name in representation
     assert plugin.version in representation
     assert "loaded=False" in representation
+

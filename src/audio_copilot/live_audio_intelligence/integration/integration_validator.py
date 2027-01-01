@@ -97,3 +97,4 @@ class IntegrationValidator:
             raise ConfigurationError(
                 "'metadata' deve ser um dicionário."
             )
+

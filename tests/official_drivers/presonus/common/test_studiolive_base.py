@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -77,3 +77,4 @@ def test_repr() -> None:
         "manufacturer='PreSonus', "
         "family='StudioLive Series')"
     )
+

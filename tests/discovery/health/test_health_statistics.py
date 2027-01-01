@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for HealthStatistics.
 
@@ -217,4 +217,5 @@ def test_repr():
         "checks_performed=12)"
 
     )
+
 

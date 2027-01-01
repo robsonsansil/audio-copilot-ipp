@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -145,4 +145,5 @@ def test_repr() -> None:
         f"version='{MODULE_VERSION}')"
 
     )
+
 

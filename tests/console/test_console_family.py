@@ -190,3 +190,4 @@ def test_enum_quantity() -> None:
         == 13
     )
 
+

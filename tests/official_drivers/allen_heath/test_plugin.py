@@ -196,3 +196,4 @@ def test_repr() -> None:
     assert "AllenHeathPlugin" in representation
     assert "allen_heath" in representation
     assert "Allen & Heath Official Driver Plugin" in representation
+

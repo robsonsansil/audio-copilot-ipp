@@ -96,3 +96,4 @@ def test_capabilities_are_immutable():
     with pytest.raises(FrozenInstanceError):
         capabilities.analyze = False
 
+

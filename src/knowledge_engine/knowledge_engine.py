@@ -160,3 +160,4 @@ class KnowledgeEngine:
         """
 
         self.manager.clear()
+

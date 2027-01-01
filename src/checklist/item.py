@@ -40,3 +40,4 @@ class ChecklistItem:
     def is_success(self) -> bool:
         return self.level == ChecklistLevel.SUCCESS
 
+

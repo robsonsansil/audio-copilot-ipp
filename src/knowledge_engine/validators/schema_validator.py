@@ -128,3 +128,4 @@ class SchemaValidator(BaseValidator):
             )
 
         return self.result
+

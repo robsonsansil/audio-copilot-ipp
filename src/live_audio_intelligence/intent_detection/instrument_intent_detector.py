@@ -86,3 +86,4 @@ class InstrumentIntentDetector:
             "InstrumentIntentDetector("
             f"intent_type={self.INTENT_TYPE!r})"
         )
+

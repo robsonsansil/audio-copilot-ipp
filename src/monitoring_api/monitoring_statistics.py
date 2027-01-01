@@ -264,3 +264,4 @@ class MonitoringStatistics:
                 self.created_at
             ),
         )
+

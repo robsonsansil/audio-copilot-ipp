@@ -110,3 +110,4 @@ class ChecklistResult:
         """
         self.items.clear()
 
+

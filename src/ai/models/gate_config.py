@@ -109,3 +109,4 @@ class GateConfig:
             depth=data.get("depth", 80.0),
         )
 
+

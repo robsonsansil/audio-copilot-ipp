@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for DriverResolver.
 
@@ -133,4 +133,5 @@ def test_repr() -> None:
 
 
     assert repr(resolver) == "DriverResolver(resolved=False)"
+
 

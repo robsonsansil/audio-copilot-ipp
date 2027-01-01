@@ -39,3 +39,4 @@ class SynchronizationState(
     ERROR = (
         "error"
     )
+

@@ -160,3 +160,4 @@ def test_keep_different_events() -> None:
         == 2
     )
 
+

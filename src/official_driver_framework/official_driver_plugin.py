@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Framework
@@ -269,3 +269,4 @@ class OfficialDriverPlugin(ABC):
 __all__ = [
     "OfficialDriverPlugin",
 ]
+

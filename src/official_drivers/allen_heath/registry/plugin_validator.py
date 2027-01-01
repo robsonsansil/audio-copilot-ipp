@@ -16,7 +16,7 @@ class AllenHeathPluginValidator(PluginValidator):
     """
     Validador do Plugin Oficial da Allen & Heath.
 
-    EspecializaÃ§Ã£o do PluginValidator do
+    Especialização do PluginValidator do
     Official Driver Framework.
     """
 
@@ -26,3 +26,4 @@ class AllenHeathPluginValidator(PluginValidator):
 __all__ = [
     "AllenHeathPluginValidator",
 ]
+

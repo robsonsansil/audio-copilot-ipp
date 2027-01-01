@@ -168,3 +168,4 @@ DM3_D = ConsoleModel(
     manufacturer=Manufacturer.YAMAHA,
     family=ConsoleFamily.DM,
 )
+

@@ -247,3 +247,4 @@ class MonitoringCore:
         """
 
         self._lifecycle.reset()
+

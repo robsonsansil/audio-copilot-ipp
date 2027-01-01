@@ -23,3 +23,4 @@ class SearchStatistics:
 
     search_count: int
     last_result_count: int
+

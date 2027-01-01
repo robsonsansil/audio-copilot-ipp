@@ -126,3 +126,4 @@ class ConsoleRepository:
         return len(
             self._consoles,
         )
+

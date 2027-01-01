@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Framework
@@ -16,7 +16,7 @@ from official_driver_framework.templates.network_plugin import (
 
 class ManufacturerPlugin(NetworkDriverPlugin):
     """
-    ImplementaÃ§Ã£o padrÃ£o de um Plugin Oficial.
+    Implementação padrão de um Plugin Oficial.
 
     Pode ser utilizada pela maioria dos fabricantes.
     """
@@ -28,17 +28,17 @@ class ManufacturerPlugin(NetworkDriverPlugin):
         super().__init__(metadata=metadata)
 
     # ---------------------------------------------------------
-    # Ciclo de vida padrÃ£o
+    # Ciclo de vida padrão
     # ---------------------------------------------------------
 
     def _do_load(self) -> None:
         """
-        InicializaÃ§Ã£o padrÃ£o.
+        Inicialização padrão.
         """
 
     def _do_unload(self) -> None:
         """
-        FinalizaÃ§Ã£o padrÃ£o.
+        Finalização padrão.
         """
 
     def __repr__(self) -> str:
@@ -56,4 +56,5 @@ class ManufacturerPlugin(NetworkDriverPlugin):
 __all__ = [
     "ManufacturerPlugin",
 ]
+
 

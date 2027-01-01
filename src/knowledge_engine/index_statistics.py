@@ -76,3 +76,4 @@ class IndexStatistics:
             f"entries={self.entry_count}"
             ")"
         )
+

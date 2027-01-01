@@ -195,3 +195,4 @@ class TemplateService:
 
         return len(self.get_all())
 
+

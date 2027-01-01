@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Device Discovery Engine
@@ -117,3 +117,4 @@ def test_repr():
         "endpoint='10.0.0.10:10024', "
         "connection_state='connected')"
     )
+

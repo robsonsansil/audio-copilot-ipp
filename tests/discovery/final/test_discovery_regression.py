@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -305,4 +305,5 @@ def test_integration_repr_regression() -> None:
         "integrated=False)"
 
     )
+
 

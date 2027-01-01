@@ -75,3 +75,4 @@ class DiscoveryManager:
         Representação textual do DiscoveryManager.
         """
         return f"{self.__class__.__name__}()"
+

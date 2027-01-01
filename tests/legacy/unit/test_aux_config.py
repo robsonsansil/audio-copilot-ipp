@@ -235,3 +235,4 @@ class TestAuxConfig:
         assert aux.peak == -120.0
 
 
+

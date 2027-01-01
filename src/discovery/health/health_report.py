@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -137,6 +137,7 @@ class HealthReport:
             f"message='{self.message}')"
 
         )
+
 
 
 

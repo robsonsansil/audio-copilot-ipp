@@ -210,3 +210,4 @@ class ConsoleSnapshot:
         return len(
             self.scenes
         )
+

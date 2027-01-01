@@ -220,3 +220,4 @@ class MetricCategory(
             self
             == MetricCategory.LATENCY
         )
+

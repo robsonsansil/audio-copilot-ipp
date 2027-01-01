@@ -187,3 +187,4 @@ class MonitoringQuery:
                 self.filters
             ),
         )
+

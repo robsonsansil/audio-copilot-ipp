@@ -94,3 +94,4 @@ class AssistanceManager:
             "AssistanceManager("
             f"assistances={len(self._assistances)})"
         )
+

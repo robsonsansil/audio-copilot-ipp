@@ -649,3 +649,4 @@ def test_report_contains_recommendations():
 
     assert "recommendations" in result["report"]
 
+

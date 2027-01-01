@@ -85,3 +85,4 @@ def test_total_number_of_modes() -> None:
     """
     assert len(SafetyMode) == 5
 
+

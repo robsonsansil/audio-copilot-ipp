@@ -38,3 +38,4 @@ class AssistanceResult:
             f"success={self.success}, "
             f"message={self.message!r})"
         )
+

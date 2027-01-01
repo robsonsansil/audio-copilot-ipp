@@ -63,3 +63,4 @@ class Heartbeat:
         self._status.last_heartbeat = (
             datetime.now()
         )
+

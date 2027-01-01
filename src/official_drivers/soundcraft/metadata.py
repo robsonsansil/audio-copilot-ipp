@@ -52,3 +52,4 @@ SOUNDCRAFT_METADATA = OfficialDriverMetadata(
 __all__ = [
     "SOUNDCRAFT_METADATA",
 ]
+

@@ -65,3 +65,4 @@ def test_repr_contains_class_name():
 
     assert "IndexEntry" in repr(entry)
 
+

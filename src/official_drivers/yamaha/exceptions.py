@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -10,20 +10,20 @@ Exceptions.
 
 class YamahaError(Exception):
     """
-    ExceÃ§Ã£o base do Official Driver Plugin da Yamaha.
+    Exceção base do Official Driver Plugin da Yamaha.
     """
 
 
 class YamahaConnectionError(YamahaError):
     """
-    Erro relacionado ao estabelecimento ou manutenÃ§Ã£o
-    da conexÃ£o com a console Yamaha.
+    Erro relacionado ao estabelecimento ou manutenção
+    da conexão com a console Yamaha.
     """
 
 
 class YamahaProtocolError(YamahaError):
     """
-    Erro relacionado ao protocolo de comunicaÃ§Ã£o
+    Erro relacionado ao protocolo de comunicação
     utilizado pelas consoles Yamaha.
     """
 
@@ -37,22 +37,23 @@ class YamahaDiscoveryError(YamahaError):
 
 class YamahaAuthenticationError(YamahaError):
     """
-    Erro relacionado ao processo de autenticaÃ§Ã£o
+    Erro relacionado ao processo de autenticação
     com a console Yamaha.
     """
 
 
 class YamahaTimeoutError(YamahaError):
     """
-    Erro causado por timeout durante uma operaÃ§Ã£o
-    de comunicaÃ§Ã£o.
+    Erro causado por timeout durante uma operação
+    de comunicação.
     """
 
 
 class YamahaTransportError(YamahaError):
     """
-    Erro relacionado Ã  camada de transporte
+    Erro relacionado à camada de transporte
     do Official Driver Plugin da Yamaha.
     """
+
 
 

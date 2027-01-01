@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Yamaha Official Driver Plugin constants.
 """
 
@@ -92,3 +92,4 @@ def test_supported_families_length():
 
 def test_supported_protocols_length():
     assert len(SUPPORTED_PROTOCOLS) == 1
+

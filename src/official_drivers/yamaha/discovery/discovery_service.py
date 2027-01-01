@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -20,21 +20,21 @@ from src.official_drivers.yamaha.plugin_contract import (
 @dataclass(slots=True)
 class YamahaDiscoveryService:
     """
-    ServiÃ§o de descoberta de consoles Yamaha.
+    Serviço de descoberta de consoles Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial, o serviÃ§o fornece apenas a
-    infraestrutura necessÃ¡ria para futuras implementaÃ§Ãµes de
-    descoberta automÃ¡tica.
+    Nesta implementação inicial, o serviço fornece apenas a
+    infraestrutura necessária para futuras implementações de
+    descoberta automática.
 
-    Futuramente este componente serÃ¡ responsÃ¡vel por:
+    Futuramente este componente será responsável por:
 
     - descoberta via Broadcast UDP;
     - descoberta via Multicast;
     - descoberta via mDNS;
     - descoberta via SSDP;
     - descoberta manual por IP;
-    - identificaÃ§Ã£o automÃ¡tica da console;
-    - integraÃ§Ã£o com o Device Discovery Engine.
+    - identificação automática da console;
+    - integração com o Device Discovery Engine.
     """
 
     plugin: YamahaPlugin = field(default_factory=YamahaPlugin)
@@ -43,21 +43,21 @@ class YamahaDiscoveryService:
 
     def start(self) -> None:
         """
-        Inicia o serviÃ§o de descoberta.
+        Inicia o serviço de descoberta.
         """
 
         self._running = True
 
     def stop(self) -> None:
         """
-        Interrompe o serviÃ§o de descoberta.
+        Interrompe o serviço de descoberta.
         """
 
         self._running = False
 
     def is_running(self) -> bool:
         """
-        Indica se o serviÃ§o estÃ¡ em execuÃ§Ã£o.
+        Indica se o serviço está em execução.
         """
 
         return self._running
@@ -66,7 +66,7 @@ class YamahaDiscoveryService:
         """
         Executa uma busca por consoles Yamaha.
 
-        Nesta implementaÃ§Ã£o inicial nenhuma console Ã©
+        Nesta implementação inicial nenhuma console é
         descoberta.
         """
 
@@ -74,7 +74,7 @@ class YamahaDiscoveryService:
 
     def manufacturer(self) -> str:
         """
-        Retorna o fabricante associado ao serviÃ§o.
+        Retorna o fabricante associado ao serviço.
         """
 
         return self.plugin.manufacturer
@@ -88,7 +88,7 @@ class YamahaDiscoveryService:
 
     def version(self) -> str:
         """
-        Retorna a versÃ£o do plugin.
+        Retorna a versão do plugin.
         """
 
         return self.plugin.version
@@ -99,5 +99,6 @@ class YamahaDiscoveryService:
             f"running={self._running}, "
             f"manufacturer='{self.manufacturer()}')"
         )
+
 
 

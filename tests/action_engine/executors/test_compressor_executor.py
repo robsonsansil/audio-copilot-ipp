@@ -60,3 +60,4 @@ class TestCompressorExecutor:
 
         assert repr(executor) == "CompressorExecutor()"
 
+

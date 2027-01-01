@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -145,6 +145,7 @@ class Capabilities:
             f"supports_remote_control={self.supports_remote_control})"
 
         )
+
 
 
 

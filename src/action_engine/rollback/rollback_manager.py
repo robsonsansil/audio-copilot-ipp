@@ -65,3 +65,4 @@ class RollbackManager:
         Representação textual do RollbackManager.
         """
         return f"{self.__class__.__name__}()"
+

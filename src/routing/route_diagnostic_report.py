@@ -122,3 +122,4 @@ class RouteDiagnosticReport:
             self.count()
             > 0
         )
+

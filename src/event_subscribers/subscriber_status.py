@@ -117,3 +117,4 @@ class SubscriberStatus(
             self.is_active
             or self.is_paused
         )
+

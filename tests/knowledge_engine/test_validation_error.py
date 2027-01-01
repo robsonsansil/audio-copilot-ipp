@@ -143,3 +143,4 @@ def test_different_objects() -> None:
 
     assert error1 != error2
 
+

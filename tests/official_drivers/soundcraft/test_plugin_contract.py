@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Soundcraft Plugin Contract.
 """
 
@@ -31,7 +31,7 @@ def test_plugin_contract() -> None:
 
 def test_default_connection() -> None:
     """
-    Verifica as configuraÃ§Ãµes padrÃ£o de conexÃ£o.
+    Verifica as configurações padrão de conexão.
     """
     plugin = SoundcraftPlugin()
 
@@ -42,7 +42,7 @@ def test_default_connection() -> None:
 
 def test_repr() -> None:
     """
-    Verifica a representaÃ§Ã£o textual do plugin.
+    Verifica a representação textual do plugin.
     """
     plugin = SoundcraftPlugin()
 
@@ -55,3 +55,4 @@ def test_repr() -> None:
     assert str(plugin.port) in representation
     assert plugin.protocol in representation
     assert plugin.version in representation
+

@@ -88,3 +88,4 @@ def test_raise_exception() -> None:
             "Falha.",
         )
 
+

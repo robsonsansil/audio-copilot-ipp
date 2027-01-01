@@ -57,3 +57,4 @@ class Rollback:
             f"{self.__class__.__name__}"
             f"(id='{self.id}', action='{self.action.type}')"
         )
+

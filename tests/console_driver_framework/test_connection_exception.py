@@ -92,3 +92,4 @@ class TestConnectionInitializationError:
             raise ConnectionInitializationError(
                 "Connection initialization failed."
             )
+

@@ -89,3 +89,4 @@ def test_zero_frequency():
     assert frequency.label == "0 Hz"
 
 
+

@@ -57,3 +57,4 @@ class Decision:
             f"confidence={self.confidence:.2f}"
             ")"
         )
+

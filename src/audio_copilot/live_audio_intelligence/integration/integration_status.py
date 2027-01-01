@@ -155,3 +155,4 @@ class IntegrationStatus:
         self.failed_modules = 0
 
         self.messages.clear()
+

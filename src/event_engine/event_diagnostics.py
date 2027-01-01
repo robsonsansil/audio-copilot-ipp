@@ -181,3 +181,4 @@ class EventDiagnostics:
         self.warnings.clear()
 
         self.errors.clear()
+

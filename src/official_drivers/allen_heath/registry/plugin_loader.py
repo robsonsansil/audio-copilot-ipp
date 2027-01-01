@@ -21,7 +21,7 @@ class AllenHeathPluginLoader(PluginLoader):
     """
     Loader do Plugin Oficial da Allen & Heath.
 
-    EspecializaÃ§Ã£o do PluginLoader do
+    Especialização do PluginLoader do
     Official Driver Framework.
     """
 
@@ -38,3 +38,4 @@ class AllenHeathPluginLoader(PluginLoader):
 __all__ = [
     "AllenHeathPluginLoader",
 ]
+

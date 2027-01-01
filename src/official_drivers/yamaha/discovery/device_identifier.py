@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,18 +17,18 @@ from src.official_drivers.yamaha.discovery.discovery_result import (
 @dataclass(slots=True, frozen=True)
 class DeviceIdentifier:
     """
-    ResponsÃ¡vel por identificar consoles Yamaha.
+    Responsável por identificar consoles Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial, a identificaÃ§Ã£o Ã© baseada
-    apenas nas informaÃ§Ãµes jÃ¡ presentes em um
+    Nesta implementação inicial, a identificação é baseada
+    apenas nas informações já presentes em um
     DiscoveryResult.
 
-    Futuramente este componente serÃ¡ responsÃ¡vel por:
+    Futuramente este componente será responsável por:
 
     - identificar automaticamente o modelo;
     - validar assinatura do fabricante;
     - interpretar respostas do protocolo;
-    - detectar famÃ­lia da console;
+    - detectar família da console;
     - obter firmware;
     - integrar-se ao Device Discovery Engine.
     """
@@ -37,7 +37,7 @@ class DeviceIdentifier:
         """
         Retorna o resultado identificado.
 
-        Nesta implementaÃ§Ã£o inicial nenhuma modificaÃ§Ã£o Ã©
+        Nesta implementação inicial nenhuma modificação é
         realizada.
         """
 
@@ -69,5 +69,6 @@ class DeviceIdentifier:
             f"{self.__class__.__name__}"
             "()"
         )
+
 
 

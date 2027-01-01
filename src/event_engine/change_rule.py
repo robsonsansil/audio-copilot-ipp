@@ -141,3 +141,4 @@ class ChangeRule:
                 self.description
             ),
         }
+

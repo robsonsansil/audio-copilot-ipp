@@ -248,3 +248,4 @@ class Event:
             new_value=self.new_value,
             metadata=self.metadata.copy(),
         )
+

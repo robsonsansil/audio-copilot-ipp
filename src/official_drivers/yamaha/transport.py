@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -19,18 +19,18 @@ class YamahaTransport:
     """
     Camada de transporte do Official Driver Plugin da Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial a camada de transporte apenas
-    controla seu estado de inicializaÃ§Ã£o.
+    Nesta implementação inicial a camada de transporte apenas
+    controla seu estado de inicialização.
 
-    Futuramente este componente serÃ¡ responsÃ¡vel por:
+    Futuramente este componente será responsável por:
 
-    - comunicaÃ§Ã£o TCP;
-    - comunicaÃ§Ã£o UDP;
+    - comunicação TCP;
+    - comunicação UDP;
     - envio de pacotes;
     - recebimento de pacotes;
     - controle de timeout;
-    - filas de transmissÃ£o;
-    - integraÃ§Ã£o com o protocolo oficial Yamaha.
+    - filas de transmissão;
+    - integração com o protocolo oficial Yamaha.
     """
 
     connection: YamahaConnection = field(
@@ -58,7 +58,7 @@ class YamahaTransport:
 
     def is_running(self) -> bool:
         """
-        Indica se a camada de transporte estÃ¡ ativa.
+        Indica se a camada de transporte está ativa.
         """
 
         return self._running
@@ -79,7 +79,7 @@ class YamahaTransport:
 
     def version(self) -> str:
         """
-        Retorna a versÃ£o do plugin.
+        Retorna a versão do plugin.
         """
 
         return self.connection.version()
@@ -90,5 +90,6 @@ class YamahaTransport:
             f"running={self._running}, "
             f"manufacturer='{self.manufacturer()}')"
         )
+
 
 

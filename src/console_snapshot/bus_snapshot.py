@@ -145,3 +145,4 @@ class BusSnapshot:
         self.outputs.clear()
 
         self.metadata.clear()
+

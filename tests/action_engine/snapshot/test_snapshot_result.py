@@ -62,3 +62,4 @@ class TestSnapshotResult:
         assert "success=True" in representation
         assert "snapshot-123" in representation
 
+

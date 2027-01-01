@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Yamaha DiscoveryResult.
 """
 
@@ -84,3 +84,4 @@ def test_repr():
     assert MANUFACTURER in representation
     assert "DM3" in representation
     assert "10.0.0.10" in representation
+

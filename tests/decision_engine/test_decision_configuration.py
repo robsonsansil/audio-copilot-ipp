@@ -164,3 +164,4 @@ def test_configuration_inequality() -> None:
 
     assert c1 != c2
 
+

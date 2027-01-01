@@ -67,3 +67,4 @@ class TestRollbackManager:
 
         assert repr(manager) == "RollbackManager()"
 
+

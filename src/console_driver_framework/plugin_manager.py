@@ -75,3 +75,4 @@ class PluginManager:
         Representação textual do PluginManager.
         """
         return f"{self.__class__.__name__}()"
+

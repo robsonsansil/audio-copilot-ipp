@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.waves.models.connection_info import (
 
 def test_default_connection_info() -> None:
     """
-    Deve criar informaÃ§Ãµes de conexÃ£o padrÃ£o.
+    Deve criar informações de conexão padrão.
     """
 
     connection = ConnectionInfo()
@@ -26,7 +26,7 @@ def test_default_connection_info() -> None:
 
 def test_address() -> None:
     """
-    Deve retornar o endereÃ§o IP.
+    Deve retornar o endereço IP.
     """
 
     connection = ConnectionInfo(
@@ -38,7 +38,7 @@ def test_address() -> None:
 
 def test_connection_port() -> None:
     """
-    Deve retornar a porta de comunicaÃ§Ã£o.
+    Deve retornar a porta de comunicação.
     """
 
     connection = ConnectionInfo(
@@ -62,7 +62,7 @@ def test_protocol_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar representaÃ§Ã£o textual.
+    Deve gerar representação textual.
     """
 
     connection = ConnectionInfo(
@@ -77,3 +77,4 @@ def test_repr() -> None:
         "port=55000, "
         "protocol='TCP')"
     )
+

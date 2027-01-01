@@ -219,3 +219,4 @@ class HistoryFilter:
             return False
 
         return True
+

@@ -74,3 +74,4 @@ class EqualizationValidator:
         )
 
         return result
+

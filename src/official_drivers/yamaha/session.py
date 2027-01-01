@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,19 +17,19 @@ from src.official_drivers.yamaha.connection import (
 @dataclass(slots=True)
 class YamahaSession:
     """
-    Gerencia uma sessÃ£o de comunicaÃ§Ã£o com uma console Yamaha.
+    Gerencia uma sessão de comunicação com uma console Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial a sessÃ£o apenas controla
+    Nesta implementação inicial a sessão apenas controla
     seu estado de abertura.
 
-    Futuramente este componente serÃ¡ responsÃ¡vel por:
+    Futuramente este componente será responsável por:
 
-    - gerenciamento de sessÃµes;
-    - autenticaÃ§Ã£o;
-    - renovaÃ§Ã£o de sessÃ£o;
-    - expiraÃ§Ã£o automÃ¡tica;
-    - mÃºltiplas sessÃµes;
-    - integraÃ§Ã£o com Connection Manager.
+    - gerenciamento de sessões;
+    - autenticação;
+    - renovação de sessão;
+    - expiração automática;
+    - múltiplas sessões;
+    - integração com Connection Manager.
     """
 
     connection: YamahaConnection = field(
@@ -40,7 +40,7 @@ class YamahaSession:
 
     def open(self) -> None:
         """
-        Abre uma sessÃ£o.
+        Abre uma sessão.
         """
 
         if not self.connection.is_connected():
@@ -50,14 +50,14 @@ class YamahaSession:
 
     def close(self) -> None:
         """
-        Encerra a sessÃ£o.
+        Encerra a sessão.
         """
 
         self._active = False
 
     def is_active(self) -> bool:
         """
-        Indica se a sessÃ£o estÃ¡ ativa.
+        Indica se a sessão está ativa.
         """
 
         return self._active
@@ -78,7 +78,7 @@ class YamahaSession:
 
     def version(self) -> str:
         """
-        Retorna a versÃ£o do plugin.
+        Retorna a versão do plugin.
         """
 
         return self.connection.version()
@@ -89,5 +89,6 @@ class YamahaSession:
             f"active={self._active}, "
             f"manufacturer='{self.manufacturer()}')"
         )
+
 
 

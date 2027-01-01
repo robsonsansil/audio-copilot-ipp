@@ -214,3 +214,4 @@ def test_report_inequality() -> None:
 
     assert r1 != r2
 
+

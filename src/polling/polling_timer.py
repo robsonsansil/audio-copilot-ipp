@@ -132,3 +132,4 @@ class PollingTimer:
         self._last_execution = (
             None
         )
+

@@ -54,3 +54,4 @@ class SafetyMode(str, Enum):
         Indica se o modo impede completamente a execução automática.
         """
         return self is SafetyMode.MONITORING
+

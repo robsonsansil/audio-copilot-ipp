@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.waves.models.console_info import (
 
 def test_default_console_info() -> None:
     """
-    Deve criar informaÃ§Ãµes da console padrÃ£o.
+    Deve criar informações da console padrão.
     """
 
     console = ConsoleInfo()
@@ -38,7 +38,7 @@ def test_manufacturer_name() -> None:
 
 def test_family_name() -> None:
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     console = ConsoleInfo(
@@ -62,7 +62,7 @@ def test_model_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar representaÃ§Ã£o textual.
+    Deve gerar representação textual.
     """
 
     console = ConsoleInfo(
@@ -77,3 +77,4 @@ def test_repr() -> None:
         "family='eMotion LV1', "
         "model='LV1')"
     )
+

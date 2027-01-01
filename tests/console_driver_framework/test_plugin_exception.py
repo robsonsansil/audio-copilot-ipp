@@ -90,3 +90,4 @@ class TestPluginInitializationError:
             raise PluginInitializationError(
                 "Plugin initialization failed."
             )
+

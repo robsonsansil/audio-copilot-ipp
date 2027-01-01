@@ -69,3 +69,4 @@ def test_configuration_is_immutable():
     with pytest.raises(FrozenInstanceError):
         configuration.enabled = False
 
+

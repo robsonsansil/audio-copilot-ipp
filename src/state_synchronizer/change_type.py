@@ -43,3 +43,4 @@ class ChangeType(
     UNCHANGED = (
         "unchanged"
     )
+

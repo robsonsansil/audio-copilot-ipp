@@ -54,3 +54,4 @@ class ConnectionResult:
             f"success={self.success}, "
             f"connection_id='{self.connection_id}')"
         )
+

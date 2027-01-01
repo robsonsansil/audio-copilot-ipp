@@ -48,3 +48,4 @@ class RollbackResult:
             f"success={self.success}, "
             f"executor='{self.executor}')"
         )
+

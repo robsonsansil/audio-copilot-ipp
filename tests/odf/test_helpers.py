@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes para os helpers compartilhados do Official Driver Framework.
 """
 
@@ -102,3 +102,4 @@ def test_connection_info_can_be_instantiated():
     connection = OfficialConnectionInfo()
 
     assert connection.host == "127.0.0.1"
+

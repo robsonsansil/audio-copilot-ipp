@@ -43,3 +43,4 @@ class LearningRecord:
 
         if not self.value:
             raise ValueError("Value cannot be empty.")
+

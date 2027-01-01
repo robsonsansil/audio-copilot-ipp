@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -457,4 +457,5 @@ def test_repr():
         == "DeviceRegistry(devices=1)"
 
     )
+
 

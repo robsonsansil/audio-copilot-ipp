@@ -168,3 +168,4 @@ def test_str_minimal():
     assert "[" not in texto.split("Tudo correto.")[-1]
 
 
+

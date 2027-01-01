@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -115,6 +115,7 @@ class Atrium12(AtriumBase):
             f"model='{self.model}')"
 
         )
+
 
 
 

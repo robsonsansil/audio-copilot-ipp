@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -307,4 +307,5 @@ def test_supported_scan_modes_length() -> None:
 
 
     assert len(SUPPORTED_SCAN_MODES) == 4
+
 

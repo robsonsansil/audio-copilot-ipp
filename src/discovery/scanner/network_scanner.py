@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -227,6 +227,7 @@ class NetworkScanner:
             f"results={len(self.results)})"
 
         )
+
 
 
 

@@ -60,3 +60,4 @@ class TestSceneExecutor:
 
         assert repr(executor) == "SceneExecutor()"
 
+

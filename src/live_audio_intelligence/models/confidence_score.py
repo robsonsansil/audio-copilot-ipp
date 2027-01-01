@@ -37,3 +37,4 @@ class ConfidenceScore:
             f"score={self.score:.2f}, "
             f"evidences={len(self.evidences)})"
         )
+

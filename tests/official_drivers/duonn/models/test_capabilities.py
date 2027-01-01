@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.duonn.models.capabilities import (
 
 def test_default_values():
     """
-    Verifica os valores padrÃ£o.
+    Verifica os valores padrão.
     """
 
     capabilities = Capabilities()
@@ -27,7 +27,7 @@ def test_default_values():
 
 def test_has_scenes():
     """
-    Verifica o mÃ©todo has_scenes().
+    Verifica o método has_scenes().
     """
 
     capabilities = Capabilities(supports_scenes=True)
@@ -37,7 +37,7 @@ def test_has_scenes():
 
 def test_has_dca():
     """
-    Verifica o mÃ©todo has_dca().
+    Verifica o método has_dca().
     """
 
     capabilities = Capabilities(supports_dca=True)
@@ -47,7 +47,7 @@ def test_has_dca():
 
 def test_has_usb_recording():
     """
-    Verifica o mÃ©todo has_usb_recording().
+    Verifica o método has_usb_recording().
     """
 
     capabilities = Capabilities(supports_usb_recording=True)
@@ -57,7 +57,7 @@ def test_has_usb_recording():
 
 def test_has_remote_control():
     """
-    Verifica o mÃ©todo has_remote_control().
+    Verifica o método has_remote_control().
     """
 
     capabilities = Capabilities(supports_remote_control=True)
@@ -67,7 +67,7 @@ def test_has_remote_control():
 
 def test_repr():
     """
-    Verifica a representaÃ§Ã£o textual.
+    Verifica a representação textual.
     """
 
     capabilities = Capabilities(
@@ -86,3 +86,4 @@ def test_repr():
     )
 
     assert repr(capabilities) == expected
+

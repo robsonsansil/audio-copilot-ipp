@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,7 +17,7 @@ from src.official_drivers.duonn.constants import (
 
 def test_default_values():
     """
-    Verifica os valores padrÃ£o.
+    Verifica os valores padrão.
     """
 
     console = Axios16()
@@ -29,7 +29,7 @@ def test_default_values():
 
 def test_family_name():
     """
-    Verifica o mÃ©todo family_name().
+    Verifica o método family_name().
     """
 
     console = Axios16()
@@ -39,7 +39,7 @@ def test_family_name():
 
 def test_model_name():
     """
-    Verifica o mÃ©todo model_name().
+    Verifica o método model_name().
     """
 
     console = Axios16()
@@ -49,7 +49,7 @@ def test_model_name():
 
 def test_supports_model():
     """
-    Verifica o mÃ©todo supports_model().
+    Verifica o método supports_model().
     """
 
     console = Axios16()
@@ -59,7 +59,7 @@ def test_supports_model():
 
 def test_supports_remote_control():
     """
-    Verifica o mÃ©todo supports_remote_control().
+    Verifica o método supports_remote_control().
     """
 
     console = Axios16()
@@ -69,7 +69,7 @@ def test_supports_remote_control():
 
 def test_supports_usb_recording():
     """
-    Verifica o mÃ©todo supports_usb_recording().
+    Verifica o método supports_usb_recording().
     """
 
     console = Axios16()
@@ -79,7 +79,7 @@ def test_supports_usb_recording():
 
 def test_repr():
     """
-    Verifica a representaÃ§Ã£o textual.
+    Verifica a representação textual.
     """
 
     console = Axios16()
@@ -92,3 +92,4 @@ def test_repr():
     )
 
     assert repr(console) == expected
+

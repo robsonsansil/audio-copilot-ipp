@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes unitÃ¡rios para official_driver_framework.connection_info.
 """
 
@@ -200,3 +200,4 @@ def test_repr_contains_basic_information() -> None:
     assert "192.168.0.50" in representation
     assert "12345" in representation
     assert "TCP" in representation
+

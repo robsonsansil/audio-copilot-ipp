@@ -126,3 +126,4 @@ class GraphSynchronizer:
             self._graph
             is not None
         )
+

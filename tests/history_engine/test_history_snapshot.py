@@ -359,3 +359,4 @@ def test_last_record_empty() -> None:
         is None
     )
 
+

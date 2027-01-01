@@ -26,3 +26,4 @@ class SearchQuery:
     category: str | None = None
     application: str | None = None
     tag: str | None = None
+

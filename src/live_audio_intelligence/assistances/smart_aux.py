@@ -61,3 +61,4 @@ class SmartAux:
 
     def __repr__(self) -> str:
         return "SmartAux()"
+

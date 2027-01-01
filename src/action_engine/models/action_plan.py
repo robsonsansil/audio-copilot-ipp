@@ -125,3 +125,4 @@ class ActionPlan:
             f"priority={self.priority}, "
             f"author={self.author!r})"
         )
+

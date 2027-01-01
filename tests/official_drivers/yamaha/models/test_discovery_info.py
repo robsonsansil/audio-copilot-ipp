@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for DiscoveryInfo.
 """
 
@@ -53,7 +53,7 @@ def test_dataclass_is_frozen():
 
     try:
         info.hostname = "Nova Console"
-        assert False, "DiscoveryInfo deve ser imutÃ¡vel."
+        assert False, "DiscoveryInfo deve ser imutável."
     except AttributeError:
         pass
 
@@ -74,3 +74,4 @@ def test_repr():
     )
 
     assert repr(info) == expected
+

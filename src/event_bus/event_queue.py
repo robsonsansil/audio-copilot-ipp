@@ -173,3 +173,4 @@ class EventQueue:
         return iter(
             self._queue
         )
+

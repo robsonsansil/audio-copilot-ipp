@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -198,3 +198,4 @@ def test_empty_capabilities() -> None:
             capabilities.has_remote_control(),
         )
     )
+

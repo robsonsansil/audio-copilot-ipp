@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for DiscoveryScheduler.
 
@@ -279,4 +279,5 @@ def test_repr() -> None:
     assert "running=False" in text
 
     assert "jobs=0" in text
+
 

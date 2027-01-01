@@ -273,3 +273,4 @@ def test_from_dict() -> None:
         == original.tags
     )
 
+

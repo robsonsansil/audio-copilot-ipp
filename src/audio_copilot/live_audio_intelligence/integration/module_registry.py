@@ -181,3 +181,4 @@ class ModuleRegistry:
             for module in self._modules.values()
             if not module.enabled
         )
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Official Driver Plugin
 Solid State Logic
 
@@ -31,7 +31,7 @@ def test_plugin_name():
 
 def test_plugin_version():
     """
-    Deve retornar a versÃ£o correta.
+    Deve retornar a versão correta.
     """
 
     assert PLUGIN_VERSION == "1.0.0"
@@ -39,7 +39,7 @@ def test_plugin_version():
 
 def test_supported_families():
     """
-    Deve retornar as famÃ­lias suportadas.
+    Deve retornar as famílias suportadas.
     """
 
     assert SUPPORTED_FAMILIES == (
@@ -49,7 +49,7 @@ def test_supported_families():
 
 def test_supported_families_type():
     """
-    As famÃ­lias devem ser uma tupla.
+    As famílias devem ser uma tupla.
     """
 
     assert isinstance(SUPPORTED_FAMILIES, tuple)
@@ -57,7 +57,7 @@ def test_supported_families_type():
 
 def test_supported_families_not_empty():
     """
-    Deve existir pelo menos uma famÃ­lia suportada.
+    Deve existir pelo menos uma família suportada.
     """
 
     assert len(SUPPORTED_FAMILIES) > 0
@@ -65,7 +65,8 @@ def test_supported_families_not_empty():
 
 def test_live_series_present():
     """
-    Deve conter a famÃ­lia Live Series.
+    Deve conter a família Live Series.
     """
 
     assert "Live Series" in SUPPORTED_FAMILIES
+

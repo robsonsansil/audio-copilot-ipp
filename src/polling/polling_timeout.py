@@ -173,3 +173,4 @@ class PollingTimeout:
             - self._started_at
             >= self._timeout
         )
+

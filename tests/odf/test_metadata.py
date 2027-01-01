@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for OfficialDriverMetadata.
 """
 
@@ -141,3 +141,4 @@ def test_repr_contains_main_information() -> None:
     assert "Test Manufacturer" in representation
     assert "Test Plugin" in representation
     assert DEFAULT_PLUGIN_VERSION in representation
+

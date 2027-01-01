@@ -85,3 +85,4 @@ class TestConnectionExecutor:
             == "ConnectionExecutor("
             "manager=ConnectionManager)"
         )
+

@@ -270,3 +270,4 @@ def test_enabled_modules_configuration():
         "audio_analysis",
     ]
 
+

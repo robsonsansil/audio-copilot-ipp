@@ -65,3 +65,4 @@ class RollbackExecutor:
             f"{self.__class__.__name__}"
             f"(manager={self._rollback_manager.__class__.__name__})"
         )
+

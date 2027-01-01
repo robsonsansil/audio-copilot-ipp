@@ -60,3 +60,4 @@ class TestPanExecutor:
 
         assert repr(executor) == "PanExecutor()"
 
+

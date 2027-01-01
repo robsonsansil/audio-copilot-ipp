@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do Metadata da Solid State Logic.
 """
 
@@ -109,3 +109,4 @@ def test_repr() -> None:
     assert "Solid State Logic" in text
     assert "Official Driver Plugin" in text
     assert "1.0.0" in text
+

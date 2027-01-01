@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Roland M-200i console.
 """
 
@@ -85,3 +85,4 @@ def test_repr() -> None:
         "family='V-Mixing Series', "
         "model='M-200i')"
     )
+

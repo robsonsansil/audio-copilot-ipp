@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,13 +17,13 @@ from src.official_drivers.yamaha.constants import (
 @dataclass(slots=True, frozen=True)
 class DiscoveryInfo:
     """
-    Modelo contendo informaÃ§Ãµes sobre a descoberta de uma
+    Modelo contendo informações sobre a descoberta de uma
     console Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial esta classe atua apenas
-    como um contÃªiner de informaÃ§Ãµes bÃ¡sicas da descoberta.
+    Nesta implementação inicial esta classe atua apenas
+    como um contêiner de informações básicas da descoberta.
 
-    Futuramente poderÃ¡ armazenar informaÃ§Ãµes adicionais,
+    Futuramente poderá armazenar informações adicionais,
     como protocolo utilizado, tempo de descoberta,
     interface de rede, prioridade, capacidades detectadas
     e demais metadados.
@@ -52,5 +52,6 @@ class DiscoveryInfo:
             f"ip='{self.ip_address}', "
             f"discovered={self.discovered})"
         )
+
 
 

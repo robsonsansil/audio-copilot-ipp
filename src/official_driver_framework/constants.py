@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Constantes oficiais do Official Driver Framework.
 
@@ -141,6 +141,7 @@ __all__ = [
     "PLUGIN_STATE_UNLOADED",
 
 ]
+
 
 
 

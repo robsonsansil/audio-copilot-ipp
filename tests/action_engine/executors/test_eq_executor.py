@@ -60,3 +60,4 @@ class TestEQExecutor:
 
         assert repr(executor) == "EQExecutor()"
 
+

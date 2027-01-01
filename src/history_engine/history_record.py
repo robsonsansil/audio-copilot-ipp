@@ -148,3 +148,4 @@ class HistoryRecord:
         return (
             self.summary
         )
+

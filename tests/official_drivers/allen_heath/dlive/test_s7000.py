@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for Allen & Heath dLive S7000 console.
 
@@ -187,4 +187,5 @@ def test_should_have_expected_repr() -> None:
         "outputs=64)"
 
     )
+
 

@@ -140,3 +140,4 @@ def test_string_representation_invalid() -> None:
 
     assert str(result) == "ValidationResult(valid=False, errors=1)"
 
+

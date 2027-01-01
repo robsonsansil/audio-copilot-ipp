@@ -65,3 +65,4 @@ class ValidationError(DecisionEngineError):
     """
     Erro de validação.
     """
+

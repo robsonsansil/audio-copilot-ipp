@@ -25,3 +25,4 @@ class ApplicationIndex(BaseIndex):
         Retorna a aplicação da entrada.
         """
         return [entry.application]
+

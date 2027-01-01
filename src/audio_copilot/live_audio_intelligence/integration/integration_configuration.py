@@ -141,3 +141,4 @@ class IntegrationConfiguration:
 
         self.enabled_modules.clear()
         self.metadata.clear()
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -141,6 +141,7 @@ class DiscoveryStatistics:
             f"failed_devices={self.failed_devices})"
 
         )
+
 
 
 

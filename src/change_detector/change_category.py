@@ -45,3 +45,4 @@ class ChangeCategory(
     GLOBAL = (
         "global"
     )
+

@@ -145,3 +145,4 @@ def test_priority_is_immutable() -> None:
     with pytest.raises(FrozenInstanceError):
         priority.value = 0
 
+

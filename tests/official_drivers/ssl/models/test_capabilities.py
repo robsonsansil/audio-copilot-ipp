@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Official Driver Plugin
 Solid State Logic
 
@@ -97,3 +97,4 @@ def test_instance():
     capabilities = Capabilities()
 
     assert isinstance(capabilities, Capabilities)
+

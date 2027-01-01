@@ -406,3 +406,4 @@ def test_created_at_exists() -> None:
         is not None
     )
 
+

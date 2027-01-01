@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -161,6 +161,7 @@ class SchedulerJob:
             f"enabled={self.enabled})"
 
         )
+
 
 
 

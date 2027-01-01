@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Yamaha DiscoveryProtocol.
 """
 
@@ -96,3 +96,4 @@ def test_repr():
     assert MANUFACTURER in representation
     assert DEFAULT_PROTOCOL in representation
     assert "1.0" in representation
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -119,6 +119,7 @@ class Venue(VenueBase):
             f"model='{self.model}')"
 
         )
+
 
 
 

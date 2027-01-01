@@ -51,3 +51,4 @@ class ProbabilityCalculator:
 
     def __repr__(self) -> str:
         return "ProbabilityCalculator()"
+

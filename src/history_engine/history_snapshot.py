@@ -181,3 +181,4 @@ class HistorySnapshot:
         return iter(
             self.records
         )
+

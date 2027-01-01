@@ -174,3 +174,4 @@ class EventMetrics:
         self.errors = (
             0
         )
+

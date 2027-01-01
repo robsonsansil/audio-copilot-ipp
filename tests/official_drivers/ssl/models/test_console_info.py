@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Official Driver Plugin
 Solid State Logic
 
@@ -12,7 +12,7 @@ from src.official_drivers.ssl.models.console_info import (
 
 def test_default_values():
     """
-    Deve criar a classe com os valores padrÃ£o.
+    Deve criar a classe com os valores padrão.
     """
 
     info = ConsoleInfo()
@@ -34,7 +34,7 @@ def test_manufacturer_name():
 
 def test_family_name():
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     info = ConsoleInfo(family="Live Series")
@@ -54,7 +54,7 @@ def test_model_name():
 
 def test_repr():
     """
-    Deve gerar uma representaÃ§Ã£o textual vÃ¡lida.
+    Deve gerar uma representação textual válida.
     """
 
     info = ConsoleInfo(
@@ -83,9 +83,10 @@ def test_slots():
 
 def test_instance():
     """
-    Deve ser possÃ­vel instanciar a classe.
+    Deve ser possível instanciar a classe.
     """
 
     info = ConsoleInfo()
 
     assert isinstance(info, ConsoleInfo)
+

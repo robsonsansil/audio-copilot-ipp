@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -163,6 +163,7 @@ class ConnectionStatistics:
             f"failed={self.failed})"
 
         )
+
 
 
 

@@ -79,3 +79,4 @@ def test_enum_lookup_by_name():
     )
     assert AssistanceMode["AUTOMATIC"] is AssistanceMode.AUTOMATIC
 
+

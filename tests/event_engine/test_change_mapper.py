@@ -279,3 +279,4 @@ def test_resolve_severity() -> None:
         == ChangeSeverity.LOW
     )
 
+

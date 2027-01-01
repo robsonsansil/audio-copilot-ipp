@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Device Discovery Engine
@@ -95,3 +95,4 @@ def test_repr():
         "discovery_state='completed', "
         "connection_state='connected')"
     )
+

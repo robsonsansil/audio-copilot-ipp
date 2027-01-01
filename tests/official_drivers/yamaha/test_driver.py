@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -90,3 +90,4 @@ def test_repr() -> None:
         f"plugin='{PLUGIN_NAME}', "
         f"version='{PLUGIN_VERSION}')"
     )
+

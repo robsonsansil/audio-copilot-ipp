@@ -79,3 +79,4 @@ class TestDiscoveryResult:
         assert "DiscoveryResult" in representation
         assert "success=True" in representation
         assert "abc123" in representation
+

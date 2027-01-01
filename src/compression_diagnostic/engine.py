@@ -32,3 +32,4 @@ class CompressionEngine:
         """
 
         return self._analyzer.analyze(channel)
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -115,6 +115,7 @@ class MR12(MRBase):
             f"model='{self.model}')"
 
         )
+
 
 
 

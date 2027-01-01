@@ -56,3 +56,4 @@ class SendMode(Enum):
         """
 
         return self.value
+

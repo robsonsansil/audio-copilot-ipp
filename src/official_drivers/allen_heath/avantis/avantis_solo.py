@@ -142,3 +142,4 @@ class AvantisSolo(AvantisBase):
 
 
 
+

@@ -85,3 +85,4 @@ class TestAuditRegistrationError:
                 "Audit registration failed."
             )
 
+

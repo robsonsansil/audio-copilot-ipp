@@ -21,3 +21,4 @@ class Severity(str, Enum):
 
     EXTREME = "extreme"
 
+

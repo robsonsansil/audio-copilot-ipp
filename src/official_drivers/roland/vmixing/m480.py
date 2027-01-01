@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -115,6 +115,7 @@ class M480(VMixingBase):
             f"model='{self.model}')"
 
         )
+
 
 
 

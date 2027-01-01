@@ -57,3 +57,4 @@ class RegistryEntry:
             f"plugin_name='{self.plugin_name}', "
             f"plugin_version='{self.plugin_version}')"
         )
+

@@ -126,3 +126,4 @@ class TypeValidator(BaseValidator):
                         value=value,
                     )
                 )
+

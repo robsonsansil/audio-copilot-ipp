@@ -155,3 +155,4 @@ class Template:
             f"category='{self.category.value}')"
         )
 
+

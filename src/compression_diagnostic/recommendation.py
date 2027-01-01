@@ -52,3 +52,4 @@ class CompressionRecommendation(str, Enum):
         """
 
         return self.value
+

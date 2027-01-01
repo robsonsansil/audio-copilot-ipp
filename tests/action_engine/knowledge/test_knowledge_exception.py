@@ -35,3 +35,4 @@ def test_repr() -> None:
 
     assert repr(error) == "KnowledgeError(('Knowledge unavailable',))"
 
+

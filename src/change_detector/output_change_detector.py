@@ -210,3 +210,4 @@ class OutputChangeDetector:
             old_value=old_value,
             new_value=new_value,
         )
+

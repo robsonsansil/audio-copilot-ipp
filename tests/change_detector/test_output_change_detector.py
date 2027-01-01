@@ -333,3 +333,4 @@ def test_instance() -> None:
         OutputChangeDetector,
     )
 
+

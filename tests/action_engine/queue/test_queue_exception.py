@@ -73,3 +73,4 @@ def test_repr():
     assert "QueueEmptyError" in repr(exception)
     assert "Fila vazia." in repr(exception)
 
+

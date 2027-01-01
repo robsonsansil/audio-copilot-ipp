@@ -48,3 +48,4 @@ class SoundcraftPlugin(OfficialDriverPlugin):
 __all__ = [
     "SoundcraftPlugin",
 ]
+

@@ -42,3 +42,4 @@ class EqualizationIssue:
             f"{self.title}: "
             f"{self.description}"
         )
+

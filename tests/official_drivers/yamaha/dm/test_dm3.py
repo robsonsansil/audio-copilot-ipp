@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -58,3 +58,4 @@ def test_repr():
     )
 
     assert repr(dm3) == expected
+

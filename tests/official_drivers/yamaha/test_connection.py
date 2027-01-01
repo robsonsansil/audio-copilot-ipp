@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Official Driver Plugin
@@ -17,7 +17,7 @@ from src.official_drivers.yamaha.plugin_contract import (
 
 def test_default_plugin_instance() -> None:
     """
-    Deve criar automaticamente uma instÃ¢ncia do plugin.
+    Deve criar automaticamente uma instância do plugin.
     """
 
     connection = YamahaConnection()
@@ -82,7 +82,7 @@ def test_plugin_name() -> None:
 
 def test_version() -> None:
     """
-    Deve retornar a versÃ£o do plugin.
+    Deve retornar a versão do plugin.
     """
 
     connection = YamahaConnection()
@@ -92,7 +92,7 @@ def test_version() -> None:
 
 def test_repr() -> None:
     """
-    __repr__ deve conter informaÃ§Ãµes bÃ¡sicas.
+    __repr__ deve conter informações básicas.
     """
 
     connection = YamahaConnection()
@@ -102,3 +102,4 @@ def test_repr() -> None:
     assert "YamahaConnection" in text
     assert "connected=False" in text
     assert "Yamaha" in text
+

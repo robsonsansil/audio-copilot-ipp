@@ -62,3 +62,4 @@ class SmartEQ:
 
     def __repr__(self) -> str:
         return "SmartEQ()"
+

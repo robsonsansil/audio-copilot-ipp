@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -96,3 +96,4 @@ def test_repr_should_contain_main_information() -> None:
     assert "QL1" in representation
     assert "Yamaha" in representation
     assert "QL Series" in representation
+

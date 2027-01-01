@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Roland V-Mixing Series base.
 """
 
@@ -63,3 +63,4 @@ def test_repr() -> None:
         f"manufacturer='{MANUFACTURER}', "
         "family='V-Mixing Series')"
     )
+

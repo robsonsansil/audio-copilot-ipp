@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -223,4 +223,5 @@ def test_repr():
         == "ProtocolBase(protocol='manual', enabled=True)"
 
     )
+
 

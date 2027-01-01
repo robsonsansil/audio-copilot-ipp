@@ -46,3 +46,4 @@ class Intent:
             f"channel={self.channel}, "
             f"confidence={self.confidence})"
         )
+

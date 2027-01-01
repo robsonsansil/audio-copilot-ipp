@@ -60,3 +60,4 @@ class TestFXExecutor:
 
         assert repr(executor) == "FXExecutor()"
 
+

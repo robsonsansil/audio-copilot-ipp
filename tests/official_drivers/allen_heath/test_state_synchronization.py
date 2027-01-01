@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -85,3 +85,4 @@ def test_repr_contains_main_information() -> None:
     assert "AllenHeathStateSynchronization" in representation
     assert "Allen & Heath Official Driver Plugin" in representation
     assert "synchronized=False" in representation
+

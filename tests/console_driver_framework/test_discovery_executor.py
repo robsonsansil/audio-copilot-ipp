@@ -88,3 +88,4 @@ class TestDiscoveryExecutor:
             repr(executor)
             == "DiscoveryExecutor(manager=DiscoveryManager)"
         )
+

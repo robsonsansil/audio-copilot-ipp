@@ -74,3 +74,4 @@ class LoaderManager:
         Representação textual do LoaderManager.
         """
         return f"{self.__class__.__name__}()"
+

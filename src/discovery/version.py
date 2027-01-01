@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -113,6 +113,7 @@ class Version:
             f"version='{self.version}')"
 
         )
+
 
 
 

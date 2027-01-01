@@ -176,3 +176,4 @@ def test_configuration_repr() -> None:
     assert "AUTOMATIC" in representation
     assert "0.9" in representation
 
+

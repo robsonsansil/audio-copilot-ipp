@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -151,6 +151,7 @@ class SSDPProtocol(ProtocolBase):
             f"enabled={self.enabled})"
 
         )
+
 
 
 

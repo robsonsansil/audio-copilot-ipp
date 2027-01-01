@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Framework
@@ -127,3 +127,4 @@ def test_repr_contains_main_information() -> None:
     assert "version='1.0.0'" in representation
     assert "loaded=False" in representation
     assert "started=False" in representation
+

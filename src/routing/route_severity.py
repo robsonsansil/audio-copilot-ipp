@@ -42,3 +42,4 @@ class RouteSeverity(
     CRITICAL = (
         "critical"
     )
+

@@ -313,3 +313,4 @@ def test_empty_registry() -> None:
         == []
     )
 
+

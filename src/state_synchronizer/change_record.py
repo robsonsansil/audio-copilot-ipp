@@ -128,3 +128,4 @@ class ChangeRecord:
             self.change_type
             == ChangeType.UNCHANGED
         )
+

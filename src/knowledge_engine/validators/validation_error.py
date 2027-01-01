@@ -75,3 +75,4 @@ class ValidationError:
             f"{location} -> {self.message} "
             f"(value={self.value!r})"
         )
+

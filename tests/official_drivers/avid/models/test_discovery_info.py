@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.avid.models.discovery_info import (
 
 def test_default_ip_address() -> None:
     """
-    Deve iniciar com endereÃ§o IP vazio.
+    Deve iniciar com endereço IP vazio.
     """
 
     info = DiscoveryInfo()
@@ -44,7 +44,7 @@ def test_default_manufacturer() -> None:
 
 def test_default_family() -> None:
     """
-    Deve iniciar com famÃ­lia vazia.
+    Deve iniciar com família vazia.
     """
 
     info = DiscoveryInfo()
@@ -64,7 +64,7 @@ def test_default_model() -> None:
 
 def test_address() -> None:
     """
-    Deve retornar o endereÃ§o IP informado.
+    Deve retornar o endereço IP informado.
     """
 
     info = DiscoveryInfo(
@@ -100,7 +100,7 @@ def test_manufacturer_name() -> None:
 
 def test_family_name() -> None:
     """
-    Deve retornar a famÃ­lia informada.
+    Deve retornar a família informada.
     """
 
     info = DiscoveryInfo(
@@ -124,7 +124,7 @@ def test_model_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar a representaÃ§Ã£o textual correta.
+    Deve gerar a representação textual correta.
     """
 
     info = DiscoveryInfo(
@@ -143,3 +143,4 @@ def test_repr() -> None:
         "family='VENUE Series', "
         "model='S6L')"
     )
+

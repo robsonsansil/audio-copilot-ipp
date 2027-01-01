@@ -130,3 +130,4 @@ class ContextEngine:
             "ContextEngine("
             f"detectors={len(self.detectors)})"
         )
+

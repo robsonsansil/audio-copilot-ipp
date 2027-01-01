@@ -84,3 +84,4 @@ class CacheEngine:
         Verifica se o entry_id existe.
         """
         return entry_id in self._entries
+

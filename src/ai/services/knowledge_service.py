@@ -171,3 +171,4 @@ class KnowledgeService:
 
         self._repository.reload()
 
+

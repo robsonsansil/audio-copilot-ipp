@@ -1,5 +1,5 @@
-﻿"""
-Testes unitÃ¡rios para official_driver_framework.official_capability.
+"""
+Testes unitários para official_driver_framework.official_capability.
 """
 
 from official_driver_framework.official_capability import OfficialCapability
@@ -152,3 +152,4 @@ def test_bool_true_when_supported():
     )
 
     assert capability
+

@@ -33,3 +33,4 @@ class EqualizationSeverity(IntEnum):
         """
 
         return self.name.title()
+

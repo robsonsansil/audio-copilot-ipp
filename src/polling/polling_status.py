@@ -336,3 +336,4 @@ class PollingStatus:
         )
 
         self.metadata.clear()
+

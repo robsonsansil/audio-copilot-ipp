@@ -73,3 +73,4 @@ class TestLoaderResult:
         )
 
         assert repr(result) == expected
+

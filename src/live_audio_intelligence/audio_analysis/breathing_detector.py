@@ -59,3 +59,4 @@ class BreathingDetector:
 
     def __repr__(self) -> str:
         return "BreathingDetector()"
+

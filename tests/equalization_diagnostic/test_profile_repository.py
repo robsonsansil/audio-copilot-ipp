@@ -132,3 +132,4 @@ def test_invalid_profile_returns_empty_dict():
 
     assert profile == {}
 
+

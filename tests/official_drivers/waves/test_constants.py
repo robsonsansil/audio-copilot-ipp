@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -33,7 +33,7 @@ def test_plugin_name() -> None:
 
 def test_plugin_version() -> None:
     """
-    Deve possuir a versÃ£o inicial.
+    Deve possuir a versão inicial.
     """
 
     assert PLUGIN_VERSION == "1.0.0"
@@ -41,7 +41,7 @@ def test_plugin_version() -> None:
 
 def test_supported_families_type() -> None:
     """
-    A lista de famÃ­lias deve ser uma tupla.
+    A lista de famílias deve ser uma tupla.
     """
 
     assert isinstance(SUPPORTED_FAMILIES, tuple)
@@ -49,7 +49,7 @@ def test_supported_families_type() -> None:
 
 def test_supported_families_length() -> None:
     """
-    Deve possuir exatamente uma famÃ­lia suportada.
+    Deve possuir exatamente uma família suportada.
     """
 
     assert len(SUPPORTED_FAMILIES) == 1
@@ -57,9 +57,10 @@ def test_supported_families_length() -> None:
 
 def test_supported_family() -> None:
     """
-    Deve suportar a famÃ­lia eMotion LV1.
+    Deve suportar a família eMotion LV1.
     """
 
     assert SUPPORTED_FAMILIES == (
         "eMotion LV1",
     )
+

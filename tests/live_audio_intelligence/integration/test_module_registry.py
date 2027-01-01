@@ -310,3 +310,4 @@ def test_registered_module_disabled():
 
     assert module.enabled is False
 
+

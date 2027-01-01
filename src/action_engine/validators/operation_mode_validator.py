@@ -127,3 +127,4 @@ class OperationModeValidator(Validator):
             f"{self.__class__.__name__}"
             f"(allowed_modes={len(self._allowed_modes)})"
         )
+

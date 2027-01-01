@@ -123,3 +123,4 @@ class AudioAnalysis:
             f"AudioAnalysis("
             f"analyzers={len(self._analyzers)})"
         )
+

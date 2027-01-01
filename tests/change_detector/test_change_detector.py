@@ -336,3 +336,4 @@ def test_instance() -> None:
         ChangeDetector,
     )
 
+

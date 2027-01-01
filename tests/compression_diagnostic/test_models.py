@@ -124,3 +124,4 @@ def test_multiple_issues():
 
     assert result.issue_count == 3
 
+

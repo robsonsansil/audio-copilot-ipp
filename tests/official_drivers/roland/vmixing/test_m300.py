@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -95,3 +95,4 @@ def test_should_return_repr() -> None:
         "family='V-Mixing Series', "
         "model='M-300')"
     )
+

@@ -1,5 +1,5 @@
 """
-Representa um equipamento de áudio da igreja.
+Representa um equipamento de Ã¡udio da igreja.
 """
 
 from dataclasses import dataclass, field
@@ -10,7 +10,7 @@ from uuid import uuid4
 class Equipment:
     """
     Representa qualquer equipamento utilizado
-    na operação de áudio.
+    na operaÃ§Ã£o de Ã¡udio.
     """
 
     id: str = field(default_factory=lambda: str(uuid4()))
@@ -44,9 +44,9 @@ def main():
     equipment = Equipment(
         name="Direct Box 01",
         category="Direct Box",
-        brand="Santo Ângelo",
+        brand="Santo Ã‚ngelo",
         model="DB100",
-        location="Sala de Áudio",
+        location="Sala de Ãudio",
         notes="Utilizado para instrumentos.",
     )
 
@@ -55,4 +55,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

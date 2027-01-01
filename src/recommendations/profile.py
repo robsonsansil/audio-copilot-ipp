@@ -76,3 +76,4 @@ class RecommendationProfile:
 
     notes: str = ""
 
+

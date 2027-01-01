@@ -200,3 +200,4 @@ class LibraryIndex:
         """
 
         self.items.clear()
+

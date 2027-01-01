@@ -105,3 +105,4 @@ class TestPluginExecutor:
             repr(executor)
             == "PluginExecutor(manager=PluginManager)"
         )
+

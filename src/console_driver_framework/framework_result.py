@@ -52,3 +52,4 @@ class FrameworkResult:
             f"success={self.success}, "
             f"framework_id='{self.framework_id}')"
         )
+

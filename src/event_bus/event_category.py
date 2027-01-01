@@ -91,3 +91,4 @@ class EventCategory(
     CUSTOM = (
         "custom"
     )
+

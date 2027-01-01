@@ -38,3 +38,4 @@ class EqualizationProfile(Enum):
         """
 
         return self.value
+

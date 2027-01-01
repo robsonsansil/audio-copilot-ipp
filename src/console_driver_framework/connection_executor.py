@@ -84,3 +84,4 @@ class ConnectionExecutor:
             f"(manager="
             f"{self._connection_manager.__class__.__name__})"
         )
+

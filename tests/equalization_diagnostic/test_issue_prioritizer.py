@@ -151,3 +151,4 @@ def test_unknown_issue_is_low():
 
     assert result == "Baixa"
 
+

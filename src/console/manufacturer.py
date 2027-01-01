@@ -60,3 +60,4 @@ class Manufacturer(Enum):
         """
 
         return self.value
+

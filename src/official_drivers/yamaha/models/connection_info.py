@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,15 +17,15 @@ from src.official_drivers.yamaha.constants import (
 @dataclass(slots=True, frozen=True)
 class ConnectionInfo:
     """
-    Modelo contendo informaÃ§Ãµes da conexÃ£o com uma
+    Modelo contendo informações da conexão com uma
     console Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial esta classe atua apenas
-    como um contÃªiner de informaÃ§Ãµes bÃ¡sicas da conexÃ£o.
+    Nesta implementação inicial esta classe atua apenas
+    como um contêiner de informações básicas da conexão.
 
-    Futuramente poderÃ¡ armazenar informaÃ§Ãµes adicionais,
-    como latÃªncia, tempo de conexÃ£o, criptografia,
-    autenticaÃ§Ã£o, estatÃ­sticas de trÃ¡fego e demais
+    Futuramente poderá armazenar informações adicionais,
+    como latência, tempo de conexão, criptografia,
+    autenticação, estatísticas de tráfego e demais
     metadados.
     """
 
@@ -38,7 +38,7 @@ class ConnectionInfo:
     @property
     def is_connected(self) -> bool:
         """
-        Indica se existe uma conexÃ£o ativa.
+        Indica se existe uma conexão ativa.
         """
 
         return self.connected
@@ -51,5 +51,6 @@ class ConnectionInfo:
             f"port={self.port}, "
             f"connected={self.connected})"
         )
+
 
 

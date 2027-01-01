@@ -142,3 +142,4 @@ def test_repr():
 
     assert repr(detector) == "ProximityDetector()"
 
+

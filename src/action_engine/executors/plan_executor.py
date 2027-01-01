@@ -80,3 +80,4 @@ class PlanExecutor:
             f"{self.__class__.__name__}"
             f"(executors={len(self._executor_manager)})"
         )
+

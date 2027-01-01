@@ -43,3 +43,4 @@ def test_cache_entry_is_instance_of_index_entry():
 
     assert isinstance(entry, IndexEntry)
 
+

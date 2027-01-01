@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -24,7 +24,7 @@ def test_default_manufacturer() -> None:
 
 def test_default_family() -> None:
     """
-    Deve iniciar com famÃ­lia vazia.
+    Deve iniciar com família vazia.
     """
 
     console = ConsoleInfo()
@@ -54,7 +54,7 @@ def test_manufacturer_name() -> None:
 
 def test_family_name() -> None:
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     console = ConsoleInfo(family="StudioLive Series")
@@ -74,7 +74,7 @@ def test_model_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar representaÃ§Ã£o textual da classe.
+    Deve gerar representação textual da classe.
     """
 
     console = ConsoleInfo()
@@ -85,3 +85,4 @@ def test_repr() -> None:
         "family='', "
         "model='')"
     )
+

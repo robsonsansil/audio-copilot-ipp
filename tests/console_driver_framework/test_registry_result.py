@@ -71,3 +71,4 @@ class TestRegistryResult:
         )
 
         assert repr(result) == expected
+

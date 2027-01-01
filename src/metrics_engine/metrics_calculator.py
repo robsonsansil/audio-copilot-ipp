@@ -285,3 +285,4 @@ class MetricsCalculator:
         return (
             MetricLevel.NORMAL
         )
+

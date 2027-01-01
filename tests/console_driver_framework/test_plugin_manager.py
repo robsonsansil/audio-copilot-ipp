@@ -101,3 +101,4 @@ class TestPluginManager:
         manager = PluginManager()
 
         assert repr(manager) == "PluginManager()"
+

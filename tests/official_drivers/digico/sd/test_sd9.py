@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -175,3 +175,4 @@ def test_family_and_model_values() -> None:
 
     assert console.family == "SD Series"
     assert console.model == "SD9"
+

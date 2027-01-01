@@ -23,3 +23,4 @@ class Severity(Enum):
         }
         return labels[self]
 
+

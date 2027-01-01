@@ -77,3 +77,4 @@ class RegistryManager:
         Representação textual do RegistryManager.
         """
         return f"{self.__class__.__name__}()"
+

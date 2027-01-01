@@ -27,3 +27,4 @@ class SoundcraftPluginRegistry(PluginRegistry):
 __all__ = [
     "SoundcraftPluginRegistry",
 ]
+

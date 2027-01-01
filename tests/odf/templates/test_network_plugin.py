@@ -1,5 +1,5 @@
-﻿"""
-Testes unitÃ¡rios para official_driver_framework.templates.network_plugin.
+"""
+Testes unitários para official_driver_framework.templates.network_plugin.
 """
 
 from official_driver_framework.connection_info import OfficialConnectionInfo
@@ -11,7 +11,7 @@ from official_driver_framework.templates.network_plugin import (
 
 
 class DummyNetworkPlugin(NetworkDriverPlugin):
-    """ImplementaÃ§Ã£o concreta para testes."""
+    """Implementação concreta para testes."""
 
     def __init__(self, **kwargs):
         self.load_calls = 0
@@ -169,3 +169,4 @@ def test_repr():
     assert "12345" in representation
     assert "TCP" in representation
     assert "1.0.0" in representation
+

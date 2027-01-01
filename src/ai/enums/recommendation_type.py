@@ -31,3 +31,4 @@ class RecommendationType(Enum):
 
         return labels[self]
 
+

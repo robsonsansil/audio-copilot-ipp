@@ -203,3 +203,4 @@ class SubscriberDispatcher:
         """
 
         self.results.clear()
+

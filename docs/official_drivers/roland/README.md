@@ -5,12 +5,12 @@
 Implementar o Plugin Oficial do fabricante **Roland** para o
 Audio Copilot.
 
-Este Plugin deverÃ¡ seguir integralmente os contratos definidos pelo
+Este Plugin deverá seguir integralmente os contratos definidos pelo
 Console Driver Framework.
 
 ---
 
-## FamÃ­lias suportadas
+## Famílias suportadas
 
 - V-Mixing Series
 

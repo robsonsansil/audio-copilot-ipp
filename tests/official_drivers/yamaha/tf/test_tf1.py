@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Official Driver Plugin
@@ -17,7 +17,7 @@ from src.official_drivers.yamaha.tf.tf1 import (
 
 def test_tf1_default_values() -> None:
     """
-    Deve criar a TF1 com os valores padrÃ£o.
+    Deve criar a TF1 com os valores padrão.
     """
 
     console = TF1()
@@ -39,7 +39,7 @@ def test_model_name() -> None:
 
 def test_supports_model() -> None:
     """
-    Deve indicar que o modelo Ã© suportado.
+    Deve indicar que o modelo é suportado.
     """
 
     console = TF1()
@@ -49,7 +49,7 @@ def test_supports_model() -> None:
 
 def test_inherited_family_information() -> None:
     """
-    Deve herdar corretamente as informaÃ§Ãµes da famÃ­lia TF.
+    Deve herdar corretamente as informações da família TF.
     """
 
     console = TF1()
@@ -61,8 +61,8 @@ def test_inherited_family_information() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar uma representaÃ§Ã£o textual contendo
-    fabricante, famÃ­lia e modelo.
+    Deve gerar uma representação textual contendo
+    fabricante, família e modelo.
     """
 
     console = TF1()
@@ -72,3 +72,4 @@ def test_repr() -> None:
     assert "TF1" in representation
     assert "TF Series" in representation
     assert MANUFACTURER in representation
+

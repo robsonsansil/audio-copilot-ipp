@@ -99,3 +99,4 @@ class ValidationIssue:
 
         return texto
 
+

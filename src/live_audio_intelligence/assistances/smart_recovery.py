@@ -61,3 +61,4 @@ class SmartRecovery:
 
     def __repr__(self) -> str:
         return "SmartRecovery()"
+

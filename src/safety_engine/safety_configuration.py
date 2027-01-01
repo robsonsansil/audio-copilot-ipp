@@ -45,3 +45,4 @@ class SafetyConfiguration:
             raise ValueError(
                 "Minimum confidence must be between 0.0 and 1.0."
             )
+

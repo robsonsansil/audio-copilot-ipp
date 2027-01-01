@@ -79,3 +79,4 @@ class ActionAPI:
     def __repr__(self) -> str:
         """Representação textual da API."""
         return "ActionAPI()"
+

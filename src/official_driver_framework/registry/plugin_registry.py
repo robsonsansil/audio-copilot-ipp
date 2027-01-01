@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Framework
@@ -117,3 +117,4 @@ class PluginRegistry:
 __all__ = [
     "PluginRegistry",
 ]
+

@@ -108,3 +108,4 @@ class AllenHeathDiscoveryProtocol:
 __all__ = [
     "AllenHeathDiscoveryProtocol",
 ]
+

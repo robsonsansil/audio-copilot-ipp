@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,20 +17,20 @@ from src.official_drivers.yamaha.plugin_contract import (
 @dataclass(slots=True)
 class YamahaStateSynchronization:
     """
-    ResponsÃ¡vel pela sincronizaÃ§Ã£o de estado das consoles Yamaha.
+    Responsável pela sincronização de estado das consoles Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial, a sincronizaÃ§Ã£o apenas mantÃ©m
-    uma referÃªncia ao plugin oficial e fornece uma interface
-    Ãºnica para consulta do estado.
+    Nesta implementação inicial, a sincronização apenas mantém
+    uma referência ao plugin oficial e fornece uma interface
+    única para consulta do estado.
 
-    Futuramente este componente serÃ¡ responsÃ¡vel por:
+    Futuramente este componente será responsável por:
 
-    - sincronizaÃ§Ã£o bidirecional;
-    - monitoramento contÃ­nuo da console;
-    - atualizaÃ§Ã£o automÃ¡tica de parÃ¢metros;
-    - detecÃ§Ã£o de alteraÃ§Ãµes;
-    - publicaÃ§Ã£o de eventos;
-    - integraÃ§Ã£o com o Audio Copilot Core.
+    - sincronização bidirecional;
+    - monitoramento contínuo da console;
+    - atualização automática de parâmetros;
+    - detecção de alterações;
+    - publicação de eventos;
+    - integração com o Audio Copilot Core.
     """
 
     plugin: YamahaPlugin = field(default_factory=YamahaPlugin)
@@ -39,21 +39,21 @@ class YamahaStateSynchronization:
 
     def start(self) -> None:
         """
-        Inicia a sincronizaÃ§Ã£o.
+        Inicia a sincronização.
         """
 
         self._running = True
 
     def stop(self) -> None:
         """
-        Interrompe a sincronizaÃ§Ã£o.
+        Interrompe a sincronização.
         """
 
         self._running = False
 
     def is_running(self) -> bool:
         """
-        Indica se a sincronizaÃ§Ã£o estÃ¡ ativa.
+        Indica se a sincronização está ativa.
         """
 
         return self._running
@@ -74,16 +74,16 @@ class YamahaStateSynchronization:
 
     def version(self) -> str:
         """
-        Retorna a versÃ£o do plugin.
+        Retorna a versão do plugin.
         """
 
         return self.plugin.version
 
     def synchronize(self) -> bool:
         """
-        Executa uma sincronizaÃ§Ã£o.
+        Executa uma sincronização.
 
-        Nesta versÃ£o inicial, apenas informa se o mecanismo
+        Nesta versão inicial, apenas informa se o mecanismo
         encontra-se ativo.
         """
 
@@ -95,5 +95,6 @@ class YamahaStateSynchronization:
             f"running={self._running}, "
             f"manufacturer='{self.manufacturer()}')"
         )
+
 
 

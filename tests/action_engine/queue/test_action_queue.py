@@ -182,3 +182,4 @@ def test_peek_empty_queue_raises_exception() -> None:
     with pytest.raises(QueueEmptyError):
         queue.peek()
 
+

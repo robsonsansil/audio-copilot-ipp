@@ -125,3 +125,4 @@ def test_multiple_issues():
     assert len(result.issues) == 3
     assert result.has_issues is True
 
+

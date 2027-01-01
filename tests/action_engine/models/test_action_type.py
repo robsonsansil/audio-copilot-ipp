@@ -79,3 +79,4 @@ def test_repr():
 
     assert "ActionType.GAIN" in repr(ActionType.GAIN)
 
+

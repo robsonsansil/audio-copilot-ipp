@@ -127,3 +127,4 @@ def test_repr():
 
     assert repr(analysis) == "AudioAnalysis(analyzers=12)"
 
+

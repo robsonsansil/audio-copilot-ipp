@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -71,6 +71,7 @@ class DiscoveryState(str, Enum):
 
 
         return self.value
+
 
 
 

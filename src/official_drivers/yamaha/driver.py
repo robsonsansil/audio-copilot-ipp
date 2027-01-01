@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -22,19 +22,19 @@ class YamahaDriver:
     """
     Driver base do Official Driver Plugin da Yamaha.
 
-    ResponsÃ¡vel por representar o ponto de entrada para
-    comunicaÃ§Ã£o com consoles Yamaha.
+    Responsável por representar o ponto de entrada para
+    comunicação com consoles Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial o driver apenas fornece
-    informaÃ§Ãµes institucionais do plugin.
+    Nesta implementação inicial o driver apenas fornece
+    informações institucionais do plugin.
 
-    Futuramente serÃ¡ responsÃ¡vel por:
+    Futuramente será responsável por:
 
-    - estabelecer comunicaÃ§Ã£o com a console;
+    - estabelecer comunicação com a console;
     - enviar comandos;
     - receber eventos;
-    - sincronizar parÃ¢metros;
-    - gerenciar sessÃµes;
+    - sincronizar parâmetros;
+    - gerenciar sessões;
     - integrar-se ao Console Driver Framework.
     """
 
@@ -56,16 +56,16 @@ class YamahaDriver:
 
     def version(self) -> str:
         """
-        Retorna a versÃ£o do plugin.
+        Retorna a versão do plugin.
         """
 
         return self.plugin.version
 
     def connect(self) -> bool:
         """
-        Simula uma conexÃ£o.
+        Simula uma conexão.
 
-        Nesta implementaÃ§Ã£o inicial nenhuma conexÃ£o Ã©
+        Nesta implementação inicial nenhuma conexão é
         estabelecida.
         """
 
@@ -73,23 +73,23 @@ class YamahaDriver:
 
     def disconnect(self) -> bool:
         """
-        Simula o encerramento da conexÃ£o.
+        Simula o encerramento da conexão.
         """
 
         return True
 
     def is_connected(self) -> bool:
         """
-        Indica se existe uma conexÃ£o ativa.
+        Indica se existe uma conexão ativa.
 
-        Nesta implementaÃ§Ã£o inicial sempre retorna False.
+        Nesta implementação inicial sempre retorna False.
         """
 
         return False
 
     def __repr__(self) -> str:
         """
-        Retorna a representaÃ§Ã£o textual do driver.
+        Retorna a representação textual do driver.
         """
 
         return (
@@ -98,4 +98,5 @@ class YamahaDriver:
             f"plugin='{self.plugin_name()}', "
             f"version='{self.version()}')"
         )
+
 

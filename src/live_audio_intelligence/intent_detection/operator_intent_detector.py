@@ -88,3 +88,4 @@ class OperatorIntentDetector:
             "OperatorIntentDetector("
             f"intent_type={self.INTENT_TYPE!r})"
         )
+

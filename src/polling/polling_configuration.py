@@ -139,3 +139,4 @@ class PollingConfiguration:
             raise ValueError(
                 "heartbeat_interval deve ser maior que zero."
             )
+

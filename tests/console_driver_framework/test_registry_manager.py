@@ -79,3 +79,4 @@ class TestRegistryManager:
         manager = RegistryManager()
 
         assert repr(manager) == "RegistryManager()"
+

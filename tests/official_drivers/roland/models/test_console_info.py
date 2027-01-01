@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Roland console information model.
 """
 
@@ -9,7 +9,7 @@ from src.official_drivers.roland.models.console_info import (
 
 def test_default_values() -> None:
     """
-    Deve criar a estrutura com valores padrÃ£o.
+    Deve criar a estrutura com valores padrão.
     """
 
     info = ConsoleInfo()
@@ -47,7 +47,7 @@ def test_manufacturer_name() -> None:
 
 def test_family_name() -> None:
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     info = ConsoleInfo(family="V-Mixing Series")
@@ -67,7 +67,7 @@ def test_model_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve retornar a representaÃ§Ã£o textual da classe.
+    Deve retornar a representação textual da classe.
     """
 
     info = ConsoleInfo(
@@ -82,3 +82,4 @@ def test_repr() -> None:
         "family='V-Mixing Series', "
         "model='M-200i')"
     )
+

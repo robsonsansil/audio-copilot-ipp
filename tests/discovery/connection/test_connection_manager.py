@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for ConnectionManager.
 
@@ -161,4 +161,5 @@ def test_repr() -> None:
 
 
     assert repr(manager) == "ConnectionManager(connected=False)"
+
 

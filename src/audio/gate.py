@@ -63,3 +63,4 @@ class Gate:
         self.hold = 0.0
         self.release = 0.0
 
+

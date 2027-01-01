@@ -48,3 +48,4 @@ class AuditResult:
             f"success={self.success}, "
             f"audit_id='{self.audit_id}')"
         )
+

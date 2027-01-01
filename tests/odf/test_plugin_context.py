@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes unitÃ¡rios para official_driver_framework.plugin_context.
 """
 
@@ -165,3 +165,4 @@ def test_repr_contains_summary_information() -> None:
     assert "PluginContext" in representation
     assert "configuration=1 itens" in representation
     assert "services=1 serviços" in representation
+

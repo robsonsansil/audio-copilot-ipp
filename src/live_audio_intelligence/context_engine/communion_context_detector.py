@@ -80,3 +80,4 @@ class CommunionContextDetector:
             "CommunionContextDetector("
             f"context_type='{self.CONTEXT_TYPE}')"
         )
+

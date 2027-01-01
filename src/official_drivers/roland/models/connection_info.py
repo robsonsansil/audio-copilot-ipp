@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -123,6 +123,7 @@ class ConnectionInfo:
             f"protocol='{self.protocol}')"
 
         )
+
 
 
 

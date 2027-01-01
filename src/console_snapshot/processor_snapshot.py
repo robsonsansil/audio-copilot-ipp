@@ -122,3 +122,4 @@ class ProcessorSnapshot:
         self.outputs.clear()
 
         self.metadata.clear()
+

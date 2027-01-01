@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -171,3 +171,4 @@ def test_family_not_empty() -> None:
     base = SDBase()
 
     assert base.family_name() != ""
+

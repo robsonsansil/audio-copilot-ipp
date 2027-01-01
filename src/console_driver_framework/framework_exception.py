@@ -38,3 +38,4 @@ class FrameworkInitializationError(FrameworkError):
     Exceção lançada quando ocorre uma falha durante a inicialização
     do Console Driver Framework.
     """
+

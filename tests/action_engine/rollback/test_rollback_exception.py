@@ -75,3 +75,4 @@ class TestRollbackExecutionError:
         with pytest.raises(RollbackExecutionError):
             raise RollbackExecutionError("Rollback execution failed")
 
+

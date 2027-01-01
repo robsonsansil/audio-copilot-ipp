@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Device Discovery Engine
@@ -82,3 +82,4 @@ def test_repr():
     )
 
     assert repr(statistics) == expected
+

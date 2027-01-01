@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -115,6 +115,7 @@ class L100(LiveBase):
             f"model='{self.model}')"
 
         )
+
 
 
 

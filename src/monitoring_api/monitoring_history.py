@@ -188,3 +188,4 @@ class MonitoringHistory:
                 self.max_size
             ),
         )
+

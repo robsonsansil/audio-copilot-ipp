@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.waves.models.discovery_info import (
 
 def test_default_discovery_info() -> None:
     """
-    Deve criar informaÃ§Ãµes de descoberta padrÃ£o.
+    Deve criar informações de descoberta padrão.
     """
 
     discovery = DiscoveryInfo()
@@ -28,7 +28,7 @@ def test_default_discovery_info() -> None:
 
 def test_address() -> None:
     """
-    Deve retornar o endereÃ§o IP.
+    Deve retornar o endereço IP.
     """
 
     discovery = DiscoveryInfo(
@@ -64,7 +64,7 @@ def test_manufacturer_name() -> None:
 
 def test_family_name() -> None:
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     discovery = DiscoveryInfo(
@@ -88,7 +88,7 @@ def test_model_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar representaÃ§Ã£o textual.
+    Deve gerar representação textual.
     """
 
     discovery = DiscoveryInfo(
@@ -107,3 +107,4 @@ def test_repr() -> None:
         "family='eMotion LV1', "
         "model='LV1')"
     )
+

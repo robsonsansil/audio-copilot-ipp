@@ -62,3 +62,4 @@ def test_repr_contains_class_name() -> None:
         "AllenHeathPluginValidator"
         in representation
     )
+

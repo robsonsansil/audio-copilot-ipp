@@ -33,3 +33,4 @@ class SafetyRule:
 
         if not self.name:
             raise ValueError("Rule name cannot be empty.")
+

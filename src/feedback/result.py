@@ -64,3 +64,4 @@ class FeedbackResult:
         self.risk = Risk.LOW
         self.severity = Severity.LOW
 
+

@@ -65,3 +65,4 @@ class Executor(ABC):
         Representação textual do Executor.
         """
         return f"{self.__class__.__name__}()"
+

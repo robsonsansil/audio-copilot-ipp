@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,7 +17,7 @@ from src.official_drivers.midas.mr.mr18 import (
 
 def test_default_values() -> None:
     """
-    Deve criar a classe com os valores padrÃ£o.
+    Deve criar a classe com os valores padrão.
     """
 
     console = MR18()
@@ -39,7 +39,7 @@ def test_model_name() -> None:
 
 def test_supports_model() -> None:
     """
-    Deve indicar que o modelo Ã© suportado.
+    Deve indicar que o modelo é suportado.
     """
 
     console = MR18()
@@ -49,7 +49,7 @@ def test_supports_model() -> None:
 
 def test_inherited_methods() -> None:
     """
-    Deve herdar corretamente os mÃ©todos da classe base.
+    Deve herdar corretamente os métodos da classe base.
     """
 
     console = MR18()
@@ -61,7 +61,7 @@ def test_inherited_methods() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar representaÃ§Ã£o textual correta.
+    Deve gerar representação textual correta.
     """
 
     console = MR18()
@@ -72,3 +72,4 @@ def test_repr() -> None:
         "family='MR Series', "
         "model='MR18')"
     )
+

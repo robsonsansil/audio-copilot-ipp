@@ -80,3 +80,4 @@ class SermonContextDetector:
             "SermonContextDetector("
             f"context_type='{self.CONTEXT_TYPE}')"
         )
+

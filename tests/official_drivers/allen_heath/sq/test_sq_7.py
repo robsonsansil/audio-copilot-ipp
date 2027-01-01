@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes da console Allen & Heath SQ-7.
 """
 
@@ -38,7 +38,7 @@ def test_should_return_input_channels() -> None:
 
 def test_should_return_output_channels() -> None:
     """
-    Deve retornar a quantidade de canais de saÃ­da.
+    Deve retornar a quantidade de canais de saída.
     """
 
     console = SQ7()
@@ -48,7 +48,7 @@ def test_should_return_output_channels() -> None:
 
 def test_should_support_touchscreen() -> None:
     """
-    Deve indicar suporte Ã  tela touchscreen.
+    Deve indicar suporte à tela touchscreen.
     """
 
     console = SQ7()
@@ -71,7 +71,7 @@ def test_should_return_console_identifier() -> None:
 
 def test_should_support_its_model() -> None:
     """
-    Deve reconhecer o prÃ³prio modelo.
+    Deve reconhecer o próprio modelo.
     """
 
     console = SQ7()
@@ -82,7 +82,7 @@ def test_should_support_its_model() -> None:
 
 def test_should_have_expected_repr() -> None:
     """
-    Deve gerar a representaÃ§Ã£o textual esperada.
+    Deve gerar a representação textual esperada.
     """
 
     console = SQ7()
@@ -93,3 +93,4 @@ def test_should_have_expected_repr() -> None:
         "inputs=48, "
         "outputs=36)"
     )
+

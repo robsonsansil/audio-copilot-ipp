@@ -60,3 +60,4 @@ class TestLPFExecutor:
 
         assert repr(executor) == "LPFExecutor()"
 
+

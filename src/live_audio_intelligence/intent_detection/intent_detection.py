@@ -122,3 +122,4 @@ class IntentDetection:
 
     def __repr__(self) -> str:
         return "IntentDetection()"
+

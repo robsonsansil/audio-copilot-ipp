@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -52,4 +52,5 @@ __all__ = [
     "RolandMetadata",
     "ROLAND_METADATA",
 ]
+
 

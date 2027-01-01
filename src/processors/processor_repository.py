@@ -170,3 +170,4 @@ class ProcessorRepository:
         return (
             not self.is_empty()
         )
+

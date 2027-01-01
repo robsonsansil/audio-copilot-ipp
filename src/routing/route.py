@@ -2,7 +2,7 @@
 Audio Copilot 
 
 Rota de
-�udio.
+ï¿½udio.
 """
 
 from dataclasses import (
@@ -20,11 +20,11 @@ class Route:
     """
     Representa um caminho
     completo percorrido
-    pelo �udio.
+    pelo ï¿½udio.
 
-    Uma rota � composta por
-    uma sequ�ncia ordenada
-    de n�s, iniciando na
+    Uma rota ï¿½ composta por
+    uma sequï¿½ncia ordenada
+    de nï¿½s, iniciando na
     origem e terminando no
     destino.
 
@@ -34,7 +34,7 @@ class Route:
 
         ?
 
-    Pr�
+    Prï¿½
 
         ?
 
@@ -70,7 +70,7 @@ class Route:
 
     As rotas permitem ao
     sistema compreender
-    todo o fluxo de �udio
+    todo o fluxo de ï¿½udio
     existente no console.
     """
 
@@ -87,7 +87,7 @@ class Route:
         node: RouteNode,
     ) -> None:
         """
-        Adiciona um n�
+        Adiciona um nï¿½
         ao final da rota.
         """
 
@@ -102,7 +102,7 @@ class Route:
     ]:
         """
         Retorna todos os
-        n�s da rota.
+        nï¿½s da rota.
         """
 
         return list(
@@ -115,7 +115,7 @@ class Route:
         """
         Retorna a
         quantidade
-        de n�s.
+        de nï¿½s.
         """
 
         return len(
@@ -127,7 +127,7 @@ class Route:
     ) -> None:
         """
         Remove todos
-        os n�s da
+        os nï¿½s da
         rota.
         """
 
@@ -140,7 +140,7 @@ class Route:
         | None
     ):
         """
-        Retorna o n� de
+        Retorna o nï¿½ de
         origem da rota.
         """
 
@@ -158,7 +158,7 @@ class Route:
         | None
     ):
         """
-        Retorna o n� de
+        Retorna o nï¿½ de
         origem da rota.
         """
 
@@ -173,7 +173,7 @@ class Route:
         | None
     ):
         """
-        Retorna o n� de
+        Retorna o nï¿½ de
         destino da rota.
         """
 
@@ -191,7 +191,7 @@ class Route:
         | None
     ):
         """
-        Retorna o n� de
+        Retorna o nï¿½ de
         destino da rota.
         """
 
@@ -204,7 +204,7 @@ class Route:
     ) -> bool:
         """
         Informa se a
-        rota est�
+        rota estï¿½
         vazia.
         """
 
@@ -218,10 +218,11 @@ class Route:
     ) -> bool:
         """
         Informa se a
-        rota est�
+        rota estï¿½
         habilitada.
         """
 
         return (
             self.enabled
         )
+

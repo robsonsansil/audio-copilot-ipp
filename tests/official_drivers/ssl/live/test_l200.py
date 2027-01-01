@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Official Driver Plugin
 Solid State Logic
 
@@ -18,7 +18,7 @@ from src.official_drivers.ssl.live.l200 import (
 
 def test_default_values():
     """
-    Deve criar o modelo L200 com os valores padrÃ£o.
+    Deve criar o modelo L200 com os valores padrão.
     """
 
     console = L200()
@@ -40,7 +40,7 @@ def test_inheritance():
 
 def test_family_name():
     """
-    Deve retornar o nome da famÃ­lia.
+    Deve retornar o nome da família.
     """
 
     console = L200()
@@ -60,7 +60,7 @@ def test_model_name():
 
 def test_supports_model():
     """
-    Deve indicar que o modelo Ã© suportado.
+    Deve indicar que o modelo é suportado.
     """
 
     console = L200()
@@ -70,7 +70,7 @@ def test_supports_model():
 
 def test_supports_remote_control():
     """
-    Nesta implementaÃ§Ã£o inicial deve retornar False.
+    Nesta implementação inicial deve retornar False.
     """
 
     console = L200()
@@ -80,7 +80,7 @@ def test_supports_remote_control():
 
 def test_supports_recording():
     """
-    Nesta implementaÃ§Ã£o inicial deve retornar False.
+    Nesta implementação inicial deve retornar False.
     """
 
     console = L200()
@@ -90,7 +90,7 @@ def test_supports_recording():
 
 def test_repr():
     """
-    Deve gerar uma representaÃ§Ã£o textual vÃ¡lida.
+    Deve gerar uma representação textual válida.
     """
 
     console = L200()
@@ -115,9 +115,10 @@ def test_slots():
 
 def test_instance():
     """
-    Deve ser possÃ­vel instanciar a classe.
+    Deve ser possível instanciar a classe.
     """
 
     console = L200()
 
     assert isinstance(console, L200)
+

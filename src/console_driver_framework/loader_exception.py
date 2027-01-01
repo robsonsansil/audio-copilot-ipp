@@ -39,3 +39,4 @@ class LoaderInitializationError(LoaderError):
     Exceção lançada quando ocorre uma falha durante a
     inicialização do Plugin Loader.
     """
+

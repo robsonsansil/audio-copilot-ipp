@@ -155,3 +155,4 @@ class LifecycleManager:
         """
 
         self._status.reset()
+

@@ -113,3 +113,4 @@ class ChecklistSummary:
             f"Sucesso: {self.success_rate:.1f}%"
         )
 
+

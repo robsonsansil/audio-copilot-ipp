@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Behringer plugin contract.
 """
 
@@ -28,7 +28,7 @@ def test_plugin_contract() -> None:
 
 def test_default_connection() -> None:
     """
-    Verifica as configuraÃ§Ãµes padrÃ£o de conexÃ£o.
+    Verifica as configurações padrão de conexão.
     """
     plugin = BehringerPlugin()
 
@@ -39,7 +39,7 @@ def test_default_connection() -> None:
 
 def test_repr() -> None:
     """
-    Verifica a representaÃ§Ã£o textual do plugin.
+    Verifica a representação textual do plugin.
     """
     plugin = BehringerPlugin()
 
@@ -51,3 +51,4 @@ def test_repr() -> None:
     assert "127.0.0.1" in representation
     assert "TCP" in representation
     assert "1.0.0" in representation
+

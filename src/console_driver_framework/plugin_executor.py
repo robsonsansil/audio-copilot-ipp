@@ -87,3 +87,4 @@ class PluginExecutor:
             f"(manager="
             f"{self._plugin_manager.__class__.__name__})"
         )
+

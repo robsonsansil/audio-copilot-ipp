@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.presonus.models.discovery_info import (
 
 def test_default_ip_address() -> None:
     """
-    Deve iniciar com endereÃ§o IP vazio.
+    Deve iniciar com endereço IP vazio.
     """
 
     discovery = DiscoveryInfo()
@@ -44,7 +44,7 @@ def test_default_manufacturer() -> None:
 
 def test_default_family() -> None:
     """
-    Deve iniciar com famÃ­lia vazia.
+    Deve iniciar com família vazia.
     """
 
     discovery = DiscoveryInfo()
@@ -64,7 +64,7 @@ def test_default_model() -> None:
 
 def test_address() -> None:
     """
-    Deve retornar o endereÃ§o IP.
+    Deve retornar o endereço IP.
     """
 
     discovery = DiscoveryInfo(ip_address="192.168.1.100")
@@ -94,7 +94,7 @@ def test_manufacturer_name() -> None:
 
 def test_family_name() -> None:
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     discovery = DiscoveryInfo(family="StudioLive Series")
@@ -114,7 +114,7 @@ def test_model_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve gerar representaÃ§Ã£o textual da classe.
+    Deve gerar representação textual da classe.
     """
 
     discovery = DiscoveryInfo()
@@ -127,3 +127,4 @@ def test_repr() -> None:
         "family='', "
         "model='')"
     )
+

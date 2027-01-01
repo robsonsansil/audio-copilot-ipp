@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Audio Copilot
@@ -44,3 +44,4 @@ def test_str_returns_value() -> None:
     assert str(ScanMode.AUTOMATIC) == "automatic"
     assert str(ScanMode.PERIODIC) == "periodic"
     assert str(ScanMode.ON_DEMAND) == "on_demand"
+

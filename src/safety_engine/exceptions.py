@@ -33,3 +33,4 @@ class InvalidSafetyResultError(SafetyEngineError):
     """
     Resultado de validação inválido.
     """
+

@@ -117,3 +117,4 @@ def test_repr() -> None:
 
     assert repr(manager) == "AssistanceManager(assistances=13)"
 
+

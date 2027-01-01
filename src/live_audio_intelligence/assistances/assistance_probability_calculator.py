@@ -62,3 +62,4 @@ class AssistanceProbabilityCalculator:
 
     def __repr__(self) -> str:
         return "AssistanceProbabilityCalculator()"
+

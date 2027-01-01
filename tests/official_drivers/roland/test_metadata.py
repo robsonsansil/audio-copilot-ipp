@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes do Metadata da Roland.
 """
 
@@ -114,3 +114,4 @@ def test_repr() -> None:
     assert "Roland" in text
     assert "Official Driver Plugin" in text
     assert "1.0.0" in text
+

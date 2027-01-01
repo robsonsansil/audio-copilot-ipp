@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Official Driver Plugin
@@ -97,3 +97,4 @@ def test_should_have_string_representation() -> None:
     assert "manufacturer='Yamaha'" in representation
     assert "family='DM Series'" in representation
     assert "model='DM7'" in representation
+

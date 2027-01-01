@@ -240,3 +240,4 @@ class SnapshotBuilder:
         return (
             self._snapshot
         )
+

@@ -54,3 +54,4 @@ class APICapabilities:
     def can_history(self) -> bool:
         """Returns whether history() is supported."""
         return self.history
+

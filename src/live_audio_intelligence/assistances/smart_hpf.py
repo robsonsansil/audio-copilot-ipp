@@ -62,3 +62,4 @@ class SmartHPF:
 
     def __repr__(self) -> str:
         return "SmartHPF()"
+

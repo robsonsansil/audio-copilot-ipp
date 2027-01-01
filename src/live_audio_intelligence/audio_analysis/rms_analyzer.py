@@ -58,3 +58,4 @@ class RMSAnalyzer:
 
     def __repr__(self) -> str:
         return "RMSAnalyzer()"
+

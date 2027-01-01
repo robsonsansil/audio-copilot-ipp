@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -14,7 +14,7 @@ from src.official_drivers.duonn.models.discovery_info import (
 
 def test_default_values():
     """
-    Verifica os valores padrÃ£o.
+    Verifica os valores padrão.
     """
 
     discovery = DiscoveryInfo()
@@ -28,7 +28,7 @@ def test_default_values():
 
 def test_address():
     """
-    Verifica o mÃ©todo address().
+    Verifica o método address().
     """
 
     discovery = DiscoveryInfo(
@@ -40,7 +40,7 @@ def test_address():
 
 def test_discovery_port():
     """
-    Verifica o mÃ©todo discovery_port().
+    Verifica o método discovery_port().
     """
 
     discovery = DiscoveryInfo(
@@ -52,7 +52,7 @@ def test_discovery_port():
 
 def test_manufacturer_name():
     """
-    Verifica o mÃ©todo manufacturer_name().
+    Verifica o método manufacturer_name().
     """
 
     discovery = DiscoveryInfo(
@@ -64,7 +64,7 @@ def test_manufacturer_name():
 
 def test_family_name():
     """
-    Verifica o mÃ©todo family_name().
+    Verifica o método family_name().
     """
 
     discovery = DiscoveryInfo(
@@ -76,7 +76,7 @@ def test_family_name():
 
 def test_model_name():
     """
-    Verifica o mÃ©todo model_name().
+    Verifica o método model_name().
     """
 
     discovery = DiscoveryInfo(
@@ -88,7 +88,7 @@ def test_model_name():
 
 def test_repr():
     """
-    Verifica a representaÃ§Ã£o textual.
+    Verifica a representação textual.
     """
 
     discovery = DiscoveryInfo(
@@ -109,3 +109,4 @@ def test_repr():
     )
 
     assert repr(discovery) == expected
+

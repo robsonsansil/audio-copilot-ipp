@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for EngineStatistics.
 
@@ -217,4 +217,5 @@ def test_repr():
         "cancelled=1)"
 
     )
+
 

@@ -273,3 +273,4 @@ def test_total_severities() -> None:
         == 8
     )
 
+

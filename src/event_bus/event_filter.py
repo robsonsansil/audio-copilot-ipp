@@ -234,3 +234,4 @@ class EventFilter:
             return False
 
         return True
+

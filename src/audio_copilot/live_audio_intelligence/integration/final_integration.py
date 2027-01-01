@@ -162,3 +162,4 @@ class FinalIntegration:
         self.registry.clear()
 
         self.pipeline_validator.clear()
+

@@ -145,3 +145,4 @@ class AuxConfig:
             peak=data.get("peak", -120.0),
         )
 
+

@@ -175,3 +175,4 @@ class MonitorDestinationRepository:
             self.count()
             == 0
         )
+

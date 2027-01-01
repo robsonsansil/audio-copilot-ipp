@@ -180,3 +180,4 @@ class PollingBatch:
         return tuple(
             self._commands,
         )
+

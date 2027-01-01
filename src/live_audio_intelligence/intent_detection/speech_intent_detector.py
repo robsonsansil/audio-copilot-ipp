@@ -86,3 +86,4 @@ class SpeechIntentDetector:
             "SpeechIntentDetector("
             f"intent_type={self.INTENT_TYPE!r})"
         )
+

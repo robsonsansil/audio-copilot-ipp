@@ -115,3 +115,4 @@ def test_exception_repr_contains_message() -> None:
 
     assert "falha" in repr(exception)
 
+

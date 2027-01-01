@@ -61,3 +61,4 @@ class IssuePrioritizer:
             return self.PRIORITY_LOW
 
         return self.PRIORITY_LOW
+

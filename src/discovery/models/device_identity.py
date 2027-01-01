@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Audio Copilot
 
@@ -129,6 +129,7 @@ class DeviceIdentity:
             f"protocol='{self.protocol.value}')"
 
         )
+
 
 
 

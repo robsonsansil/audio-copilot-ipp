@@ -262,3 +262,4 @@ class MonitoringStatus:
         )
 
         self.metadata.clear()
+

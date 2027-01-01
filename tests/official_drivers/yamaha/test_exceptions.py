@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests
 
 Official Driver Plugin
@@ -22,7 +22,7 @@ from src.official_drivers.yamaha.exceptions import (
 
 def test_should_create_base_exception() -> None:
     """
-    Deve criar a exceÃ§Ã£o base.
+    Deve criar a exceção base.
     """
 
     exception = YamahaError("erro")
@@ -33,7 +33,7 @@ def test_should_create_base_exception() -> None:
 
 def test_should_create_connection_exception() -> None:
     """
-    Deve criar uma exceÃ§Ã£o de conexÃ£o.
+    Deve criar uma exceção de conexão.
     """
 
     exception = YamahaConnectionError("erro")
@@ -45,7 +45,7 @@ def test_should_create_connection_exception() -> None:
 
 def test_should_create_protocol_exception() -> None:
     """
-    Deve criar uma exceÃ§Ã£o de protocolo.
+    Deve criar uma exceção de protocolo.
     """
 
     exception = YamahaProtocolError("erro")
@@ -57,7 +57,7 @@ def test_should_create_protocol_exception() -> None:
 
 def test_should_create_discovery_exception() -> None:
     """
-    Deve criar uma exceÃ§Ã£o de descoberta.
+    Deve criar uma exceção de descoberta.
     """
 
     exception = YamahaDiscoveryError("erro")
@@ -69,7 +69,7 @@ def test_should_create_discovery_exception() -> None:
 
 def test_should_create_authentication_exception() -> None:
     """
-    Deve criar uma exceÃ§Ã£o de autenticaÃ§Ã£o.
+    Deve criar uma exceção de autenticação.
     """
 
     exception = YamahaAuthenticationError("erro")
@@ -81,7 +81,7 @@ def test_should_create_authentication_exception() -> None:
 
 def test_should_create_timeout_exception() -> None:
     """
-    Deve criar uma exceÃ§Ã£o de timeout.
+    Deve criar uma exceção de timeout.
     """
 
     exception = YamahaTimeoutError("erro")
@@ -93,7 +93,7 @@ def test_should_create_timeout_exception() -> None:
 
 def test_should_create_transport_exception() -> None:
     """
-    Deve criar uma exceÃ§Ã£o de transporte.
+    Deve criar uma exceção de transporte.
     """
 
     exception = YamahaTransportError("erro")
@@ -105,7 +105,7 @@ def test_should_create_transport_exception() -> None:
 
 def test_should_raise_connection_exception() -> None:
     """
-    Deve lanÃ§ar uma exceÃ§Ã£o de conexÃ£o.
+    Deve lançar uma exceção de conexão.
     """
 
     with pytest.raises(YamahaConnectionError):
@@ -114,7 +114,7 @@ def test_should_raise_connection_exception() -> None:
 
 def test_should_raise_protocol_exception() -> None:
     """
-    Deve lanÃ§ar uma exceÃ§Ã£o de protocolo.
+    Deve lançar uma exceção de protocolo.
     """
 
     with pytest.raises(YamahaProtocolError):
@@ -123,7 +123,7 @@ def test_should_raise_protocol_exception() -> None:
 
 def test_should_raise_discovery_exception() -> None:
     """
-    Deve lanÃ§ar uma exceÃ§Ã£o de descoberta.
+    Deve lançar uma exceção de descoberta.
     """
 
     with pytest.raises(YamahaDiscoveryError):
@@ -132,7 +132,7 @@ def test_should_raise_discovery_exception() -> None:
 
 def test_should_raise_authentication_exception() -> None:
     """
-    Deve lanÃ§ar uma exceÃ§Ã£o de autenticaÃ§Ã£o.
+    Deve lançar uma exceção de autenticação.
     """
 
     with pytest.raises(YamahaAuthenticationError):
@@ -141,7 +141,7 @@ def test_should_raise_authentication_exception() -> None:
 
 def test_should_raise_timeout_exception() -> None:
     """
-    Deve lanÃ§ar uma exceÃ§Ã£o de timeout.
+    Deve lançar uma exceção de timeout.
     """
 
     with pytest.raises(YamahaTimeoutError):
@@ -150,8 +150,9 @@ def test_should_raise_timeout_exception() -> None:
 
 def test_should_raise_transport_exception() -> None:
     """
-    Deve lanÃ§ar uma exceÃ§Ã£o de transporte.
+    Deve lançar uma exceção de transporte.
     """
 
     with pytest.raises(YamahaTransportError):
         raise YamahaTransportError("transport failed")
+

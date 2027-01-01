@@ -132,3 +132,4 @@ class RoutingSnapshot:
         self.mute_groups.clear()
 
         self.metadata.clear()
+

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Roland capabilities model.
 """
 
@@ -101,3 +101,4 @@ def test_repr() -> None:
         "supports_usb_recording=False, "
         "supports_remote_control=False)"
     )
+

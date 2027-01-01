@@ -61,3 +61,4 @@ class SmartGain:
 
     def __repr__(self) -> str:
         return "SmartGain()"
+

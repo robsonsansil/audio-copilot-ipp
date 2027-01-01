@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -95,3 +95,4 @@ def test_repr() -> None:
     identifier = DeviceIdentifier()
 
     assert repr(identifier) == "DeviceIdentifier()"
+

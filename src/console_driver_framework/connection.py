@@ -56,3 +56,4 @@ class Connection:
             f"host='{self.host}', "
             f"port={self.port})"
         )
+

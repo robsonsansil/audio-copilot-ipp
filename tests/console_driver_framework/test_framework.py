@@ -68,3 +68,4 @@ class TestFramework:
         assert "Console Driver Framework" in representation
         assert "1.0.0" in representation
 
+

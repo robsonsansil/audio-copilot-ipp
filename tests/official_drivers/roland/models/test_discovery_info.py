@@ -1,4 +1,4 @@
-﻿"""
+"""
 Tests for Roland discovery information model.
 """
 
@@ -9,7 +9,7 @@ from src.official_drivers.roland.models.discovery_info import (
 
 def test_default_values() -> None:
     """
-    Deve criar a estrutura com valores padrÃ£o.
+    Deve criar a estrutura com valores padrão.
     """
 
     info = DiscoveryInfo()
@@ -43,7 +43,7 @@ def test_constructor_values() -> None:
 
 def test_address() -> None:
     """
-    Deve retornar o endereÃ§o IP.
+    Deve retornar o endereço IP.
     """
 
     info = DiscoveryInfo(ip_address="10.0.0.20")
@@ -73,7 +73,7 @@ def test_manufacturer_name() -> None:
 
 def test_family_name() -> None:
     """
-    Deve retornar a famÃ­lia.
+    Deve retornar a família.
     """
 
     info = DiscoveryInfo(family="V-Mixing Series")
@@ -93,7 +93,7 @@ def test_model_name() -> None:
 
 def test_repr() -> None:
     """
-    Deve retornar a representaÃ§Ã£o textual da classe.
+    Deve retornar a representação textual da classe.
     """
 
     info = DiscoveryInfo(
@@ -112,3 +112,4 @@ def test_repr() -> None:
         "family='V-Mixing Series', "
         "model='M-480')"
     )
+

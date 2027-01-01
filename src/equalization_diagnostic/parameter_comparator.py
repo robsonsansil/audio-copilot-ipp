@@ -174,3 +174,4 @@ class ParameterComparator:
             ),
             self.DEFAULT_LPF_TOLERANCE,
         )
+

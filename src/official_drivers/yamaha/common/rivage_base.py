@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -17,13 +17,13 @@ from src.official_drivers.yamaha.constants import (
 @dataclass(slots=True)
 class RivageBase:
     """
-    Classe base para todas as consoles da famÃ­lia Yamaha
+    Classe base para todas as consoles da família Yamaha
     Rivage PM Series.
 
-    Esta implementaÃ§Ã£o inicial fornece apenas informaÃ§Ãµes
-    institucionais da famÃ­lia.
+    Esta implementação inicial fornece apenas informações
+    institucionais da família.
 
-    Futuramente esta classe serÃ¡ responsÃ¡vel por compartilhar
+    Futuramente esta classe será responsável por compartilhar
     funcionalidades comuns entre os modelos PM3, PM5, PM7 e
     PM10, incluindo:
 
@@ -31,10 +31,10 @@ class RivageBase:
     - controle de ganho;
     - roteamento;
     - gerenciamento de cenas;
-    - automaÃ§Ã£o;
-    - sincronizaÃ§Ã£o de parÃ¢metros;
-    - comunicaÃ§Ã£o com a console;
-    - integraÃ§Ã£o com o Console Driver Framework.
+    - automação;
+    - sincronização de parâmetros;
+    - comunicação com a console;
+    - integração com o Console Driver Framework.
     """
 
     manufacturer: str = MANUFACTURER
@@ -42,16 +42,16 @@ class RivageBase:
 
     def family_name(self) -> str:
         """
-        Retorna o nome da famÃ­lia.
+        Retorna o nome da família.
         """
 
         return self.family
 
     def supports_dante(self) -> bool:
         """
-        Indica suporte Ã  tecnologia Dante.
+        Indica suporte à tecnologia Dante.
 
-        Nesta implementaÃ§Ã£o inicial retorna False.
+        Nesta implementação inicial retorna False.
         """
 
         return False
@@ -60,7 +60,7 @@ class RivageBase:
         """
         Indica suporte ao controle remoto.
 
-        Nesta implementaÃ§Ã£o inicial retorna False.
+        Nesta implementação inicial retorna False.
         """
 
         return False
@@ -71,5 +71,6 @@ class RivageBase:
             f"manufacturer='{self.manufacturer}', "
             f"family='{self.family}')"
         )
+
 
 

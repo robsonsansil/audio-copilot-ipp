@@ -59,3 +59,4 @@ class PickDetector:
 
     def __repr__(self) -> str:
         return "PickDetector()"
+

@@ -85,3 +85,4 @@ class VocalIntentDetector:
             "VocalIntentDetector("
             f"intent_type={self.INTENT_TYPE!r})"
         )
+

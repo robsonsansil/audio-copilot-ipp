@@ -54,3 +54,4 @@ class RegistryResult:
             f"success={self.success}, "
             f"registry_id='{self.registry_id}')"
         )
+

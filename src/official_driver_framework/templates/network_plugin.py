@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Template base para Official Driver Plugins que utilizam conexão de rede.
 
@@ -201,6 +201,7 @@ class NetworkDriverPlugin(OfficialDriverPlugin):
             f"version={self.version!r})"
 
         )
+
 
 
 

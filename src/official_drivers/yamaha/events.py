@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -19,17 +19,17 @@ class YamahaEvents:
     """
     Gerenciador de eventos do Official Driver Plugin da Yamaha.
 
-    Nesta implementaÃ§Ã£o inicial o gerenciador apenas mantÃ©m
-    seu estado de inicializaÃ§Ã£o.
+    Nesta implementação inicial o gerenciador apenas mantém
+    seu estado de inicialização.
 
-    Futuramente este componente serÃ¡ responsÃ¡vel por:
+    Futuramente este componente será responsável por:
 
-    - publicaÃ§Ã£o de eventos;
+    - publicação de eventos;
     - assinatura de eventos;
-    - cancelamento de inscriÃ§Ãµes;
-    - distribuiÃ§Ã£o de eventos;
-    - processamento assÃ­ncrono;
-    - integraÃ§Ã£o com o Event Engine do Audio Copilot.
+    - cancelamento de inscrições;
+    - distribuição de eventos;
+    - processamento assíncrono;
+    - integração com o Event Engine do Audio Copilot.
     """
 
     plugin: YamahaPlugin = field(
@@ -54,7 +54,7 @@ class YamahaEvents:
 
     def is_running(self) -> bool:
         """
-        Indica se o gerenciador estÃ¡ em execuÃ§Ã£o.
+        Indica se o gerenciador está em execução.
         """
 
         return self._running
@@ -75,7 +75,7 @@ class YamahaEvents:
 
     def version(self) -> str:
         """
-        Retorna a versÃ£o do plugin.
+        Retorna a versão do plugin.
         """
 
         return self.plugin.version
@@ -86,5 +86,6 @@ class YamahaEvents:
             f"running={self._running}, "
             f"manufacturer='{self.manufacturer()}')"
         )
+
 
 

@@ -61,3 +61,4 @@ class SmartCompressor:
 
     def __repr__(self) -> str:
         return "SmartCompressor()"
+

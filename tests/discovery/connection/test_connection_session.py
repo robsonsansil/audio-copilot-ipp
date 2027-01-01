@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Tests for ConnectionSession.
 
@@ -329,4 +329,5 @@ def test_repr():
 
 
     assert repr(session) == expected
+
 

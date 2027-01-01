@@ -87,3 +87,4 @@ def test_repr():
 
     assert "IndexStatistics" in repr(stats)
 
+

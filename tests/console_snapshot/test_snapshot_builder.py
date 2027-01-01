@@ -371,3 +371,4 @@ def test_instance() -> None:
         SnapshotBuilder,
     )
 
+

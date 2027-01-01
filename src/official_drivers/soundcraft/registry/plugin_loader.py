@@ -40,3 +40,4 @@ class SoundcraftPluginLoader(PluginLoader):
 __all__ = [
     "SoundcraftPluginLoader",
 ]
+

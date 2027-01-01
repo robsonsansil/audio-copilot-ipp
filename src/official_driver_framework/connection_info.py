@@ -1,4 +1,4 @@
-﻿"""
+"""
 Informações de conexão utilizadas pelos Official Driver Plugins.
 
 Este módulo define um modelo canônico de conexão compartilhado por todos os
@@ -118,4 +118,5 @@ class OfficialConnectionInfo:
             f"port={self.port!r}, "
             f"protocol={self.protocol!r})"
         )
+
 

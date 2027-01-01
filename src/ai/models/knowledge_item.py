@@ -177,3 +177,4 @@ class KnowledgeItem:
             priority=data.get("priority", 0),
         )
 
+

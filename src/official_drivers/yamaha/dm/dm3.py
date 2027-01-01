@@ -1,4 +1,4 @@
-﻿"""
+"""
 Audio Copilot
 
 Official Driver Plugin
@@ -19,18 +19,18 @@ class DM3(DMBase):
     """
     Representa a console Yamaha DM3.
 
-    Nesta implementaÃ§Ã£o inicial a classe fornece apenas
-    informaÃ§Ãµes institucionais do modelo.
+    Nesta implementação inicial a classe fornece apenas
+    informações institucionais do modelo.
 
-    Futuramente serÃ¡ responsÃ¡vel por implementar todas as
-    funcionalidades especÃ­ficas da DM3, incluindo:
+    Futuramente será responsável por implementar todas as
+    funcionalidades específicas da DM3, incluindo:
 
     - mapeamento de canais;
     - controle de ganho;
     - roteamento;
     - cenas;
     - monitoramento de estado;
-    - integraÃ§Ã£o com o Console Driver Framework.
+    - integração com o Console Driver Framework.
     """
 
     model: str = "DM3"
@@ -44,7 +44,7 @@ class DM3(DMBase):
 
     def supports_model(self) -> bool:
         """
-        Indica que o modelo Ã© suportado.
+        Indica que o modelo é suportado.
         """
 
         return True
@@ -56,5 +56,6 @@ class DM3(DMBase):
             f"family='{self.family}', "
             f"model='{self.model}')"
         )
+
 
 

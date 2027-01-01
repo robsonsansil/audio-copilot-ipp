@@ -143,3 +143,4 @@ class EventStatistics:
         """
 
         self.history.clear()
+

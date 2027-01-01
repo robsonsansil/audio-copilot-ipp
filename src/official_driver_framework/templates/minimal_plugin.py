@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 Template base para Official Driver Plugins que não necessitam de
 
@@ -133,6 +133,7 @@ class MinimalDriverPlugin(OfficialDriverPlugin):
             f"version={self.version!r})"
 
         )
+
 
 
 

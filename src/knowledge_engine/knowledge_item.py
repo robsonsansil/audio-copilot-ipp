@@ -329,3 +329,4 @@ class KnowledgeItem:
                 0,
             ),
         )
+

@@ -96,3 +96,4 @@ def test_safety_rule_repr() -> None:
     assert "Minimum Confidence" in representation
     assert "enabled=True" in representation
 
+
